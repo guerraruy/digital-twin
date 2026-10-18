@@ -1,0 +1,78 @@
+# Local environment files and credentials; keep secret-free examples versioned.
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Node.js dependencies, Next.js output, and TypeScript incremental state.
+node_modules/
+.next/
+/out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local deployment metadata and Supabase CLI state.
+.vercel/
+/supabase/.temp/
+/supabase/.branches/
+
+# Python environments, bytecode, package output, and tool caches.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv-cache/
+.cache/
+
+# Test reports, coverage, and browser authentication/session state.
+coverage/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+playwright-report/
+test-results/
+blob-report/
+playwright/.auth/
+
+# PDFs and their deployment manifest are generated together in CI.
+# Keep reviewed content/generated/cv.<locale>.json bundles versioned.
+/public/cv/ruy-guerra-cv-*.pdf
+/content/generated/pdf-manifest.json
+
+# Temporary files and local logs.
+*.log
+logs/
+/tmp/
+/temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# Operating system and local IDE state.
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*.local.json
+
+# Additional optional development-tool caches.
+.eslintcache
+.turbo/
+
+# Keep source content, migrations, test fixtures, and dependency lockfiles tracked.
+# Private contact information must stay outside this repository entirely.
