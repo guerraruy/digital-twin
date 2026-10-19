@@ -1,0 +1,30 @@
+.switcher ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.switcher a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+}
+
+.switcher a[aria-current="true"] {
+  font-weight: bold;
+  text-decoration-thickness: 0.2em;
+}
+
+.switcher a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media print {
+  .switcher {
+    display: none;
+  }
+}

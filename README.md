@@ -1,8 +1,9 @@
 # Digital Twin CV/Portfolio
 
-M0-01 provides a minimal Next.js App Router page at `/`. The layout and page are
-React Server Components; Next.js prerenders the static page into HTML. It contains
-no résumé facts, contact details, or external integrations.
+M0-01's minimal Next.js App Router page is now served at `/en-US`, `/it-IT`,
+and `/pt-BR` through M0-05 locale routing. The layout and page are React Server
+Components; Next.js prerenders each into HTML. They contain no résumé facts,
+contact details, or external integrations.
 
 ## Local development
 
@@ -338,3 +339,32 @@ versioned structural JSON Schemas generated from Zod. Semantic constraints
 Markdown safety) also require the canonical parser/resolver; JSON Schema alone
 never grants publication authority. Future Python adapters must mirror these
 checks in M0-10. See [M0-03 verification](docs/verification/M0-03.md).
+
+## Locale routing
+
+Public URLs use `en-US`, `it-IT`, or `pt-BR` prefixes. On unlocalized `/`,
+`/cv`, `/cv/print`, and `/courses` paths, the server resolves a valid `NEXT_LOCALE`
+cookie, weighted browser language (mapping English, Italian, and Portuguese
+regional variants), then `en-US`. An explicit supported URL always wins;
+unsupported locale URLs return 404. API/admin/internal/static paths bypass locale
+negotiation. CV, print, and course page implementations remain separate tasks;
+redirecting their unlocalized paths does not create those pages.
+
+Language links keep the current path and, with JavaScript enabled, its fragment.
+`i18n/switch-language.ts` contains the explicit query-parameter allowlist: currently
+empty because no product query parameters exist. Add parameters only alongside
+the feature that defines their safe use; internal/unknown parameters are dropped
+when switching. Initial locale selection never uses browser-after-mount guessing.
+Without JavaScript, ordinary localized links and server-rendered text still work;
+fragment preservation requires the event handler because fragments are not sent
+to the server.
+
+Document navigation stores `NEXT_LOCALE` for 180 days with `Path=/`,
+`SameSite=Lax`, and `Secure` in production. Preference-dependent redirects and
+cookie-setting responses are private/no-store; RSC/prefetch requests do not change
+the preference. Only the bootstrap text and language-control label are localized
+here; these UI messages contain no professional facts or CV translations.
+
+Run `npm test -- tests/unit/i18n.test.ts` for focused locale-policy checks.
+See [M0-05 verification](docs/verification/M0-05.md) for production HTTP and
+real-browser evidence.

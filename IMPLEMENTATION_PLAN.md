@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; all subsequent implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; all later implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,87 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M0-05 approval and completion — October 19, 2026 (D14)
+
+**Owner decision:** Explicitly approves project-local `next-intl@4.14.9`, ordinary
+required transitive/platform dependencies, package/lock updates, disabled lifecycle
+scripts and configuration only for M0-05. This supersedes D13's pending dependency
+request; D13 below is historical pre-approval evidence. No other direct dependency,
+upgrade, external service, paid call, commit, push or deployment is authorized.
+
+**Setup/verification:** Confirmed compatibility with installed Node 22.23.3,
+Next 16.4.2, React 19.3.1 and TypeScript 5.9.3 before installation. Engine-strict,
+exact-version `npm install` with `--ignore-scripts` succeeded. Reviewed the actual
+resolved graph/licenses/install declarations: 26 installed packages, 48 new lock
+entries including platform variants; no existing locked version/integrity/URL
+changed. `npm ls --all --json` exited 0 without missing/invalid dependencies;
+only the same two previously documented optional extraneous platform entries
+remain. Native SWC/watcher scripts stayed disabled; extraction features inactive.
+Production audit exited 0 with zero findings; full audit exited 1 with only the
+same five D08 development findings. D08's scope and November 19, 2026/M1-17 review
+deadline are preserved, with no suppression, new acceptance or expanded exposure.
+
+**Assistance:** Reused T07/T08/T11, installed T14 (server serialization/event
+handlers), T15 Next 16.4.2 bundled internationalization/proxy docs and inspected
+installed next-intl source/types. Existing Chrome headless and Node WebSocket
+provided local browser verification; runtime launch approval used an isolated
+profile. No additional tool/Skill/MCP/plugin or external account was needed.
+
+**Outcome:** Three static locale bootstrap routes, server negotiation with tested
+regional-weight mapping, unsupported-locale 404s, secure 180-day preference,
+private/no-store preference responses and accessible page/fragment-preserving
+language links. Query allowlist is empty until a product feature defines safe
+parameters. `npm test`: 202 passed (50 routing tests); typecheck, lint, full
+formatting, production build and whitespace checks passed. Production HTTP checks
+and Chrome desktop keyboard/mobile touch/persistence/print/no-JS smoke passed;
+temporary screenshot visually reviewed outside Git. M0-05 is Done; no later task
+or release checklist is completed. Exact commands, resolved security disposition,
+initial corrected failures, route/query policy and limitations are recorded in
+[M0-05 verification](docs/verification/M0-05.md). Next task: M0-06.
+
+### M0-05 historical pre-approval checkpoint — October 19, 2026 (D13)
+
+**Owner authorization:** Implement M0-05 only, subject to tooling approval.
+**Historical status: Blocked pending dependency approval (resolved by D14).** M0-01 is Done; its build/browser
+and scoped D08 evidence were reviewed. The initial working tree was clean.
+Read AGENTS.md, specification V1.10 (especially Section 7.1), this plan and the
+current bootstrap/configuration. Next 16.4.2 and React 19.3.1 are installed;
+`next-intl` is absent. T11's historical recommendation is not installation approval.
+No application implementation or dependency setup has been performed.
+
+| Tools/status and official source/maintainer | M0-05 purpose and recommendation | Scope, permissions, compatibility, privacy and cost |
+| --- | --- | --- |
+| Existing D07/D10-approved Node 22.23.3/npm 10.9.9, Next 16.4.2, React 19.3.1, Vitest 5.0.5/Vite 8.3.4, TypeScript/ESLint/Prettier; official sources retained in earlier assessments | **Strongly recommended/reuse:** local routing tests, type/lint/format/build and existing local browser verification. | Existing project/local permissions and versions; no new account or paid API. D08 remains unchanged; no audit waiver or configuration change proposed. |
+| Installed T14, [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices); T15 bundled Next documentation, Vercel | **Strongly recommended/reused guidance:** reviewed Skill plus server serialization and event-handler rules; read installed `node_modules/next/dist/docs/01-app/02-guides/internationalization.md` and `01-app/01-getting-started/16-proxy.md`. | Project-local read-only guidance, no new Skill or full documentation download; MIT, no account/service fee. Preserve server components, narrow client props and URL-driven initial locale. |
+| Available but uninstalled `next-intl@4.14.9`, [official repository](https://github.com/amannn/next-intl), Jan Amann; [routing setup](https://next-intl.dev/docs/routing/setup), [configuration](https://next-intl.dev/docs/routing/configuration), [proxy guidance](https://next-intl.dev/docs/routing/middleware) | **Strongly recommended; pending explicit approval:** specification-required locale routing, request configuration, navigation and localized messages (T11/M0-05). | Proposed project runtime dependency, MIT; registry peer ranges accept installed Next/React/types. Public npm downloads/local execution, no credentials or hosted/paid service. Includes `use-intl`, ICU/FormatJS matching, native SWC/watcher and extraction/config packages. Keep lifecycle scripts disabled and optional extraction/remote translation features inactive. Review resolved graph, licenses, scripts and audits before use; unexpected privileges or materially different dependencies require renewed approval. |
+| Deferred T16/T17/T18 and other session Skills/plugins/MCP connectors | **Not recommended for new setup in this task:** existing test/local browser tools suffice alongside the required dependency. | Session Skill/callable tool catalogs inspected; no Next DevTools MCP exposed. No connector, account, browser package or extra Skill activated. Prior deferred decisions preserved. |
+
+**Exact pending request:** Approve project-local installation of
+`next-intl@4.14.9` and its ordinary required transitive/platform dependencies,
+with lifecycle scripts disabled; approve its normal Next plugin/request/routing
+configuration and M0-05 integration only. Preserve existing direct versions and
+telemetry-disabled commands. No global setup, optional extraction feature, new
+external account, paid API, publication, commit, push or deployment is proposed.
+
+**Research/checks actually performed:** `git status --short` was clean;
+`fnm exec --using=22.23.3 npm ls --depth=0` confirmed existing direct versions
+and the previously documented optional platform extraneous entries. Read-only
+`npm view` queries using `--cache /private/tmp/digital-twin-npm-cache` verified
+exact package metadata/peers/dependencies, MIT license and maintainer; registry
+modification date October 2, 2026. `use-intl@4.14.9` metadata was reviewed;
+`@swc/core@1.16.0` declares an Apache-2.0 license and postinstall script;
+`@parcel/watcher@2.5.6` declares MIT and an install script. These scripts are
+not authorized to run. The final resolved graph is not yet available/reviewed.
+An initial metadata query used npm's unwritable default cache and failed EPERM;
+the established temporary-cache query succeeded without changing permissions.
+Official docs/repository were read via web; attempted raw `v4.14.9` source URLs
+returned 404, so no pinned implementation-source review is claimed.
+No installation, build, application test, browser flow or audit was run at this
+pre-approval checkpoint. Required acceptance checks remain pending. After approval,
+implement only M0-05, verify locale precedence/weights/denials/cache/cookies and
+page/query/anchor preservation, run the existing checks and one browser flow,
+then record results. M0-06 is the next task after M0-05 is completed.
 
 ### M0-04 checkpoint — October 19, 2026 (D12)
 
@@ -673,13 +754,13 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-05 — Resolve locale routes and persist language choice
 
-**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-01 · **Effort:** 4–6 h.
+**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-01 · **Effort:** 4–6 h.
 
 - **Objective/output:** Three allowlisted, always-prefixed locale routes with a functioning accessible language switcher.
 - **Files:** `i18n/{routing,request,navigation}.ts`, version-appropriate `proxy.ts`/`middleware.ts`, locale layout/messages, `LanguageSwitcher.tsx`, routing tests.
 - **Steps/bounds:** Implement URL → valid cookie → weighted Accept-Language → `en-US`; regional mapping, `q=0`, API/assets exclusion, invalid-locale handling. Preserve page/anchor/approved query parameters. Set 180-day secure production preference cookie; preference-dependent redirects are private/no-store. No browser-after-mount locale guessing.
 - **Acceptance:** Explicit URL wins; unsupported page locale returns 404; switcher works on mobile/keyboard without resetting the page.
-- **Verification/rationale:** Targeted locale units and one browser navigation flow catch precedence, cache, and persistence defects. **Done/evidence:** Record checks and route policy. **Assistance:** T08/T11.
+- **Verification/rationale:** Targeted locale units and one browser navigation flow catch precedence, cache, and persistence defects. **Done/evidence:** October 19, 2026: Done under exact dependency approval D14 after D13's checkpoint. Installed/configured only next-intl 4.14.9 and ordinary dependencies with scripts disabled; existing locked versions preserved. Implemented three static locale bootstrap routes, strict URL/cookie/weighted-language precedence with regional mapping and q=0 handling, exclusions/404s, accessible language links, page/fragment preservation, explicit query allowlist, production-secure 180-day cookie and private/no-store preference responses. `npm test`: 202 passed including 50 locale cases; typecheck, lint, full format, build and whitespace checks pass. Production HTTP and Chrome desktop keyboard/mobile touch/persistence/print/no-JS checks pass. Production audit clean; full audit retains only the same five D08 findings, without expanded scope/deadline. Query allowlist currently empty; nested destination behavior tested without creating later-task pages. See [verification report](docs/verification/M0-05.md) for actual commands, browser evidence and limitations. No later task or release checkbox changed. **Assistance:** T07/T08/T11/T14/T15 and existing Chrome/Node browser diagnostics.
 
 #### M0-06 — Generate and validate reviewed CV locale bundles
 
