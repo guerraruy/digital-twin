@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; all later implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; all later implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,112 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M0-06 Stage B approval and completion — October 19, 2026 (D16)
+
+**Owner decision:** Explicit approval of complete pt-BR and it-IT translations,
+including professional content, SEO, terminology and final Stage A refinements,
+restricted to sourceHash
+`82c51d2f69b861e4f8958a8ed5195b7a3f80546181d3429f8d40026239005a09`,
+pt-BR translationHash
+`aea13fb89afb5a7f44c696416fe726c01f91cab073a1d750d9109ca0597be700`,
+and it-IT translationHash
+`c2f721d9d2f8836e5e3c361a5794cf95300b887a796d789d41a579bbf64d57a1`.
+Existing Node validation and an independent Python standard-library canonical
+JSON/SHA-256 recomputation matched all hashes before any approval was recorded.
+No different revision was approved, no text/source was changed, and no earlier
+review date/signature/independent reviewer was inferred.
+
+**Tooling checkpoint:** Existing D15-approved tools and assessment suffice within
+unchanged local permissions/scope. Reviewed the complete Stage A implementation,
+schema/CLI/tests and editorial package; verified actual installed versions and
+current session tool/Skill availability. Reused T01/T07/T08, Node crypto/Zod/Markdown
+contracts and Python standard library for independent hashes. No React change
+requiring T14, new Skill/dependency/MCP/service, paid API or external account.
+D08's exact chain/scope/restrictions and November 19, 2026/M1-17 deadline remain
+unchanged. No audit rerun, new exception, dependency/lockfile or lint configuration
+change. Full grouped sources/permissions/tool evidence is in the final report.
+
+**Outcome:** Recorded 78 genuine source/text-bound owner field reviews and two
+exact source/translation-bound bundle approvals, with evidence at
+[owner editorial approval](docs/verification/M0-06.md#owner-editorial-approval).
+Regenerated all three bundles; repeated generation is byte-for-byte deterministic
+and preserves every approval. English retains exact-source behavior/null
+translation approval. Approved translated text, content, stable IDs, order and
+fingerprints are unchanged. Source CV, course, manifest, schema, validator/test
+code, dependencies and existing public pages remain unchanged.
+
+**Verification:** `validate:cv`, `validate:courses`, `validate:translations`, full
+250-test suite (including 48 translation/CLI boundary tests), strict typecheck,
+lint, full formatting, normal gated production build and whitespace checks pass.
+Release validation rejects missing, stale, modified and unapproved revisions in
+the unchanged existing tests. All three reviewed bundles and their readable
+presentations are valid; no public CV renderer was added (M0-07 remains separate).
+**M0-06: Done.** Exact commands, provenance, artifact changes and limitations:
+[final verification](docs/verification/M0-06.md). D15 below remains historical
+Stage A evidence. All other task statuses and release checklist rows remain
+unchanged; no M0-07, commit/push, deployment or publication.
+
+### M0-06 Stage A checkpoint and progress — October 19, 2026 (D15)
+
+**Owner authorization:** Infrastructure and complete pt-BR/it-IT draft preparation
+only; no final translation approval or M0-06 completion. M0-02/M0-04/M0-05
+prerequisites are Done and their implementation/evidence was reviewed. The approved
+canonical CV raw/normalized hashes match M0-04, including Chegg ending 2025-12,
+approved contacts/location and the three specified proficiency levels. CV,
+manifest, course and specification remain unchanged.
+
+**Tooling decision: existing approved tools suffice.** Reused D09–D14's assessment
+and local Node 22.23.3/npm 10.9.9, Zod 4.6.7, Markdown parser 2.1.0, existing
+YAML/manifest resolver, Vitest 5.0.5/Vite 8.3.4, TypeScript, ESLint and Prettier
+(T01/T07/T08). Current session catalogs and installed versions inspected; no new
+candidate warranted setup. T15 Next 16.4.2 bundled Vitest guidance was read; T14
+is available/approved but not applicable to non-React contract/CLI code. No new
+dependency, Skill/MCP/plugin, external account/service or paid translation API was
+installed, configured or called. No package-lock/dependency change or audit rerun;
+D08's scope, exact chain, restrictions and November 19, 2026/M1-17 deadline remain
+unchanged. The grouped sources/permissions/license/cost review is in
+[Stage A verification](docs/verification/M0-06-stage-a.md#tooling-checkpoint-d15).
+
+**Stage A outcome:** Deterministic canonical English and complete Portuguese/
+Italian draft bundles, 39 stable fields each; source/field/translation hashes;
+strict schema/protected-fact/Markdown/coverage checks; incremental synchronization
+and explicit edits that invalidate reviews; revision-bound field and owner
+approval records; offline generation/validation/schema/review commands. Readable
+full CV/SEO copies and terminology choices are linked in the
+[owner review package](docs/review/M0-06-editorial-review.md). Translation provenance
+is assistant-draft, not owner review. Both target locales retain all 39 fields as
+needs-review, null field reviews and null bundle approval; canonical English
+passes by exact approved-source derivation without claiming new translation
+approval. Existing pages/messages are not changed or made to consume drafts.
+
+**Verification:** 250 tests pass (48 new translation/CLI cases); typecheck, lint,
+full formatting, schema/draft checks, deterministic generation and whitespace
+checks pass. `validate:translations` intentionally exits 1 for the two unreviewed
+locales. `npm run build` also intentionally exits 1 in the new `prebuild` release
+gate; Next compilation was not bypassed and remains pending owner approval.
+Exact commands, initial corrected verification issues, test isolation, lexical/
+semantic limitations and evidence are in the Stage A report. **Status: In
+progress**, never Done in Stage A. Pending: explicit owner approval of both exact
+translation revisions for the recorded sourceHash, actual review evidence, then
+successful release validation and gated build. No other task/status or release
+checklist changes; no M0-07, commit/push, deployment or publication.
+
+**Final Stage A editorial refinements (October 19, 2026):** Owner-requested
+Italian summary/RSP/qualification wording and Portuguese Chegg introduction
+applied to actual source fields with the existing `translate:cv -- --edits`
+pipeline, then regenerated readable copies. The qualification name in the Italian
+summary matches the canonical English Education title. Existing approved tools
+and D15 assessment remain sufficient; no installation or implementation change.
+Four Italian fields and one Portuguese field changed; all protected facts,
+source hashes, IDs/order, English bundle, canonical inputs and approval gate
+preserved. 48 focused translation/schema/CLI tests, draft validation, formatting
+and whitespace checks pass; release validation still intentionally exits 1 for
+both unreviewed targets. Updated exact draft hashes and wording are in the
+[editorial review package](docs/review/M0-06-editorial-review.md); commands and
+preservation evidence are appended to the Stage A report. All target fields
+remain needs-review with null approval. **M0-06 remains In progress pending final
+owner approval; no Stage B completion or later task is authorized.**
 
 ### M0-05 approval and completion — October 19, 2026 (D14)
 
@@ -764,14 +870,14 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-06 — Generate and validate reviewed CV locale bundles
 
-**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-02, M0-04, M0-05 · **Effort:** 4–7 h plus translation review.
+**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-02, M0-04, M0-05 · **Effort:** 4–7 h plus translation review.
 
 - **Objective/output:** Three complete `content/generated/cv.<locale>.json` bundles consumed without runtime translation; `validate:translations` blocks stale/unreviewed releases.
 - **Files:** `lib/cv/{localize,translation-schema}.ts`, bundle-generation/validation scripts, generated bundles, UI messages, focused tests.
 - **Steps/bounds:** Derive base locale deterministically; enumerate stable translatable fields; accept owner-reviewed translations; record source/field/translation hashes, schema, locale, and review state. Protect names/URLs/numbers/dates/order. Keep factual content out of UI messages. No AI translation dependency yet; M2-04 automates editorial assistance.
 - **Acceptance:** Source edits invalidate affected reviews; missing/extra/stale/protected-value changes fail; valid approved bundles render all three locales.
 - **Verification/rationale:** Unit/CLI contract checks detect factual drift and stale approval; manual H3 linguistic review verifies fluency.
-- **Done/evidence:** Version approved bundles and document review/sync workflow. **Dependencies:** H3. **Assistance:** T08.
+- **Done/evidence:** October 19, 2026: Done under explicit exact-revision owner approval D16 after Stage A implementation/refinement D15. Independently verified canonical sourceHash and both authorized translationHashes with Node plus Python canonical JSON/SHA-256 before recording 78 source/text-bound field reviews and two exact bundle approvals. Three complete bundles regenerate deterministically without text/fact/ID/order/hash changes; English retains canonical-copy/null translation approval. `validate:cv`, `validate:courses`, `validate:translations`, all 250 tests (including 48 translation/CLI failure-boundary cases), typecheck, lint, full formatting, normal gated production build and whitespace checks pass. Real release validation passes without bypasses; unchanged tests reject missing/stale/modified/unapproved revisions. Reviewed materialized bundles/readable presentations exist in all three locales; public CV rendering remains M0-07. Canonical CV/course/manifest, schema/validation/tests, dependencies and other task/checklist states preserved. See [final verification](docs/verification/M0-06.md), [approved review package](docs/review/M0-06-editorial-review.md) and historical [Stage A report](docs/verification/M0-06-stage-a.md). **Dependencies:** H3 supplied and explicitly approved for the verified revisions. **Assistance:** T01/T07/T08, existing Node/Python standard-library hashing; D15/T15 guidance reused; T14 not applicable. No new tools/dependencies, paid APIs, commit/push or deployment.
 
 #### M0-07 — Render the professional portfolio and CV
 

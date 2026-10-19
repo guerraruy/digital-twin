@@ -8,6 +8,7 @@
   },
   "packageManager": "npm@10.9.9",
   "scripts": {
+    "prebuild": "npm run validate:translations",
     "dev": "NEXT_TELEMETRY_DISABLED=1 next dev --hostname 127.0.0.1",
     "build": "NEXT_TELEMETRY_DISABLED=1 next build",
     "start": "NEXT_TELEMETRY_DISABLED=1 next start --hostname 127.0.0.1",
@@ -19,7 +20,12 @@
     "test": "vitest run",
     "schema:cv": "node --experimental-strip-types scripts/generate-cv-schema.ts",
     "validate:courses": "node --experimental-strip-types scripts/validate-courses.ts",
-    "schema:sources": "node --experimental-strip-types scripts/generate-source-schemas.ts"
+    "schema:sources": "node --experimental-strip-types scripts/generate-source-schemas.ts",
+    "translate:cv": "node --experimental-strip-types scripts/translate-cv.ts",
+    "validate:translations": "node --experimental-strip-types scripts/validate-translations.ts",
+    "check:translation-drafts": "node --experimental-strip-types scripts/validate-translations.ts --draft",
+    "review:translations": "node --experimental-strip-types scripts/review-translations.ts",
+    "schema:translations": "node --experimental-strip-types scripts/generate-translation-schema.ts"
   },
   "dependencies": {
     "mdast-util-from-markdown": "2.1.0",

@@ -368,3 +368,78 @@ here; these UI messages contain no professional facts or CV translations.
 Run `npm test -- tests/unit/i18n.test.ts` for focused locale-policy checks.
 See [M0-05 verification](docs/verification/M0-05.md) for production HTTP and
 real-browser evidence.
+
+## CV locale bundles and editorial review
+
+`content/cv.md` remains the only factual CV source and must be public/approved in
+`content/sources.yaml`. `npm run translate:cv` is an explicit **offline editorial
+synchronization command**, not an AI translator: it deterministically copies the
+source locale, preserves unchanged target fields and their existing review stamps,
+resets source-changed/new fields to source text with `needs-review`, and removes
+obsolete fields. It never calls a translation provider or grants approval.
+
+The versioned `content/generated/cv.<locale>.json` bundles contain stable fields
+and their derived `content` views. Section IDs own titles/bodies/roles; public link
+URL hashes own labels. Nontranslatable identifiers, chronology, source order,
+companies, contact URLs/emails and location strings stay canonical. Localized
+prose/labels/titles are distinct from `messages/` UI strings. Both existing CV
+representations (`sections`, `experiences`, `skills`, `projects`) are materialized
+from the same translated fields, with no independent facts or runtime translation.
+`contracts/cv-translation.schema.json` documents the structural contract; semantic
+and editorial checks are enforced by the TypeScript validator.
+
+`sourceHash` copies the normalized canonical CV `contentHash`. `sourceTextHash`
+hashes each field with canonical JSON v1. `translationHash` hashes the locale,
+source revision, generator/translator provenance, source/text field values and
+materialized content; it excludes review metadata to avoid circular approval
+hashes. A reviewed target field must have matching source/text review hashes and
+real evidence. Whole-bundle approval must name the owner, exact source/hash pair
+and actual approval evidence. Generated English is verified as an exact source
+copy; its `reviewed` fields inherit the approved canonical source, while field
+review and bundle translation approval records remain null. This is not a new
+claim of human translation review.
+
+For a target-language editorial edit, prepare a local JSON file with this shape:
+
+```json
+{
+  "locale": "pt-BR",
+  "fields": {
+    "summary.title": "Resumo profissional"
+  }
+}
+```
+
+Run `npm run translate:cv -- --edits path/to/edits.json`. The command validates all
+inputs before writing, rebuilds dependent views/hashes and clears changed-field
+reviews and bundle approval. Invalid input leaves existing bundles unchanged;
+individual writes use exclusive temporary files and rename. This is a local
+editorial command, not an atomic production release transaction. Do not edit
+hashes or derived views by hand, and do not put private data in edit files.
+
+Use `npm run check:translation-drafts` for structural/factual draft checks;
+**it is not release validation**. `npm run review:translations` exports complete
+readable Markdown copies under `docs/review/`, including draft notices, revision
+hashes and SEO text. Those copies are disposable derived review aids, never
+canonical or manifest-approved publication sources. Edit through the field
+workflow and regenerate them rather than editing the review copies.
+
+`npm run validate:translations` requires all three current complete bundles,
+unchanged protected data and explicit revision-bound reviews for translated
+fields. `npm run build` runs this gate in `prebuild`; unreviewed drafts therefore
+intentionally block the production build before Next.js compilation. There is no
+production approval bypass flag. After explicit owner approval only, record the
+actual decision reference in each approved field's `review` and the bundle's
+`approval` object, without changing their approved text/source hashes; rerun the
+release gate and production build. No approval command silently marks drafts
+reviewed. CI/deployment coordination and page consumers remain separate tasks.
+
+The lexical/Markdown/protected-data checks cannot prove translation quality or
+semantic equivalence. Owner linguistic review remains mandatory, especially for
+job seniority, degree terminology and language levels. Evidence records are local
+editorial attestations, not cryptographic proof of reviewer identity. Stage A
+initially left the Portuguese/Italian approvals null; Stage B records the explicit
+owner approval of the exact verified revisions. See the
+[owner review package](docs/review/M0-06-editorial-review.md) and
+[Stage A verification](docs/verification/M0-06-stage-a.md) and
+[final M0-06 verification](docs/verification/M0-06.md).

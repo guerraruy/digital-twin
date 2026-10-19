@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "cv-localize-v1",
+  "sourceLocale": "en-US",
+  "locale": "en-US",
+  "sourceHash": "82c51d2f69b861e4f8958a8ed5195b7a3f80546181d3429f8d40026239005a09",
+  "translationHash": "154d02ec8198b33a282652373b6f86039ceee615e22cd3af330b671555e247b2",
+  "translator": { "method": "canonical-copy", "version": "1" },
+  "fields": {
+    "meta.headline": {
+      "sourceTextHash": "1c04528985ec27fda0f76ca03dd2b26af8026ee4a8c423d634b2fd01ec1f30be",
+      "text": "Senior React Developer / Frontend Engineer",
+      "status": "reviewed",
+      "review": null
+    },
+    "meta.seo.title": {
+      "sourceTextHash": "547470b9f1ad5c262c95176c5d83bad39582a57abb4e3b0d814f26a90663c548",
+      "text": "Ruy Guerra — Senior React Developer / Frontend Engineer",
+      "status": "reviewed",
+      "review": null
+    },
+    "meta.seo.description": {
+      "sourceTextHash": "c8255851463bb17a191b0c215a4dc6881792188727a2b01a9c05e6d0b9fc7f57",
+      "text": "Senior Frontend Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture.",
+      "status": "reviewed",
+      "review": null
+    },
+    "link-ec6268bbe138481d57f312199a3e97053e6417c77491b34bf5b5c374f5f2da88.label": {
+      "sourceTextHash": "3e5a1e1951411874952bf63fdbfb2073cf457d4c31629aeeede5e811a32c95e1",
+      "text": "LinkedIn",
+      "status": "reviewed",
+      "review": null
+    },
+    "summary.title": {
+      "sourceTextHash": "c6df9c24283fe39ab9f31059576fb3681da1d9bfdeb01a9889748749d870a31b",
+      "text": "Professional Summary",
+      "status": "reviewed",
+      "review": null
+    },
+    "summary.body": {
+      "sourceTextHash": "e3f06e1f9c7dce9a5396fabbcda711c2242e2856ad4765ba9320a58c8e217232",
+      "text": "Senior Frontend Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\n\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\n\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills.title": {
+      "sourceTextHash": "883b925bdad4fe25abed494d897da07ed89ab1dab1db83d5a0a2ea231fbe0545",
+      "text": "Core Skills",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-frontend.title": {
+      "sourceTextHash": "e473e08ff64989571e8672f8f4d7dc2769721bd417ce48dc69d6713137fe93c4",
+      "text": "Frontend",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-frontend.body": {
+      "sourceTextHash": "f79b63b3953e85de4d1d2611d1a5b1517927b59e0f3d237948bcfabd67c7f3cf",
+      "text": "React, Next.js, Redux, RTK Query, Context API, Hooks.",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-languages.title": {
+      "sourceTextHash": "e6140fcdf1d779687a15bb955998d688b3a56e2cad339c674aff6da848c32cab",
+      "text": "Languages",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-languages.body": {
+      "sourceTextHash": "5f7f80e4ca7c37260f7987f7b3755cd6dfea84b99f1b85ad5eddeb0124b84c8f",
+      "text": "JavaScript (ES6+), TypeScript.",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-ui-styling.title": {
+      "sourceTextHash": "1d5086ade6cbd5faf96cf87b806bfc62be7e5a8ad4e212ab5abfff8861c3fd58",
+      "text": "UI / Styling",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-ui-styling.body": {
+      "sourceTextHash": "19b78ea564d82b13f1b031e6eae5041a3a0732461c93166a34da397ac93202f8",
+      "text": "Material UI, styled-components, CSS, SCSS, Responsive Design.",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-apis-data.title": {
+      "sourceTextHash": "c2bfe468f0178943204be053920a6f82e910177d8fad26061e4fa6cd20988a79",
+      "text": "APIs & Data",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-apis-data.body": {
+      "sourceTextHash": "d5ced1fa50e15e8e3d388bcc6b03ad3f18d5e1ff9b5c1e8e090668928eadb789",
+      "text": "REST, GraphQL.",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-testing-quality.title": {
+      "sourceTextHash": "f7be396bcaa2e9066483a818aeb773b3abc5ab42b912ab9f81600296c8436697",
+      "text": "Testing & Quality",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-testing-quality.body": {
+      "sourceTextHash": "7eec01aa61905aa1e1634f2597012461cda82ff78d16ec1127bcc1af691b1e20",
+      "text": "React Testing Library, Unit Testing, Clean Architecture.",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-tools.title": {
+      "sourceTextHash": "98fb1c874b1e57464d694fb8d4ccbfc12f8390019f62acd6a4f949a5f4f5b01b",
+      "text": "Tools",
+      "status": "reviewed",
+      "review": null
+    },
+    "skills-tools.body": {
+      "sourceTextHash": "de4c810d40a60685a2b717f676f140d1addd0bfd1432b7aaca9d637ae5739364",
+      "text": "Git, GitHub, VS Code, Cursor, Claude Code.",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience.title": {
+      "sourceTextHash": "6161228c0db314d7808cb3fd718d08b0cf965cb13b9cbba770f77e6744c29a6b",
+      "text": "Professional Experience",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-chegg.title": {
+      "sourceTextHash": "3e9553016b73126f82f8a071f44d2c9600c8e3f3f8f6e8e2c538fa5039fc0052",
+      "text": "Chegg",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-chegg.body": {
+      "sourceTextHash": "33d3d89677f61e3ef6a2aabf3e0c6fe445ff17a65839edd86c90daaeca7f2114",
+      "text": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\n\n#### Responsibilities & Contributions\n\n- Developed and maintained interfaces for AI-powered assessment workflows, with\n  a focus on usability and adaptable learning experiences.\n- Participated in code reviews, refactoring initiatives, and architectural\n  improvements to strengthen code quality and maintainability.\n- Modernized legacy frontend components using contemporary React patterns and\n  development practices.\n- Collaborated with product managers, designers, and backend engineers to\n  deliver scalable, user-facing features.\n- Contributed to the adoption and improvement of frontend engineering standards\n  and best practices across the team.\n\n**Tech:** React, TypeScript, Redux, Next.js, Testing Library.",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-help-lightning.title": {
+      "sourceTextHash": "cd573f90329e6ba5a55d5b241de2bb00b5da609bf9a771d902c012fd925f3eb3",
+      "text": "Help Lightning",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-help-lightning.body": {
+      "sourceTextHash": "f6eab20f22fa7c99513d0362601b4f04e3df60d7be59e611cec94730c766c23e",
+      "text": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\n\n#### Responsibilities & Contributions\n\n- Implemented frontend features supporting remote assistance workflows and\n  enterprise application usability.\n- Refactored and optimized existing components, focusing on application\n  performance, maintainability, and code quality.\n- Mentored junior developers, providing technical guidance and supporting their\n  professional development.\n- Conducted code reviews to promote consistent coding standards and\n  maintainable frontend architecture.\n- Collaborated with designers, backend engineers, and product managers in an\n  Agile Scrum environment.\n\n**Tech:** React, Redux, TypeScript, REST APIs, SCSS.",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-avatria.title": {
+      "sourceTextHash": "249508e736f5dfef1d73e3a59119a4c5ae059b249b8ecac7240a27024500c76a",
+      "text": "Avatria",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-avatria.body": {
+      "sourceTextHash": "583b6d07911bef981421fd55cffd240a4566944971f9bfe8ff6abcdc9cc53298",
+      "text": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\n\n#### Responsibilities & Contributions\n\n- Developed customer-facing e-commerce features, including Accessories and\n  Staggered Wheels functionality.\n- Contributed to improvements in product presentation and the online shopping\n  experience.\n- Worked on frontend performance, reliability, and maintainability in a\n  high-traffic e-commerce environment.\n\n**Tech:** React, Redux, JavaScript, REST APIs.",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-rsp-technology-do-brasil.title": {
+      "sourceTextHash": "5bc04b359d750d6b63958b4ee8dbf43c3e3aa7b3f385c2f6cb8b136cc9b0487d",
+      "text": "RSP Technology do Brasil",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-rsp-technology-do-brasil.body": {
+      "sourceTextHash": "23730a8c6adf6ab6ffe2fc4ea40b8c275a4c28e1b97d835afe940a65eeb3212a",
+      "text": "#### S2 System — Lead Architect & Developer\n\n- Designed and developed an enterprise platform for monitoring and diagnosing\n  fuel station equipment.\n- Led system architecture, technology selection, and service design.\n- Developed responsive frontend interfaces using React, Redux, and Material UI.\n- Built backend services using Node.js, Express, Socket.io, and MongoDB.\n- Designed SQL Server stored procedures and implemented complex business logic.\n- Delivered enterprise systems adopted by corporate clients.",
+      "status": "reviewed",
+      "review": null
+    },
+    "languages.title": {
+      "sourceTextHash": "e6140fcdf1d779687a15bb955998d688b3a56e2cad339c674aff6da848c32cab",
+      "text": "Languages",
+      "status": "reviewed",
+      "review": null
+    },
+    "languages.body": {
+      "sourceTextHash": "7640b21541467607476742da7f30518d46dea402f272a79c0e32d1074cf0cece",
+      "text": "- Portuguese: Native proficiency.\n- English: Professional proficiency.\n- Italian: Intermediate proficiency.",
+      "status": "reviewed",
+      "review": null
+    },
+    "education.title": {
+      "sourceTextHash": "5563536fe27ab5aced23a0f97116d30035e5c182628302d2bcb5eb839017d75d",
+      "text": "Education",
+      "status": "reviewed",
+      "review": null
+    },
+    "education-master-physics.title": {
+      "sourceTextHash": "9079530587def1a763eb2d63b9a064be3d59a785c9a2cab0d428399cd5590120",
+      "text": "Master of Science in Physics",
+      "status": "reviewed",
+      "review": null
+    },
+    "education-master-physics.body": {
+      "sourceTextHash": "503dc4ecd1d43e765ca822e217b754d55fcc13aee1c5dbcfd0bfcc765995bdba",
+      "text": "UNICAMP — Universidade Estadual de Campinas.",
+      "status": "reviewed",
+      "review": null
+    },
+    "education-bachelor-physics.title": {
+      "sourceTextHash": "2c5a55c04b8fbdba99ef7f6193d8e44edfcf3d1fa866e593d0b3e1004a2b2886",
+      "text": "Bachelor of Science in Physics",
+      "status": "reviewed",
+      "review": null
+    },
+    "education-bachelor-physics.body": {
+      "sourceTextHash": "503dc4ecd1d43e765ca822e217b754d55fcc13aee1c5dbcfd0bfcc765995bdba",
+      "text": "UNICAMP — Universidade Estadual de Campinas.",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-chegg.role": {
+      "sourceTextHash": "68042680afc648bffb72f09c054c2cec05c795fd1d594411ad7c82f18260cd37",
+      "text": "Senior Software Engineer (React)",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-help-lightning.role": {
+      "sourceTextHash": "68042680afc648bffb72f09c054c2cec05c795fd1d594411ad7c82f18260cd37",
+      "text": "Senior Software Engineer (React)",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-avatria.role": {
+      "sourceTextHash": "b631a6b8634aa3593cf87153a1675ba60bc9474c922b3bb51781054b7e4d3f12",
+      "text": "Software Engineer (React)",
+      "status": "reviewed",
+      "review": null
+    },
+    "experience-rsp-technology-do-brasil.role": {
+      "sourceTextHash": "cc9aba9b36a4c03980841f106b3747566db5b4d591f3aca523fb4da3ac090f5a",
+      "text": "Senior Software Engineer / Architect",
+      "status": "reviewed",
+      "review": null
+    }
+  },
+  "content": {
+    "meta": {
+      "schemaVersion": 1,
+      "slug": "ruy-guerra",
+      "name": "Ruy Guerra",
+      "headline": "Senior React Developer / Frontend Engineer",
+      "location": "Turin, Italy",
+      "email": "ruyguerra.dev@gmail.com",
+      "sourceLocale": "en-US",
+      "updatedAt": "2026-10-19",
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/guerra-ruy" }
+      ],
+      "seo": {
+        "title": "Ruy Guerra — Senior React Developer / Frontend Engineer",
+        "description": "Senior Frontend Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture."
+      }
+    },
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Professional Summary",
+        "level": 1,
+        "markdown": "Senior Frontend Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\n\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\n\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
+        "plainText": "Senior Frontend Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
+        "order": 0
+      },
+      {
+        "id": "skills",
+        "title": "Core Skills",
+        "level": 2,
+        "markdown": "",
+        "plainText": "",
+        "order": 1
+      },
+      {
+        "id": "skills-frontend",
+        "title": "Frontend",
+        "level": 3,
+        "markdown": "React, Next.js, Redux, RTK Query, Context API, Hooks.",
+        "plainText": "React, Next.js, Redux, RTK Query, Context API, Hooks.",
+        "order": 2
+      },
+      {
+        "id": "skills-languages",
+        "title": "Languages",
+        "level": 3,
+        "markdown": "JavaScript (ES6+), TypeScript.",
+        "plainText": "JavaScript (ES6+), TypeScript.",
+        "order": 3
+      },
+      {
+        "id": "skills-ui-styling",
+        "title": "UI / Styling",
+        "level": 3,
+        "markdown": "Material UI, styled-components, CSS, SCSS, Responsive Design.",
+        "plainText": "Material UI, styled-components, CSS, SCSS, Responsive Design.",
+        "order": 4
+      },
+      {
+        "id": "skills-apis-data",
+        "title": "APIs & Data",
+        "level": 3,
+        "markdown": "REST, GraphQL.",
+        "plainText": "REST, GraphQL.",
+        "order": 5
+      },
+      {
+        "id": "skills-testing-quality",
+        "title": "Testing & Quality",
+        "level": 3,
+        "markdown": "React Testing Library, Unit Testing, Clean Architecture.",
+        "plainText": "React Testing Library, Unit Testing, Clean Architecture.",
+        "order": 6
+      },
+      {
+        "id": "skills-tools",
+        "title": "Tools",
+        "level": 3,
+        "markdown": "Git, GitHub, VS Code, Cursor, Claude Code.",
+        "plainText": "Git, GitHub, VS Code, Cursor, Claude Code.",
+        "order": 7
+      },
+      {
+        "id": "experience",
+        "title": "Professional Experience",
+        "level": 2,
+        "markdown": "",
+        "plainText": "",
+        "order": 8
+      },
+      {
+        "id": "experience-chegg",
+        "title": "Chegg",
+        "level": 3,
+        "markdown": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\n\n#### Responsibilities & Contributions\n\n- Developed and maintained interfaces for AI-powered assessment workflows, with\n  a focus on usability and adaptable learning experiences.\n- Participated in code reviews, refactoring initiatives, and architectural\n  improvements to strengthen code quality and maintainability.\n- Modernized legacy frontend components using contemporary React patterns and\n  development practices.\n- Collaborated with product managers, designers, and backend engineers to\n  deliver scalable, user-facing features.\n- Contributed to the adoption and improvement of frontend engineering standards\n  and best practices across the team.\n\n**Tech:** React, TypeScript, Redux, Next.js, Testing Library.",
+        "plainText": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\nResponsibilities & Contributions\nDeveloped and maintained interfaces for AI-powered assessment workflows, with\na focus on usability and adaptable learning experiences.\nParticipated in code reviews, refactoring initiatives, and architectural\nimprovements to strengthen code quality and maintainability.\nModernized legacy frontend components using contemporary React patterns and\ndevelopment practices.\nCollaborated with product managers, designers, and backend engineers to\ndeliver scalable, user-facing features.\nContributed to the adoption and improvement of frontend engineering standards\nand best practices across the team.\nTech: React, TypeScript, Redux, Next.js, Testing Library.",
+        "order": 9
+      },
+      {
+        "id": "experience-help-lightning",
+        "title": "Help Lightning",
+        "level": 3,
+        "markdown": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\n\n#### Responsibilities & Contributions\n\n- Implemented frontend features supporting remote assistance workflows and\n  enterprise application usability.\n- Refactored and optimized existing components, focusing on application\n  performance, maintainability, and code quality.\n- Mentored junior developers, providing technical guidance and supporting their\n  professional development.\n- Conducted code reviews to promote consistent coding standards and\n  maintainable frontend architecture.\n- Collaborated with designers, backend engineers, and product managers in an\n  Agile Scrum environment.\n\n**Tech:** React, Redux, TypeScript, REST APIs, SCSS.",
+        "plainText": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\nResponsibilities & Contributions\nImplemented frontend features supporting remote assistance workflows and\nenterprise application usability.\nRefactored and optimized existing components, focusing on application\nperformance, maintainability, and code quality.\nMentored junior developers, providing technical guidance and supporting their\nprofessional development.\nConducted code reviews to promote consistent coding standards and\nmaintainable frontend architecture.\nCollaborated with designers, backend engineers, and product managers in an\nAgile Scrum environment.\nTech: React, Redux, TypeScript, REST APIs, SCSS.",
+        "order": 10
+      },
+      {
+        "id": "experience-avatria",
+        "title": "Avatria",
+        "level": 3,
+        "markdown": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\n\n#### Responsibilities & Contributions\n\n- Developed customer-facing e-commerce features, including Accessories and\n  Staggered Wheels functionality.\n- Contributed to improvements in product presentation and the online shopping\n  experience.\n- Worked on frontend performance, reliability, and maintainability in a\n  high-traffic e-commerce environment.\n\n**Tech:** React, Redux, JavaScript, REST APIs.",
+        "plainText": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\nResponsibilities & Contributions\nDeveloped customer-facing e-commerce features, including Accessories and\nStaggered Wheels functionality.\nContributed to improvements in product presentation and the online shopping\nexperience.\nWorked on frontend performance, reliability, and maintainability in a\nhigh-traffic e-commerce environment.\nTech: React, Redux, JavaScript, REST APIs.",
+        "order": 11
+      },
+      {
+        "id": "experience-rsp-technology-do-brasil",
+        "title": "RSP Technology do Brasil",
+        "level": 3,
+        "markdown": "#### S2 System — Lead Architect & Developer\n\n- Designed and developed an enterprise platform for monitoring and diagnosing\n  fuel station equipment.\n- Led system architecture, technology selection, and service design.\n- Developed responsive frontend interfaces using React, Redux, and Material UI.\n- Built backend services using Node.js, Express, Socket.io, and MongoDB.\n- Designed SQL Server stored procedures and implemented complex business logic.\n- Delivered enterprise systems adopted by corporate clients.",
+        "plainText": "S2 System — Lead Architect & Developer\nDesigned and developed an enterprise platform for monitoring and diagnosing\nfuel station equipment.\nLed system architecture, technology selection, and service design.\nDeveloped responsive frontend interfaces using React, Redux, and Material UI.\nBuilt backend services using Node.js, Express, Socket.io, and MongoDB.\nDesigned SQL Server stored procedures and implemented complex business logic.\nDelivered enterprise systems adopted by corporate clients.",
+        "order": 12
+      },
+      {
+        "id": "languages",
+        "title": "Languages",
+        "level": 2,
+        "markdown": "- Portuguese: Native proficiency.\n- English: Professional proficiency.\n- Italian: Intermediate proficiency.",
+        "plainText": "Portuguese: Native proficiency.\nEnglish: Professional proficiency.\nItalian: Intermediate proficiency.",
+        "order": 13
+      },
+      {
+        "id": "education",
+        "title": "Education",
+        "level": 2,
+        "markdown": "",
+        "plainText": "",
+        "order": 14
+      },
+      {
+        "id": "education-master-physics",
+        "title": "Master of Science in Physics",
+        "level": 3,
+        "markdown": "UNICAMP — Universidade Estadual de Campinas.",
+        "plainText": "UNICAMP — Universidade Estadual de Campinas.",
+        "order": 15
+      },
+      {
+        "id": "education-bachelor-physics",
+        "title": "Bachelor of Science in Physics",
+        "level": 3,
+        "markdown": "UNICAMP — Universidade Estadual de Campinas.",
+        "plainText": "UNICAMP — Universidade Estadual de Campinas.",
+        "order": 16
+      }
+    ],
+    "experiences": [
+      {
+        "company": "Chegg",
+        "role": "Senior Software Engineer (React)",
+        "start": "2023-09",
+        "end": "2025-12",
+        "location": "Remote | Santa Clara, CA",
+        "id": "experience-chegg",
+        "markdown": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\n\n#### Responsibilities & Contributions\n\n- Developed and maintained interfaces for AI-powered assessment workflows, with\n  a focus on usability and adaptable learning experiences.\n- Participated in code reviews, refactoring initiatives, and architectural\n  improvements to strengthen code quality and maintainability.\n- Modernized legacy frontend components using contemporary React patterns and\n  development practices.\n- Collaborated with product managers, designers, and backend engineers to\n  deliver scalable, user-facing features.\n- Contributed to the adoption and improvement of frontend engineering standards\n  and best practices across the team.\n\n**Tech:** React, TypeScript, Redux, Next.js, Testing Library.",
+        "plainText": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\nResponsibilities & Contributions\nDeveloped and maintained interfaces for AI-powered assessment workflows, with\na focus on usability and adaptable learning experiences.\nParticipated in code reviews, refactoring initiatives, and architectural\nimprovements to strengthen code quality and maintainability.\nModernized legacy frontend components using contemporary React patterns and\ndevelopment practices.\nCollaborated with product managers, designers, and backend engineers to\ndeliver scalable, user-facing features.\nContributed to the adoption and improvement of frontend engineering standards\nand best practices across the team.\nTech: React, TypeScript, Redux, Next.js, Testing Library."
+      },
+      {
+        "company": "Help Lightning",
+        "role": "Senior Software Engineer (React)",
+        "start": "2020-09",
+        "end": "2023-08",
+        "location": "Remote | Birmingham, AL",
+        "id": "experience-help-lightning",
+        "markdown": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\n\n#### Responsibilities & Contributions\n\n- Implemented frontend features supporting remote assistance workflows and\n  enterprise application usability.\n- Refactored and optimized existing components, focusing on application\n  performance, maintainability, and code quality.\n- Mentored junior developers, providing technical guidance and supporting their\n  professional development.\n- Conducted code reviews to promote consistent coding standards and\n  maintainable frontend architecture.\n- Collaborated with designers, backend engineers, and product managers in an\n  Agile Scrum environment.\n\n**Tech:** React, Redux, TypeScript, REST APIs, SCSS.",
+        "plainText": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\nResponsibilities & Contributions\nImplemented frontend features supporting remote assistance workflows and\nenterprise application usability.\nRefactored and optimized existing components, focusing on application\nperformance, maintainability, and code quality.\nMentored junior developers, providing technical guidance and supporting their\nprofessional development.\nConducted code reviews to promote consistent coding standards and\nmaintainable frontend architecture.\nCollaborated with designers, backend engineers, and product managers in an\nAgile Scrum environment.\nTech: React, Redux, TypeScript, REST APIs, SCSS."
+      },
+      {
+        "company": "Avatria",
+        "role": "Software Engineer (React)",
+        "start": "2019-04",
+        "end": "2020-09",
+        "location": "Remote | Chicago, IL",
+        "id": "experience-avatria",
+        "markdown": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\n\n#### Responsibilities & Contributions\n\n- Developed customer-facing e-commerce features, including Accessories and\n  Staggered Wheels functionality.\n- Contributed to improvements in product presentation and the online shopping\n  experience.\n- Worked on frontend performance, reliability, and maintainability in a\n  high-traffic e-commerce environment.\n\n**Tech:** React, Redux, JavaScript, REST APIs.",
+        "plainText": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\nResponsibilities & Contributions\nDeveloped customer-facing e-commerce features, including Accessories and\nStaggered Wheels functionality.\nContributed to improvements in product presentation and the online shopping\nexperience.\nWorked on frontend performance, reliability, and maintainability in a\nhigh-traffic e-commerce environment.\nTech: React, Redux, JavaScript, REST APIs."
+      },
+      {
+        "company": "RSP Technology do Brasil",
+        "role": "Senior Software Engineer / Architect",
+        "start": "2003-01",
+        "end": "2019-04",
+        "location": "São Paulo, Brazil",
+        "id": "experience-rsp-technology-do-brasil",
+        "markdown": "#### S2 System — Lead Architect & Developer\n\n- Designed and developed an enterprise platform for monitoring and diagnosing\n  fuel station equipment.\n- Led system architecture, technology selection, and service design.\n- Developed responsive frontend interfaces using React, Redux, and Material UI.\n- Built backend services using Node.js, Express, Socket.io, and MongoDB.\n- Designed SQL Server stored procedures and implemented complex business logic.\n- Delivered enterprise systems adopted by corporate clients.",
+        "plainText": "S2 System — Lead Architect & Developer\nDesigned and developed an enterprise platform for monitoring and diagnosing\nfuel station equipment.\nLed system architecture, technology selection, and service design.\nDeveloped responsive frontend interfaces using React, Redux, and Material UI.\nBuilt backend services using Node.js, Express, Socket.io, and MongoDB.\nDesigned SQL Server stored procedures and implemented complex business logic.\nDelivered enterprise systems adopted by corporate clients."
+      }
+    ],
+    "skills": [
+      {
+        "id": "skills-frontend",
+        "title": "Frontend",
+        "markdown": "React, Next.js, Redux, RTK Query, Context API, Hooks.",
+        "plainText": "React, Next.js, Redux, RTK Query, Context API, Hooks."
+      },
+      {
+        "id": "skills-languages",
+        "title": "Languages",
+        "markdown": "JavaScript (ES6+), TypeScript.",
+        "plainText": "JavaScript (ES6+), TypeScript."
+      },
+      {
+        "id": "skills-ui-styling",
+        "title": "UI / Styling",
+        "markdown": "Material UI, styled-components, CSS, SCSS, Responsive Design.",
+        "plainText": "Material UI, styled-components, CSS, SCSS, Responsive Design."
+      },
+      {
+        "id": "skills-apis-data",
+        "title": "APIs & Data",
+        "markdown": "REST, GraphQL.",
+        "plainText": "REST, GraphQL."
+      },
+      {
+        "id": "skills-testing-quality",
+        "title": "Testing & Quality",
+        "markdown": "React Testing Library, Unit Testing, Clean Architecture.",
+        "plainText": "React Testing Library, Unit Testing, Clean Architecture."
+      },
+      {
+        "id": "skills-tools",
+        "title": "Tools",
+        "markdown": "Git, GitHub, VS Code, Cursor, Claude Code.",
+        "plainText": "Git, GitHub, VS Code, Cursor, Claude Code."
+      }
+    ],
+    "projects": []
+  },
+  "approval": null
+}
