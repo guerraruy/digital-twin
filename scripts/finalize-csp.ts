@@ -1,0 +1,113 @@
+import { readFile, readdir, lstat, writeFile } from "node:fs/promises";
+import { join, relative } from "node:path";
+import { resolvePublicSources } from "../lib/rag/manifest.ts";
+import type { CourseDocument } from "../lib/courses/schema.ts";
+import { finalizeHtml, transitionStyle } from "./lib/csp.ts";
+
+const verifyOnly = process.argv.slice(2).join(" ") === "--verify";
+if (process.argv.length > (verifyOnly ? 3 : 2))
+  throw new Error("Usage: finalize-csp.ts [--verify]");
+const root = join(process.cwd(), ".next/server/app");
+const manifest = JSON.parse(
+  await readFile(".next/prerender-manifest.json", "utf8"),
+);
+const packageInfo = JSON.parse(
+  await readFile("node_modules/next/package.json", "utf8"),
+);
+const themeInfo = JSON.parse(
+  await readFile("node_modules/next-themes/package.json", "utf8"),
+);
+if (
+  packageInfo.version !== "16.4.2" ||
+  themeInfo.version !== "0.4.6" ||
+  manifest.version !== 4
+)
+  throw new Error(
+    "CSP: review output contracts before upgrading Next.js/next-themes",
+  );
+if (
+  !(await readFile("node_modules/next-themes/dist/index.mjs", "utf8")).includes(
+    transitionStyle,
+  )
+)
+  throw new Error("CSP: next-themes transition style changed");
+// Build-manifest discovery only. Public source discovery remains manifest-owned.
+const expected = new Set<string>();
+const locales = ["en-US", "it-IT", "pt-BR"];
+for (const [route, raw] of Object.entries(manifest.routes)) {
+  const entry = raw as Record<string, unknown>;
+  if (
+    !/^\/(?:_not-found|_global-error|(?:en-US|it-IT|pt-BR)(?:\/cv|\/courses(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?)$/.test(
+      route,
+    )
+  )
+    throw new Error(`CSP: unreviewed route family ${route}`);
+  if (
+    entry.initialRevalidateSeconds !== false ||
+    entry.compute !== "static" ||
+    entry.response !== "complete"
+  )
+    throw new Error(`CSP: route must be completely static: ${route}`);
+  expected.add(route.slice(1) + ".html");
+}
+const courses = (await resolvePublicSources(process.cwd()))
+  .filter((source) => source.entry.source_type === "course")
+  .map((source) => (source.document as CourseDocument).meta.slug);
+const required = new Set(
+  locales.flatMap((locale) =>
+    ["", "/cv", "/courses", ...courses.map((slug) => "/courses/" + slug)].map(
+      (suffix) => locale + suffix + ".html",
+    ),
+  ),
+);
+for (const file of required)
+  if (!expected.has(file))
+    throw new Error(`CSP: missing required public route ${file}`);
+for (const file of expected)
+  if (!file.startsWith("_") && !required.has(file))
+    throw new Error(`CSP: unexpected public route ${file}`);
+for (const error of ["_not-found.html", "_global-error.html"])
+  if (!expected.has(error))
+    throw new Error("CSP: missing generated error document");
+for (const [route, raw] of Object.entries(manifest.dynamicRoutes)) {
+  if (
+    ![
+      "/[locale]",
+      "/[locale]/cv",
+      "/[locale]/courses",
+      "/[locale]/courses/[slug]",
+    ].includes(route) ||
+    (raw as { fallback: unknown }).fallback !== false
+  )
+    throw new Error(
+      `CSP: dynamic fallback cannot use finalized HTML: ${route}`,
+    );
+}
+const files: string[] = [];
+async function walk(path: string) {
+  for (const entry of await readdir(path, { withFileTypes: true })) {
+    if (entry.isSymbolicLink()) throw new Error("CSP: symlink in output tree");
+    const child = join(path, entry.name);
+    if (entry.isDirectory()) await walk(child);
+    else if (entry.name.endsWith(".html")) files.push(relative(root, child));
+  }
+}
+await walk(root);
+if (files.length !== expected.size || files.some((file) => !expected.has(file)))
+  throw new Error("CSP: HTML output and prerender route inventory disagree");
+// Validate the entire set before the first write. Only .html documents change.
+const output = await Promise.all(
+  files.sort().map(async (file) => {
+    const path = join(root, file);
+    if (!(await lstat(path)).isFile())
+      throw new Error("CSP: expected regular HTML file");
+    const before = await readFile(path, "utf8");
+    const { html } = finalizeHtml(before, verifyOnly);
+    return { path, before, html };
+  }),
+);
+for (const { path, before, html } of output)
+  if (before !== html) await writeFile(path, html);
+console.log(
+  `CSP ${verifyOnly ? "verified" : "finalized"}: ${output.length} static HTML documents`,
+);

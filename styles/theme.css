@@ -1,4 +1,16 @@
 :root {
+  --_dark-background: #0b1220;
+  --_dark-surface: #111c30;
+  --_dark-surface-raised: #1e293b;
+  --_dark-foreground: #f1f5f9;
+  --_dark-muted-foreground: #b8c5d6;
+  --_dark-border: #334155;
+  --_dark-control-border: #8293ab;
+  --_dark-primary: #93c5fd;
+  --_dark-primary-hover: #bfdbfe;
+  --_dark-primary-foreground: #0b1220;
+  --_dark-accent: #5eead4;
+  --_dark-focus-ring: #93c5fd;
   --background: #f8fafc;
   --surface: #ffffff;
   --surface-raised: #eef3f8;
@@ -27,21 +39,38 @@
   color-scheme: light;
 }
 
-/* Automatic appearance only in M0-07. Persisted theme controls belong to M0-09. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b1220;
-    --surface: #111c30;
-    --surface-raised: #1e293b;
-    --foreground: #f1f5f9;
-    --muted-foreground: #b8c5d6;
-    --border: #334155;
-    --control-border: #8293ab;
-    --primary: #93c5fd;
-    --primary-hover: #bfdbfe;
-    --primary-foreground: #0b1220;
-    --accent: #5eead4;
-    --focus-ring: #93c5fd;
+/* One private dark palette, shared by explicit selection and no-JS fallback. */
+:root[data-theme="dark"] {
+  --background: var(--_dark-background);
+  --surface: var(--_dark-surface);
+  --surface-raised: var(--_dark-surface-raised);
+  --foreground: var(--_dark-foreground);
+  --muted-foreground: var(--_dark-muted-foreground);
+  --border: var(--_dark-border);
+  --control-border: var(--_dark-control-border);
+  --primary: var(--_dark-primary);
+  --primary-hover: var(--_dark-primary-hover);
+  --primary-foreground: var(--_dark-primary-foreground);
+  --accent: var(--_dark-accent);
+  --focus-ring: var(--_dark-focus-ring);
+  color-scheme: dark;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]):not(
+      [data-theme-api="unavailable"]
+    ) {
+    --background: var(--_dark-background);
+    --surface: var(--_dark-surface);
+    --surface-raised: var(--_dark-surface-raised);
+    --foreground: var(--_dark-foreground);
+    --muted-foreground: var(--_dark-muted-foreground);
+    --border: var(--_dark-border);
+    --control-border: var(--_dark-control-border);
+    --primary: var(--_dark-primary);
+    --primary-hover: var(--_dark-primary-hover);
+    --primary-foreground: var(--_dark-primary-foreground);
+    --accent: var(--_dark-accent);
+    --focus-ring: var(--_dark-focus-ring);
     color-scheme: dark;
   }
 }
@@ -61,7 +90,9 @@
 }
 
 @media print {
-  :root {
+  :root,
+  :root[data-theme] {
+    color-scheme: light !important;
     --background: var(--print-background);
     --surface: var(--print-background);
     --surface-raised: var(--print-background);

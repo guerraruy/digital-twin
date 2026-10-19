@@ -461,9 +461,9 @@ fnm exec --using=22.23.3 npm run start -- --port 3000
 
 Open `http://localhost:3000/en-US` or `/en-US/cv`, and use the existing language
 links to review the Italian and Portuguese pages. `npm run dev` is also available
-for editing; use the production commands above for final review. Change the
-operating system/browser appearance to inspect automatic light/dark palettes.
-Explicit persisted theme controls remain M0-09. Browser Print on the CV uses
+for editing; use the production commands above for final review. The localized
+header theme selector offers System, Light and Dark. System follows OS changes;
+explicit overrides persist under `digital-twin-theme`. Browser Print on the CV uses
 ordinary A4 print styles; downloadable generated PDFs remain a later task.
 
 `styles/theme.css` owns palette pairs, font, spacing and print aliases. Tailwind
@@ -531,3 +531,77 @@ Workspace-local interim English captures are in the ignored
 `browser-output/m0-07-checkpoint-a/` directory; open its `index.html` gallery
 locally. Final multilingual screenshots and a production build await editorial
 approval, followed by separate owner visual approval. M0-07 remains In progress.
+
+## Persistent themes and production CSP (M0-09)
+
+M0-09 is **Done following explicit owner visual approval and final verification**.
+No deployment or full production security-hardening claim is implied. See the
+[final report](docs/verification/M0-09.md) and retained [Stage A evidence](docs/verification/M0-09-stage-a.md).
+
+To rebrand, edit the public light tokens and private `--_dark-*` palette in
+`styles/theme.css`. Shared aliases apply the same dark colors to manual and
+no-JavaScript system appearance. Typography, spacing, radii and `--print-*` aliases
+live there too. Components consume semantic tokens; do not recolor each component
+or edit CV facts. Recheck rendered text, muted text, hover/focus and essential
+control contrast in both palettes, all locales, narrow screens, 200% zoom/reflow
+and print. Print always uses its light aliases regardless of screen selection.
+
+The fixed startup script validates stored preferences before paint. Invalid
+values resolve System; absent/unusable media APIs resolve System to Light via a
+minimal compatibility shim required by next-themes. Working native APIs remain
+unchanged. Storage denial leaves controls usable in provider memory; client-side
+navigation preserves that choice, but a full document reload cannot persist it
+without storage. The disabled server-rendered selector reserves the same space
+until hydration; professional content is always rendered. Native select semantics
+provide keyboard operation and selected-value announcements.
+
+`npm run build` automatically runs `postbuild` to finalize CSP. Do not ship raw
+`next build` output or bypass npm lifecycle scripts. The finalizer validates the
+exact pinned framework/output contract, manifest-approved course route inventory,
+static/no-revalidation/no-fallback metadata and all emitted HTML. It inserts one
+hash-based CSP meta element immediately after `<head>` and preserves all other
+HTML bytes. It never edits RSC payloads, JS bundles or other build artifacts.
+`prestart` checks finalized artifacts before local production startup. A repeat run verifies existing policies byte-for-byte; stale, missing, duplicate,
+unsupported or incomplete output fails. Hashes cover exact inline script/style
+text and narrowly decoded style attributes on framework error pages, plus the
+pinned provider's temporary transition style. No wildcard scripts, inline event
+handlers, `unsafe-inline`, `unsafe-eval`, nonces or dynamic rendering are permitted.
+
+The HTML scanner intentionally accepts a documented subset of Next 16.4.2 output:
+complete UTF-8 documents, a reviewed element allowlist, quoted or boolean attributes, ordinary comments,
+script/style/title/textarea raw text, and the inert SVG/path global-error icon.
+Unsupported embedding/foreign/raw-text structures fail rather than being guessed.
+The current build emits 12 public documents and two framework error documents.
+
+Useful checks against a freshly started production server on port 3109:
+
+```sh
+fnm exec --using=22.23.3 npm run verify:csp
+fnm exec --using=22.23.3 npm run verify:csp:production
+fnm exec --using=22.23.3 npm run test:themes:browser
+```
+
+The browser check uses an existing isolated Chrome CDP endpoint at
+`http://127.0.0.1:9239`; it installs or launches nothing. `THEME_TEST_ORIGIN` and
+`THEME_TEST_CDP` may select other authorized loopback ports. It opens and closes
+its own tabs, seeds synthetic preferences in that local origin, and generates a
+small ignored gallery under `browser-output/M0-09/`. Do not point it at a personal
+browser profile. Chrome emulation includes 720px/DPR-2 reflow as a 200%-equivalent
+check; it does not certify physical-device/native browser zoom or screen readers.
+
+Revisit the scanner, static route inventory, hash extraction and effective served
+responses on any Next.js/provider upgrade, new page family, new inline script/style
+or source of runtime HTML. Recheck client transitions, prefetch, error responses,
+first paint and policy negative controls. Hosting selection must verify that the
+adapter ships these finalized HTML bytes without regenerating documents; stop if
+it cannot. A future HTTP-header CSP must replace/reconcile this mechanism explicitly
+rather than accidentally stacking independent policies. Meta CSP cannot provide
+`frame-ancestors`, CSP reporting/Report-Only, or all header-only protections, and
+cannot govern anything parsed before the meta. Full response-header security and
+coordinated deployment remain later authorized tasks.
+
+Open the local visual review directly on macOS:
+
+```sh
+open "/Users/ruyguerra/__portfolio/digital-twin/browser-output/M0-09/index.html"
+```

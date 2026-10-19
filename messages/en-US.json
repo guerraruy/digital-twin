@@ -5,7 +5,11 @@
     "home": "Overview",
     "cv": "CV",
     "navigation": "Main navigation",
-    "courses": "Courses"
+    "courses": "Courses",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
   },
   "Portfolio": {
     "home": "Overview",

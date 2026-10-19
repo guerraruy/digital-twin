@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,91 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M0-09 final owner visual approval and completion (D29)
+
+October 19, 2026: owner explicitly approves the complete M0-09 visual design,
+including desktop System/Light/Dark, English desktop and all three mobile locales,
+combined controls and both palettes; no refinement requested. Stage B authorizes
+final verification and task-completion documentation only. Existing approved
+T07/T08/T12/T14/T15 and Chrome/CDP suffice; no new tools/dependencies or setup.
+
+Fresh validators, 323 tests, typecheck/lint, normal production build with automatic
+CSP finalization, 14-policy verification, 115 HTTP cases and 15 real Chrome groups
+pass. Explicit reduced-motion check, first-paint/hydration sampling, persistence,
+fallbacks, localization, narrow/reflow/contrast/keyboard/no-JS/print checks pass.
+First-pass finalization and repeat snapshots preserve all non-HTML server artifacts;
+nine negative artifact/manifest cases reject with test mutations fully restored.
+Approved Option A, exact provider configuration/version and static/cache behavior
+remain unchanged. Production audit clean; full audit only the same five D08
+findings, unchanged scope and November 19, 2026 / M1-17 deadline.
+
+[Final verification](docs/verification/M0-09.md). Original Stage A evidence/gallery
+preserved; Stage B raw output stays in /private/tmp. Only completion documentation
+changes in Stage B; application, dependency, content, translation and specification
+bytes unchanged. **M0-09 Done.** Other task states and M0/MVP/V1 release checklists
+unchanged. No staging, commit, push, deployment or M0-10/later work. D28 below is
+historical; its pending-visual state is superseded by this explicit approval.
+
+### Historical M0-09 approved Option A implementation and Stage A verification (D28)
+
+October 19, 2026: owner explicitly approves a bounded per-document SHA-256 CSP
+meta finalizer for production HTML only, preserving static rendering/caching and
+requiring a stop if output cannot be finalized safely. No nonce, dynamic rendering,
+unsafe-inline/eval, extra dependency, publication or deployment approval.
+Implemented exact approved next-themes configuration, fixed first-paint preference
+validation/API fallback, localized native accessible selector, responsive shared
+header, cross-tab/clear normalization, no-JS system fallback and print precedence.
+Central palette remains in theme.css; README documents rebranding and maintenance.
+
+Normal npm build automatically finalizes 14 static HTML documents; prestart and
+verify:csp reject missing/stale/incomplete output. Required locale/course inventory,
+static/no-revalidation/no-fallback metadata, pinned output/transition-style and
+bounded HTML structures are checked before writing; RSC/bundles/manifests unchanged.
+Owner-approved Option A is feasible: 115 actual production HTTP cases pass, all
+12 public HTML responses match finalized bytes, RSC/prefetch remains unchanged,
+and real client navigation, hydration, localization and enforced-CSP negative
+control pass. Nine artifact/manifest failure cases reject; repeat finalization
+preserves all server artifact bytes. Meta/header limitations documented.
+
+27 focused / 323 full tests, validators, typecheck, lint, normal production build
+and static CSP verification pass. Fourteen real Chrome groups pass with ten
+actual local screenshots; measured text/control/focus contrast exceeds required
+thresholds. 320/390px mobile and 720px/DPR-2 (200%-equivalent) reflow pass; no
+native zoom/screen-reader/cross-browser certification claimed. Production audit
+clean; full audit only the unchanged D08 findings, scope and deadline. Reused
+T07/T08/T12/T14/T15 and installed Chrome/CDP; no new package beyond the approved
+next-themes, new Skill/MCP/plugin, paid service or external account.
+
+[Stage A report](docs/verification/M0-09-stage-a.md), ignored local gallery
+`browser-output/M0-09/index.html`. **M0-09 remains In progress pending explicit
+owner visual approval; not Done.** Other task states, M0/MVP/V1 acceptance and
+release checklists unchanged. No commit, push or deployment. D27 below is historical.
+
+### Historical M0-09 Stage A dependency setup and CSP architecture checkpoint (D27)
+
+October 19, 2026: owner authorizes M0-09 Stage A and exactly
+`next-themes@0.4.6`, conditional on artifact/provenance, compatibility, dependency,
+script/license and security verification. Conditions pass: npm integrity and
+registry signature verified, official tagged metadata matched, MIT, no runtime
+dependencies or install hooks, React 19 peer compatibility and published-provider
+SSR smoke with installed React 19.3.1. Installed project-locally with lifecycle
+scripts disabled; one package added, every pre-existing lock entry unchanged.
+Production audit clean; full audit retains only the same five D08 findings with
+unchanged deadline/scope. T14/T15 and existing local/Chrome tools reused; no new
+Skill/MCP/browser/testing package, account or service.
+
+Actual production responses have no CSP and retain static prerendering/caching.
+An isolated enforced-CSP Chrome probe confirms hash feasibility for the published
+theme script and transition style; framework inline hashes also vary by document.
+**Mandatory owner architecture checkpoint:** a new static-artifact finalization/
+policy-delivery mechanism needs approval before integration. Recommended bounded
+postbuild CSP meta finalization and alternatives are documented in the
+[Stage A report](docs/verification/M0-09-stage-a.md). No application/theme/CSP
+integration yet; Stage A incomplete, no gallery or visual approval. **M0-09 In
+progress**, pending architecture decision, implementation, verification and final
+visual approval. Other task states and all release checklists unchanged. No
+commit, push or deployment.
 
 ### M0-08 final owner approval and completion (D26)
 
@@ -1236,14 +1321,17 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-09 — Complete persistent themes and header controls
 
-**Epic:** E2 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-07, M0-08 · **Effort:** 3–5 h.
+**Epic:** E2 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-07, M0-08 · **Effort:** 3–5 h.
 
 - **Objective/output:** Accessible System/Light/Dark controls beside language selection across public pages.
 - **Files:** `ThemeProvider.tsx`, `ThemeSwitcher.tsx`, shared header, `styles/theme.css`, preference smoke tests.
 - **Steps/bounds:** Configure next-themes with `data-theme`, System default and `digital-twin-theme`; persist actual preference, follow system only in System mode, handle unavailable/invalid storage and tab sync. Supply no-JS CSS fallback and print aliases; avoid hydration/theme flash. No alternate theme URLs or AI requests.
 - **Acceptance:** Choice survives reload/navigation/locale change; reduced motion, focus and rendered contrast remain usable in both palettes.
 - **Verification/rationale:** One browser preference journey and focused manual contrast/mobile/200% zoom review; no exhaustive theme matrix.
-- **Done/evidence:** Record preference and visual review; document token rebranding. **Assistance:** T08/T12.
+- **Done/evidence (D29):** Explicit final owner visual approval recorded. Fresh validators, 323 tests, typecheck/lint/format, normal production build with automatic 14-document CSP finalization, 115 HTTP cases, 15 Chrome groups and whitespace checks pass. First-pass/idempotence snapshots preserve RSC/bundle/other server bytes; nine artifact failure cases reject. Exact next-themes 0.4.6 configuration, all preference/accessibility/print/no-JS behavior and static/cache rules preserved. Production audit clean; full audit unchanged D08 findings/scope/deadline. [Final report](docs/verification/M0-09.md). **M0-09 Done; no unrelated task/checklist or application/content/dependency change during Stage B.** No staging, commit/push/deployment or later work. **Assistance:** T07/T08/T12/T14/T15 and existing Chrome/CDP.
+- **Historical Stage A checkpoint (D27):** Exact authorized `next-themes@0.4.6` verified/installed with no transitive additions or changed existing lock entries; production audit clean and full audit unchanged D08. Reused T14/T15 and existing Chrome tooling. Actual production CSP/rendering and bounded enforced-hash probe documented. **In progress; stopped before application integration at mandatory owner approval for a new static-artifact CSP finalization/delivery mechanism.** No completed theme behavior, gallery, visual approval or Done claim. [Checkpoint report](docs/verification/M0-09-stage-a.md).
+
+- **Historical Stage A evidence (D28):** Owner-approved Option A implemented with automatic per-document static HTML finalization and prestart verification; all 12 public documents and two generated errors covered without RSC/bundle/manifest mutation. Exact theme controls/fallbacks, localized responsive header and print/no-JS behavior delivered. 27 focused/323 full tests, validators, types/lint/build, 115 production HTTP cases, 14 Chrome groups, nine negative artifact checks and measured contrast pass. Production audit clean; full audit unchanged D08. [Current verification](docs/verification/M0-09-stage-a.md); ten actual screenshots at ignored `browser-output/M0-09/index.html`. **In progress pending explicit owner visual approval; not Done.** No later task, release acceptance, commit/push/deployment. **Assistance:** T07/T08/T12/T14/T15, existing Chrome/CDP.
 
 #### M0-10 — Normalize approved sources with real Python adapters
 

@@ -25,12 +25,18 @@
     "validate:translations": "node --experimental-strip-types scripts/validate-translations.ts",
     "check:translation-drafts": "node --experimental-strip-types scripts/validate-translations.ts --draft",
     "review:translations": "node --experimental-strip-types scripts/review-translations.ts",
-    "schema:translations": "node --experimental-strip-types scripts/generate-translation-schema.ts"
+    "schema:translations": "node --experimental-strip-types scripts/generate-translation-schema.ts",
+    "postbuild": "node --experimental-strip-types scripts/finalize-csp.ts",
+    "verify:csp": "node --experimental-strip-types scripts/finalize-csp.ts --verify",
+    "verify:csp:production": "node --experimental-strip-types scripts/verify-csp-production.mjs",
+    "test:themes:browser": "node scripts/verify-themes-browser.mjs",
+    "prestart": "npm run verify:csp"
   },
   "dependencies": {
     "mdast-util-from-markdown": "2.1.0",
     "next": "16.4.2",
     "next-intl": "4.14.9",
+    "next-themes": "0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "yaml": "2.9.1",
