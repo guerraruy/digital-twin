@@ -1,0 +1,11 @@
+sources:
+  - id: canonical-cv
+    source_type: cv
+    path: content/cv.md
+    visibility: public
+    status: approved
+  - id: course-ai-engineer-core-track-llm-engineering
+    source_type: course
+    path: content/courses/ai-engineer-core-track-llm-engineering.md
+    visibility: public
+    status: approved

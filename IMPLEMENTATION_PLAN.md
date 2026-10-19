@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification; all subsequent implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; all subsequent implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,30 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M0-04 checkpoint — October 19, 2026 (D12)
+
+**Owner decision:** Explicit Stage B approval authorizes the final revised canonical
+CV and first completed course as public/approved sources, including professional
+email, LinkedIn, broad location and certificate URL. No deployment, Git commit,
+push, paid service or release operation is authorized.
+
+**Tooling decision: existing approved tools suffice.** Reused D09–D11's assessments
+and approved local tools with unchanged permissions/scope; installed Node 22.23.3
+and direct dependency versions were verified. Reviewed current Skill/tool
+availability; no new Skill, plugin, MCP connection, dependency or configuration
+was needed. T01/T07/T08 support content/manifest validation and existing checks;
+T14 is not applicable to this non-React change. Deferred tools remain inactive.
+No new security acceptance or account access was introduced.
+
+The final on-disk CV was checked against the owner's revised facts and wording;
+no older draft was reconstructed. Both source files were preserved byte-for-byte.
+Registered exactly `canonical-cv` and
+`course-ai-engineer-core-track-llm-engineering`. Validators, resolver checks,
+152 tests, lint, typecheck, formatting and production build passed. Approval
+scope, content revision hashes, privacy/editorial review, exact commands, outcomes
+and limitations are recorded in [M0-04 verification](docs/verification/M0-04.md).
+M0-04 is Done; all other task statuses and release checklists are preserved.
 
 ### M0-03 checkpoint — October 19, 2026 (D11)
 
@@ -638,14 +662,14 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-04 — Register the real public CV and first course
 
-**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-02, M0-03 · **Effort:** 2–4 h plus editorial input.
+**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-02, M0-03 · **Effort:** 2–4 h plus editorial input.
 
 - **Objective/output:** Owner-reviewed `content/cv.md`, `content/sources.yaml`, and at least one real `content/courses/{slug}.md` validate successfully.
 - **Files:** `content/cv.md`, `content/sources.yaml`, and the real `content/courses/{slug}.md` source.
 - **Steps/bounds:** Populate only H1/H2 facts, original copyright-safe summaries, accurate module progress/exercises and approved professional contacts. Register CV and course explicitly. No sample course or implied certificates/skills as owner facts; no private telephone value anywhere.
 - **Acceptance:** Real content passes validators; review distinguishes syllabus/study/exercises/work; selected source IDs and module anchors are stable.
 - **Verification/rationale:** Existing validators plus manual editorial/privacy/copyright review catch issues schemas cannot establish. Do not add content-mirroring tests.
-- **Done/evidence:** Record approved content revision/review reference and validator result without private data. **Dependencies:** H1/H2; fixtures cannot satisfy this task.
+- **Done/evidence:** October 19, 2026: Done under explicit owner Stage B editorial approval. Final revised CV and completed course preserved; exactly two public/approved sources registered with stable IDs/paths and eight real course module anchors. Both validators and resolver/contact/certificate/privacy consistency checks pass; `npm test`: 152 passed; lint, typecheck, full formatting, production build and whitespace checks pass. D12 records reuse of approved tooling without setup changes. Content revision hashes, approval scope and limitations: [verification report](docs/verification/M0-04.md). No deployment, ingestion, commit, push or release acceptance claimed. **Dependencies:** H1/H2 supplied and approved; no fixtures registered.
 
 #### M0-05 — Resolve locale routes and persist language choice
 

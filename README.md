@@ -84,8 +84,9 @@ for the accepted versions/path, safeguards, evidence and remaining risk.
 ## Scope and agent guidance
 
 The website is the bootstrap page only. M0-02 adds the offline CV validator described
-below; M0-03 adds course/publication contracts. Localization and prefixed routing, portfolio
-design/Tailwind, themes, reviewed professional content, PDFs,
+below; M0-03 adds course/publication contracts. M0-04 registers the owner-approved
+CV and first course as public/approved sources. Localization and prefixed routing,
+portfolio design/Tailwind, themes, PDFs,
 chat, authentication, CI, and deployment belong to later tasks. No release or
 milestone acceptance is implied by a successful bootstrap build.
 
@@ -105,8 +106,7 @@ npm run validate:cv -- tests/fixtures/cv/invalid-private.md
 
 The valid synthetic fixture exits 0 and reports the section count and SHA-256;
 the private-contact fixture intentionally exits 1. With no argument the command
-reads `content/cv.md`. That real source is not created by M0-02: owner-reviewed
-content belongs to M0-04. Missing input exits 1. Validation writes no CV, locale
+reads `content/cv.md`, now reviewed and registered by M0-04. Missing input exits 1. Validation writes no CV, locale
 bundle, publication entry or generated artifact, and calls no external service.
 Diagnostics report field paths and one-based source lines without quoting source
 values. A missing field points to its containing object (frontmatter start when
@@ -225,8 +225,10 @@ The validator reads only `content/sources.yaml` beneath the supplied project roo
 returning counts of eligible public sources. It never discovers files with a glob,
 fetches URLs, calls AI, publishes, renders or indexes anything. Missing manifests
 or registered files fail with exit 1; an explicit `sources: []` validates with zero
-eligible sources. This repository intentionally has no real manifest or course yet;
-M0-04 owns that editorial work. Tests create isolated synthetic roots outside Git.
+eligible sources. M0-04 registers exactly the canonical CV and first real course
+as public/approved sources. This grants eligibility for future consumers; it does
+not render, index or deploy them. See [M0-04 verification](docs/verification/M0-04.md).
+Tests create isolated synthetic roots outside Git.
 
 ### Authoring and approval
 
