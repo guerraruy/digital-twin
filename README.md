@@ -443,3 +443,91 @@ owner approval of the exact verified revisions. See the
 [owner review package](docs/review/M0-06-editorial-review.md) and
 [Stage A verification](docs/verification/M0-06-stage-a.md) and
 [final M0-06 verification](docs/verification/M0-06.md).
+
+## Portfolio and CV visual review (M0-07 Stage A)
+
+The homepage and complete CV are server-rendered at `/{locale}` and
+`/{locale}/cv` for `en-US`, `it-IT`, and `pt-BR`. Professional facts come only from
+validated approved locale bundles; UI messages contain navigation labels.
+`getPublicCv` checks manifest publication, current source revision and editorial
+approval before returning presentation content. It never translates or writes.
+
+Use the approved Node 22.23.3 runtime:
+
+```sh
+fnm exec --using=22.23.3 npm run build
+fnm exec --using=22.23.3 npm run start -- --port 3000
+```
+
+Open `http://localhost:3000/en-US` or `/en-US/cv`, and use the existing language
+links to review the Italian and Portuguese pages. `npm run dev` is also available
+for editing; use the production commands above for final review. Change the
+operating system/browser appearance to inspect automatic light/dark palettes.
+Explicit persisted theme controls remain M0-09. Browser Print on the CV uses
+ordinary A4 print styles; downloadable generated PDFs remain a later task.
+
+`styles/theme.css` owns palette pairs, font, spacing and print aliases. Tailwind
+4's semantic utility mappings refer to those tokens; `styles/globals.css` owns
+shared editorial layouts and `components/cv/CvPrint.module.css` owns CV pagination
+rules. Adjust token values to rebrand, then remeasure contrast and review both
+appearances, all locales, narrow screens and zoom/reflow. The system font stack
+requires no font download or external request.
+
+Metadata defaults to the local preview origin `http://localhost:3000`.
+`SITE_URL`, if supplied for a future separately authorized hosting task, must be
+the approved public origin; no deployed domain is assumed. Sitemap, structured
+SEO, generated social images and release hosting remain separate roadmap work.
+
+Stage A evidence and temporary screenshot links are in
+[the M0-07 report](docs/verification/M0-07-stage-a.md). **M0-07 is Done following explicit owner visual approval**; see the
+[final verification report](docs/verification/M0-07.md). Screenshots, raw logs and browser profiles
+are temporary artifacts outside Git; they may disappear after workspace cleanup.
+
+### M0-07 complete: final owner visual approval recorded
+
+The owner explicitly approved the exact revised Portuguese and Italian bundles.
+Independent Node/Python hash checks passed before recording actual approval;
+all three locales pass the normal production translation gate and build. The
+headline is “Senior Software Engineer”, localized as approved. The owner also
+explicitly approved the final design, including EN/IT/PT-BR mobile labels and full
+accessible/desktop language names. **M0-07 is Done.**
+
+Open the final local gallery at
+`browser-output/M0-07/index.html` from Finder or VS Code. It needs no server and
+provides labelled viewport/full-page desktop/mobile screenshots for every locale
+in light/dark appearance, plus ordinary-print-style captures. These browser
+artifacts are ignored by Git and temporary. Current actual production pages run
+at `http://localhost:3000/{locale}` and `/{locale}/cv`; use the normal build/start
+commands above if the local server stops.
+
+The [final report](docs/verification/M0-07.md) records the approval, 265 passing
+tests, fresh production/security verification, browser results and limitations.
+The [final mobile header gallery](browser-output/M0-07/mobile-language-switcher.html)
+is available in the same ignored local screenshot directory.
+No deployment/public release is performed.
+
+### Historical M0-07 Checkpoint A: pending state resolved by Checkpoint B
+
+The following paragraph records the earlier pending state; Checkpoint B above
+supersedes it for these exact revisions.
+
+The owner-authorized headline is now “Senior Software Engineer”. The updated
+Portuguese and Italian revisions are **drafts awaiting renewed owner approval**;
+35 unchanged field reviews per locale remain valid, but four changed fields and
+both whole-bundle approvals are pending. See the exact text/hashes in
+[the editorial review](docs/review/M0-07-positioning-review.md).
+
+The production translation gate currently fails intentionally. Do not bypass it
+or use a direct Next build. The production-build instructions above apply only
+after the required editorial approval is genuinely recorded and validation passes.
+The previous build, if still running on port 3000, is historical and does not
+represent these changes.
+
+For the already-valid deterministic English content only, the existing development
+routes can be reviewed with `npm run dev -- --port 3007` at
+`http://localhost:3007/en-US` and `/en-US/cv`. The unchanged public loader rejects
+unapproved target bundles; no draft route/approval bypass was introduced.
+Workspace-local interim English captures are in the ignored
+`browser-output/m0-07-checkpoint-a/` directory; open its `index.html` gallery
+locally. Final multilingual screenshots and a production build await editorial
+approval, followed by separate owner visual approval. M0-07 remains In progress.

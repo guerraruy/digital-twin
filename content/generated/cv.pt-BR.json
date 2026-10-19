@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "pt-BR",
-  "sourceHash": "82c51d2f69b861e4f8958a8ed5195b7a3f80546181d3429f8d40026239005a09",
-  "translationHash": "aea13fb89afb5a7f44c696416fe726c01f91cab073a1d750d9109ca0597be700",
+  "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+  "translationHash": "71aef7267706d7ec893a34f21e0090bdcd9a2ad977caad3e964fa3f7b905e93d",
   "translator": {
     "method": "assistant-draft",
     "version": "m0-06-stage-a-v1",
@@ -12,33 +12,33 @@
   },
   "fields": {
     "meta.headline": {
-      "sourceTextHash": "1c04528985ec27fda0f76ca03dd2b26af8026ee4a8c423d634b2fd01ec1f30be",
-      "text": "Desenvolvedor React Sênior / Engenheiro de Frontend",
+      "sourceTextHash": "4c0ddb754e3b08071932a7766fae3c5713f00e42fd0ebee7e0d82584ccfdfd4c",
+      "text": "Engenheiro de Software Sênior",
       "status": "reviewed",
       "review": {
-        "sourceTextHash": "1c04528985ec27fda0f76ca03dd2b26af8026ee4a8c423d634b2fd01ec1f30be",
-        "textHash": "cd8117aefd08cff10b42b60cc294ad344eef97f5eead20e0b79a6d842aa6d411",
-        "evidence": "docs/verification/M0-06.md#owner-editorial-approval"
+        "sourceTextHash": "4c0ddb754e3b08071932a7766fae3c5713f00e42fd0ebee7e0d82584ccfdfd4c",
+        "textHash": "442213c0b4dc2203df4b5138bff8d074318ddf3dc46af533bea6d1ccc9d24119",
+        "evidence": "docs/verification/M0-07-stage-a.md#checkpoint-b-owner-editorial-approval"
       }
     },
     "meta.seo.title": {
-      "sourceTextHash": "547470b9f1ad5c262c95176c5d83bad39582a57abb4e3b0d814f26a90663c548",
-      "text": "Ruy Guerra — Desenvolvedor React Sênior / Engenheiro de Frontend",
+      "sourceTextHash": "25fb0e6bbd9a74517be2e24cc14083929f75030bf3b2e90ecd7f71d76fc53f21",
+      "text": "Ruy Guerra — Engenheiro de Software Sênior",
       "status": "reviewed",
       "review": {
-        "sourceTextHash": "547470b9f1ad5c262c95176c5d83bad39582a57abb4e3b0d814f26a90663c548",
-        "textHash": "7bb025218f7c923b6e7d637ccbae90f118a90d01957f8f0433f0570984baccc4",
-        "evidence": "docs/verification/M0-06.md#owner-editorial-approval"
+        "sourceTextHash": "25fb0e6bbd9a74517be2e24cc14083929f75030bf3b2e90ecd7f71d76fc53f21",
+        "textHash": "efb49650318618d52f9e1caec0d39a4f6cb617cd3b63001da7ace5c3f434067c",
+        "evidence": "docs/verification/M0-07-stage-a.md#checkpoint-b-owner-editorial-approval"
       }
     },
     "meta.seo.description": {
-      "sourceTextHash": "c8255851463bb17a191b0c215a4dc6881792188727a2b01a9c05e6d0b9fc7f57",
-      "text": "Engenheiro de Frontend Sênior com 10+ anos de experiência no desenvolvimento de aplicações web, especializado em React, TypeScript, Next.js e arquitetura de frontend.",
+      "sourceTextHash": "ce033750aa2bea0a84290b49628f4bf99dad0ed56f9f8a7272c9a0aada051324",
+      "text": "Engenheiro de Software Sênior com 10+ anos de experiência no desenvolvimento de aplicações web, especializado em React, TypeScript, Next.js e arquitetura de frontend.",
       "status": "reviewed",
       "review": {
-        "sourceTextHash": "c8255851463bb17a191b0c215a4dc6881792188727a2b01a9c05e6d0b9fc7f57",
-        "textHash": "17bd8175370ada7e48a876cf9c83840fe7711597a373ba6a0bb12ace20c1be6d",
-        "evidence": "docs/verification/M0-06.md#owner-editorial-approval"
+        "sourceTextHash": "ce033750aa2bea0a84290b49628f4bf99dad0ed56f9f8a7272c9a0aada051324",
+        "textHash": "4822dacdd7f8ae85c6849d140b522923eac1d13aa7f4baafea82a3c2647d2f26",
+        "evidence": "docs/verification/M0-07-stage-a.md#checkpoint-b-owner-editorial-approval"
       }
     },
     "link-ec6268bbe138481d57f312199a3e97053e6417c77491b34bf5b5c374f5f2da88.label": {
@@ -62,13 +62,13 @@
       }
     },
     "summary.body": {
-      "sourceTextHash": "e3f06e1f9c7dce9a5396fabbcda711c2242e2856ad4765ba9320a58c8e217232",
-      "text": "Engenheiro de Frontend Sênior com 10+ anos de experiência no desenvolvimento de aplicações web escaláveis, com forte foco em React, TypeScript, Next.js e arquitetura moderna de frontend. Experiência no desenvolvimento de funcionalidades voltadas ao usuário, na modernização de aplicações existentes, na melhoria da qualidade do código e na resolução de desafios de desempenho e manutenibilidade.\n\nExperiência em equipes distribuídas e multidisciplinares, colaborando com gerentes de produto, designers e engenheiros de backend para entregar soluções de frontend confiáveis e de fácil manutenção.\n\nCom mestrado em Física, trago uma abordagem analítica à resolução de problemas, uma base sólida em engenharia de software e o compromisso com o aprendizado contínuo e o aprimoramento técnico.",
+      "sourceTextHash": "4603a87dc64c2a216468bfe663d11f71783657c007a34d55908431247d4f77a1",
+      "text": "Engenheiro de Software Sênior com 10+ anos de experiência no desenvolvimento de aplicações web escaláveis, com forte foco em React, TypeScript, Next.js e arquitetura moderna de frontend. Experiência no desenvolvimento de funcionalidades voltadas ao usuário, na modernização de aplicações existentes, na melhoria da qualidade do código e na resolução de desafios de desempenho e manutenibilidade.\n\nExperiência em equipes distribuídas e multidisciplinares, colaborando com gerentes de produto, designers e engenheiros de backend para entregar soluções de frontend confiáveis e de fácil manutenção.\n\nCom mestrado em Física, trago uma abordagem analítica à resolução de problemas, uma base sólida em engenharia de software e o compromisso com o aprendizado contínuo e o aprimoramento técnico.",
       "status": "reviewed",
       "review": {
-        "sourceTextHash": "e3f06e1f9c7dce9a5396fabbcda711c2242e2856ad4765ba9320a58c8e217232",
-        "textHash": "9dcfc14e486abba5f9fa00912f2aaf57d748b31d64f951fc0572bf0a456e8ab8",
-        "evidence": "docs/verification/M0-06.md#owner-editorial-approval"
+        "sourceTextHash": "4603a87dc64c2a216468bfe663d11f71783657c007a34d55908431247d4f77a1",
+        "textHash": "4dbbf217214b601c91fd654613d531c62306e02592cd73a7af2ef2da787c266e",
+        "evidence": "docs/verification/M0-07-stage-a.md#checkpoint-b-owner-editorial-approval"
       }
     },
     "skills.title": {
@@ -407,7 +407,7 @@
       "schemaVersion": 1,
       "slug": "ruy-guerra",
       "name": "Ruy Guerra",
-      "headline": "Desenvolvedor React Sênior / Engenheiro de Frontend",
+      "headline": "Engenheiro de Software Sênior",
       "location": "Turin, Italy",
       "email": "ruyguerra.dev@gmail.com",
       "sourceLocale": "en-US",
@@ -416,8 +416,8 @@
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/guerra-ruy" }
       ],
       "seo": {
-        "title": "Ruy Guerra — Desenvolvedor React Sênior / Engenheiro de Frontend",
-        "description": "Engenheiro de Frontend Sênior com 10+ anos de experiência no desenvolvimento de aplicações web, especializado em React, TypeScript, Next.js e arquitetura de frontend."
+        "title": "Ruy Guerra — Engenheiro de Software Sênior",
+        "description": "Engenheiro de Software Sênior com 10+ anos de experiência no desenvolvimento de aplicações web, especializado em React, TypeScript, Next.js e arquitetura de frontend."
       }
     },
     "sections": [
@@ -425,8 +425,8 @@
         "id": "summary",
         "title": "Resumo profissional",
         "level": 1,
-        "markdown": "Engenheiro de Frontend Sênior com 10+ anos de experiência no desenvolvimento de aplicações web escaláveis, com forte foco em React, TypeScript, Next.js e arquitetura moderna de frontend. Experiência no desenvolvimento de funcionalidades voltadas ao usuário, na modernização de aplicações existentes, na melhoria da qualidade do código e na resolução de desafios de desempenho e manutenibilidade.\n\nExperiência em equipes distribuídas e multidisciplinares, colaborando com gerentes de produto, designers e engenheiros de backend para entregar soluções de frontend confiáveis e de fácil manutenção.\n\nCom mestrado em Física, trago uma abordagem analítica à resolução de problemas, uma base sólida em engenharia de software e o compromisso com o aprendizado contínuo e o aprimoramento técnico.",
-        "plainText": "Engenheiro de Frontend Sênior com 10+ anos de experiência no desenvolvimento de aplicações web escaláveis, com forte foco em React, TypeScript, Next.js e arquitetura moderna de frontend. Experiência no desenvolvimento de funcionalidades voltadas ao usuário, na modernização de aplicações existentes, na melhoria da qualidade do código e na resolução de desafios de desempenho e manutenibilidade.\nExperiência em equipes distribuídas e multidisciplinares, colaborando com gerentes de produto, designers e engenheiros de backend para entregar soluções de frontend confiáveis e de fácil manutenção.\nCom mestrado em Física, trago uma abordagem analítica à resolução de problemas, uma base sólida em engenharia de software e o compromisso com o aprendizado contínuo e o aprimoramento técnico.",
+        "markdown": "Engenheiro de Software Sênior com 10+ anos de experiência no desenvolvimento de aplicações web escaláveis, com forte foco em React, TypeScript, Next.js e arquitetura moderna de frontend. Experiência no desenvolvimento de funcionalidades voltadas ao usuário, na modernização de aplicações existentes, na melhoria da qualidade do código e na resolução de desafios de desempenho e manutenibilidade.\n\nExperiência em equipes distribuídas e multidisciplinares, colaborando com gerentes de produto, designers e engenheiros de backend para entregar soluções de frontend confiáveis e de fácil manutenção.\n\nCom mestrado em Física, trago uma abordagem analítica à resolução de problemas, uma base sólida em engenharia de software e o compromisso com o aprendizado contínuo e o aprimoramento técnico.",
+        "plainText": "Engenheiro de Software Sênior com 10+ anos de experiência no desenvolvimento de aplicações web escaláveis, com forte foco em React, TypeScript, Next.js e arquitetura moderna de frontend. Experiência no desenvolvimento de funcionalidades voltadas ao usuário, na modernização de aplicações existentes, na melhoria da qualidade do código e na resolução de desafios de desempenho e manutenibilidade.\nExperiência em equipes distribuídas e multidisciplinares, colaborando com gerentes de produto, designers e engenheiros de backend para entregar soluções de frontend confiáveis e de fácil manutenção.\nCom mestrado em Física, trago uma abordagem analítica à resolução de problemas, uma base sólida em engenharia de software e o compromisso com o aprendizado contínuo e o aprimoramento técnico.",
         "order": 0
       },
       {
@@ -642,8 +642,8 @@
   },
   "approval": {
     "reviewer": "owner",
-    "sourceHash": "82c51d2f69b861e4f8958a8ed5195b7a3f80546181d3429f8d40026239005a09",
-    "translationHash": "aea13fb89afb5a7f44c696416fe726c01f91cab073a1d750d9109ca0597be700",
-    "evidence": "docs/verification/M0-06.md#owner-editorial-approval"
+    "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+    "translationHash": "71aef7267706d7ec893a34f21e0090bdcd9a2ad977caad3e964fa3f7b905e93d",
+    "evidence": "docs/verification/M0-07-stage-a.md#checkpoint-b-owner-editorial-approval"
   }
 }

@@ -1,0 +1,238 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { locales } from "../../i18n/routing";
+import { getPublicCv } from "../../lib/cv/public";
+import * as files from "../../lib/cv/translation-files";
+import { cvMetadata } from "../../lib/cv/metadata";
+import Markdown from "../../components/cv/Markdown";
+import Contacts from "../../components/cv/Contacts";
+import { validateBundle } from "../../lib/cv/localize";
+import { normalizeCv } from "../../lib/cv/normalize";
+import HomePage from "../../app/[locale]/page";
+import CvPage from "../../app/[locale]/cv/page";
+import en from "../../messages/en-US.json";
+import itMessages from "../../messages/it-IT.json";
+import pt from "../../messages/pt-BR.json";
+
+vi.mock("next-intl/server", () => ({
+  getTranslations: async ({
+    locale,
+    namespace,
+  }: {
+    locale: string;
+    namespace: string;
+  }) => {
+    const messages: Record<string, Record<string, Record<string, string>>> = {
+      "en-US": en,
+      "it-IT": itMessages,
+      "pt-BR": pt,
+    };
+    return (key: string) => messages[locale][namespace][key];
+  },
+}));
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw new Error("NEXT_NOT_FOUND");
+  },
+}));
+afterEach(() => vi.restoreAllMocks());
+
+const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
+const visible = (html: string) =>
+  normalize(
+    html
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&#x27;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">"),
+  );
+
+describe("approved localized portfolio routes", () => {
+  for (const locale of locales) {
+    it(`${locale}: enforces editorial gate; approved pages render full facts, contacts and anchors`, async () => {
+      const source = await files.approvedCv();
+      const input = await files.readBundle(locale);
+      const bundle = validateBundle(source, input, false);
+      const props = { params: Promise.resolve({ locale }) };
+      if (
+        locale !== source.meta.sourceLocale &&
+        (!bundle.approval ||
+          Object.values(bundle.fields).some(
+            (field) => field.status !== "reviewed",
+          ))
+      ) {
+        // Offline draft validation is not permission to render a public route.
+        await expect(getPublicCv(locale)).rejects.toThrow(
+          /need(?:s)? owner (?:review|approval)/,
+        );
+        await expect(HomePage(props)).rejects.toThrow(
+          /need(?:s)? owner (?:review|approval)/,
+        );
+        await expect(CvPage(props)).rejects.toThrow(
+          /need(?:s)? owner (?:review|approval)/,
+        );
+        return;
+      }
+      const cv = await getPublicCv(locale);
+      const home = renderToStaticMarkup(await HomePage(props));
+      const full = renderToStaticMarkup(await CvPage(props));
+      for (const html of [home, full]) {
+        expect(html).toContain(cv.meta.name);
+        expect(visible(html)).toContain(cv.meta.headline);
+        expect(html).toContain(`mailto:${cv.meta.email}`);
+        expect(html).toContain(cv.meta.links[0].url);
+        expect(html).not.toMatch(
+          /tel:|href="[^" ]*(?:pdf|chat|courses)|<button/i,
+        );
+        expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+      }
+      expect(cv.experiences).toHaveLength(4);
+      for (const section of cv.sections) {
+        expect(full).toContain(`id="${section.id}"`);
+        // Verify all actual Markdown text leaves survive rendering, including responsibilities.
+        const tree = fromMarkdown(section.markdown);
+        const visit = (node: {
+          type: string;
+          value?: string;
+          children?: unknown[];
+        }) => {
+          if (node.type === "text" && node.value)
+            expect(visible(full)).toContain(normalize(node.value));
+          node.children?.forEach((child) => visit(child as typeof node));
+        };
+        visit(tree);
+        expect(visible(full)).toContain(section.title);
+      }
+      for (const item of cv.experiences) {
+        expect(full).toContain(`dateTime="${item.start}"`);
+        expect(full).toContain(`dateTime="${item.end}"`);
+        expect(visible(full)).toContain(item.role);
+        expect(visible(full)).toContain(item.company);
+      }
+      const ids = [...full.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const anchor of full.matchAll(/href="#([^"]+)"/g))
+        expect(ids).toContain(anchor[1]);
+      expect(home).toContain(`href="/${locale}/cv#experience"`);
+      for (const html of [home, full]) {
+        for (const internal of html.matchAll(/<a[^>]+href="[\/#][^"]*"[^>]*>/g))
+          expect(internal[0]).not.toContain("target=");
+      }
+      const metadata = cvMetadata(cv, locale, "/cv");
+      expect(metadata.description).toBe(cv.meta.seo.description);
+      expect(metadata.alternates?.canonical).toBe(`/${locale}/cv`);
+      expect(metadata.alternates?.languages).toEqual({
+        "en-US": "/en-US/cv",
+        "it-IT": "/it-IT/cv",
+        "pt-BR": "/pt-BR/cv",
+        "x-default": "/en-US/cv",
+      });
+    });
+  }
+  it("keeps protected employment chronology and contacts identical across locales", async () => {
+    const source = await files.approvedCv();
+    const all = await Promise.all(
+      locales.map(
+        async (locale) =>
+          validateBundle(source, await files.readBundle(locale), false).content,
+      ),
+    );
+    const facts = (cv: (typeof all)[number]) => ({
+      email: cv.meta.email,
+      location: cv.meta.location,
+      links: cv.meta.links.map((link) => link.url),
+      jobs: cv.experiences.map(({ id, company, start, end, location }) => ({
+        id,
+        company,
+        start,
+        end,
+        location,
+      })),
+    });
+    expect(facts(all[1])).toEqual(facts(all[0]));
+    expect(facts(all[2])).toEqual(facts(all[0]));
+  });
+  it("rejects unsupported locales in both route components", async () => {
+    for (const page of [HomePage, CvPage])
+      await expect(
+        page({ params: Promise.resolve({ locale: "fr-FR" }) }),
+      ).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+  it("refuses rendering when publication is unavailable", async () => {
+    vi.spyOn(files, "approvedCv").mockRejectedValue(
+      new Error("No public approved canonical CV source"),
+    );
+    await expect(getPublicCv("en-US")).rejects.toThrow("No public approved");
+  });
+  it("does not bypass exact editorial approval at render time", async () => {
+    const input = structuredClone(await files.readBundle("it-IT")) as {
+      approval: unknown;
+    };
+    input.approval = null;
+    vi.spyOn(files, "readBundle").mockResolvedValue(input);
+    await expect(getPublicCv("it-IT")).rejects.toThrow(
+      /need(?:s)? owner (?:review|approval)/,
+    );
+  });
+  it("keeps the authorized software-engineer positioning and deterministic English source copy", async () => {
+    const source = await files.approvedCv();
+    const cv = await getPublicCv("en-US");
+    expect(cv.meta.headline).toBe("Senior Software Engineer");
+    expect(cv.meta.seo.title).toBe(
+      `${cv.meta.name} — Senior Software Engineer`,
+    );
+    expect(cv.meta.seo.description).toContain("Senior Software Engineer");
+    expect(
+      cv.sections.find((section) => section.id === "summary")?.markdown,
+    ).toMatch(/^Senior Software Engineer/);
+    for (const term of [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "frontend architecture",
+    ])
+      expect(cv.meta.seo.description).toContain(term);
+    expect(normalizeCv(cv)).toEqual(source);
+  });
+  for (const [locale, messages] of [
+    ["en-US", en],
+    ["it-IT", itMessages],
+    ["pt-BR", pt],
+  ] as const) {
+    it(`${locale}: public contact component announces secure new-tab LinkedIn while email stays same-tab`, async () => {
+      // Contacts are unchanged approved facts; no draft professional text is rendered.
+      const cv = await files.approvedCv();
+      const html = renderToStaticMarkup(
+        createElement(Contacts, {
+          meta: cv.meta,
+          label: messages.Portfolio.contact,
+          newTabLabel: messages.Portfolio.newTab,
+        }),
+      );
+      const link = html.match(
+        /<a[^>]+href="https:\/\/www\.linkedin\.com\/in\/guerra-ruy"[^>]*>[\s\S]*?<\/a>/,
+      )?.[0];
+      expect(link).toBeDefined();
+      expect(link).toContain('target="_blank"');
+      expect(link).toContain('rel="noopener noreferrer"');
+      expect(visible(link!)).toContain(messages.Portfolio.newTab);
+      const email = html.match(/<a[^>]+href="mailto:[^"]+"[^>]*>/)?.[0];
+      expect(email).not.toContain("target=");
+    });
+  }
+  it("escapes HTML and refuses executable or private-contact Markdown links", () => {
+    const html = renderToStaticMarkup(
+      createElement(Markdown, {
+        text: "<script>alert(1)</script>\n\n[unsafe](javascript:alert) [phone](tel:+15555550100) [safe](https://example.com)",
+      }),
+    );
+    expect(html).not.toContain("<script>");
+    expect(html).not.toMatch(/href="(?:javascript|tel):/);
+    expect(html).toContain('href="https://example.com"');
+    expect(html).toContain('rel="noopener noreferrer"');
+  });
+});

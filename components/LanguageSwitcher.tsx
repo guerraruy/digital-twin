@@ -11,6 +11,12 @@ const languageNames = {
   "pt-BR": "Português (Brasil)",
 };
 
+const compactLanguageNames = {
+  "en-US": "EN",
+  "it-IT": "IT",
+  "pt-BR": "PT-BR",
+};
+
 export default function LanguageSwitcher({
   locale,
   label,
@@ -28,6 +34,7 @@ export default function LanguageSwitcher({
               href={languageHref({ pathname, search: "", hash: "" }, target)}
               hrefLang={target}
               lang={target}
+              aria-label={languageNames[target]}
               aria-current={target === locale ? "true" : undefined}
               onClick={(event) => {
                 event.currentTarget.href = languageHref(
@@ -42,7 +49,12 @@ export default function LanguageSwitcher({
                 );
               }}
             >
-              {languageNames[target]}
+              <span aria-hidden="true" className={styles.fullLabel}>
+                {languageNames[target]}
+              </span>
+              <span aria-hidden="true" className={styles.compactLabel}>
+                {compactLanguageNames[target]}
+              </span>
             </a>
           </li>
         ))}

@@ -40,9 +40,28 @@ export async function readBundle(
 ): Promise<unknown | undefined> {
   if (!cvLocales.some((allowed) => allowed === locale))
     throw new TranslationValidationError("Unsupported CV locale");
-  const path = await safePath(`content/generated/cv.${locale}.json`);
+  await safePath(`content/generated/cv.${locale}.json`);
   try {
-    return JSON.parse(await readFile(path, "utf8")) as unknown;
+    // Literal final paths keep Next's server output tracing bounded. Keep the
+    // symlink preflight above and the same allowlisted CLI/runtime semantics.
+    const readers = {
+      "en-US": () =>
+        readFile(
+          resolve(process.cwd(), "content/generated/cv.en-US.json"),
+          "utf8",
+        ),
+      "it-IT": () =>
+        readFile(
+          resolve(process.cwd(), "content/generated/cv.it-IT.json"),
+          "utf8",
+        ),
+      "pt-BR": () =>
+        readFile(
+          resolve(process.cwd(), "content/generated/cv.pt-BR.json"),
+          "utf8",
+        ),
+    };
+    return JSON.parse(await readers[locale]()) as unknown;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
     throw new TranslationValidationError("Unable to read valid bundle JSON");

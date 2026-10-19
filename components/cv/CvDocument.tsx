@@ -1,0 +1,78 @@
+import type { CvContent } from "../../lib/cv/schema";
+import type { Locale } from "../../i18n/routing";
+import type { PageLabels } from "../portfolio/Portfolio";
+import Contacts from "./Contacts";
+import Experience from "./Experience";
+import Markdown from "./Markdown";
+import { Education, Skills } from "./Sections";
+import printStyles from "./CvPrint.module.css";
+
+export default function CvDocument({
+  cv,
+  locale,
+  labels,
+}: {
+  cv: CvContent;
+  locale: Locale;
+  labels: PageLabels;
+}) {
+  const section = (id: string) => cv.sections.find((item) => item.id === id)!;
+  const groups = ["summary", "experience", "skills", "education", "languages"];
+  return (
+    <main
+      id="main"
+      tabIndex={-1}
+      className={`site-container ${printStyles.document}`}
+    >
+      <div className="cv-intro">
+        <p className="eyebrow">{labels.cv}</p>
+        <h1>{cv.meta.name}</h1>
+        <p className="cv-headline">{cv.meta.headline}</p>
+        <Contacts
+          meta={cv.meta}
+          label={labels.contact}
+          newTabLabel={labels.newTab}
+        />
+      </div>
+      <div className="cv-grid grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-20">
+        <aside className="cv-sidebar">
+          <nav aria-label={labels.onThisPage}>
+            <p className="eyebrow">{labels.onThisPage}</p>
+            <ul>
+              {groups.map((id) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{section(id).title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <a className="text-link" href={`/${locale}`}>
+            ← {labels.backHome}
+          </a>
+        </aside>
+        <article className="cv-body min-w-0" aria-label={labels.cv}>
+          <section id="summary" className="content-section">
+            <h2>{section("summary").title}</h2>
+            <Markdown text={section("summary").markdown} />
+          </section>
+          <section id="experience" className="content-section">
+            <h2>{section("experience").title}</h2>
+            <Experience cv={cv} locale={locale} present={labels.present} />
+          </section>
+          <section id="skills" className="content-section">
+            <h2>{section("skills").title}</h2>
+            <Skills cv={cv} />
+          </section>
+          <section id="education" className="content-section">
+            <h2>{section("education").title}</h2>
+            <Education cv={cv} />
+          </section>
+          <section id="languages" className="content-section">
+            <h2>{section("languages").title}</h2>
+            <Markdown text={section("languages").markdown} />
+          </section>
+        </article>
+      </div>
+    </main>
+  );
+}

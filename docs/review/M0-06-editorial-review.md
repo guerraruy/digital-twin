@@ -1,5 +1,7 @@
 # M0-06 — Owner editorial review and approval
 
+> Historical approval: the hashes recorded below remain the approved M0-06 revisions. The later owner-authorized positioning revisions were separately approved at [M0-07 Checkpoint B](M0-07-positioning-review.md). That approval does not change the historical hashes below; current readable copies reflect the newer approved revisions.
+
 **Owner-approved exact revisions.** The owner explicitly approved the complete
 pt-BR and it-IT translations in the Stage B instruction, including professional
 content, SEO, terminology and final refinements. Both revision hashes below were

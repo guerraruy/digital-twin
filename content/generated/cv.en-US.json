@@ -3,25 +3,25 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "en-US",
-  "sourceHash": "82c51d2f69b861e4f8958a8ed5195b7a3f80546181d3429f8d40026239005a09",
-  "translationHash": "154d02ec8198b33a282652373b6f86039ceee615e22cd3af330b671555e247b2",
+  "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+  "translationHash": "b94dadc344f3ac06172ae77decb7c9dfccf68c47b27d9ae3c2d75a66fe90e59c",
   "translator": { "method": "canonical-copy", "version": "1" },
   "fields": {
     "meta.headline": {
-      "sourceTextHash": "1c04528985ec27fda0f76ca03dd2b26af8026ee4a8c423d634b2fd01ec1f30be",
-      "text": "Senior React Developer / Frontend Engineer",
+      "sourceTextHash": "4c0ddb754e3b08071932a7766fae3c5713f00e42fd0ebee7e0d82584ccfdfd4c",
+      "text": "Senior Software Engineer",
       "status": "reviewed",
       "review": null
     },
     "meta.seo.title": {
-      "sourceTextHash": "547470b9f1ad5c262c95176c5d83bad39582a57abb4e3b0d814f26a90663c548",
-      "text": "Ruy Guerra — Senior React Developer / Frontend Engineer",
+      "sourceTextHash": "25fb0e6bbd9a74517be2e24cc14083929f75030bf3b2e90ecd7f71d76fc53f21",
+      "text": "Ruy Guerra — Senior Software Engineer",
       "status": "reviewed",
       "review": null
     },
     "meta.seo.description": {
-      "sourceTextHash": "c8255851463bb17a191b0c215a4dc6881792188727a2b01a9c05e6d0b9fc7f57",
-      "text": "Senior Frontend Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture.",
+      "sourceTextHash": "ce033750aa2bea0a84290b49628f4bf99dad0ed56f9f8a7272c9a0aada051324",
+      "text": "Senior Software Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture.",
       "status": "reviewed",
       "review": null
     },
@@ -38,8 +38,8 @@
       "review": null
     },
     "summary.body": {
-      "sourceTextHash": "e3f06e1f9c7dce9a5396fabbcda711c2242e2856ad4765ba9320a58c8e217232",
-      "text": "Senior Frontend Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\n\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\n\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
+      "sourceTextHash": "4603a87dc64c2a216468bfe663d11f71783657c007a34d55908431247d4f77a1",
+      "text": "Senior Software Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\n\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\n\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
       "status": "reviewed",
       "review": null
     },
@@ -247,7 +247,7 @@
       "schemaVersion": 1,
       "slug": "ruy-guerra",
       "name": "Ruy Guerra",
-      "headline": "Senior React Developer / Frontend Engineer",
+      "headline": "Senior Software Engineer",
       "location": "Turin, Italy",
       "email": "ruyguerra.dev@gmail.com",
       "sourceLocale": "en-US",
@@ -256,8 +256,8 @@
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/guerra-ruy" }
       ],
       "seo": {
-        "title": "Ruy Guerra — Senior React Developer / Frontend Engineer",
-        "description": "Senior Frontend Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture."
+        "title": "Ruy Guerra — Senior Software Engineer",
+        "description": "Senior Software Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture."
       }
     },
     "sections": [
@@ -265,8 +265,8 @@
         "id": "summary",
         "title": "Professional Summary",
         "level": 1,
-        "markdown": "Senior Frontend Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\n\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\n\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
-        "plainText": "Senior Frontend Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
+        "markdown": "Senior Software Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\n\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\n\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
+        "plainText": "Senior Software Engineer with 10+ years of experience developing scalable web\napplications, with a strong focus on React, TypeScript, Next.js, and modern\nfrontend architecture. Experienced in building user-facing features, modernizing\nexisting applications, improving code quality, and addressing performance and\nmaintainability challenges.\nExperienced in working with distributed, cross-functional teams, collaborating\nwith product managers, designers, and backend engineers to deliver reliable and\nmaintainable frontend solutions.\nWith a Master's degree in Physics, I bring an analytical approach to\nproblem-solving, a strong foundation in software engineering, and a commitment\nto continuous learning and technical improvement.",
         "order": 0
       },
       {

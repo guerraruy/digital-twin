@@ -2,7 +2,7 @@
 schemaVersion: 1
 slug: ruy-guerra
 name: Ruy Guerra
-headline: Senior React Developer / Frontend Engineer
+headline: Senior Software Engineer
 sourceLocale: en-US
 updatedAt: 2026-10-19
 location: Turin, Italy
@@ -11,13 +11,13 @@ links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/guerra-ruy
 seo:
-  title: Ruy Guerra — Senior React Developer / Frontend Engineer
-  description: Senior Frontend Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture.
+  title: Ruy Guerra — Senior Software Engineer
+  description: Senior Software Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture.
 ---
 
 # Professional Summary {#summary}
 
-Senior Frontend Engineer with 10+ years of experience developing scalable web
+Senior Software Engineer with 10+ years of experience developing scalable web
 applications, with a strong focus on React, TypeScript, Next.js, and modern
 frontend architecture. Experienced in building user-facing features, modernizing
 existing applications, improving code quality, and addressing performance and

@@ -1,6 +1,20 @@
 {
   "Shell": {
     "language": "Idioma",
-    "preparing": "Este portfólio está sendo preparado."
+    "skip": "Ir para o conteúdo",
+    "home": "Visão geral",
+    "cv": "CV",
+    "navigation": "Navegação principal"
+  },
+  "Portfolio": {
+    "home": "Visão geral",
+    "cv": "Currículo",
+    "viewCv": "Ver currículo completo",
+    "selectedExperience": "Experiências selecionadas",
+    "contact": "Contato profissional",
+    "onThisPage": "Nesta página",
+    "present": "Atual",
+    "backHome": "Voltar à visão geral",
+    "newTab": "Abre em uma nova aba"
   }
 }

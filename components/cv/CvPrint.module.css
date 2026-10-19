@@ -1,0 +1,54 @@
+@media print {
+  .document {
+    color: var(--print-foreground);
+    background: var(--print-background);
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  .document :global(.cv-grid) {
+    display: block;
+  }
+  .document :global(.cv-body) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .document :global(.role),
+  .document :global(.employment-meta),
+  .document :global(.skill-group .prose),
+  .document :global(.employment .prose > p:has(> strong:first-child)) {
+    font-size: 10pt;
+  }
+  .document :global(.employment h3) {
+    font-size: 12pt;
+  }
+  .document :global(.cv-sidebar) {
+    display: none;
+  }
+  .document :global(.cv-intro) {
+    padding-top: 0;
+  }
+  .document :global(.content-section) {
+    padding-block: 1rem;
+  }
+  .document :global(.employment) {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    padding-block: 1rem;
+  }
+  .document :global(h2),
+  .document :global(h3),
+  .document :global(h4) {
+    break-after: avoid;
+  }
+  .document :global(p),
+  .document :global(li) {
+    orphans: 3;
+    widows: 3;
+  }
+  .document :global(.skill-group),
+  .document :global(.education-list > div) {
+    break-inside: avoid;
+  }
+  .document a {
+    color: inherit;
+  }
+}

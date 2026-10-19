@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; all later implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); later tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,231 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### Historical M0-07 Stage A tooling checkpoint — October 19, 2026 (D17)
+
+The pending setup decision below was subsequently resolved by explicit owner
+approval D18. This historical assessment is not the current task status.
+
+The owner authorizes M0-07 implementation/testing and visual review preparation,
+but requires explicit visual approval before Done. M0-07 is In progress; all
+other task states and release checklist states are preserved. The overview's
+historical statement that every post-M0-06 task is Not started is superseded for
+M0-07 by this checkpoint.
+
+Read the applicable repository guidance, specification UI/content/i18n contracts,
+plan and M0-04/M0-05/M0-06 evidence; inspect their content, routing and translation
+implementations. Verified Node 22.23.3, Next 16.4.2 and absent Tailwind installation.
+T14's approved Skill and server-serialization/analyzable-path guidance were read;
+T15 bundled CSS, server/client component and metadata documentation was consulted.
+Existing session Skills and callable tools were inspected. Browser inventory
+returns no connected browsers; the previously used local Chrome binary exists.
+
+The grouped assessment, official sources, reviewed T17 revisions, permissions,
+costs and proposed setup are in [the Stage A checkpoint](docs/verification/M0-07-stage-a.md).
+Existing approved guidance/testing/browser tools suffice, but Tailwind build
+dependencies required by the architecture are missing. Recommend project-local
+`tailwindcss@4.3.3` and `@tailwindcss/postcss@4.3.3`, ordinary transitive/platform
+dependencies, disabled lifecycle scripts, lockfile changes and bounded PostCSS
+configuration. **Owner installation/configuration decision pending.** T17 has
+meaningful supplemental review value but is optional; recommend retaining its
+deferred/inactive state unless the owner elects to approve it. No package/Skill,
+MCP/plugin/service was installed, connected, configured or activated. No source
+content or application behavior changed; technical/browser/visual verification
+remains pending. No new security acceptance or expansion of D08 is granted.
+
+### M0-07 explicit final visual approval and completion — October 19, 2026 (D22)
+
+The owner explicitly approves the final multilingual portfolio/CV design,
+responsive desktop/mobile light/dark presentation, Senior Software Engineer
+positioning, typography/hierarchy, secure LinkedIn new-tab behavior and compact
+mobile/full desktop/full accessible language names. No further visual changes
+requested. Authorization covers final verification and M0-07 completion only.
+
+Reviewed current instructions/specification/plan and final Stage A/browser evidence.
+Existing approved tools suffice; no installation or new account/service/Skill.
+Fresh CV/course/source-manifest/translation validators, all 265 tests, typecheck,
+lint, formatting, normal six-route production build (no warnings), 17 production
+HTTP checks and whitespace checks pass. Exact approved bundle hashes, protected
+content and dependencies remain unchanged. Prior 49 full production browser groups
+and latest 38 mobile-refinement groups are retained/reviewed; no app change makes
+another browser matrix necessary. Actual screenshot galleries remain ignored.
+
+Fresh production audit exits 0 with zero findings; full audit exits 1 with only
+D08's same five development entries/advisory chain. No new vulnerability, waiver
+or broadened exception. Deadline stays November 19, 2026 or M1-17, whichever
+comes first, sooner on fix/exposure change; original restrictions remain intact.
+
+M0-07 is **Done**. [Final report](docs/verification/M0-07.md) records approval,
+acceptance, exact results, files, security, browser/gallery references, Git state
+and non-blocking limits. M0-08/later tasks and all release checklist lines remain
+unchanged. No M0 milestone or integrated MVP/V1 release completion, staging,
+commit/push or deployment. Stop after reporting as explicitly requested.
+
+### Historical M0-07 final mobile language-label refinement — October 19, 2026 (D21)
+
+Owner accepts overall visual direction and authorizes only compact mobile labels
+EN / IT / PT-BR, preserving full desktop/accessibility names and existing locale
+behavior. Reused approved T14/T15/test/browser tools within unchanged scope;
+existing tooling suffices, no new setup, T17 deferred. CSS alone selects labels
+at the existing mobile breakpoint; one set of native links/event handlers remains.
+Mobile language targets fill equal columns with at least 44×44px dimensions.
+
+53 focused switcher/routing tests and all 265 tests pass; typecheck/lint/format,
+normal gated production build and whitespace checks pass. Actual Chrome: 38 groups
+pass across all locales, 320/375/390px, both appearances, home/CV headers, full AX
+names, touch/cookie/path/anchor and keyboard/no-JS/print behavior. Byte-for-byte
+protected-input checks confirm no content/bundle/hash/approval/course/manifest,
+SEO, message or dependency changes. D08 unchanged, no new exception/audit claim.
+
+Updated ignored local gallery: `browser-output/M0-07/mobile-language-switcher.html`
+with 18 labelled actual headers; main gallery mobile captures refreshed. Exact
+files and limitations: [Stage A report](docs/verification/M0-07-stage-a.md).
+**In progress pending final owner confirmation**; no other task/checklist,
+commit/push or deployment change.
+
+### M0-07 Checkpoint B editorial approval and final review package — October 19, 2026 (D20)
+
+**Owner decision:** Explicitly approve the exact revised pt-BR/it-IT bundles and
+the four headline/summary/SEO fields, reaffirming canonical “Senior Software
+Engineer” positioning and frontend specialization. Authorize normal regeneration,
+full production verification and actual multilingual screenshots/gallery under
+ignored `browser-output/M0-07/`. Final visual approval is separate; task stays
+In progress. No deployment, commit/push, new dependency/tool or later task.
+
+Before recording approval, actual Node parser/digest calculations and independent
+Python canonical JSON/NFC/LF/SHA-256 both verified sourceHash
+`b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f`,
+pt-BR translationHash
+`71aef7267706d7ec893a34f21e0090bdcd9a2ad977caad3e964fa3f7b905e93d`,
+and it-IT translationHash
+`6ffaf6402bca31fb31b506a5eeb8989cec258cb690f8a1af7287e9b8afe161f7`.
+Existing mechanisms recorded 8 exact field reviews and 2 owner bundle approvals,
+bound to the verified hashes and genuine conversation evidence; 70 unchanged
+field review objects preserved. Each locale has 39 reviewed fields; English
+remains canonical-copy/null root approval. Normal regeneration/review passed,
+with identical professional text/content hashes and deterministic bundle objects.
+
+Read current instructions/specification/plan and M0-06/M0-07 evidence. Current
+catalog inspected; reused approved T14/T15/T07/T08/T12 within unchanged scope.
+Existing approved tools suffice, no new setup; T17 remains deferred. Current
+source/application/contracts/dependencies/lockfile are unchanged. D08 scope,
+exact chain, safeguards and November 19, 2026/M1-17 deadline are unchanged; no
+fresh audit, waiver, new security acceptance or expanded authority is claimed.
+
+CV/course/manifest/translation validation, 262 tests, typecheck/lint/format,
+normal gated production build and whitespace checks pass. All six localized
+routes prerender without build warnings. Production HTTP: 11 cases pass.
+Actual production Chrome: 49 groups pass, including six actual LinkedIn new-tab
+opens, all locale/page/viewport/appearance layouts, keyboard/touch/anchor/no-JS,
+reflow, contrast and print checks. A standalone file:// gallery loads 24 real
+PNG previews, references 48 distinct viewport/full-page images plus three print
+captures, and fits mobile width. Artifacts remain ignored/local, not Git evidence.
+
+Final review: `browser-output/M0-07/index.html`. Source/translation approval
+reference: [Checkpoint B editorial evidence](docs/verification/M0-07-stage-a.md#checkpoint-b-owner-editorial-approval).
+[Full report](docs/verification/M0-07-stage-a.md) records exact commands, files,
+limitations and live URLs. Historical M0-04/M0-06 reports remain intact; D19's
+pending state below is historical. **M0-07 remains In progress pending final
+owner visual approval.** No release checklist or other task was completed.
+
+### Historical M0-07 controlled positioning iteration — October 19, 2026 (D19)
+
+**Owner decision:** Explicitly authorize canonical headline “Senior Software
+Engineer” and consistent personal summary/SEO positioning; natural target
+translations are drafts requiring renewed editorial approval. Authorize shared
+LinkedIn new-tab semantics/accessibility and conservative visual refinements.
+Overall existing design direction accepted, not final visual approval. Reuse
+approved tools only; T17 stays deferred. Stop at Checkpoint A before recording
+new translation approvals, production build and final multilingual visual review.
+
+Pre-edit approved sourceHash exactly matched
+`82c51d2f69b861e4f8958a8ed5195b7a3f80546181d3429f8d40026239005a09`;
+all three previous bundles passed strict approval validation. Existing working-tree
+changes were the known M0-07 session work. Four canonical fields changed:
+`meta.headline`, `meta.seo.title`, `meta.seo.description`, `summary.body`.
+Employment facts, skills, education, languages, contacts, locations, course,
+manifest and specification preserved. No validator/schema or dependency change.
+
+Current sourceHash:
+`b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f`.
+Pending pt-BR translationHash:
+`71aef7267706d7ec893a34f21e0090bdcd9a2ad977caad3e964fa3f7b905e93d`.
+Pending it-IT translationHash:
+`6ffaf6402bca31fb31b506a5eeb8989cec258cb690f8a1af7287e9b8afe161f7`.
+Used existing generation/edit/review workflow: exactly four needs-review/null
+field reviews per target; 35 unchanged field reviews/evidence objects retained;
+both root approvals invalidated. No new editorial approval recorded. Independent
+Python hashes and exact before/after preservation/determinism assertions pass.
+
+Existing T14/T15 and T07/T08/T12 suffice within unchanged local scope; current
+catalogs inspected, prior assessment reused and Next RSC/CSS guidance consulted.
+No installation or external service. A sandboxed Next dev FSEvent failure was
+resolved by explicit runtime escalation for the same command, not a tool change.
+D08 is unchanged; no fresh audit or expanded exception is claimed.
+
+Canonical/draft validators, 262 tests, typecheck/lint/format/whitespace pass.
+Production translation validator **correctly rejects both target drafts**;
+production build is not run. English-only existing development routes pass 15
+Chrome desktop/mobile/light/dark/reflow/focus/no-JS/print groups. Four translated
+home/CV requests fail closed (500, no draft headline); unsupported locale is 404.
+New screenshots/gallery are workspace-local and ignored under
+`browser-output/m0-07-checkpoint-a/`; no draft is exposed or mock-approved.
+Final multilingual screenshots/build deferred until editorial approval, followed
+by separate owner visual review. Other task/release-checklist states unchanged.
+
+Review: [exact revised text and pending hashes](docs/review/M0-07-positioning-review.md).
+Evidence/file inventory: [updated Stage A report](docs/verification/M0-07-stage-a.md).
+M0-07 remains **In progress**, stopped at Checkpoint A. Historical M0-06 completion
+and D18 results are not rewritten as approval of these new revisions. No commit,
+push, deployment or new paid/external account access.
+
+### M0-07 Stage A dependency approval and delivery — October 19, 2026 (D18)
+
+**Owner decision:** Explicit project-local approval of exact `tailwindcss@4.3.3`
+and `@tailwindcss/postcss@4.3.3`, ordinary transitive/platform dependencies,
+package/lock changes, disabled lifecycle scripts and bounded PostCSS integration.
+Continue M0-07 Stage A implementation/testing/actual visual review preparation;
+T17 explicitly remains deferred. No other new tool/dependency/service, later task,
+commit/push or deployment authorized. Explicit owner visual approval is still
+required before Done or Stage B.
+
+Installed exactly the approved pair with `--ignore-scripts --engine-strict`:
+17 installed packages, 34 new lock entries, no pre-existing non-root lock entry
+changed. Verified existing Node 22.23.3, Next 16.4.2, React 19.3.1 and TypeScript
+5.9.3 compatibility through metadata and actual build/checks. `npm ls --all`
+exits 0 without missing/invalid dependencies; six optional extraneous WASM/platform
+entries are documented in the report. New lock licenses: MIT/ISC/MPL-2.0.
+Production audit exits 0 with zero findings; full audit exits 1 with only the same
+five development findings for D08's exact chain/advisory. No new security finding,
+exception, suppression or scope/deadline change. D08 stays due November 19, 2026
+or M1-17, whichever comes first, sooner on fix/exposure change.
+
+T14 guidance and version-matched T15 bundled CSS/RSC/metadata docs reused; existing
+Vitest/type/lint/format/validation and approved Chrome/Node local-browser tools
+suffice. Runtime permission granted for isolated headless Chrome launch. No extra
+Skill, MCP, plugin, test/axe/font/icon/UI library, external account or paid API.
+
+Delivered six static localized home/CV routes from existing approved bundles,
+manifest/editorial gates, semantic server components, complete four-job CV,
+stable anchors, existing locale switching, localized metadata, semantic Tailwind
+4 tokens, responsive light/dark system appearance and ordinary print CSS.
+No approved CV/translation/course/manifest/specification content changed.
+No future PDF/chat/course control is shown. Themes preference controls remain
+M0-09. A literal-path reader fix preserves symlink checks while removing a broad
+Next output-tracing warning; final build has no warning.
+
+CV/translation validation, 258 tests (8 new), focused 56-case post-reader-change
+regression, typecheck, lint, format, normal production build and whitespace checks
+pass. Production HTTP: 11 cases pass. Actual Chrome tests cover all six routes,
+light/dark desktop/mobile, narrow/tablet/zoom-equivalent reflow, focus/skip/locale
+keyboard paths, touch anchor preservation, no-JS reading/navigation, print CSS,
+AX landmarks and contrast. Screenshots reviewed by the agent and provided outside
+Git; this is **not owner approval**. Local production server remains available
+for review. Full commands/results, temporary evidence paths, file inventory and
+limitations: [M0-07 Stage A report](docs/verification/M0-07-stage-a.md).
+M0-07 stays **In progress pending explicit owner visual approval**; no release
+acceptance checkbox or other implementation task was completed.
 
 ### M0-06 Stage B approval and completion — October 19, 2026 (D16)
 
@@ -881,14 +1106,18 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-07 — Render the professional portfolio and CV
 
-**Epic:** E2 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-05, M0-06 · **Effort:** 5–8 h.
+**Epic:** E2 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-05, M0-06 · **Effort:** 5–8 h.
 
 - **Objective/output:** Recruiter-usable `/{locale}` and `/{locale}/cv` from reviewed bundles, readable without JavaScript or AI/DB availability.
 - **Files:** public page routes, `components/{portfolio,cv,ui}/`, `styles/{globals,theme}.css`, local font assets if licensed, route metadata.
 - **Steps/bounds:** Implement editorial hierarchy, hero/CV/contact navigation, explicit section anchors, semantic headings, mobile widths and basic localized metadata. Use semantic tokens and Inter/fallback strategy. Do not show a broken PDF/chat control before its feature exists; no invented projects or metrics.
 - **Acceptance:** All locales display the same approved facts, correct `html lang`, usable links and legible mobile/desktop content.
 - **Verification/rationale:** Small Playwright no-JS/browser smoke plus manual real-content layout review catches server-rendering and presentation failures.
-- **Done/evidence:** Record reviewed screens and passing public-page flow. **Assistance:** T08/T12; inspect licensed font provenance before inclusion.
+- **Done/evidence (D22):** Explicit final owner visual approval received for the complete M0-07 result. Fresh canonical/course/manifest/translation validation, 265 tests, typecheck/lint/format, normal six-route build without warnings, 17 production HTTP cases and whitespace checks pass. Approved content/hash/dependencies unchanged; reviewed 49 prior production and 38 latest mobile browser groups and retained actual galleries. Production audit clean; full audit only the unchanged D08 findings/deadline. [Final verification](docs/verification/M0-07.md). **M0-07 Done; no subsequent task or release-checklist change.**
+- **Historical final mobile refinement (D21):** Mobile EN/IT/PT-BR with full accessible names, unchanged full desktop labels, CSS-only presentation and 44×44px language targets. 53 focused tests, all 265 tests, types/lint/format/normal build and 38 real-browser groups pass. All protected content/bundle/hash/SEO/dependency bytes unchanged. [Updated evidence](docs/verification/M0-07-stage-a.md); ignored gallery `browser-output/M0-07/mobile-language-switcher.html`. **In progress, awaiting final owner confirmation.**
+- **Checkpoint B (D20):** Exact-revision owner editorial approval independently verified and recorded through existing mechanisms; eight field reviews and two roots added, 70 unchanged reviews preserved. All locales pass normal production validation/regeneration. CV/course/manifest checks, 262 tests, typecheck/lint/format, normal six-route production build without warnings, 11 HTTP cases, 49 production Chrome groups and direct local-gallery checks pass. Final actual multilingual gallery: `browser-output/M0-07/index.html`, with viewport/full-page and print screenshots outside Git. [Current report and limitations](docs/verification/M0-07-stage-a.md). **In progress pending explicit final visual approval; not Done.** No later task or deployment.
+- **Historical Checkpoint A (D19):** Canonical software-engineer positioning, controlled four-field translation drafts, secure accessible new-tab LinkedIn links and conservative visual refinements implemented. Exactly 35 field reviews per target retained; four fields and both whole-bundle approvals pending. Canonical/draft checks, 262 tests, typecheck/lint/format and 15 English-only browser groups pass. Target public routes and production translation validation reject pending drafts; no production build or final multilingual screenshots. See [editorial review](docs/review/M0-07-positioning-review.md) and [current evidence](docs/verification/M0-07-stage-a.md). **In progress pending renewed editorial approval, then separate final visual approval.**
+- **Historical initial Stage A evidence:** October 19, 2026: implemented and technically verified under explicit dependency approval D18, following assessment D17. Six static localized home/CV pages consume manifest-approved, editorially validated bundles, preserving all four jobs, contacts, skills, education, languages and stable anchors. Semantic server components, token-based Tailwind 4, responsive automatic light/dark appearance, metadata and ordinary print CSS delivered. CV/translation validation, 258 tests, typecheck/lint/format/production build, 11 HTTP cases and real Chrome desktop/mobile/keyboard/touch/no-JS/contrast/reflow checks pass. Actual screenshots are outside Git and local preview is prepared. **In progress pending explicit owner visual approval; not Done.** See [Stage A verification and review](docs/verification/M0-07-stage-a.md) for commands, file inventory and limitations. **Assistance:** T14/T15 and existing T07/T08/T12; T17 remains deferred/inactive. No later feature, commit/push or deployment.
 
 #### M0-08 — Publish approved course pages and real anchors
 
