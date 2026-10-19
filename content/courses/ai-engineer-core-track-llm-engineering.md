@@ -23,11 +23,7 @@ An eight-week curriculum on LLM application engineering: frontier and open-sourc
 models, retrieval-augmented generation (RAG), fine-tuning, QLoRA, and agentic
 systems.
 
-Completed by Ruy Guerra on October 8, 2026, with a Udemy completion certificate
-showing 33.5 hours, as confirmed by the owner.
-
-Coursework completion is recorded separately from independently implemented
-projects and completed exercises.
+Completed on October 8, 2026. Udemy completion certificate: 33.5 hours.
 
 ## Syllabus {#syllabus}
 

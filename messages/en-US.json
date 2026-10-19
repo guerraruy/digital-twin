@@ -4,7 +4,8 @@
     "skip": "Skip to content",
     "home": "Overview",
     "cv": "CV",
-    "navigation": "Main navigation"
+    "navigation": "Main navigation",
+    "courses": "Courses"
   },
   "Portfolio": {
     "home": "Overview",
@@ -16,5 +17,30 @@
     "present": "Present",
     "backHome": "Back to overview",
     "newTab": "Opens in a new tab"
+  },
+  "Courses": {
+    "title": "Courses",
+    "intro": "Continuing education, with recorded learning progress and original syllabus summaries.",
+    "details": "Explore course",
+    "provider": "Provider",
+    "instructor": "Instructors",
+    "completed": "Completed",
+    "in_progress": "In progress",
+    "planned": "Planned",
+    "not_started": "Not started",
+    "completedOn": "Completed on",
+    "original": "Editorial content in English (original source language).",
+    "overview": "Overview",
+    "syllabus": "Syllabus",
+    "progress": "Learning progress",
+    "progressNote": "Module completion refers to the course curriculum, not independent project work.",
+    "exercises": "Exercises and evidence",
+    "notes": "Notes",
+    "official": "View course on Udemy",
+    "certificate": "View certificate",
+    "back": "All courses",
+    "modules": "Module navigation",
+    "empty": "No approved courses are available.",
+    "progressCount": "{completed} of {total} modules completed"
   }
 }

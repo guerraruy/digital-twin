@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); later tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,105 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M0-08 final owner approval and completion (D26)
+
+The owner's “Final Owner Approval and Task Completion” instruction explicitly
+approves the final localized listing/detail design, desktop/mobile light/dark
+appearance, exact canonical revision and final refinements. Portuguese progress
+and Italian overview are accepted; no further design/editorial change requested.
+The remaining Italian progress check is satisfied: exact localized heading,
+“8 moduli completati su 8” and full clarification render visibly without clipping
+at 320/390/720/1440px in both themes, with fresh screenshots visually inspected.
+
+Fresh CV/course/source/translation validators, 296 tests, typecheck, lint,
+formatting, normal production build, 34 HTTP/build cases and 17 Chrome groups
+pass. Approved source revision and protected content/application/dependencies
+are unchanged in finalization. Fresh production audit is clean; full audit has
+only D08's same five high development findings, unchanged scope and November 19,
+2026 / M1-17 deadline. No new exception. [Final verification](docs/verification/M0-08.md)
+records exact checks, approval, routes, acceptance and non-blocking limitations.
+
+**M0-08 Done.** Only this task status changes; milestone/release acceptance
+checklists and all other tasks are preserved. No source/UI/dependency refinement,
+installation, commit, staging, push, deployment or M0-09 work during finalization.
+D23–D25 below retain historical checkpoint states, superseded by this completion.
+
+### M0-08 approved canonical revision and final refinements (D25)
+
+The owner explicitly approves D24's exact canonical Overview diff, including
+removal of its repeated independent-work paragraph. Applied only that source
+revision; current course byte SHA-256 is
+`2744690b718f8d1cf1f064f6ef222ad0f9aa2ee507a0cb4f038b050ba66d4918`.
+Metadata, modules/IDs, progress/evidence, exercises, manifest, CV/translations,
+dependencies and approved design are unchanged. No separate persisted course
+approval-hash record exists; exact approval/revision evidence is in the
+[editorial review](docs/review/M0-08-editorial-refinements.md).
+
+Empty exercises and their anchor permission are omitted; non-empty approved
+exercise output remains supported. Localized progress counts derive from parsed
+module states and use one short clarification. Existing T14/T15 and D23-approved
+local tools suffice; no setup/install/account/cost or permission changes. Fresh
+validators, 31 focused/296 full tests, types/lint/format/build, 34 production HTTP/
+build cases and 14 real Chrome groups pass. Protected bytes/exact parsed-source
+preservation verified. Twelve targeted viewport screenshots and directly verified
+local gallery prepared: `browser-output/M0-08/refinements.html`. [Full evidence](docs/verification/M0-08-stage-a.md#approved-editorial-refinements-applied-d25).
+D08's scope/deadline is unchanged; prior audit evidence reused, not newly claimed.
+
+**M0-08 remains In progress pending final owner confirmation.** Overall visual and
+source editorial approvals are resolved, but no final Done approval is inferred.
+No other task/checklist changes, new dependencies, commit, push or deployment.
+D24 below is the historical pending-source checkpoint, superseded by this approval.
+
+### M0-08 final editorial review checkpoint (D24)
+
+The owner approves the overall localized desktop/mobile light/dark visual design
+and three editorial objectives: omit empty exercises, remove internal public
+wording, and simplify Learning progress. No further general design iteration is
+requested. Exact canonical Markdown changes still require separate approval.
+Inspection found the completion sentence and repeated independence explanation
+in approved Overview prose; UI progress/empty-section behavior is presentation.
+Specification 7.2 permits omission of empty exercise output while preserving the
+required canonical data section and factual distinctions.
+
+[Exact source proposal and ownership review](docs/review/M0-08-editorial-refinements.md)
+prepares a two-paragraph Overview revision; **not applied or approved**. Stop for
+that required editorial decision before the queued implementation, full checks
+and targeted screenshots. Only documentation changed in this follow-up; original
+Stage A evidence remains historical. Existing D23 tools suffice for inspection;
+no new setup, Skill, connection, dependency, cost or D08 exception change. M0-08
+remains In progress, pending exact source approval and final confirmation. No
+other task status or release checklist changes; no commit/push/deployment.
+
+### M0-08 Stage A checkpoint — October 19, 2026 (D23)
+
+The owner explicitly authorizes course listing/detail implementation, technical
+validation and a local visual-review gallery only. **M0-08 remains In progress
+until explicit owner visual approval.** No Stage B, installation, publication,
+commit, push or deployment authority is inferred.
+
+Read AGENTS.md, relevant specification Sections 7.2, 12, 14 and 16, task/plan and
+M0-03/M0-04/M0-05/M0-07 evidence and existing contracts, source, routing and UI.
+Existing approved tools suffice with unchanged permissions/scope: T14's installed
+MIT Vercel Skill (per-request caching/Server Components), T15's version-matched
+Next 16.4.2 bundled `generate-static-params.md` and `not-found.md`, existing
+mdast-util-from-markdown 2.1.0/YAML 2.9.1/Zod 4.6.7, next-intl 4.14.9,
+Tailwind 4.3.3, Vitest 5.0.5, and installed Chrome/CDP through Node's WebSocket.
+Reviewed available Skills/plugins/MCP capabilities; no new activation is needed.
+Official syntax-tree and react-markdown repositories were researched. Existing
+validated Markdown AST plus an explicit React element/URL allowlist safely handles
+the supported content, so no Markdown/HTML sanitization dependency is proposed.
+T17 remains deferred. No tool setup/connection or paid API is requested or used.
+Chrome required and received runtime permission to execute outside the sandbox;
+that is existing local browser use, not a new tooling installation.
+
+[Stage A report](docs/verification/M0-08-stage-a.md) records assessment/source URLs,
+exact files, publication/security tests, 290 passing tests, 34 production HTTP/build
+cases, 35 Chrome check groups, production build, and local 24-image gallery.
+Protected content/specification/dependencies are unchanged. Full audit retains
+only D08's five existing development findings; no expanded exception. Release
+checklists and all other task statuses remain unchanged. **Owner visual review
+is outstanding; technical checks are not visual approval.**
 
 ### Historical M0-07 Stage A tooling checkpoint — October 19, 2026 (D17)
 
@@ -1121,14 +1220,19 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-08 — Publish approved course pages and real anchors
 
-**Epic:** E2 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-03, M0-04, M0-05, M0-07 · **Effort:** 4–7 h.
+**Epic:** E2 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-03, M0-04, M0-05, M0-07 · **Effort:** 4–7 h.
 
 - **Objective/output:** `/{locale}/courses` and `/{locale}/courses/{slug}` show approved syllabus, progress, exercises and authorized links with reachable module anchors.
 - **Files:** course routes/components, shared safe Markdown rendering, course page tests.
 - **Steps/bounds:** Resolve via manifest; sanitize Markdown/HTML; render explicit heading IDs, localized status/UI labels and honest original-language labels. Exclude unauthorized sources from route/static params. No LMS/progress inference or proprietary lesson display.
 - **Acceptance:** First real course/module URL works; missing/draft/private/revoked/template routes return 404; malicious HTML is not executed.
 - **Verification/rationale:** Route integration boundary for eligibility/sanitization plus one browser anchor flow verifies citations will land on actual evidence.
-- **Done/evidence:** Record source/module link and targeted tests. **Assistance:** T08.
+- **Done/evidence (D26):** Explicit final owner visual/editorial approval received; fresh Italian progress verification at 320/390/720/1440px in both themes passes, screenshots visually inspected. All validators, 296 tests, typecheck/lint/format/build, 34 HTTP/build cases, 17 Chrome groups and whitespace checks pass. Approved source/application/dependency bytes unchanged during finalization. Fresh production audit clean; full audit only D08's same five findings/deadline. [Final report](docs/verification/M0-08.md). **M0-08 Done; all other task states, milestones and release checklists unchanged.** Earlier evidence below is historical. No M0-09, staging/commit/push/deployment.
+- **Stage A evidence (D23):** Implemented six localized static course routes from the existing manifest resolver, safe React Markdown rendering, eight canonical module anchors, localized UI/dates, source-owned certificate links and functional shell navigation. Validators, 290 tests, types/lint/format, normal production build, 34 HTTP/build cases and 35 real-Chrome groups pass. Actual 24-image local gallery prepared under ignored `browser-output/M0-08/`. [Stage A report](docs/verification/M0-08-stage-a.md). **In progress pending explicit owner visual approval; not Done.** No protected content/dependency changes, commit/push or deployment. **Assistance:** T08/T14/T15 and existing Chrome/CDP.
+
+- **Editorial follow-up (D24):** Overall visual design and refinement objectives explicitly approved; exact two-paragraph canonical Overview diff prepared but unapplied. [Review proposal](docs/review/M0-08-editorial-refinements.md); [checkpoint report](docs/verification/M0-08-stage-a.md). **In progress pending exact source editorial approval, refinement implementation/verification and final confirmation.** Earlier pending-general-visual wording is historical.
+
+- **Final refinements (D25):** Exact source editorial revision explicitly approved/applied; conditional empty-exercise omission and dynamic localized module counts delivered with one clarification. Fresh validators, 31 focused/296 full tests, types/lint/format/build, 34 HTTP/build cases and 14 Chrome groups pass; twelve targeted local screenshots in `browser-output/M0-08/refinements.html`. [Current report](docs/verification/M0-08-stage-a.md#approved-editorial-refinements-applied-d25). **In progress pending final owner confirmation; not Done.** D24's pending-source state above is historical. No later task/checklist, commit/push/deployment or dependency change.
 
 #### M0-09 — Complete persistent themes and header controls
 

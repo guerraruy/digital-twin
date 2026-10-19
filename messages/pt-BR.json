@@ -4,7 +4,8 @@
     "skip": "Ir para o conteúdo",
     "home": "Visão geral",
     "cv": "CV",
-    "navigation": "Navegação principal"
+    "navigation": "Navegação principal",
+    "courses": "Cursos"
   },
   "Portfolio": {
     "home": "Visão geral",
@@ -16,5 +17,30 @@
     "present": "Atual",
     "backHome": "Voltar à visão geral",
     "newTab": "Abre em uma nova aba"
+  },
+  "Courses": {
+    "title": "Cursos",
+    "intro": "Formação contínua, com progresso de aprendizagem registrado e resumos originais do programa.",
+    "details": "Explorar curso",
+    "provider": "Plataforma",
+    "instructor": "Instrutores",
+    "completed": "Concluído",
+    "in_progress": "Em andamento",
+    "planned": "Planejado",
+    "not_started": "Não iniciado",
+    "completedOn": "Concluído em",
+    "original": "Conteúdo editorial em inglês (idioma original da fonte).",
+    "overview": "Visão geral",
+    "syllabus": "Programa",
+    "progress": "Progresso de aprendizagem",
+    "progressNote": "A conclusão dos módulos se refere ao programa do curso, não a projetos independentes.",
+    "exercises": "Exercícios e evidências",
+    "notes": "Notas",
+    "official": "Ver curso na Udemy",
+    "certificate": "Ver certificado",
+    "back": "Todos os cursos",
+    "modules": "Navegação pelos módulos",
+    "empty": "Nenhum curso aprovado está disponível.",
+    "progressCount": "{completed} de {total} módulos concluídos"
   }
 }

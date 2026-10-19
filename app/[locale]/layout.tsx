@@ -43,6 +43,7 @@ export default async function LocaleLayout({
             >
               <a href={`/${locale}`}>{t("home")}</a>
               <a href={`/${locale}/cv`}>{t("cv")}</a>
+              <a href={`/${locale}/courses`}>{t("courses")}</a>
             </nav>
             <LanguageSwitcher locale={locale} label={t("language")} />
           </div>

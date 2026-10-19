@@ -4,7 +4,8 @@
     "skip": "Vai al contenuto",
     "home": "Panoramica",
     "cv": "CV",
-    "navigation": "Navigazione principale"
+    "navigation": "Navigazione principale",
+    "courses": "Corsi"
   },
   "Portfolio": {
     "home": "Panoramica",
@@ -16,5 +17,30 @@
     "present": "Presente",
     "backHome": "Torna alla panoramica",
     "newTab": "Si apre in una nuova scheda"
+  },
+  "Courses": {
+    "title": "Corsi",
+    "intro": "Formazione continua, con progressi di apprendimento registrati e sintesi originali del programma.",
+    "details": "Esplora il corso",
+    "provider": "Piattaforma",
+    "instructor": "Docenti",
+    "completed": "Completato",
+    "in_progress": "In corso",
+    "planned": "Pianificato",
+    "not_started": "Non iniziato",
+    "completedOn": "Completato il",
+    "original": "Contenuti editoriali in inglese (lingua originale della fonte).",
+    "overview": "Panoramica",
+    "syllabus": "Programma",
+    "progress": "Progressi di apprendimento",
+    "progressNote": "Il completamento dei moduli si riferisce al programma del corso, non a progetti svolti in autonomia.",
+    "exercises": "Esercizi ed evidenze",
+    "notes": "Note",
+    "official": "Visualizza il corso su Udemy",
+    "certificate": "Visualizza il certificato",
+    "back": "Tutti i corsi",
+    "modules": "Navigazione tra i moduli",
+    "empty": "Non sono disponibili corsi approvati.",
+    "progressCount": "{completed} moduli completati su {total}"
   }
 }
