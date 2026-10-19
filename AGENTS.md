@@ -282,3 +282,30 @@ This is governance within existing tasks, not an extra implementation milestone.
   implemented; pin dependencies with lockfiles.
 - Report what changed, checks actually performed, and remaining limitations.
   Never invent passing tests, metrics, completed milestones, or deployment results.
+
+## Test evidence retention policy
+
+This policy is mandatory for all implementation tasks and future agent sessions.
+Keep verification auditable without unnecessary repository or Git history growth.
+
+- Prefer concise Markdown reports with actual commands, outcomes, relevant
+  measurements, limitations, and enough detail to identify what was tested.
+  Textual evidence is required even when no images are retained.
+- Do not commit routine successful browser screenshots by default or automatically
+  commit generated binary evidence. Keep temporary screenshots, recordings,
+  videos, traces, HTML/DOM dumps, browser profiles, and raw logs outside the Git
+  repository whenever practical.
+- Retain visual evidence in Git only for meaningful, nonredundant value, such as
+  an important visual requirement, significant defect, or manually reviewed UI
+  decision. Record the reason for permanent retention in the verification report.
+- Avoid redundant screenshots, duplicated reports, and obsolete generated
+  artifacts. Keep retention proportionate to each task's importance and risk;
+  clean up obsolete evidence only within the authorized scope.
+- When GitHub Actions is implemented, prefer temporary CI artifacts for automated
+  browser evidence, with approximately 14 days of retention unless a specific,
+  documented need justifies another period. Reference the run/artifact and its
+  retention limit in the textual report; preserve essential results in Markdown.
+- Never retain secrets, private information, authentication data, or sensitive
+  browser profiles in verification artifacts, including temporary CI uploads.
+- Do not delete evidence required by an explicit acceptance criterion without
+  preserving an appropriate alternative that still satisfies that criterion.

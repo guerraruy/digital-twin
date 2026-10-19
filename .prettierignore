@@ -1,0 +1,11 @@
+# Preserve supplied governance and third-party guidance formatting.
+AGENTS.md
+TECHNICAL_SPECIFICATION.md
+IMPLEMENTATION_PLAN.md
+.agents/
+
+# Generated files and dependency output.
+node_modules/
+.next/
+next-env.d.ts
+package-lock.json

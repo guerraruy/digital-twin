@@ -46,6 +46,8 @@ playwright-report/
 test-results/
 blob-report/
 playwright/.auth/
+# Ad hoc browser screenshots, recordings, traces, DOM dumps, and profiles.
+/browser-output/
 
 # PDFs and their deployment manifest are generated together in CI.
 # Keep reviewed content/generated/cv.<locale>.json bundles versioned.

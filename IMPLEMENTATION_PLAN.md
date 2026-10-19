@@ -2,9 +2,9 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** Planning only. Every implementation task below is `Not started`.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. All other implementation tasks remain `Not started`; MVP/V1 release checklists remain pending.
 
-This document authorizes no implementation, installation, account connection,
+This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
 future work for a separately authorized implementation phase. The specification
 remains the source of truth; section references below refer to that document.
@@ -217,6 +217,119 @@ superseding approval. Record no secrets.
 | D04 — T18 and T04–T06 | **Deferred by owner**, October 19, 2026 follow-up, Section 3; preserves prior optional/later disposition, without setup approval. T15 is now tracked separately in D05. | T18: M0-07–M0-09/M4-02 UI checks; account plugins: existing M1+ mappings. No setup evidence or new prerequisites. |
 | D05 — T15 | **Approved guidance by owner**, October 19, 2026 follow-up, Section 2; no separate documentation Skill or full documentation download/copy. No framework/application dependency installation authorized now. | M0-01/M0-05 and later Next.js tasks. When independently approved compatible Next.js is installed, verify actual version and bundled docs path, consult relevant sections only, and preserve root AGENTS.md. Framework availability, version/location and real usage evidence remain pending; no Next.js installation exists in this project. |
 | D06 — repository-state correction | Owner reports a configured GitHub remote; October 19, 2026 follow-up, Section 4 authorizes read-only verification only. | Git checks verified repository root `/Users/ruyguerra/__portfolio/digital-twin`, `origin` fetch/push URL `https://github.com/guerraruy/digital-twin.git`, local `main` at `9c3f3be` tracking cached `origin/main`. No fetch/push or live synchronization check was run. Actions permissions, secrets and hosted workflow readiness remain unverified; H7/AC-13 updated accordingly. |
+| D07 — October 19, 2026 M0-01 checkpoint | Owner explicitly authorizes M0-01 implementation only, subject to separate tooling approval. **Approved by owner in the follow-up request:** install/configure the ten exact packages below and their ordinary transitive/platform dependencies, project-locally, with telemetry disabled. No unrelated packages, global setup, paid services or external accounts authorized. Prior metadata-only permission is superseded for this bounded setup. **Follow-up approval:** official Node 22.23.3 through existing fnm, project use only with no default change; installed and verified. No direct package changes authorized. | Fresh inspection: clean Git working tree; project contains governance documents, LICENSE, ignore rules and installed T14, but no application/package/lockfile or bundled Next.js docs. Node `22.12.0`, npm `10.9.0` verified. Reviewed T14 SKILL.md and serialization/third-party guidance; session catalog exposes local/web/browser tools and unrelated connectors, with no Next DevTools MCP. Reuse T07/T14 and T15 after approved setup; retain deferred tools inactive. Exact approved packages, sources and scope follow below; follow-up verification resolves the initial runtime/browser blockers. Security disposition is explicitly accepted under D08; see the verification report and its review deadline. |
+| D08 — October 19, 2026 M0-01 security acceptance | **Explicitly approved by owner** after reviewing the report: temporary risk acceptance for `GHSA-vfj7-8cjw-p6xm`, M0-01 local development/lint tooling only. No blanket advisory waiver, dependency change, CI exception or audit bypass authorized. | Accepted installed chain: `eslint-config-next@16.4.2` → `@next/eslint-plugin-next@16.4.2` → `fast-glob@3.3.1` → `micromatch@4.0.8` → `braces@3.0.3`. Current reviewed configuration has no untrusted glob input; lint/build instrumentation recorded zero affected-path calls, while a controlled glob setting reached them. Justification: clean production audit, no compatible published fix found in the investigation, limited current exposure. Vulnerable code and full-audit findings remain. Preserve exact locked versions/configuration, keep production audit clean, and prohibit externally controlled glob patterns, forced fixes, incompatible downgrades, unapproved overrides, suppression, general bypasses and broad allowlists. **Reassess by November 19, 2026 or implementation of M1-17, whichever comes first; sooner on a compatible fix or exposure change.** Remove acceptance/adopt a verified compatible fix under dependency approval policy. Any CI exception requires separate advisory/chain-specific review. Full terms and evidence: [verification report](docs/verification/M0-01.md#scoped-owner-security-exception). |
+
+**D07 approved dependency selection — M0-01 only:**
+
+| Proposed item / publisher / official source | Purpose and recommendation | Scope, permissions, costs and review |
+| --- | --- | --- |
+| `next@16.4.2`, `react@19.3.1`, `react-dom@19.3.1`; Vercel / React team ([Next.js](https://github.com/vercel/next.js), [React](https://github.com/facebook/react)) | **Strongly recommended**, required App Router/server-rendered page. Registry engines/peers accept installed Node 22.12.0 and React 19.3.1. | Project-local runtime dependencies and lockfile; npm registry downloads plus normal transitive/platform-native dependencies. MIT, maintained upstreams; install/build executes third-party code. No account, key or service fee. Disable Next telemetry per command using `NEXT_TELEMETRY_DISABLED=1`; no global configuration. Inspect resolved dependency graph and install scripts before execution; materially different requirements need renewed approval. |
+| `typescript@5.9.3`, `@types/node@22.12.0`, `@types/react@19.3.0`, `@types/react-dom@19.3.0`; Microsoft / DefinitelyTyped ([TypeScript](https://github.com/microsoft/TypeScript), [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped)) | **Strongly recommended**, strict type checking and matching runtime declarations. Prefer TypeScript 5.9.3 over registry latest 7.0.2: checked `typescript-eslint@8.56.0` declares TypeScript `<6`. | Project-local dev dependencies/configuration; Apache-2.0 TypeScript, MIT declarations. Public downloads, no credentials/service fee. Runtime remains existing Node/npm; no runtime manager/global installation proposed. |
+| `eslint@9.39.5`, `eslint-config-next@16.4.2`, `prettier@3.9.10`; ESLint / Vercel / Prettier ([ESLint](https://github.com/eslint/eslint), [Next.js](https://github.com/vercel/next.js), [Prettier](https://github.com/prettier/prettier)) | **Strongly recommended**, task-required repeatable lint/format commands. ESLint 9 accepts existing Node; latest ESLint 10.13.0 requires Node 22.13+ on the 22 line. | Project-local dev dependencies/configuration and ordinary transitive lint plugins; MIT, maintained upstreams. Public downloads/local source access and code execution, no credentials/service fee. Resolve/pin transitive versions in npm lockfile and check actual engine/peer compatibility before setup. |
+| Existing T07/T14/T15 and browser-control surface; no new installation | **Strongly recommended: reuse** approved guidance/local tools; use version-matched bundled docs once installed, and existing browser control for local smoke. | Existing permissions only. No paid API calls, external account connection, new test framework, browser download or deployment. T16/T17/T18 and T04–T06 remain deferred; alternate hosting and unrelated plugins remain unnecessary. |
+
+**D07 historical pre-approval checks and limitations:** Read AGENTS.md, M0-01/adjacent task boundaries,
+Section 1 checkpoint/decision history and relevant specification architecture,
+layout, privacy and quality sections. `git status --short` returned no changes
+before this plan update; `rg --files`/`ls -la` verified no application exists.
+`node --version`, `npm --version`, `fnm list` verified the existing runtime.
+`npm view` checked exact versions, engines, peers, licenses and framework/lint
+dependencies. The initial sandboxed metadata query failed with cache EPERM;
+the approved metadata-only retry succeeded. No cache ownership changes were made.
+Official Next installation, AI-agent/bundled documentation and telemetry guidance,
+Node release information and public npm metadata were consulted. Actual bundled
+docs, transitive graph/scripts, security audit, clean install, build, type/lint and
+browser smoke remain pending. No packages were installed or configured, no
+application files were created, and no AI/provider/database/deployment operations
+were performed. Existing tools suffice for research; required application
+dependencies do not yet have setup approval.
+
+**D07 approved setup/use results — October 19, 2026:** All ten direct package
+versions match the explicit owner approval; install/configuration is project-local.
+The sole resolved lifecycle-script package was `unrs-resolver` (postinstall delegates
+to `napi-postinstall`); its script/helper were inspected, and all lifecycle scripts
+were skipped. Normal npm platform dependencies sufficed for actual build/lint use.
+`npm ls --depth=0` confirmed every approved version and reported `@img/sharp-wasm32`
+and `@emnapi/runtime` as extraneous optional-platform entries even after `npm ci`;
+both have locked entries in the ordinary sharp dependency tree, not added direct
+tools. No global setup, account access or paid operations occurred.
+
+T15 was actually used at `node_modules/next/dist/docs/` in installed Next 16.4.2:
+`01-app/01-getting-started/01-installation.md`, `03-layouts-and-pages.md`,
+`01-app/03-api-reference/05-config/02-typescript.md`, `03-eslint.md`, and
+`01-next-config-js/agentRules.md`. Used their manual layout/page, generated route
+types, flat ESLint and agentRules guidance. T14 informed keeping page/layout as
+Server Components with no client state, third-party scripts or shared mutable
+request state. No extra Skill/MCP/browser tooling was installed or activated.
+
+**Historical compatibility finding (resolved by the follow-up below):** The ordinary transitive
+`@typescript-eslint/visitor-keys` requires `eslint-visitor-keys@^5.0.0`; checked 5.0.0
+and resolved 5.0.1 both exclude installed Node 22.12.0. This corrects the initial
+metadata-only compatibility assessment; direct engine checks were insufficient.
+All CLI checks pass but supported-runtime acceptance is not proven. An asynchronous
+owner question proposes official Node 22.23.3 with bundled npm 10.9.9 via existing
+fnm, user-local install with no default change; permission is pending. Release
+metadata was read from `https://nodejs.org/dist/index.json`. This runtime is not an
+approved additional package or an installed tool. Browser smoke is separately
+blocked by the unavailable browser-control surface. Full-audit development-chain
+findings and ESLint support notice are retained without an unauthorized downgrade;
+production-only audit is clean. Actual command results are recorded on M0-01.
+
+**D07 follow-up resolution — October 19, 2026:** The owner explicitly approved
+Node 22.23.3 installation/use through existing fnm, without changing unrelated
+projects' default, and authorized investigation of audit and browser blockers.
+Existing `fnm 1.39.0` installed only official Node 22.23.3/npm 10.9.9 from
+`https://nodejs.org/dist`; release notes/index and SHA-256 were verified and the
+installed executable matched the verified archive's binary. Used
+`fnm exec --using=22.23.3` for project commands. `fnm list` before/after retained
+`v22.12.0 default`; no shell configuration/default alias changed. `.nvmrc`,
+package engines/packageManager and lockfile root metadata now match the approved
+runtime; every resolved dependency entry and all ten direct package versions
+remain unchanged. Final verification confirmed all 43 task blocks retained,
+all 42 subsequent task blocks and all MVP/V1 checklist text unchanged, matching
+AGENTS.md/specification bytes, consistent runtime pins, and existing evidence
+artifacts. Final formatting and `git diff --check` passed. A fresh `npm ci --ignore-scripts --no-audit --no-fund
+--engine-strict --cache /private/tmp/digital-twin-npm-cache` succeeded without
+engine warnings; build/type/lint/format checks all passed under that runtime.
+
+Reused T14 to review the unchanged Server Components and T15's installed
+Next 16.4.2 ESLint/agentRules docs. Browser-control inventory remained empty, but
+installed Chrome 155.0.8059.80 was found in `/Applications`; its existing headless
+CLI completed the required local production-page smoke with an isolated temporary
+profile. DOM, screenshot and logs were inspected; visible expected content and no
+blocking page errors, with nonblocking host/browser-background diagnostics noted.
+No browser package/binary, extension, service or external account was installed or
+connected. The test browser and task-owned server exited after verification.
+This resolves the earlier tool-surface blocker without adding another test stack.
+
+Full audit still returns five high-severity entries from one braces advisory;
+production-only audit returns zero. Installed source and instrumented actual
+lint/build runs observed zero fast-glob/brace calls; an in-memory rootDir glob
+positive control observed both calls. No upstream braces patch exists in the
+checked advisory/registry. Transitive refreshes do not fix it; npm's suggested
+`eslint-config-next@14.2.35` downgrade requires ESLint 7/8 and conflicts with the
+approved ESLint 9. No forced fix, direct dependency change, or custom patch was
+applied. **Historical pending decision, now resolved by D08:** the owner explicitly
+accepted the documented, bounded temporary local lint-tool risk while retaining
+locked versions and the required safeguards/deadline. No package remediation or
+CI exception was authorized. The full five-package/range/reachability/fix
+analysis, exact commands/results and textual browser verification are in
+[the M0-01 verification report](docs/verification/M0-01.md). Runtime/browser
+verification is complete; D08 resolves the final security disposition. No other
+M0-01 blocker remains.
+
+**D08 closure verification — October 19, 2026:** Existing approved tools suffice;
+no new setup or application changes. Reviewed the recorded successful locked
+installation, build/type/lint/format and actual Chrome smoke evidence, including
+the screenshot inspected during verification (now documented textually). Rechecked Node 22.23.3/npm 10.9.9, project pins, installed direct
+versions against the lockfile and unchanged approved lint/Next configuration.
+Refreshed production audit returned zero findings (exit 0); full audit retained
+exactly five high entries for the accepted advisory/chain (exit 1), with no
+suppression. D08 resolves the final blocker and M0-01 is Done. Closure changes are
+limited to this plan, the verification report and README status/exception links;
+no dependencies/configuration, source code, other tasks or release criteria change.
+Final document-formatting, whitespace and exact preservation checks passed.
 
 **T14 setup/use evidence:** Reviewed official Skill/install instructions and the
 bundled installer's download/copy behavior, then installed only the selected
@@ -235,9 +348,12 @@ loads project `.agents/skills/`. It will be available on the next turn; refresh 
 restart Codex if a particular UI's cached list does not update. SKILL.md SHA-256:
 `71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355`.
 
-Current checkpoint: T14 setup verified; T15 future guidance approved; T16/T17/T18
-and T04–T06 deferred. These decisions do not authorize M0-01 or any implementation,
-application dependencies, paid API calls, external connections or deployment.
+Current checkpoint: T14 setup verified; T15 guidance approved; T16/T17/T18
+and T04–T06 deferred. D07 authorizes M0-01 implementation and the exact project-local dependency
+setup recorded above; implementation checks are recorded on M0-01. Runtime
+compatibility and browser verification are complete; the investigated lint-tool
+security disposition is accepted under D08 for M0-01 local tooling only. No paid API calls, external connections or deployment
+are authorized.
 
 ## 2. Scope, ownership, and execution rules
 
@@ -314,6 +430,10 @@ paths, outputs or CI links, and limitations in the task's evidence field when
 implemented; all such evidence is currently **pending**. Planned paths are not
 existing files or claims of executed checks.
 
+Apply the mandatory [test evidence retention policy](AGENTS.md#test-evidence-retention-policy)
+when recording task completion: verification normally needs concise textual
+records, not committed screenshots. Follow Section 5 for evidence references.
+
 Effort estimates are focused engineering hours including the task's checks and
 necessary documentation, excluding editorial/account waiting and paid-provider
 approval. Re-estimate after initial tool compatibility checks; they are not dates
@@ -387,7 +507,7 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-01 — Run a minimal server-rendered website
 
-**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** None · **Effort:** 3–5 h.
+**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** None · **Effort:** 3–5 h.
 
 - **Governance prerequisite:** Complete Section 1.4's tooling checkpoint and obtain separate owner authorization for M0-01; `None` above refers only to implementation task dependencies.
 
@@ -396,7 +516,7 @@ concurrently. Every task's explicit prerequisites below control execution.
 - **Steps/bounds:** Select compatible supported Node/Next/React/strict TypeScript versions; configure only used dependencies; serve a semantic page. Document startup and protect env/generated private files. No provider, DB, auth, or speculative directories.
 - **Acceptance:** Fresh locked install can run the page and build without AI credentials; no fabricated biography appears.
 - **Verification/rationale:** CLI build/type/lint plus browser smoke detects bootstrap/render errors; no trivial component test.
-- **Done/evidence:** Record successful commands and startup instructions. **Assistance:** T07/T08; runtime/dependency compatibility must be verified during execution.
+- **Done/evidence:** October 19, 2026: bootstrap implementation and approved ten-package setup retained; follow-up resolves Node/browser blockers. Official Node 22.23.3/npm 10.9.9 installed through existing fnm and pinned project-locally, with official archive checksum/binary match; unrelated default remains 22.12.0. All resolved dependencies unchanged. `fnm exec --using=22.23.3 npm ci --ignore-scripts --no-audit --no-fund --engine-strict --cache /private/tmp/digital-twin-npm-cache` exited 0 (348 packages, no engine warnings). Under that runtime, `npm run typecheck`, `npm run lint`, `npm run format:check`, and `npm run build` exited 0; `/` statically prerendered. Existing Chrome 155.0.8059.80 headless smoke against `npm run start -- --port 3101` exited 0; DOM and visually inspected 1280×800 screenshot show expected page, no blocking browser error; host diagnostics documented. No browser installation. Full audit exits 1 with five high entries for one unresolved braces advisory; production audit exits 0 with zero findings. Source inspection and actual lint/build instrumentation recorded zero vulnerable-path calls; positive-control rootDir glob recorded both. No compatible published fix; suggested direct downgrade conflicts with approved ESLint. **Completed with explicit owner risk acceptance D08:** `GHSA-vfj7-8cjw-p6xm` and the exact documented development-only chain accepted for M0-01 local tooling only, with unchanged lock/configuration and no audit suppression or CI bypass. Review by November 19, 2026 or M1-17 implementation, whichever comes first; earlier on a compatible fix/exposure change. Remove the exception and adopt an approved verified compatible fix when available. Closure reviewed prior successful locked-install/build/type/lint/format/Chrome evidence and reconfirmed runtime pins, installed versions and configuration; refreshed production audit exited 0 (zero findings), full audit exited 1 (same five high entries). No other acceptance/verification blocker remains. See D07 and [verification report](docs/verification/M0-01.md) for exact sources/ranges/commands and the textual browser verification record. Prior HTTP/privacy-ignore checks remain historical evidence. No acceptance checklist is completed and no later task is changed. **Assistance:** T07/T08/T14/T15 and existing Chrome headless CLI.
 
 #### M0-02 — Validate and normalize the canonical CV
 
@@ -869,6 +989,12 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 ## 5. Verification and release policy
 
+- **Evidence retention:** Follow [AGENTS.md's mandatory policy](AGENTS.md#test-evidence-retention-policy).
+  Prefer concise textual records of actual commands, outcomes, measurements and
+  limitations. Successful browser checks do not normally require committed
+  screenshots. Reference temporary CI artifacts when appropriate; permanent
+  visual evidence needs clear, documented value. Preserve acceptance-required
+  evidence through an appropriate alternative before removing an artifact.
 - **Unit:** Vitest/pytest cover schemas, publication/progress distinctions,
   locale precedence, hashes/groups, citation policy and pure authorization rules.
 - **Integration:** Actual fixture files cross adapters/contracts; real isolated
