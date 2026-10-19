@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. All other implementation tasks remain `Not started`; MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10; all subsequent implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -219,6 +219,74 @@ superseding approval. Record no secrets.
 | D06 — repository-state correction | Owner reports a configured GitHub remote; October 19, 2026 follow-up, Section 4 authorizes read-only verification only. | Git checks verified repository root `/Users/ruyguerra/__portfolio/digital-twin`, `origin` fetch/push URL `https://github.com/guerraruy/digital-twin.git`, local `main` at `9c3f3be` tracking cached `origin/main`. No fetch/push or live synchronization check was run. Actions permissions, secrets and hosted workflow readiness remain unverified; H7/AC-13 updated accordingly. |
 | D07 — October 19, 2026 M0-01 checkpoint | Owner explicitly authorizes M0-01 implementation only, subject to separate tooling approval. **Approved by owner in the follow-up request:** install/configure the ten exact packages below and their ordinary transitive/platform dependencies, project-locally, with telemetry disabled. No unrelated packages, global setup, paid services or external accounts authorized. Prior metadata-only permission is superseded for this bounded setup. **Follow-up approval:** official Node 22.23.3 through existing fnm, project use only with no default change; installed and verified. No direct package changes authorized. | Fresh inspection: clean Git working tree; project contains governance documents, LICENSE, ignore rules and installed T14, but no application/package/lockfile or bundled Next.js docs. Node `22.12.0`, npm `10.9.0` verified. Reviewed T14 SKILL.md and serialization/third-party guidance; session catalog exposes local/web/browser tools and unrelated connectors, with no Next DevTools MCP. Reuse T07/T14 and T15 after approved setup; retain deferred tools inactive. Exact approved packages, sources and scope follow below; follow-up verification resolves the initial runtime/browser blockers. Security disposition is explicitly accepted under D08; see the verification report and its review deadline. |
 | D08 — October 19, 2026 M0-01 security acceptance | **Explicitly approved by owner** after reviewing the report: temporary risk acceptance for `GHSA-vfj7-8cjw-p6xm`, M0-01 local development/lint tooling only. No blanket advisory waiver, dependency change, CI exception or audit bypass authorized. | Accepted installed chain: `eslint-config-next@16.4.2` → `@next/eslint-plugin-next@16.4.2` → `fast-glob@3.3.1` → `micromatch@4.0.8` → `braces@3.0.3`. Current reviewed configuration has no untrusted glob input; lint/build instrumentation recorded zero affected-path calls, while a controlled glob setting reached them. Justification: clean production audit, no compatible published fix found in the investigation, limited current exposure. Vulnerable code and full-audit findings remain. Preserve exact locked versions/configuration, keep production audit clean, and prohibit externally controlled glob patterns, forced fixes, incompatible downgrades, unapproved overrides, suppression, general bypasses and broad allowlists. **Reassess by November 19, 2026 or implementation of M1-17, whichever comes first; sooner on a compatible fix or exposure change.** Remove acceptance/adopt a verified compatible fix under dependency approval policy. Any CI exception requires separate advisory/chain-specific review. Full terms and evidence: [verification report](docs/verification/M0-01.md#scoped-owner-security-exception). |
+
+| D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
+
+### M0-02 checkpoint — October 19, 2026 (D09)
+
+**Owner authorization:** Implement M0-02 only, subject to separate tooling approval.
+**Initial decision:** Setup pending after the first request; implementation waited
+for the owner decision. **Resolved:** The subsequent explicit approval and completed
+setup are recorded in D10. M0-01 remains Done with its original D08 scope; that
+temporary acceptance is not extended to new dependency findings or CI.
+
+Read AGENTS.md, the plan and relevant specification Sections 3–7.1, 16.1, 18 and
+22–23. Reviewed M0-01 completion and `docs/verification/M0-01.md`; prerequisite is
+satisfied. Initial `git status --short` was clean. File inventory confirms no CV
+content, parser, contract, validation command or test suite exists. Node 22.23.3
+and the ten approved direct package versions were verified using `fnm exec` and
+`npm ls --depth=0`. npm also reports two extraneous platform packages
+(`@emnapi/runtime`, `@img/sharp-wasm32`); no dependency files were changed.
+
+Reviewed the current session Skill and callable tool catalogs: local execution,
+web research, browser control, documentation MCP and plugin management are exposed;
+no specialized connected service is needed for this local contract task. Reuse
+T01/T07/T08 assessment and T15 guidance. Next 16.4.2 bundled documentation was read
+at `node_modules/next/dist/docs/01-app/02-guides/testing/vitest.md`; its React/jsdom
+example dependencies are unnecessary for parser-only Node tests. T14 is installed
+and approved but not applicable to this task's non-React code. T16/T17/T18 and
+account plugins remain deferred/inactive. No new Skill, MCP, browser or external
+account is proposed. Existing tools suffice for research, but the required
+validation/testing dependencies need approval before implementation.
+
+**Proposed exact project-local additions (all strongly recommended for M0-02):**
+
+| Package / official source / maintainer | Purpose and proposed scope | Access, trust, compatibility and cost review |
+| --- | --- | --- |
+| `zod@4.6.7`; [Zod](https://github.com/colinhacks/zod), Colin McDonnell/Zod maintainers | Runtime dependency: strict CV schemas and built-in JSON Schema export, avoiding a separate converter. | MIT; no runtime dependencies reported. Compatible with existing TypeScript 5.9.3. Public npm download/local execution; no account/key/service fee. |
+| `yaml@2.9.1`; [YAML](https://github.com/eemeli/yaml), Eemeli Aro | Runtime dependency: YAML frontmatter with positional diagnostics and duplicate-key validation. | ISC; Node >=14.6, no runtime dependencies reported. Parse data only; disable aliases/custom tags as appropriate. Public npm/local execution, no credentials/service fee. |
+| `mdast-util-from-markdown@2.1.0`; [syntax-tree](https://github.com/syntax-tree/mdast-util-from-markdown), unified/syntax-tree maintainers | Runtime dependency: Markdown AST and heading positions without a plugin pipeline or HTML renderer. | MIT, ESM, documented Node 16+ support; ordinary micromark/mdast transitive graph. Parse untrusted content as data, never execute embedded markup. Public npm/local execution; no service fee. |
+| `vitest@5.0.5`, `vite@8.3.4`; [Vitest](https://github.com/vitest-dev/vitest), Vitest team; [Vite](https://github.com/vitejs/vite), Vite team | Development dependencies: task-required synthetic schema/hash unit tests; Vite is Vitest's nonoptional peer. Node test environment only, no browser server. | MIT; registry engines accept Node 22.23.3 and peers accept installed Node types. Includes native build tooling through ordinary transitive/platform packages. Public npm/local execution, no credentials/service fee; local compute cost only. No optional UI/coverage/browser tooling proposed. |
+
+Read official package documentation and npm metadata (version, engines, license,
+maintainers, dependencies, peers and scripts). Sources additionally consulted:
+[Zod JSON Schema](https://zod.dev/json-schema), [YAML API](https://eemeli.org/yaml/),
+[Vitest guide](https://vitest.dev/guide/), [Vite guide](https://vite.dev/guide/), and
+[version-matched Node TypeScript execution](https://nodejs.org/docs/latest-v22.x/api/typescript.html).
+Node's built-in type stripping can run the CLI without adding `tsx`. Direct mdast
+parsing is recommended by remark's own documentation when no plugin pipeline is
+needed; `unified`/`remark-parse`, `gray-matter` and a JSON Schema conversion package
+are not recommended as additional dependencies here. DOM/testing-library packages
+and browser tooling provide no benefit for the requested tests. Maintained official
+repositories and permissive licenses support selection, but are not a security audit.
+
+**Historical approval request (granted in D10):** Install/configure only these five exact packages and their
+ordinary required transitive/platform dependencies, project-locally; add the
+validation/test commands and focused Node test configuration. Preserve existing
+direct versions and reviewed lint/Next configuration; keep telemetry disabled and
+lifecycle scripts disabled. Inspect the resolved graph, install scripts and audits
+before execution; unexpected privileges, materially different dependencies or new
+security decisions require renewed approval. No global installation, account access,
+paid API, publication, commit, push or deployment is proposed. No setup was run.
+
+**Pre-approval verification:** Read-only repository/runtime/package/documentation checks
+and successful npm metadata queries only. No implementation tests, build or audit
+were run for this checkpoint. After approval, implement parser/schema/normalizer,
+versioned JSON contract, synthetic fixtures and CLI; verify duplicate/missing IDs,
+real calendar/date ordering, hash determinism and sourceHash convention, private
+structured contact rejection and actionable redacted diagnostics. Then run Vitest,
+CLI success/failure smoke, typecheck, lint, format and build. Do not create real CV
+facts, translations, source publication rules or subsequent-task functionality.
 
 **D07 approved dependency selection — M0-01 only:**
 
@@ -520,14 +588,14 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-02 — Validate and normalize the canonical CV
 
-**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-01 · **Effort:** 4–7 h.
+**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-01 · **Effort:** 4–7 h.
 
 - **Objective/output:** `validate:cv` accepts a valid CV and reports actionable field/heading/line errors for invalid sources.
 - **Files:** `lib/cv/{parse,schema,normalize}.ts`, validation script, `contracts/cv.schema.json`, focused synthetic fixtures/unit tests.
 - **Steps/bounds:** Parse frontmatter/Markdown AST, required metadata, explicit stable IDs, employment/date structures, uniqueness, normalized SHA-256. Reject structured private-contact fields; preserve factual text and documented allowed sections. No real editorial claims or translations here.
 - **Acceptance:** Duplicate/missing identifiers and malformed dates fail; canonical `contentHash` equals bundle `sourceHash` convention; a synthetic private phone field fails before generation.
 - **Verification/rationale:** Vitest schema/hash behavior and CLI failure smoke catch publication-input corruption cheaply.
-- **Done/evidence:** Record validator cases and the source contract in README. **Assistance:** T08.
+- **Done/evidence:** October 19, 2026: Done after explicit dependency approval D10 and checkpoint D09. Implemented strict YAML/Markdown AST parsing, required metadata, unique stable IDs/sections and public URLs, explicit employment/date structures, redacted field/line diagnostics, deterministic canonical JSON/SHA-256, normalized JSON Schema and `validate:cv`/`schema:cv` commands. No real CV or publication/translation functionality created. Clean strict-engine locked install with lifecycle scripts disabled passed under Node 22.23.3/npm 10.9.9; exact approved versions and full dependency graph verified. `npm test`: 72 passed; `npm run typecheck`, `lint`, `format:check`, `build` and `schema:cv`: exit 0. Synthetic valid CLI input exits 0; private field, malformed month, duplicate ID, missing metadata and absent default input exit 1 with safe diagnostics. Independent Python standard-library serialization/SHA-256 matched the known-answer fixture; bundle `sourceHash` convention documented/tested without implementing bundles. Production audit clean; full audit retains only the same five D08 entries, no new findings or expanded acceptance. Source contract and semantic/privacy limitations documented in README and [verification report](docs/verification/M0-02.md). Other tasks and all milestone/release checklists remain unchanged. **Assistance:** T01/T07/T08; T15 Next 16.4.2 bundled testing documentation; T14 not applicable to non-React code. No new Skill/MCP/plugin, external connection, paid call, commit or deployment.
 
 #### M0-03 — Enforce course and source publication contracts
 
