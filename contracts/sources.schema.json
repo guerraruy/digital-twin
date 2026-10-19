@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "source_type": { "type": "string", "enum": ["cv", "course"] },
+          "path": {
+            "type": "string",
+            "pattern": "^content\\/(?:cv\\.md|courses\\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\\.md)$"
+          },
+          "visibility": { "type": "string", "enum": ["public", "private"] },
+          "status": {
+            "type": "string",
+            "enum": ["draft", "approved", "revoked"]
+          }
+        },
+        "required": ["id", "source_type", "path", "visibility", "status"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["sources"],
+  "additionalProperties": false,
+  "$id": "urn:digital-twin:sources:1",
+  "title": "Source publication manifest v1",
+  "description": "Only explicit public/approved sources qualify. Semantic validation additionally enforces unique identities/paths, matching course IDs/slugs, canonical CV path, existing non-symlink files and template exclusion. No future source types are activated."
+}

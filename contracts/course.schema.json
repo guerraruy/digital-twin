@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "number", "const": 1 },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "sourceType": { "type": "string", "const": "course" },
+        "provider": { "type": "string", "const": "Udemy" },
+        "title": { "type": "string", "minLength": 1 },
+        "instructor": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "sourceLocale": {
+          "type": "string",
+          "enum": ["pt-BR", "it-IT", "en-US"]
+        },
+        "learningStatus": {
+          "type": "string",
+          "enum": ["planned", "in_progress", "completed"]
+        },
+        "startedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!0000)\\d{4}-(0[1-9]|1[0-2])-\\d{2}$"
+            },
+            { "type": "null" }
+          ]
+        },
+        "completedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!0000)\\d{4}-(0[1-9]|1[0-2])-\\d{2}$"
+            },
+            { "type": "null" }
+          ]
+        },
+        "completionConfirmed": { "type": "boolean", "const": true },
+        "completionEvidence": { "type": "string", "minLength": 1 },
+        "certificateUrl": {
+          "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "slug",
+        "sourceType",
+        "provider",
+        "title",
+        "instructor",
+        "url",
+        "sourceLocale",
+        "learningStatus"
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "markdown": { "type": "string" },
+          "plainText": { "type": "string" },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["id", "title", "level", "markdown", "plainText", "order"],
+        "additionalProperties": false
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "markdown": { "type": "string" },
+          "plainText": { "type": "string" },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "progress": {
+            "type": "object",
+            "properties": {
+              "moduleId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["not_started", "in_progress", "completed"]
+              },
+              "startedAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?!0000)\\d{4}-(0[1-9]|1[0-2])-\\d{2}$"
+                  },
+                  { "type": "null" }
+                ]
+              },
+              "completedAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?!0000)\\d{4}-(0[1-9]|1[0-2])-\\d{2}$"
+                  },
+                  { "type": "null" }
+                ]
+              },
+              "completionConfirmed": { "type": "boolean", "const": true },
+              "completionEvidence": { "type": "string", "minLength": 1 }
+            },
+            "required": ["moduleId", "status"],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "level",
+          "markdown",
+          "plainText",
+          "order",
+          "progress"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "description": { "type": "string", "minLength": 1 },
+          "completionConfirmed": { "type": "boolean", "const": true },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!0000)\\d{4}-(0[1-9]|1[0-2])-\\d{2}$"
+              },
+              { "type": "null" }
+            ]
+          },
+          "evidenceUrl": {
+            "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }]
+          }
+        },
+        "required": ["id", "moduleId", "description", "completionConfirmed"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["meta", "sections", "modules", "exercises"],
+  "additionalProperties": false,
+  "$id": "urn:digital-twin:course:1",
+  "title": "Parsed course v1",
+  "description": "Structural contract only. The parser also checks unique anchors, progress coverage, completion confirmation/evidence, chronology and Markdown safety. Publication requires a matching public/approved manifest entry."
+}

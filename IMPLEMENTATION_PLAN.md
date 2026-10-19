@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10; all subsequent implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification; all subsequent implementation tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -220,7 +220,35 @@ superseding approval. Record no secrets.
 | D07 — October 19, 2026 M0-01 checkpoint | Owner explicitly authorizes M0-01 implementation only, subject to separate tooling approval. **Approved by owner in the follow-up request:** install/configure the ten exact packages below and their ordinary transitive/platform dependencies, project-locally, with telemetry disabled. No unrelated packages, global setup, paid services or external accounts authorized. Prior metadata-only permission is superseded for this bounded setup. **Follow-up approval:** official Node 22.23.3 through existing fnm, project use only with no default change; installed and verified. No direct package changes authorized. | Fresh inspection: clean Git working tree; project contains governance documents, LICENSE, ignore rules and installed T14, but no application/package/lockfile or bundled Next.js docs. Node `22.12.0`, npm `10.9.0` verified. Reviewed T14 SKILL.md and serialization/third-party guidance; session catalog exposes local/web/browser tools and unrelated connectors, with no Next DevTools MCP. Reuse T07/T14 and T15 after approved setup; retain deferred tools inactive. Exact approved packages, sources and scope follow below; follow-up verification resolves the initial runtime/browser blockers. Security disposition is explicitly accepted under D08; see the verification report and its review deadline. |
 | D08 — October 19, 2026 M0-01 security acceptance | **Explicitly approved by owner** after reviewing the report: temporary risk acceptance for `GHSA-vfj7-8cjw-p6xm`, M0-01 local development/lint tooling only. No blanket advisory waiver, dependency change, CI exception or audit bypass authorized. | Accepted installed chain: `eslint-config-next@16.4.2` → `@next/eslint-plugin-next@16.4.2` → `fast-glob@3.3.1` → `micromatch@4.0.8` → `braces@3.0.3`. Current reviewed configuration has no untrusted glob input; lint/build instrumentation recorded zero affected-path calls, while a controlled glob setting reached them. Justification: clean production audit, no compatible published fix found in the investigation, limited current exposure. Vulnerable code and full-audit findings remain. Preserve exact locked versions/configuration, keep production audit clean, and prohibit externally controlled glob patterns, forced fixes, incompatible downgrades, unapproved overrides, suppression, general bypasses and broad allowlists. **Reassess by November 19, 2026 or implementation of M1-17, whichever comes first; sooner on a compatible fix or exposure change.** Remove acceptance/adopt a verified compatible fix under dependency approval policy. Any CI exception requires separate advisory/chain-specific review. Full terms and evidence: [verification report](docs/verification/M0-01.md#scoped-owner-security-exception). |
 
+| Record | Owner decision / authorized scope | Tool/task association and setup evidence |
+| --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
+| D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M0-03 checkpoint — October 19, 2026 (D11)
+
+**Owner authorization:** Implement M0-03 only, subject to the tooling policy.
+**Decision: existing approved tools suffice.** No new installation, connection,
+configuration or activation was recommended or performed. Reviewed AGENTS.md,
+V1.10's course/publication, privacy and testing requirements, task boundaries and
+M0-02 completion/evidence; prerequisite is satisfied. Initial working tree was
+clean. Existing files/runtime were inspected rather than assumed from the plan.
+
+| Tools/status and official source/maintainer | M0-03 benefit and recommendation | Scope, permissions, trust/compatibility and cost |
+| --- | --- | --- |
+| Installed D10-approved Zod 4.6.7, YAML 2.9.1, mdast-util-from-markdown 2.1.0; [Zod maintainers](https://github.com/colinhacks/zod), [Eemeli Aro](https://github.com/eemeli/yaml), [syntax-tree](https://github.com/syntax-tree/mdast-util-from-markdown) | **Strongly recommended/reused:** strict course/source schemas, data-only YAML and AST parsing. No extra parser/converter benefits this task. | Existing project-local runtime dependencies; MIT/ISC, existing TypeScript/Node-compatible versions verified. Local input processing only; no credentials, external content fetch or service fees. Reused D09/D10 provenance, maintenance and dependency review. |
+| Installed approved Vitest 5.0.5/Vite 8.3.4, TypeScript/ESLint/Prettier; [Vitest](https://github.com/vitest-dev/vitest), [Vite](https://github.com/vitejs/vite), [Microsoft](https://github.com/microsoft/TypeScript), [ESLint](https://github.com/eslint/eslint), [Prettier](https://github.com/prettier/prettier) | **Strongly recommended/reused:** publication/progress/privacy contract tests, CLI/filesystem checks, types/lint/format/build. T07/T08 mapping. | Existing project-local development scope, pinned Node 22.23.3/npm 10.9.9; permissive licenses and prior setup review retained. Local execution/compute; registry audit queries only, no account or paid API. D08's existing lint chain remains unchanged; no expanded acceptance. |
+| Installed T15 Next 16.4.2 bundled docs; Vercel, [official guidance](https://nextjs.org/docs/app/guides/ai-agents) | **Reused approved guidance:** read `node_modules/next/dist/docs/01-app/02-guides/testing/vitest.md`. T14 is available/approved but not applicable to non-React code. | Read-only installed documentation; no documentation download or separate Skill. No credentials or service fee. |
+| Additional tools/Skills/plugins/MCP integrations | **Not recommended for this task:** no concrete benefit beyond the sufficient existing tools. | Current session Skills and callable tool catalogs reviewed; prior assessments reused proportionately. T16/T17/T18 remain deferred/inactive; no external account or new installation candidate proposed. |
+
+Verified runtime/direct versions using `fnm exec --using=22.23.3 node --version`
+and `npm ls --depth=0`; the previously noted optional platform extraneous entries
+remain. T01/T07/T08 research and D09/D10 approvals remain valid for unchanged
+permissions/scope. No applicable Skill execution, remote connector or additional
+approval was needed. Final behavior, actual commands, privacy/date decisions,
+known full-audit findings and limitations are recorded in
+[the M0-03 verification report](docs/verification/M0-03.md). Real CV/course input,
+publication, routes and indexing remain excluded from this task.
 
 ### M0-02 checkpoint — October 19, 2026 (D09)
 
@@ -599,14 +627,14 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-03 — Enforce course and source publication contracts
 
-**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-02 · **Effort:** 5–8 h.
+**Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-02 · **Effort:** 5–8 h.
 
 - **Objective/output:** `validate:courses` and manifest resolution identify exactly eligible public sources; copyable English course template exists.
 - **Files:** `lib/courses/{parse,schema}.ts`, `lib/rag/manifest.ts`, source/course JSON Schemas, `content/courses/_template.md`, contract tests.
 - **Steps/bounds:** Validate IDs/path matches, safe unique slugs/module anchors, publication enums, learning/module progress and coherent known dates. Reject duplicate course approval fields and template registration. Discovery is manifest-driven. No real course creation, routing, or indexing.
 - **Acceptance:** Only explicit `public/approved` entries qualify; private/draft/revoked/missing/template inputs never qualify; completion claims need supplied evidence/date under the documented contract, never invented dates.
 - **Verification/rationale:** Unit tests of publication/progress boundaries and CLI rejection fixtures prevent accidental data exposure.
-- **Done/evidence:** Record tests and template-copy/manifest-approval instructions. **Assistance:** T08.
+- **Done/evidence:** October 19, 2026: Done; D11 checkpoint reuses approved dependencies/tools with no setup changes. Implemented strict course metadata/AST/module/progress/exercise validation, explicit completion confirmation/evidence with optional unknown dates, coherent known dates, manifest-only public/approved resolution with matching IDs/paths/slugs and template/symlink exclusion, versioned course/source JSON Schemas, copyable English template and `validate:courses`/`schema:sources` commands. README documents template copying, progress/evidence syntax, canonical CV identity and manifest-only approval. `npm test`: 152 passed (72 existing CV + 80 new course/manifest/CLI cases); `typecheck`, `lint`, `format:check`, `build`, `schema:sources`: exit 0. Synthetic filesystem/CLI success and denial checks pass, including safe private-contact rejection. Default `validate:courses`: expected exit 1 because M0-04 has not created the real manifest; no real source or approval fabricated. Production audit: zero findings; full audit: same five D08 development-only findings, no new findings or expanded acceptance. Editorial truth/privacy in prose and future page/Python/RAG behavior remain outside this contract task. See [verification report](docs/verification/M0-03.md). No later task or release checkbox changed. **Assistance:** T01/T07/T08, T15 bundled testing documentation; no applicable Skill execution or new plugin/MCP/dependency.
 
 #### M0-04 — Register the real public CV and first course
 

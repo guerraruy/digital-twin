@@ -84,8 +84,8 @@ for the accepted versions/path, safeguards, evidence and remaining risk.
 ## Scope and agent guidance
 
 The website is the bootstrap page only. M0-02 adds the offline CV validator described
-below. Localization and prefixed routing, portfolio
-design/Tailwind, themes, course/publication contracts, reviewed professional content, PDFs,
+below; M0-03 adds course/publication contracts. Localization and prefixed routing, portfolio
+design/Tailwind, themes, reviewed professional content, PDFs,
 chat, authentication, CI, and deployment belong to later tasks. No release or
 milestone acceptance is implied by a successful bootstrap build.
 
@@ -211,3 +211,128 @@ The CLI uses pinned Node's built-in TypeScript stripping with explicit `.ts`
 imports, plus strict TypeScript checks; no additional runner is installed. The
 package is explicitly ESM. Vitest runs in Node without React/DOM/browser plugins.
 See [M0-02 verification](docs/verification/M0-02.md) for actual results.
+
+## Course validation and publication contracts (M0-03)
+
+```sh
+npm run validate:courses
+npm run validate:courses -- /path/to/project-root
+npm run schema:sources
+```
+
+The validator reads only `content/sources.yaml` beneath the supplied project root
+(default: this working directory). It validates every registered CV/course before
+returning counts of eligible public sources. It never discovers files with a glob,
+fetches URLs, calls AI, publishes, renders or indexes anything. Missing manifests
+or registered files fail with exit 1; an explicit `sources: []` validates with zero
+eligible sources. This repository intentionally has no real manifest or course yet;
+M0-04 owns that editorial work. Tests create isolated synthetic roots outside Git.
+
+### Authoring and approval
+
+1. Copy `content/courses/_template.md` to `content/courses/{slug}.md`.
+2. Replace every placeholder with owner-verified, copyright-safe facts. Set a
+   stable lowercase kebab-case `id` and `slug`; filename must match the slug.
+   Retain IDs when changing display titles or language. Never register, publish,
+   translate or index `_template.md` itself.
+3. Keep the five identified sections in order: level 1 `overview`, level 2
+   `syllabus`, `progress`, `exercises`, `notes`. Modules are level 3 headings under
+   syllabus, each with a unique explicit `{#id}`. Display titles may vary by
+   language; IDs determine structure. At least one module is required. Heading
+   examples inside code fences are data, not module anchors. Raw HTML and nested
+   blockquote/list headings are rejected.
+4. Supply exactly one `yaml course-progress` block in Progress and one
+   `yaml course-exercises` block in Exercises. These machine-readable lists avoid
+   guessing progress or applied practice from prose. Keep original explanations
+   in Overview, syllabus module bodies or My Notes.
+5. Review syllabus, progress, exercises, professional attribution, authorized links
+   and privacy separately. Register the exact source in `content/sources.yaml`.
+   Only an explicit owner-approved `public/approved` entry grants eligibility.
+   Re-run the validator after edits. Real page/module navigation is implemented
+   and verified later in M0-08; this task validates the anchor contract only.
+
+Illustrative registry syntax, **not approval of a real source**:
+
+```yaml
+sources:
+  - id: course-example
+    source_type: course
+    path: content/courses/example.md
+    visibility: public
+    status: draft
+```
+
+Only `cv` and `course` source types exist in V1. Entries require unique IDs and
+paths, `visibility: public|private`, and publication `status: draft|approved|revoked`.
+Every registered course must match its frontmatter ID and slug-derived path.
+This also guarantees unique course slugs. Paths are restricted to the canonical CV
+or a kebab-case course filename, with no traversal, absolute paths, encoded names,
+or symlinked source files/directories. Validation fails as a whole on contradictions;
+no partial eligible list is returned. Draft/private/revoked entries are validated
+for editorial consistency but never returned. Unregistered files are never read.
+
+The sole canonical CV is `content/cv.md`; its existing contract has no frontmatter
+source ID. Its single manifest entry supplies a stable publication ID, independent
+of the optional presentation slug. Duplicate CV paths are rejected. No new CV
+frontmatter field or factual source is introduced.
+
+### Learning and evidence
+
+Frontmatter requires `schemaVersion: 1`, `id`, `slug`, `sourceType: course`,
+`provider: Udemy`, nonblank `title` and `instructor`, an HTTPS Udemy `/course/{slug}/`
+URL, `sourceLocale: en-US|it-IT|pt-BR`, and `learningStatus: planned|in_progress|completed`.
+Optional dates `startedAt`/`completedAt` use real `YYYY-MM-DD` values or null when
+unknown; omission also means unknown. Optional `certificateUrl` is null or an
+explicitly authorized public HTTPS link, allowed only for completed learning.
+No network check establishes that a course, certificate or evidence is genuine;
+editorial verification remains mandatory. URL query/fragment parameters on the
+course source URL are rejected; store the canonical course URL.
+
+Each progress record requires `moduleId` and
+`status: not_started|in_progress|completed`, with optional dates. Every module
+must have exactly one record; unknown and duplicate IDs fail. A planned course
+requires all modules not_started; a completed course requires all modules
+completed. All completed modules do not automatically complete a course.
+
+Completed course/module records require **both** `completionConfirmed: true` and
+a nonblank `completionEvidence` description of supplied owner confirmation or
+reviewed evidence. Supply the accurate completion date if known; leave it null or
+omit it otherwise. The validator never substitutes today's date. An incomplete
+record cannot carry completion evidence, confirmation or a completion date;
+unstarted learning cannot have a start date. Known dates cannot be in the future,
+completion cannot precede start, and module dates must fit known course dates.
+
+Example progress syntax using **synthetic evidence only**:
+
+```yaml
+- moduleId: module-example
+  status: completed
+  completionConfirmed: true
+  completionEvidence: Synthetic owner confirmation used to demonstrate syntax
+  completedAt: null
+```
+
+The exercises list is empty until actually completed practice is supplied. Each
+record requires a unique stable `id`, an existing studied `moduleId`, nonblank
+`description`, and `completionConfirmed: true`. Optional `completedAt` and
+`evidenceUrl` preserve known dates and authorized public links. A planned course
+or not_started module cannot contain completed exercises; known exercise dates
+must fit the known learning period. Module completion never creates exercise
+records. Exercises are learning evidence, never inferred professional work.
+
+All nested data objects are strict. Course fields such as `approved`, `status`,
+`publicationStatus`, hidden/private contact objects or structured telephone fields
+are rejected. YAML duplicate keys, aliases, unsupported tags, raw HTML, unsafe
+Markdown links and structured private-contact labels in body text are rejected.
+Diagnostics show one-based lines and contract fields without echoing input values
+or filesystem errors. Free-text factual truth, copyright, owner authorization,
+contact approval and private numbers embedded in prose still need editorial review;
+this is not a universal telephone detector. Use only synthetic privacy test data.
+
+`contracts/course.schema.json` describes parsed metadata, sections, modules and
+exercises; `contracts/sources.schema.json` describes the registry. They are
+versioned structural JSON Schemas generated from Zod. Semantic constraints
+(chronology, completion evidence, uniqueness, matching paths/IDs, approval and
+Markdown safety) also require the canonical parser/resolver; JSON Schema alone
+never grants publication authority. Future Python adapters must mirror these
+checks in M0-10. See [M0-03 verification](docs/verification/M0-03.md).

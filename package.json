@@ -17,7 +17,9 @@
     "format": "prettier --write .",
     "validate:cv": "node --experimental-strip-types scripts/validate-cv.ts",
     "test": "vitest run",
-    "schema:cv": "node --experimental-strip-types scripts/generate-cv-schema.ts"
+    "schema:cv": "node --experimental-strip-types scripts/generate-cv-schema.ts",
+    "validate:courses": "node --experimental-strip-types scripts/validate-courses.ts",
+    "schema:sources": "node --experimental-strip-types scripts/generate-source-schemas.ts"
   },
   "dependencies": {
     "mdast-util-from-markdown": "2.1.0",

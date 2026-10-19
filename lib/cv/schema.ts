@@ -18,7 +18,7 @@ export const monthSchema = z
     /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/,
     "Expected YYYY-MM with a nonzero year and real month",
   );
-const calendarDate = z
+export const calendarDate = z
   .string()
   .regex(
     /^(?!0000)\d{4}-(0[1-9]|1[0-2])-\d{2}$/,
