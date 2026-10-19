@@ -15,11 +15,13 @@ The original assessment was performed before task decomposition, using read-only
 inspection, the exposed tool catalog, plugin catalog searches, and official
 documentation. Recommendations select assistance for future work; they do not
 assert that dependencies or external accounts are ready.
-This refinement reverified repository state using local read-only commands. Other
-version, catalog, and documentation findings below retain their original assessment
-provenance; they were not rechecked or used to claim current account access.
+Sections 1.1–1.3 preserve the original assessment and its subsequent repository
+review as **historical evidence**, not newly verified environment facts or owner
+installation decisions. The October 19, 2026 policy update and limited fresh
+research are recorded separately in Sections 1.4–1.6. Revalidate relevant findings
+before implementation; neither catalog presence nor a recommendation proves access.
 
-### 1.1. Verified starting state
+### 1.1. Historical verified starting state
 
 - Read-only review found `AGENTS.md`, `TECHNICAL_SPECIFICATION.md`, and this plan,
   with no application, content corpus, package manifest, lockfile, test suite,
@@ -47,11 +49,12 @@ provenance; they were not rechecked or used to claim current account access.
   inspected. Account entitlement, balances, quotas, region, and production
   configuration remain unverified.
 
-### 1.2. Candidate decisions
+### 1.2. Historical candidate recommendations
 
 Assessment IDs below connect useful recommendations to task families; exact task
 IDs are assigned in Section 4. “Adopt now” means adopt the planning recommendation,
-not install software or grant permissions now.
+not install software or grant permissions now. These are agent recommendations,
+not owner decisions; even an “Adopt now” entry must pass Section 1.4 before setup.
 
 | ID | Candidate / category / source | Verified availability and concrete use | Setup, trust, permissions, risk / cost | Recommendation and task families |
 | --- | --- | --- | --- | --- |
@@ -75,7 +78,7 @@ routing/auth/deployment guidance. T02 supports the mandatory OpenAI adapter. No
 unconnected plugin is needed to execute this plan's core workflow; optional
 catalog entries are recorded for later reconsideration, not proposed installations.
 
-### 1.3. Model and documentation findings
+### 1.3. Historical model and documentation findings
 
 - The official [Gemini model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash)
   documents the exact requested `gemini-3.8-flash` ID. This research does not verify
@@ -97,6 +100,144 @@ catalog entries are recorded for later reconsideration, not proposed installatio
 - A legacy Vercel documentation URL failed to load; the official CLI reference
   linked in T11 was accessible. Exact CI CLI flags remain implementation-time
   verification, not commands claimed to run today.
+
+### 1.4. Continuing pre-implementation checkpoint
+
+The [mandatory tooling policy in AGENTS.md](AGENTS.md#mandatory-implementation-tooling-policy)
+governs every Codex session and all M0–M4 tasks. **This checkpoint is a prerequisite
+to M0-01 and to starting each subsequent implementation task**, in addition to
+existing task dependencies and separate owner authorization to implement. It adds
+no task ID, deliverable scope, or estimate. Apply it proportionately:
+
+1. **Discover/research:** Read applicable project documents and task requirements;
+   inspect the current environment and research relevant official sources/trusted
+   registries. Reuse still-valid evidence, checking relevant changes and new tools.
+   Refresh at milestone entry or materially different needs. Record unavailable
+   research capabilities and unresolved facts instead of guessing.
+2. **Evaluate/recommend:** Present the concise recommendation table required by
+   AGENTS.md with benefits, task mappings, sources/publishers, installation scope,
+   permissions, security/privacy, compatibility, maintenance/license, and costs.
+   Separate usable existing tools, uninstalled/unconnected options, new installation
+   recommendations, and rejected candidates. State when approved tools suffice.
+3. **Decision gate:** Identify setup actions and wait for explicit owner approval/
+   rejection before any new installation, connection, configuration, or activation.
+   Pending proposals stay inactive. Optional proposals may be deferred explicitly
+   while authorized work uses sufficient existing approved tools; silence never
+   approves setup. Hold work dependent on essential unavailable/unapproved tools
+   and propose a justified alternative.
+4. **Approved setup/verification:** Follow reviewed instructions only for approved
+   items, preferring project scope and least privilege. Record exact version/revision,
+   source, scope, usage, Codex discovery and a safe functional check; report failures.
+   Unexpected privileges, credentials, paid services, account access, materially
+   risky scripts, or significantly changed dependencies require renewed approval
+   before proceeding. Do not mark failed setup usable.
+5. **Associate/reuse:** Record decisions/evidence below; reference assessment and
+   decision IDs in the task's existing `Assistance` or `Done/evidence` field. Record
+   date, reused/fresh sources, relevant changes, selected tools and approval/setup
+   evidence, or “existing approved tools suffice.” Reuse verified approved tools
+   within unchanged permissions, scope, and intended use. Retain assessment history
+   and rejected decisions.
+
+Tool approval never authorizes unrelated implementation, external deployment,
+production changes, or paid API calls. Existing `Assistance: Txx` references are
+candidate mappings, not setup permission; this checkpoint also applies to tasks
+without Assistance. Broad groups such as T08 need an exact selected package/version/
+scope recommendation before installation, not blanket approval of a tool family.
+
+### 1.5. Initial M0 shortlist — research reviewed October 19, 2026
+
+Initial research snapshot, before the owner decisions/setup recorded below: the
+session exposes local read/edit/search, web research, browser
+control, `openai-docs`, `plugin-management`, and the official OpenAI Docs MCP
+(search/fetch used successfully). Both skills were read and used for this research.
+No React/Next.js-specific skill or Next.js DevTools MCP is exposed. Plugin searches
+again returned GitHub, Supabase, and Vercel as `installed: false`; effective account
+permissions were not inspected. No private configuration/credentials were read,
+packages executed, tools installed, or accounts connected. Historical runtime
+versions in 1.1 were not rechecked. Catalog exposure does not verify every tool's use.
+
+| ID / category / publisher / official source | Status, benefits and task mapping | Proposed scope, access, and review considerations | Recommendation / approval action |
+| --- | --- | --- | --- |
+| T02/T03/T07/T12 — existing research skills, Docs MCP, local/browser tools; OpenAI/session providers. [Codex Skills](https://developers.openai.com/codex/skills/) | Already exposed; skill reading and Docs search/fetch verified here. Sufficient for current research; local runtime/build/browser use needs task-specific verification. All milestones as relevant. | Existing environment scope; no setup proposed. Read only authorized local/public material; avoid authenticated browser/account state. No paid provider calls used. Runtime compatibility remains to be checked. | **Strongly recommended: reuse** within approved scope; no installation/connection requested. |
+| T14 — `vercel-react-best-practices` Skill; Vercel. [Source/instructions](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) | Approved and installed project-locally; verified enabled with repo scope by native Codex discovery (D02). RSC/data-flow, bundle and rendering guidance; M0-01/M0-05/M0-07–M0-09/M1-15. | Project `.agents/skills/` only; public GitHub downloads/local instruction reads, no account/key. MIT; publisher-maintained repository, Skill metadata 1.0.0; installed pinned revision and verification in D02. Apply compatible rules only: no automatic SWR dependency, private shared caching, broad inline scripts or hydration suppression. No service fee; agent usage costs remain. | **Approved by owner; installed and verified.** Use whenever relevant; only this individual Skill, not the collection. Project governance/specification take precedence. |
+| T15 — version-matched Next.js documentation; Vercel. [Official agent guide](https://nextjs.org/docs/app/guides/ai-agents), [migration notice](https://github.com/vercel-labs/next-skills) | Approved future guidance; framework availability and actual use remain pending separately authorized setup. Prefer docs bundled with selected Next.js version; M0-01/M0-05 and later Next.js tasks. Former `next-best-practices` Skill is retired in favor of bundled docs. | Project-local with separately approved Next.js setup; no extra account/service fee or separate Skill needed. Guide describes bundled docs in 16.2+ and managed agent instructions: verify actual installed version/docs location, read only relevant sections, and preserve root AGENTS.md. Do not install a separate documentation Skill or copy/download the entire docs into the repository. No upgrade/codemod authorized. | **Approved guidance only.** No Next.js/application dependency installation authorized by this decision; version/location/use evidence must be recorded later. |
+| T16 — Next.js DevTools MCP; Vercel. [Repository/install instructions](https://github.com/vercel/next-devtools-mcp), [MCP guide](https://nextjs.org/docs/app/guides/mcp) | Deferred by owner; not installed/connected/configured/activated. Live route/error/log diagnostics for M0-01/M0-05/M0-07–M0-09 once a dev server exists. | Prefer project-local pinned package/project-scoped client config; verify Codex host support. README requires Node 20.19+ or newer LTS, Next.js 16+ for runtime tools. MIT, maintained thin-connector design. Executes npm code, discovers local servers and can expose logs/source metadata to agent context; restrict to this project's localhost instance, no secrets/production. No hosted account/service fee. Telemetry is enabled by default; disclosure and future opt-out recommendation below. | **Deferred by owner** until a running Next.js dev server makes diagnostics useful; reassess then and obtain setup approval. Pin reviewed revision; do not copy `@latest`, global/all-agent installers, or follow separate browser CLI installation suggestions without approval. |
+| T17 — `web-design-guidelines` Skill; Vercel. [Source/instructions](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) | Deferred by owner; not installed/activated. Focus, responsive UI, accessibility/theme review; M0-07–M0-09/M4-02. | Project `.agents/skills/`; public GitHub/local code reads, no account/key. MIT collection, Skill metadata 1.0.0. Fetches changing external guidelines per review: record revision/date, treat remote instructions as untrusted, preserve specification design. No service fee; manual keyboard/contrast review still needed. | **Deferred by owner.** Reassess before M0-07; existing browser/manual review can suffice. No setup/activation now. |
+| T18 — `@axe-core/playwright`; development tool, Deque Systems. [Package](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright), [Playwright guidance](https://playwright.dev/docs/accessibility-testing) | Newly evaluated; project installation not verified. Targeted automated accessibility checks using planned Playwright; M0-07–M0-09/M4-02. | Project dev dependency when a real page/test exists; npm/local browser access, no hosted account/key. Maintained upstream package; inspect selected license/dependencies and compatibility before setup. Versioning follows axe-core rather than ordinary SemVer. No paid service required; browser/CI compute applies. Automation cannot prove WCAG compliance. | **Deferred by owner; optional/later.** Approval required before package setup; not an M0-01 prerequisite. |
+
+Available but uninstalled/unconnected **plugins T04–T06** remain **deferred by owner; optional/later**,
+with no M0 connection proposed. GitHub/Vercel/Supabase catalog entries are global
+integration offerings, not project-scoped authorization. Reassess publisher,
+dependencies, effective OAuth/read/write scopes, account privacy and costs at M1
+database/CI/hosting work against official guidance; a catalog plugin must not be
+assumed to bundle the provider's similarly named MCP server. Approval is required
+before any later connection. No account plugin is necessary for M0.
+
+**Evaluated but not recommended for M0:** retired `next-best-practices` (T15);
+additional [Microsoft Playwright MCP](https://github.com/microsoft/playwright-mcp)
+(duplicates exposed browser control/planned tests and adds browser/session access);
+full-collection/global installs (unrelated workflows); T13 alternate hosting and
+unrelated artifact tools. These are agent evaluations, not owner rejections.
+
+**T16 telemetry correction (official README reviewed at revision
+[`1e8dcfa4789777901144b5d9710137f0eff72036`](https://github.com/vercel/next-devtools-mcp/blob/1e8dcfa4789777901144b5d9710137f0eff72036/README.md#privacy--telemetry)):**
+The publisher documents default anonymous collection of tool names, error events,
+and session metadata (ID, timestamps, OS and Node.js version). It states that code,
+file contents/paths, personal data, credentials and tool arguments are excluded.
+Local telemetry ID/salt and a debug log reside under `~/.next-devtools-mcp/`.
+The documented opt-out is `NEXT_TELEMETRY_DISABLED=1`. For a future owner-approved
+installation, recommend setting it in the project-scoped MCP process environment
+before first launch, rather than changing the user's global shell profile. Review
+error/log handling and the selected revision before setup: anonymous metadata and
+local logs still warrant privacy review, and the documentation is not an
+independent audit of every error path. T16 was only researched, never installed,
+launched or configured; no telemetry setting or local telemetry data was changed.
+
+The original generic installation guidance remains a proposal for future tools.
+T14 alone was installed with the reviewed bundled skill-installer helper using a
+pinned public-GitHub download and explicit project destination (D02), without
+Vercel's [Skills CLI](https://github.com/vercel-labs/skills), npm/pnpm, dependencies,
+or upstream build scripts. Any future installer/executable needs scope-appropriate
+review/approval. Maintenance observations are not a security audit or a guarantee
+about future versions.
+
+### 1.6. Owner decisions and setup evidence register
+
+Keep assessment IDs stable; append dated decisions rather than interpreting
+recommendations as consent. Future entries must record owner response/date/reference,
+exact approved item/revision/action/scope/permissions/use, tasks, installed version/
+source/path, discovery/function verification, usage, errors/limitations, and any
+superseding approval. Record no secrets.
+
+| Record | Owner decision / authorized scope | Tool/task association and setup evidence |
+| --- | --- | --- |
+| D01 — October 19, 2026 request | Documentation edits/read-only research/checks only; prohibits installations, connections/configuration, implementation, commits/pushes and deployments in this request. | Existing research tools used within scope. No new installation approved; M0-01 remains unauthorized and not started. |
+| D02 — T14 | **Approved by owner**, October 19, 2026 follow-up, Section 1; supersedes the earlier pending proposal. Install only the individual project-local Skill; no unrelated dependencies/global installation. **Outcome: installed and verified.** | Source: `vercel-labs/agent-skills`, `skills/react-best-practices`, revision `063bee94c3f4df8453406c830b0a7df0f2860278`, Skill version `1.0.0`. Location: `.agents/skills/vercel-react-best-practices/`. All 76 upstream files match pinned Git blob hashes. Native Codex `skills/list` with repository cwd and `forceReload: true` returned its SKILL.md, `scope: repo`, `enabled: true`. Intended tasks: M0-01/M0-05/M0-07–M0-09/M1-15, plus other relevant React/Next.js/RSC/rendering/data-flow/bundle/performance work. |
+| D03 — T16/T17 | **Deferred by owner**, October 19, 2026 follow-up, Section 3; neither rejected nor approved for setup. | T16 retains M0-01/M0-05/M0-07–M0-09 mapping; reassess after a dev server exists and diagnostics have concrete value. T17 retains M0-07–M0-09/M4-02 mapping; reassess before M0-07. Neither installed, connected, configured or activated. T16 telemetry correction is in Section 1.5. |
+| D04 — T18 and T04–T06 | **Deferred by owner**, October 19, 2026 follow-up, Section 3; preserves prior optional/later disposition, without setup approval. T15 is now tracked separately in D05. | T18: M0-07–M0-09/M4-02 UI checks; account plugins: existing M1+ mappings. No setup evidence or new prerequisites. |
+| D05 — T15 | **Approved guidance by owner**, October 19, 2026 follow-up, Section 2; no separate documentation Skill or full documentation download/copy. No framework/application dependency installation authorized now. | M0-01/M0-05 and later Next.js tasks. When independently approved compatible Next.js is installed, verify actual version and bundled docs path, consult relevant sections only, and preserve root AGENTS.md. Framework availability, version/location and real usage evidence remain pending; no Next.js installation exists in this project. |
+| D06 — repository-state correction | Owner reports a configured GitHub remote; October 19, 2026 follow-up, Section 4 authorizes read-only verification only. | Git checks verified repository root `/Users/ruyguerra/__portfolio/digital-twin`, `origin` fetch/push URL `https://github.com/guerraruy/digital-twin.git`, local `main` at `9c3f3be` tracking cached `origin/main`. No fetch/push or live synchronization check was run. Actions permissions, secrets and hosted workflow readiness remain unverified; H7/AC-13 updated accordingly. |
+
+**T14 setup/use evidence:** Reviewed official Skill/install instructions and the
+bundled installer's download/copy behavior, then installed only the selected
+Skill at the pinned revision. Its 76 regular Markdown/JSON files contain no
+executables or symlinks. No upstream README authoring/build commands were run.
+The first sandboxed native discovery probe exited before initialization; the
+approved retry outside the sandbox verified discovery without starting a model
+turn or implementation task. Loaded installed SKILL.md and representative
+`server-no-shared-module-state`, `server-serialization` and
+`bundle-defer-third-party` rules: a read-only usage check identified request-local
+state and minimal client props as relevant guidance, while optional analytics and
+private shared caching remain constrained by the specification. No application
+code was written. Use `$vercel-react-best-practices` explicitly or select it when
+relevant; [Codex discovery guidance](https://developers.openai.com/codex/skills/)
+loads project `.agents/skills/`. It will be available on the next turn; refresh or
+restart Codex if a particular UI's cached list does not update. SKILL.md SHA-256:
+`71ed7794962fa6e803ee83030517b5b93a9f70fbfeb431ec4535c5480a8d8355`.
+
+Current checkpoint: T14 setup verified; T15 future guidance approved; T16/T17/T18
+and T04–T06 deferred. These decisions do not authorize M0-01 or any implementation,
+application dependencies, paid API calls, external connections or deployment.
 
 ## 2. Scope, ownership, and execution rules
 
@@ -144,7 +285,7 @@ autonomous agents. Optional analytics/challenges are not delivery prerequisites.
 | H4: AI access and budget | M1-05, M1-11, M1-16; M2-05, M2-06 | Owner-authorized provider accounts/keys, quotas, privacy terms, current costs, spending ceilings; OpenAI key only for its selected/smoke-tested path. | Deterministic provider-boundary tests. |
 | H5: isolated and hosted database | M1-06, M1-07, M1-08 | Working isolated PostgreSQL/pgvector environment, then separately authorized Supabase project and least-privilege credentials. | Schema design/fixtures; do not replace real DB security tests with mocks. |
 | H6: distributed limits | M1-12 | Approved Upstash or equivalent account/configuration and cost budget; deployment must fail closed or disable chat if production limit service is unavailable. | Deterministic quota policy tests; dev-only memory fallback. |
-| H7: GitHub remote and Actions access | M1-17, M1-18, M1-19, M4-04, for hosted Actions execution | Local Git already exists; no remote is configured. An owner-authorized GitHub repository/remote with the intended revision available, Actions permissions and protected secrets must exist before hosted execution. This plan does not create/configure/push any of them. | All local implementation, workflow authoring, deterministic checks and local artifact verification can proceed without a remote; H7 blocks hosted execution, not local development. |
+| H7: GitHub remote and Actions access | M1-17, M1-18, M1-19, M4-04, for hosted Actions execution | Read-only checks on October 19, 2026 verified local Git and origin fetch/push URL https://github.com/guerraruy/digital-twin.git (D06). Configuration is verified; live remote synchronization, successful push history, Actions permissions, protected secrets and hosted workflow readiness are not. Verify the intended revision is available and the authorized Actions setup before hosted execution. This plan changes no Git configuration and performs no push. | Local implementation, workflow authoring, deterministic checks and local artifact verification can proceed when separately authorized; remaining Actions/hosted-readiness requirements block hosted execution, not local development. |
 | H8: owner identity | M3-01 | OAuth app/redirect configuration, stable owner ID allowlist, server secret in protected configuration. OAuth usage does not authorize GitHub ingestion. | Synthetic session/authorization tests. |
 | H9: Vercel project and reachable preview | M1-19, M4-04 | Owner-authorized Vercel project, scoped deploy credentials and runtime environment; publish only from the coordinated GitHub Actions workflow. Custom domain is optional for MVP. | Build/artifact consistency checks and deployment-step authoring; no external deployment until authorized. |
 
@@ -159,7 +300,10 @@ Each task below has an epic, milestone, priority, direct prerequisite IDs, effor
 bounded steps, exclusions, output/acceptance, verification rationale, and completion
 signal. Dependencies are a directed acyclic graph; transitive prerequisites need
 not be repeated. `None` means no implementation prerequisite, not unrestricted
-execution authority. Txx references select assessed assistance only where useful.
+execution authority. Txx references select assessed assistance only where useful;
+Section 1.4 applies to every task and requires decision/setup evidence before
+using proposed new tools. Update Assistance/evidence with approved tool IDs without
+adding artificial installation tasks or changing product acceptance criteria.
 
 All tasks start `Not started`. In a future authorized phase use `In progress`,
 `Blocked` with a concrete missing dependency, and `Done` only with recorded evidence.
@@ -244,6 +388,8 @@ concurrently. Every task's explicit prerequisites below control execution.
 #### M0-01 — Run a minimal server-rendered website
 
 **Epic:** E1 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** None · **Effort:** 3–5 h.
+
+- **Governance prerequisite:** Complete Section 1.4's tooling checkpoint and obtain separate owner authorization for M0-01; `None` above refers only to implementation task dependencies.
 
 - **Objective/output:** A real Next.js page and repeatable local build/type/lint commands.
 - **Files:** `package.json`, npm lockfile, runtime pin, `app/layout.tsx`, `app/page.tsx`, TypeScript/ESLint/Prettier config, `.gitignore`, `README.md`.
@@ -797,7 +943,7 @@ needs release review. Reuse the cited task evidence rather than create new tests
 - [ ] **AC-10 — Proportionate unit/integration/E2E coverage and reproducible release checks.** Tasks: M0-02, M0-05, M0-08, M1-06, M1-08, M1-13, M1-14, M1-15, M1-17, M1-18, M1-19, M2-02, M2-03, M3-02, M4-04. Verify: existing relevant suite/CI reports, real isolated DB concurrency/retention evidence, prepared/deployed artifact checks and separate evaluation report; no numerical coverage gate. **Pending:** no test suite implemented.
 - [ ] **AC-11 — Usable MVP demonstrated before full V1 completion.** Tasks: M1-19, M4-04. Verify: dated MVP deployment/CI and completed MVP checklist evidence predating V1-only delivery. **Pending:** MVP not implemented/deployed; do not backfill invented history.
 - [ ] **AC-12 — English engineering artifacts with intentional localization exceptions.** Tasks: M0-01, M0-06, M1-17, M1-19, M4-04 (policy applies to every task). Verify: code/docs/test/config/CI review with localized resource exceptions. **Pending:** final implementation artifact review remains; this plan alone is insufficient.
-- [ ] **AC-13 — Verified tooling assessment and useful task mappings.** Tasks: M0-01, M0-10, M1-06, M1-11, M1-17, M1-18, M1-19, M2-05, M4-04. Verify: Section 1 assessment with reverified local Git/no-remote state, Txx assistance references and final review of actual versions/scopes/availability against used tooling. **Pending:** assessment is documented; H7 hosted access and implementation-time tool choices/release traceability remain unverified.
+- [ ] **AC-13 — Verified tooling assessment and useful task mappings.** Tasks: M0-01, M0-10, M1-06, M1-11, M1-17, M1-18, M1-19, M2-05, M4-04. Verify: current tooling and repository-state evidence in Section 1, owner decisions/setup/discovery evidence, Txx assistance references and final review of actual versions/scopes/availability against used tooling; historical no-remote findings are not current state. **Pending:** origin configuration and T14 setup are verified; H7 Actions/hosted readiness, implementation-time tool choices and release traceability remain unverified.
 - [ ] **AC-14 — Private-phone exclusion across public inputs/outputs and diagnostics.** Tasks: M0-02, M0-03, M0-04, M0-06, M0-08, M0-10, M1-03, M1-13, M1-14, M2-03, M3-02, M4-01, M4-03, M4-04. Verify: focused synthetic privacy regression reused across boundaries, no provisional output leakage, safe rollback-artifact rejection and approved-source/generated artifact/PDF/SEO/log/Inspector review. **Pending:** implemented boundaries and real release artifacts required; private export stays out of scope.
 
 ## 8. Planning deliverable verification
@@ -807,10 +953,10 @@ verification layers, complete AC-01–AC-14 mapping, separate MVP/V1 gates, Engl
 engineering language and preserved V1.10 scope. File/command/test/deployment names
 in task descriptions are planned interfaces until implementation supplies actual
 evidence. No application tests or paid provider calls are appropriate for this
-documentation-only deliverable. The specification and agent instructions remain
-unchanged.
+documentation-only deliverable. The specification remains unchanged; AGENTS.md
+governs continuing implementation tooling review.
 
-**Planning checks performed:** A read-only Python consistency check confirmed 43
+**Historical planning checks performed:** A read-only Python consistency check confirmed 43
 unique sequential task IDs, prerequisite references to earlier tasks only, all
 required task fields and explicit `Not started` statuses, all 14 AC mappings, 23
 unchecked release items with task / verification / pending references, and valid
@@ -822,3 +968,31 @@ no commits on `main`, and no configured remote; the specification and agent
 instructions were checked unchanged. These are checks of the plan, not evidence
 that any application behavior is implemented. No Git remote/configuration,
 staging, commit, push, deployment or feature implementation was performed.
+
+**Historical October 19, 2026 initial policy-update checks:** Read-only consistency checks confirmed
+43 unique sequential task IDs, all required task fields and `Not started`
+statuses, earlier-only prerequisite references, all AC-01–AC-14 mappings, 23
+unchecked release items, valid T01–T18 references, local document/policy-anchor
+links, and no trailing whitespace. Content review checked agreement between the
+AGENTS.md policy and this workflow, historical-evidence labeling, pending owner
+decisions, unchanged task scope/estimates/acceptance and release checklists, and
+the explicit M0-01 governance prerequisite. Only AGENTS.md and this plan were
+edited; the specification was not edited. No application tests, installs,
+connections/configuration, paid API calls, implementation, commits, pushes, or
+deployments were performed.
+
+**October 19, 2026 approved-tooling follow-up checks:** Official source/revision
+review, installation and Git-blob verification confirmed only T14's 76 upstream
+files were added under `.agents/skills/vercel-react-best-practices/`. Native Codex
+discovery returned the expected Skill enabled with repository scope; installed
+instructions and representative rules were loaded for read-only use. Hash-based
+comparison with the pre-change documents confirmed the specification and all 43
+task blocks unchanged, including dependencies, estimates and acceptance criteria;
+historical Sections 1.1–1.3 are unchanged. All 23 MVP/V1 items remain pending;
+only AC-13's authorized verification/pending description changed. Local links,
+policy anchors, whitespace and `git diff --check` passed. Read-only Git checks
+verified origin configuration and local tracking metadata, not live remote
+synchronization or Actions readiness. T16 telemetry documentation was reviewed
+at the pinned source revision without installing/configuring it. AGENTS.md and
+this plan were updated; no application dependencies/features, deferred tool setup,
+Git configuration changes, commits, pushes, paid API calls or deployments occurred.
