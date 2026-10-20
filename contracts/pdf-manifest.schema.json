@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "type": "number", "const": 1 },
+    "canonicalJsonVersion": { "type": "number", "const": 1 },
+    "hashAlgorithm": { "type": "string", "const": "sha256" },
+    "filenameHashLength": { "type": "number", "const": 16 },
+    "locales": {
+      "type": "object",
+      "properties": {
+        "en-US": {
+          "type": "object",
+          "properties": {
+            "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "locale": { "type": "string", "enum": ["en-US", "it-IT", "pt-BR"] },
+            "translationHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "printTemplateVersion": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "inputHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "filename": {
+              "type": "string",
+              "pattern": "^ruy-guerra-cv-(en-US|it-IT|pt-BR)-[a-f0-9]{16}\\.pdf$"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^\\/cv\\/ruy-guerra-cv-(en-US|it-IT|pt-BR)-[a-f0-9]{16}\\.pdf$"
+            },
+            "artifactSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "byteLength": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 20971520
+            },
+            "pageCount": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            },
+            "renderer": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "playwright-core" },
+                "version": { "type": "string", "const": "1.64.1" },
+                "browserVersion": { "type": "string", "const": "156.0.8078.4" },
+                "browserRevision": { "type": "string", "const": "1248" },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "darwin-x64",
+                    "darwin-arm64",
+                    "linux-x64",
+                    "linux-arm64"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "version",
+                "browserVersion",
+                "browserRevision",
+                "platform"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "sourceHash",
+            "locale",
+            "translationHash",
+            "printTemplateVersion",
+            "inputHash",
+            "filename",
+            "url",
+            "artifactSha256",
+            "byteLength",
+            "pageCount",
+            "renderer"
+          ],
+          "additionalProperties": false
+        },
+        "it-IT": {
+          "type": "object",
+          "properties": {
+            "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "locale": { "type": "string", "enum": ["en-US", "it-IT", "pt-BR"] },
+            "translationHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "printTemplateVersion": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "inputHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "filename": {
+              "type": "string",
+              "pattern": "^ruy-guerra-cv-(en-US|it-IT|pt-BR)-[a-f0-9]{16}\\.pdf$"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^\\/cv\\/ruy-guerra-cv-(en-US|it-IT|pt-BR)-[a-f0-9]{16}\\.pdf$"
+            },
+            "artifactSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "byteLength": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 20971520
+            },
+            "pageCount": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            },
+            "renderer": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "playwright-core" },
+                "version": { "type": "string", "const": "1.64.1" },
+                "browserVersion": { "type": "string", "const": "156.0.8078.4" },
+                "browserRevision": { "type": "string", "const": "1248" },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "darwin-x64",
+                    "darwin-arm64",
+                    "linux-x64",
+                    "linux-arm64"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "version",
+                "browserVersion",
+                "browserRevision",
+                "platform"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "sourceHash",
+            "locale",
+            "translationHash",
+            "printTemplateVersion",
+            "inputHash",
+            "filename",
+            "url",
+            "artifactSha256",
+            "byteLength",
+            "pageCount",
+            "renderer"
+          ],
+          "additionalProperties": false
+        },
+        "pt-BR": {
+          "type": "object",
+          "properties": {
+            "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "locale": { "type": "string", "enum": ["en-US", "it-IT", "pt-BR"] },
+            "translationHash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "printTemplateVersion": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "inputHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "filename": {
+              "type": "string",
+              "pattern": "^ruy-guerra-cv-(en-US|it-IT|pt-BR)-[a-f0-9]{16}\\.pdf$"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^\\/cv\\/ruy-guerra-cv-(en-US|it-IT|pt-BR)-[a-f0-9]{16}\\.pdf$"
+            },
+            "artifactSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "byteLength": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 20971520
+            },
+            "pageCount": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            },
+            "renderer": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "const": "playwright-core" },
+                "version": { "type": "string", "const": "1.64.1" },
+                "browserVersion": { "type": "string", "const": "156.0.8078.4" },
+                "browserRevision": { "type": "string", "const": "1248" },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "darwin-x64",
+                    "darwin-arm64",
+                    "linux-x64",
+                    "linux-arm64"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "version",
+                "browserVersion",
+                "browserRevision",
+                "platform"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "sourceHash",
+            "locale",
+            "translationHash",
+            "printTemplateVersion",
+            "inputHash",
+            "filename",
+            "url",
+            "artifactSha256",
+            "byteLength",
+            "pageCount",
+            "renderer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["en-US", "it-IT", "pt-BR"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "canonicalJsonVersion",
+    "hashAlgorithm",
+    "filenameHashLength",
+    "locales"
+  ],
+  "additionalProperties": false,
+  "$id": "urn:digital-twin:pdf-manifest:1",
+  "title": "Generated public CV PDF manifest v1",
+  "description": "Structure only. Semantic validation additionally enforces input hashes, locale/name/URL equality, approved current inputs and valid local A4 artifacts. Not publication authority."
+}

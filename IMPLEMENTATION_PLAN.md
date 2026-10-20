@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,114 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-02 final owner acceptance and completion (D49)
+
+October 20, 2026: the owner explicitly approves all three actual automatically
+generated PDFs after comparison with the accepted M1-01 Chrome exports, including
+three A4 pages, matching boundaries, near-identical typography/spacing/blue accents,
+complete Help Lightning on page 2 and skills/education/languages on page 3. The
+owner accepts PDF-B01's resolution and authorizes completion after the final
+technical gate. **M1-02 is Done.** No further visual review is required unless
+content/layout changes.
+
+The gate passes: Stage B records 63 focused / 397 full Vitest / 249 pytest cases,
+real forced rendering, bounded readiness/cancellation and owned-process cleanup,
+failure-safe manifest-last publication and public-only three-locale verification.
+Finalization freshly validates/reuses all three current artifacts without rendering,
+independently checks all nine A4 pages and byte hashes, verifies 17 CSP documents,
+and confirms a zero-finding production audit. Full audit retains only D08's five
+existing development findings; D08 and its original deadline/triggers are unchanged.
+All published identities, artifact bytes and manifest remain unchanged at template 4.
+
+Accepted non-blocking limitations: Linux/future CI unverified; older PID 47069 lacks
+conclusive ownership and remains untouched; Chromium publisher-signature verification
+is unavailable despite documented official-source and archive integrity evidence;
+PDF date metadata need not be byte-reproducible. No additional security exception
+or tooling approval is introduced. [Final acceptance report](docs/verification/M1-02.md)
+records artifacts, exact evidence and scope. Earlier D46–D48 pending/blocked states
+are historical. M1-03, unrelated task states and release checklists remain unchanged.
+No staging, commit, push, CI configuration, deployment or later-task implementation.
+
+### M1-02 PDF-B01 corrective authorization and verification (D48)
+
+October 20, 2026: the owner authorizes narrowly scoped readiness timeout and native
+browser-cleanup investigation/correction, without new tooling, content/layout,
+contract, template/browser version or unrelated changes. **M1-02 remains In progress.**
+
+PDF-B01 is technically resolved: explicit 15s font/layout deadline, failed-face
+checks, bounded render/context work and supported owned-browser process cleanup.
+A temporary loopback-only Playwright control endpoint supplies an owning process
+handle; no existing/user process is attached to or killed. Older PID 47069 lacks
+sufficient invocation attribution and is preserved. Exact pinned tooling is reused;
+no installation, download or architecture expansion beyond local lifecycle control.
+
+Real immediate/delayed/failed/pending/closed-page probes pass; actual render timeout
+reaches context/browser/server cleanup. Owned native process exit is confirmed.
+`pdf:generate -- --verify-render` renders/inspects all three real three-page A4 PDFs
+without replacing existing immutable files. Normal reuse passes. Names, input hashes,
+manifest and original artifact integrity remain unchanged; a separate rerender
+comparison proves date-metadata-only byte differences. 397 Vitest / 249 pytest,
+validators/types/lint/build, 17 CSP documents, 144 production CSP / 21 print HTTP
+cases pass. Production audit clean; full audit retains only D08's original five
+findings; exact Python/Playwright OSV checks report none. See [current Stage B evidence](docs/verification/M1-02-stage-b.md).
+
+D08/deadline and release/task states are unchanged. Visual review, Linux verification
+and final owner acceptance remain pending. No M1-03, staging, commit, push or deploy.
+
+### M1-02 Stage B authorization and blocked technical verification (D47)
+
+October 20, 2026: the owner authorizes Stage B technical verification, focused
+regression testing and owner-facing artifacts, without new dependencies, browser
+downloads, redesign, M1-03 or publication. Final owner acceptance remains required.
+**M1-02 stays In progress, not Done.**
+
+Fresh current-artifact reuse, strict PDF/integrity/contact checks and extracted
+heading-page locations pass for the three three-page A4 files. A real Chromium
+synthetic unresolved-font probe reproduces **PDF-B01**: `assertPrintPage` still
+awaits font readiness after 16566ms despite a 15000ms page default timeout. The
+unbounded evaluation prevents the generator reaching its cleanup path while pending.
+The external test watchdog closed the page/context/browser; no fix was made.
+An older project-local browser process also remains visible; attribution and
+native-process cleanup certification are pending. See [Stage B report](docs/verification/M1-02-stage-b.md).
+
+Per the owner's instruction to stop on a blocker, remaining full tests, audits,
+fresh rendering and visual review are not claimed complete. Current PDFs are
+preserved for owner review. D08, its deadline, task/release checklists, approved
+content/translations/template 4 and dependencies remain unchanged. No staging,
+commit, push or deployment. Await owner direction for the bounded corrective work.
+
+### M1-02 Stage A authorization and tooling checkpoint (D46)
+
+October 20, 2026: the owner explicitly authorizes M1-02 Stage A using the existing
+three print routes, template version 4, controlled offline production rendering,
+four-field canonical input fingerprints and atomic manifest-last publication.
+**M1-02 is In progress, not Done.** Stage B and explicit final owner approval remain
+required. M1-03, CI configuration, deployment, content/translation changes and Git
+publication are excluded.
+
+Approved project-local tools: exact development-only `playwright-core@1.64.1`,
+Chromium 156.0.8078.4 / revision 1248 (full unified headless, `--no-shell`), and
+`pypdf==6.21.1` through uv as a development dependency. FFmpeg revision 1013 is
+conditionally approved only as the standard installer companion after provenance,
+license and artifact review. No OS packages, other browsers/frameworks, external
+accounts or paid services. The preceding conversation assessment is the approved
+architecture/tooling proposal. Setup gates and actual outcomes are recorded in
+[Stage A verification](docs/verification/M1-02-stage-a.md).
+
+Setup and Stage A verification completed with the exact approved additions only:
+Playwright Core 1.64.1, project-local Chromium 156.0.8078.4 / 1248 and standard
+FFmpeg 1013 companion (reviewed LGPL-2.1 notice), development-only pypdf 6.21.1.
+Published three three-page A4 artifacts with matching full input hashes/manifest;
+repeat reuse preserves bytes and mtimes. 379 Vitest tests, 249 pytest tests,
+validators/types/lint/build, 17-document CSP verification, 144 production CSP HTTP
+checks and 21 print HTTP checks pass. Production npm audit clean; full audit only
+D08's existing five entries; 35 locked Python registry packages have no OSV findings.
+No visual equivalence, Linux execution, Stage B or completion approval is claimed.
+
+Reused T08/T14/T15 and existing Node/Python tooling; no new Skill or MCP connection.
+D08's exact five development findings, scope/restrictions and November 19, 2026 /
+M1-17 deadline remain unchanged. Unrelated tasks and release checklists remain pending.
 
 ### M1-01 final owner visual/technical acceptance and completion (D45)
 
@@ -1747,14 +1855,14 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M1-02 — Generate fingerprinted PDFs and a locale manifest
 
-**Epic:** E3 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M1-01 · **Effort:** 4–6 h.
+**Epic:** E3 · **Milestone:** M1 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M1-01 · **Effort:** 4–6 h.
 
 - **Objective/output:** `pdf:generate` creates three static hash-named A4 PDFs and `content/generated/pdf-manifest.json` locally/in CI.
 - **Files:** `scripts/generate-pdfs.ts`, manifest schema, `public/cv/` output, fingerprint unit tests.
 - **Steps/bounds:** Canonically hash sourceHash + locale + translationHash + printTemplateVersion; retain full digest and safe filename prefix. Wait for fonts, generate explicit locales, reuse current valid artifacts; clean only owned output patterns. No PDF-byte cache key, runtime Chromium, or private variant.
 - **Acceptance:** Identical reviewed inputs yield identical URLs; relevant changes change affected URLs; course-only changes do not. Manifest contains exactly three required locale entries.
 - **Verification/rationale:** Fingerprint units plus real local generation smoke verify deterministic identity and viable artifacts.
-- **Done/evidence:** Record generation result and output manifest reference. **Assistance:** T08.
+- **Done/evidence (D49):** October 20, 2026: explicit final owner visual/technical acceptance, PDF-B01 correction and final technical gate passed. Three current three-page A4 artifacts and strict manifest at `content/generated/pdf-manifest.json`; identities/bytes unchanged at template 4. 63 focused / 397 full Vitest / 249 pytest cases, real forced-render/reuse and failure-safety evidence; fresh final reuse, integrity/CSP/security checks pass. Production audit clean; full audit only unchanged D08 findings/deadline. [Final acceptance report](docs/verification/M1-02.md). Linux/CI and publisher-signature limitations accepted; unowned PID 47069 untouched. No M1-03 or release-checklist change. **Assistance:** existing T08/T14/T15 and exact approved Playwright Core/pypdf tools.
 
 #### M1-03 — Verify PDF artifacts and link downloads through the manifest
 

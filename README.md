@@ -550,8 +550,8 @@ language cookie selects the printed appearance.
 `lib/cv/print-template.ts` defines `printTemplateVersion = 4`. Bump this version
 when print layout CSS, typography/fonts, structural print markup, or relevant
 rendering/generation configuration changes affect output identity. Include shared
-styles/tokens that affect the printed result in that review. M1-02 will consume
-the version in its deterministic input fingerprint; no fingerprinting exists yet.
+styles/tokens that affect the printed result in that review. M1-02 Stage A now
+consumes the version in its deterministic input fingerprint.
 
 After the normal production build, run the existing CSP verification and:
 
@@ -573,10 +573,75 @@ browser access; syntax checks alone do not validate those assertions.
 
 M1-01 is **Done following explicit final owner visual/technical approval**. The
 owner reviewed three A4 pages in each locale, including the corrected English
-Help Lightning entry on page 2. Final template version is 4; no generated-PDF
-pipeline or downloadable artifacts are included. Automated browser rechecks
+Help Lightning entry on page 2. Final template version is 4; generated artifacts are covered separately by M1-02
+below, and public downloads remain M1-03. Automated browser rechecks
 remain limited by unavailable browser access; see [final verification](docs/verification/M1-01.md)
 and historical [Stage A](docs/verification/M1-01-stage-a.md) / [Stage B](docs/verification/M1-01-stage-b.md) evidence.
+
+## Offline fingerprinted CV PDFs (M1-02)
+
+M1-02 is **Done** following explicit final owner visual/technical acceptance.
+[Final acceptance](docs/verification/M1-02.md) records the three approved artifacts,
+PDF-B01 resolution, verification and accepted limitations;
+[Stage A](docs/verification/M1-02-stage-a.md) and
+[Stage B](docs/verification/M1-02-stage-b.md) retain detailed evidence. No public
+download control or `pdf:verify` command is implemented; those belong to M1-03.
+
+After the approved exact npm/uv dependencies are installed, provision the approved
+browser separately from generation, from the repository root:
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/ms-playwright" ./node_modules/.bin/playwright-core install chromium --no-shell
+uv sync --project services/knowledge --locked
+npm run pdf:generate
+```
+
+The approved browser is Chromium 156.0.8078.4 / Playwright revision 1248, with
+standard installer companion FFmpeg revision 1013. No OS dependency installation
+is authorized. A new platform or changed version/dependency/privilege requirement
+must pass the tooling checkpoint first. The browser cache is project-local and
+Git-ignored; generation uses only that fixed executable and never installs or
+downloads tooling. Node 22.23.3 and the existing Python 3.14.5 environment are required.
+
+Generation validates current public/approved CV input and reviewed locale bundles,
+reuses verified current PDFs, or prepares the normal CSP-finalized production
+build and an owned loopback server. It prints the existing views at A4 portrait,
+CSS 15mm margins, scale 1, backgrounds on and browser headers/footers off. It waits
+for fonts and stable print layout and validates PDF structure, every page's A4
+size, approved localized text blocks and contact URI annotations using development-only
+pypdf. It does not change the CV layout or call AI/provider services.
+
+Identity is canonical JSON v1/SHA-256 of exactly `sourceHash`, `locale`,
+`translationHash`, and `printTemplateVersion`. Filenames use the first 16 hex digits;
+the strict v1 manifest retains full input and separate PDF-byte integrity hashes.
+`public/cv/ruy-guerra-cv-{locale}-{prefix}.pdf` and
+`content/generated/pdf-manifest.json` are generated together and ignored by Git.
+Run `npm run schema:pdf` only when intentionally updating the tracked schema.
+
+Staging occurs in an invocation-owned `.cache/pdf-stage-*` directory. Final files
+are created without overwriting existing files; the complete manifest is renamed
+last, after validation and browser/server shutdown. Failure before that commit
+point removes this invocation's promoted files and preserves the previous set.
+Cleanup after publication only removes obsolete regular files matching the exact
+owned naming policy. Corrupt existing artifacts, malformed manifests and filename
+collisions fail closed for operator review. Never delete unrelated files to retry.
+
+To verify fresh rendering after a lifecycle change while preserving a valid published
+set, run `npm run pdf:generate -- --verify-render`. It requires all three current
+artifacts, renders/inspects three temporary PDFs and discards them without changing
+the manifest or immutable files. It is not a reuse-only smoke. The readiness check
+has an explicit 15s deadline and rejects failed font faces. Timeout cleanup closes
+the context and the owned browser/server; the pinned Playwright lifecycle API retains
+a native process handle with bounded owned-only termination fallback. Its temporary
+control endpoint binds to loopback only. No existing browser is attached to or killed.
+
+An exclusive `.cache/pdf-generation.lock` rejects concurrent runs. After a hard
+process/host termination, inspect owned processes and the manifest before manually
+removing an abandoned lock or unreferenced owned files; no automatic PID-based lock
+stealing or machine-crash durability guarantee is provided. Routine exceptions
+clean owned resources. PDF bytes may contain varying browser metadata; stable
+input URLs and validated reuse are guaranteed, not byte-identical rerendering.
+System fonts can vary across operating systems; Stage B retains visual review.
 
 ## Persistent themes and production CSP (M0-09)
 

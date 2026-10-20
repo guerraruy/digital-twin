@@ -10,7 +10,11 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest==9.1.1", "jsonschema==4.26.0"]
+dev = [
+    "pytest==9.1.1",
+    "jsonschema==4.26.0",
+    "pypdf==6.21.1",
+]
 
 [build-system]
 requires = ["uv_build==0.12.3"]
