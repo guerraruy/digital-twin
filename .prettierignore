@@ -7,5 +7,6 @@ IMPLEMENTATION_PLAN.md
 # Generated files and dependency output.
 node_modules/
 .next/
+.next-pdf/
 next-env.d.ts
 package-lock.json

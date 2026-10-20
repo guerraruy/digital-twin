@@ -14,5 +14,6 @@ export async function getPageLabels(locale: Locale): Promise<PageLabels> {
     present: t("present"),
     backHome: t("backHome"),
     newTab: t("newTab"),
+    downloadPdf: t("downloadPdf"),
   };
 }

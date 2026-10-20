@@ -13,11 +13,13 @@ export default function CvDocument({
   locale,
   labels,
   variant = "screen",
+  download,
 }: {
   cv: CvContent;
   locale: Locale;
   labels: PageLabels;
   variant?: "screen" | "print";
+  download?: { url: string; filename: string };
 }) {
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
   const groups = ["summary", "experience", "skills", "education", "languages"];
@@ -40,6 +42,18 @@ export default function CvDocument({
           newTabLabel={labels.newTab}
           showUrls={variant === "print"}
         />
+        {variant === "screen" && download && (
+          <p className="cv-download">
+            <a
+              className="button-secondary"
+              href={download.url}
+              download={download.filename}
+              type="application/pdf"
+            >
+              {labels.downloadPdf}
+            </a>
+          </p>
+        )}
       </div>
       <div className="cv-grid grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-20">
         {variant === "screen" && (

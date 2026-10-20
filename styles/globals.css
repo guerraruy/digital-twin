@@ -309,6 +309,9 @@
   .education-list .prose {
     color: var(--muted-foreground);
   }
+  .cv-download {
+    margin-top: 1rem;
+  }
   .cv-intro {
     padding-block: var(--section-space);
   }
@@ -446,6 +449,9 @@
   }
 }
 @media print {
+  .cv-download {
+    display: none;
+  }
   @page {
     size: A4;
     margin: 15mm;

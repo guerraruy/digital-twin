@@ -7,36 +7,26 @@ import {
   rename,
   unlink,
 } from "node:fs/promises";
-import { resolve, relative, sep } from "node:path";
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import {
   ownedPdfName,
   parsePdfManifest,
-  type PdfEntry,
   type PdfManifest,
 } from "../../lib/cv/pdf.ts";
 
-export const manifestPath = "content/generated/pdf-manifest.json";
-
-/** Only internally constructed paths reach this function. Reject every symlink boundary. */
-export async function safePdfPath(root: string, path: string): Promise<string> {
-  const base = resolve(root);
-  const absolute = resolve(base, path);
-  const rel = relative(base, absolute);
-  if (!rel || rel.startsWith(`..${sep}`) || rel === ".." || rel.startsWith(sep))
-    throw new Error("Unsafe PDF artifact path");
-  let current = base;
-  for (const part of rel.split(sep)) {
-    current = resolve(current, part);
-    try {
-      if ((await lstat(current)).isSymbolicLink())
-        throw new Error("Symlinked PDF path prohibited");
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    }
-  }
-  return absolute;
-}
+export {
+  manifestPath,
+  safePdfPath,
+  artifactDigest,
+  readPdfManifest,
+  checkArtifactBytes,
+} from "../../lib/cv/pdf-files.ts";
+import {
+  manifestPath,
+  safePdfPath,
+  artifactDigest,
+  checkArtifactBytes,
+} from "../../lib/cv/pdf-files.ts";
 
 export async function ensurePdfDirectory(root: string, path: string) {
   const absolute = await safePdfPath(root, path);
@@ -45,44 +35,6 @@ export async function ensurePdfDirectory(root: string, path: string) {
   if (!(await lstat(absolute)).isDirectory())
     throw new Error("Expected PDF directory");
   return absolute;
-}
-
-export function artifactDigest(bytes: Uint8Array): string {
-  return createHash("sha256").update(bytes).digest("hex");
-}
-
-export async function readPdfManifest(
-  root: string,
-): Promise<PdfManifest | undefined> {
-  const path = await safePdfPath(root, manifestPath);
-  try {
-    if (!(await lstat(path)).isFile())
-      throw new Error("Expected regular PDF manifest");
-    return parsePdfManifest(JSON.parse(await readFile(path, "utf8")));
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
-    throw new Error("Invalid PDF manifest; preserve it for operator review");
-  }
-}
-
-export async function checkArtifactBytes(
-  root: string,
-  entry: PdfEntry,
-): Promise<string> {
-  if (!ownedPdfName.test(entry.filename))
-    throw new Error("Unsafe PDF filename");
-  const path = await safePdfPath(root, `public/cv/${entry.filename}`);
-  const info = await lstat(path);
-  if (
-    !info.isFile() ||
-    info.size !== entry.byteLength ||
-    info.size > 20 * 1024 * 1024
-  )
-    throw new Error("Missing or invalid PDF artifact size");
-  const bytes = await readFile(path);
-  if (artifactDigest(bytes) !== entry.artifactSha256)
-    throw new Error("Corrupt PDF artifact");
-  return path;
 }
 
 export async function acquirePdfLock(root: string) {

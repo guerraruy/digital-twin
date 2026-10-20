@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,60 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-03 final owner acceptance and completion (D52)
+
+October 20, 2026: the owner explicitly approves Stage B and authorizes final task
+completion provided mandatory acceptance remains satisfied. Final review passes;
+**M1-03 is Done.** This supersedes the earlier pending states under D50/D51.
+
+Every original changed/untracked file was reviewed: all 34 belong to M1-03, with no
+unrelated implementation, secrets, binary evidence, tracked generated artifacts,
+dependency change or approved-content/translation change. Fresh read-only PDF and
+final-build gates, 30 focused delivery tests, 19 production HTTP checks and 17-document
+CSP verification pass. Stage B's 478 Vitest / 249 pytest, 7 browser / 144 production
+CSP / 21 print-route results and security audits are retained historical evidence,
+not rerun full-suite/browser/audit claims. PDF/manifest identities/bytes/mtimes,
+print-template 4, PDF-B01 correction and exact D08/deadline remain unchanged.
+
+Finalization changes only plan/README/stage-report documentation and adds
+[final acceptance](docs/verification/M1-03.md), including complete inventory and
+operator instructions. Linux CI/hosted CDN and integrated release acceptance remain
+pending in their existing tasks. Unrelated task states and release checklists are
+preserved. No staging, commit, push, deployment, regeneration or later-task work.
+
+### M1-03 Stage B authorization and tooling checkpoint (D51)
+
+October 20, 2026: the owner approves Stage A and explicitly authorizes Stage B:
+manifest-backed ordinary-CV downloads, explicit preparation/final build separation,
+mandatory final verification, exact asset caching and HTTP/browser/accessibility
+regression checks. **M1-03 remains In progress pending final owner acceptance.**
+No homepage downloads, content/translation/template/contract changes, dependencies,
+browser downloads, external services/accounts, CI, deployment or Git publication.
+
+Existing approved T07/T08/T14/T15 tools suffice. Reused the accepted assessment,
+project React guidance and installed Next.js 16.4.2 bundled docs; refreshed official
+Next.js header/distDir and Playwright Download documentation. Existing pinned
+Playwright Core/Chromium and Python/pypdf are reused within approved scope; no setup.
+See [Stage B verification](docs/verification/M1-03-stage-b.md) for actual results,
+implementation details and limitations. Preserve D08's exact decision and deadline.
+
+### M1-03 Stage A authorization and tooling checkpoint (D50)
+
+October 20, 2026: the owner explicitly accepts the completed read-only technical
+assessment and authorizes Stage A only: standalone `pdf:verify`, shared current
+input/evidence extraction, focused tests and verification evidence. **M1-03 is
+In progress.** Stage B requires separate owner authorization; no download UI,
+cache headers, build hooks/bypasses, CI, deployment or dependency changes.
+
+Existing approved T07/T08 tools suffice: pinned Node 22.23.3/npm 10.9.9,
+Vitest 5.0.5, Zod 4.6.7 and the existing Python 3.14.5/pypdf 6.21.1 inspector.
+Reuse the accepted assessment's official-source/license/privacy/cost findings and
+current local verification; no installation, browser download, service, plugin or
+account activation. No browser launch is needed. Preserve M1-02 contracts,
+template 4, PDF-B01 correction, D08 and its deadline, and all release checklists.
+See [Stage A verification](docs/verification/M1-03-stage-a.md) for actual results
+and remaining Stage B preparation-build/final-build dependency-cycle requirements.
 
 ### M1-02 final owner acceptance and completion (D49)
 
@@ -1866,14 +1920,14 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M1-03 — Verify PDF artifacts and link downloads through the manifest
 
-**Epic:** E3 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M1-02 · **Effort:** 3–5 h.
+**Epic:** E3 · **Milestone:** M1 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M1-02 · **Effort:** 3–5 h.
 
 - **Objective/output:** `pdf:verify` rejects inconsistent assets; public controls download the current locale's manifest-selected PDF directly.
 - **Files:** `scripts/verify-pdfs.ts`, manifest reader/download component, focused artifact integration test.
 - **Steps/bounds:** Check exact locale coverage, safe paths, existing valid A4 PDFs, current full input fingerprints and representative text; link hashed files; immutable caching only for those files. No fixed guessed filename or redirect API.
 - **Acceptance:** Missing/stale/wrong-locale/unsafe manifest artifacts fail; all three direct links open the correct PDFs; public HTML/manifest do not receive immutable caching.
 - **Verification/rationale:** Artifact integration and a browser download smoke detect build/link mismatch; reuse M1-01 visual evidence unless content/layout changes.
-- **Done/evidence:** Record verified files and operator generation/verification instructions. **Assistance:** T08.
+- **Done/evidence (D52):** Explicit final owner approval and passing mandatory acceptance review. Fresh current PDF/build/CSP gates, 30 focused cases and 19 HTTP cases pass; retained Stage B evidence is 478 Vitest / 249 pytest / 7 browser / 144 production CSP / 21 print checks. Original artifacts, template 4, contracts and D08 remain unchanged. [Final report](docs/verification/M1-03.md) includes full working-tree inventory and operator instructions; [Stage A](docs/verification/M1-03-stage-a.md) and [Stage B](docs/verification/M1-03-stage-b.md) retain implementation evidence. Linux/hosted delivery and integrated release remain later work. **Assistance:** existing T07/T08/T14/T15 and approved inspector/browser tools; no new setup.
 
 #### M1-04 — Produce section-aware chunks and ordered context groups
 

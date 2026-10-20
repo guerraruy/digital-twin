@@ -7,9 +7,13 @@ import { finalizeHtml, transitionStyle } from "./lib/csp.ts";
 const verifyOnly = process.argv.slice(2).join(" ") === "--verify";
 if (process.argv.length > (verifyOnly ? 3 : 2))
   throw new Error("Usage: finalize-csp.ts [--verify]");
-const root = join(process.cwd(), ".next/server/app");
+const outputDirectory =
+  process.env.DIGITAL_TWIN_BUILD_MODE === "pdf-preparation"
+    ? ".next-pdf"
+    : ".next";
+const root = join(process.cwd(), outputDirectory, "server/app");
 const manifest = JSON.parse(
-  await readFile(".next/prerender-manifest.json", "utf8"),
+  await readFile(join(outputDirectory, "prerender-manifest.json"), "utf8"),
 );
 const packageInfo = JSON.parse(
   await readFile("node_modules/next/package.json", "utf8"),

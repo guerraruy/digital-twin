@@ -584,8 +584,12 @@ M1-02 is **Done** following explicit final owner visual/technical acceptance.
 [Final acceptance](docs/verification/M1-02.md) records the three approved artifacts,
 PDF-B01 resolution, verification and accepted limitations;
 [Stage A](docs/verification/M1-02-stage-a.md) and
-[Stage B](docs/verification/M1-02-stage-b.md) retain detailed evidence. No public
-download control or `pdf:verify` command is implemented; those belong to M1-03.
+[Stage B](docs/verification/M1-02-stage-b.md) retain detailed evidence.
+M1-03 implements standalone verification and manifest-backed downloads on each
+ordinary CV page and is **Done following final owner approval (D52)**. See
+[final acceptance](docs/verification/M1-03.md),
+[Stage A](docs/verification/M1-03-stage-a.md) and
+[Stage B](docs/verification/M1-03-stage-b.md) for verification and limitations.
 
 After the approved exact npm/uv dependencies are installed, provision the approved
 browser separately from generation, from the repository root:
@@ -604,12 +608,45 @@ Git-ignored; generation uses only that fixed executable and never installs or
 downloads tooling. Node 22.23.3 and the existing Python 3.14.5 environment are required.
 
 Generation validates current public/approved CV input and reviewed locale bundles,
-reuses verified current PDFs, or prepares the normal CSP-finalized production
-build and an owned loopback server. It prints the existing views at A4 portrait,
+reuses verified current PDFs, or invokes `build:pdf-preparation` and an owned
+loopback print server. Preparation uses the separate ignored `.next-pdf/` output,
+retains source/translation validation and CSP finalization, and has no download
+controls or PDF immutable-cache rules. Its completion record explicitly marks it
+preparation-only and not deployable. It prints the existing views at A4 portrait,
 CSS 15mm margins, scale 1, backgrounds on and browser headers/footers off. It waits
 for fonts and stable print layout and validates PDF structure, every page's A4
 size, approved localized text blocks and contact URI annotations using development-only
 pypdf. It does not change the CV layout or call AI/provider services.
+
+With the approved environments already available, use this operator sequence:
+
+```sh
+npm run pdf:generate  # Only prepares/renders when artifacts need generation; valid files are reused.
+npm run pdf:verify
+npm run build
+npm run start
+```
+
+`pdf:verify` is standalone and read-only. It exits nonzero for missing/stale/unsafe
+manifests, invalid current approvals/translations, corrupt PDFs or failed inspection;
+it never repairs or provisions anything. Local development keeps the CV readable
+and omits downloads if current artifacts are unavailable. Production builds fail.
+
+The final build verifies all PDFs before and after compilation, rejects changed
+inputs, validates all three rendered links and exact cache rules, and records a
+matching `.next/pdf-delivery.json`. Normal start runs existing CSP verification
+and `verify:pdf:build`; preparation, incomplete or stale output cannot pass. A raw
+`next build` is not the supported publication command. `build:pdf-preparation` is
+for generator preparation only; always run the final `npm run build` afterwards.
+No build hook generates or repairs PDFs, and no request runs Chromium or Python.
+
+Each CV link selects its validated locale entry, with the manifest URL, download
+filename and PDF MIME hint. Native links work without JavaScript. Only the three
+validated literal PDF URLs receive `public, max-age=31536000, immutable`; ordinary
+HTML, redirects, errors, unversioned paths and the non-public manifest do not.
+Run `PDF_TEST_ORIGIN=http://127.0.0.1:3115 node --experimental-strip-types scripts/verify-pdf-delivery.mjs`
+against an authorized final local server for HTTP and approved-browser checks.
+Temporary evidence defaults to `/private/tmp/digital-twin-M1-03-stage-b-browser`.
 
 Identity is canonical JSON v1/SHA-256 of exactly `sourceHash`, `locale`,
 `translationHash`, and `printTemplateVersion`. Filenames use the first 16 hex digits;

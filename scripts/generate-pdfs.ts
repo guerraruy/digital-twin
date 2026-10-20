@@ -9,16 +9,12 @@ import {
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { canonicalJson } from "../lib/cv/normalize.ts";
-import { approvedCv, readBundle } from "../lib/cv/translation-files.ts";
-import { validateBundle } from "../lib/cv/localize.ts";
-import { printTemplateVersion } from "../lib/cv/print-template.ts";
 import {
   makePdfManifest,
   pdfFilename,
   pdfInputHash,
   pdfLocales,
   type PdfEntry,
-  type PdfInput,
 } from "../lib/cv/pdf.ts";
 import {
   acquirePdfLock,
@@ -29,59 +25,13 @@ import {
   readPdfManifest,
   safePdfPath,
 } from "./lib/pdf-files.ts";
-import { inspectPdf, pdfEvidence } from "./lib/pdf-inspection.ts";
+import { currentPdfInputs } from "./lib/pdf-inputs.ts";
+import { inspectPdf } from "./lib/pdf-inspection.ts";
 import {
   launchPdfBrowser,
   preparePrintServer,
   renderPdf,
 } from "./lib/pdf-browser.ts";
-
-async function currentInputs(root: string) {
-  const cv = await approvedCv(root);
-  if (printTemplateVersion !== 4)
-    throw new Error(
-      "Review generator configuration before changing the approved print template",
-    );
-  return Promise.all(
-    pdfLocales.map(async (locale) => {
-      const bundle = validateBundle(cv, await readBundle(locale));
-      if (bundle.locale !== locale)
-        throw new Error("PDF bundle locale mismatch");
-      const input: PdfInput = {
-        sourceHash: cv.contentHash,
-        locale,
-        translationHash: bundle.translationHash,
-        printTemplateVersion,
-      };
-      const evidence = pdfEvidence(bundle.content);
-      const messages = JSON.parse(
-        await readFile(resolve(root, `messages/${locale}.json`), "utf8"),
-      );
-      if (typeof messages.Portfolio?.present !== "string")
-        throw new Error("Invalid print date label");
-      // Independent evidence expectations, not an alternate renderer or layout.
-      const date = new Intl.DateTimeFormat(locale, {
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-      });
-      const format = (month: string) =>
-        date.format(new Date(`${month}-01T00:00:00Z`));
-      evidence.expectedText.push(
-        ...[bundle.content.meta.location, bundle.content.meta.email].filter(
-          (value): value is string => !!value,
-        ),
-        ...bundle.content.meta.links.flatMap((link) => [link.label, link.url]),
-        ...bundle.content.experiences.flatMap((job) => [
-          format(job.start),
-          job.end === "Present" ? messages.Portfolio.present : format(job.end),
-          ...(job.location ? [job.location] : []),
-        ]),
-      );
-      return { input, evidence };
-    }),
-  );
-}
 
 /** Guard preparation against source/build races without adding repository state to PDF identity. */
 async function preparationSnapshot(root: string) {
@@ -139,7 +89,7 @@ export async function generatePdfs(
   const releaseLock = await acquirePdfLock(root);
   let stage: string | undefined;
   try {
-    const inputs = await currentInputs(root);
+    const inputs = await currentPdfInputs(root);
     const snapshot = await preparationSnapshot(root);
     const previous = await readPdfManifest(root);
     const entries: PdfEntry[] = [];
@@ -173,7 +123,7 @@ export async function generatePdfs(
     const assertUnchanged = async () => {
       if (
         (await preparationSnapshot(root)) !== snapshot ||
-        canonicalJson(await currentInputs(root)) !== canonicalJson(inputs)
+        canonicalJson(await currentPdfInputs(root)) !== canonicalJson(inputs)
       )
         throw new Error("Approved print inputs changed during preparation");
     };

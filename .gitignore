@@ -12,6 +12,7 @@
 # Node.js dependencies, Next.js output, and TypeScript incremental state.
 node_modules/
 .next/
+.next-pdf/
 /out/
 dist/
 build/

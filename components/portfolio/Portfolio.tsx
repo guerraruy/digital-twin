@@ -15,6 +15,7 @@ export type PageLabels = {
   present: string;
   backHome: string;
   newTab: string;
+  downloadPdf: string;
 };
 
 export default function Portfolio({

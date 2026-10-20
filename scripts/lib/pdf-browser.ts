@@ -68,12 +68,13 @@ export async function preparePrintServer(root: string) {
     PATH: process.env.PATH,
     HOME: process.env.HOME,
     NODE_ENV: "production",
+    DIGITAL_TWIN_BUILD_MODE: "pdf-preparation",
     NEXT_TELEMETRY_DISABLED: "1",
     npm_config_update_notifier: "false",
     npm_config_audit: "false",
     npm_config_fund: "false",
   };
-  const build = spawn("npm", ["run", "build"], {
+  const build = spawn("npm", ["run", "build:pdf-preparation"], {
     cwd: root,
     env,
     stdio: ["ignore", "inherit", "inherit"],
@@ -91,7 +92,7 @@ export async function preparePrintServer(root: string) {
   }
   const port = await availablePort();
   const origin = `http://127.0.0.1:${port}`;
-  // The normal npm build has completed translation validation and CSP finalization.
+  // Dedicated preparation output has passed translation validation and CSP finalization.
   const child = spawn(
     process.execPath,
     [

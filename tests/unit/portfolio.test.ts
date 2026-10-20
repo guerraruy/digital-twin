@@ -35,6 +35,20 @@ vi.mock("next-intl/server", () => ({
     return (key: string) => messages[locale][namespace][key];
   },
 }));
+vi.mock("../../lib/cv/pdf-download", async () => {
+  const { pdfFilename } = await import("../../lib/cv/pdf.ts");
+  return {
+    getPdfDownload: async (locale: "en-US" | "it-IT" | "pt-BR") => {
+      const filename = pdfFilename({
+        sourceHash: "a".repeat(64),
+        translationHash: "b".repeat(64),
+        locale,
+        printTemplateVersion: 4,
+      });
+      return { url: `/cv/${filename}`, filename };
+    },
+  };
+});
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("NEXT_NOT_FOUND");
@@ -83,14 +97,19 @@ describe("approved localized portfolio routes", () => {
       const cv = await getPublicCv(locale);
       const home = renderToStaticMarkup(await HomePage(props));
       const full = renderToStaticMarkup(await CvPage(props));
+      expect(home).not.toMatch(/download=|href="[^" ]*\.pdf/);
+      expect(full.match(/download=/g)).toHaveLength(1);
+      expect(full).toContain('type="application/pdf"');
+      expect(full).toContain(
+        { "en-US": en, "it-IT": itMessages, "pt-BR": pt }[locale].Portfolio
+          .downloadPdf,
+      );
       for (const html of [home, full]) {
         expect(html).toContain(cv.meta.name);
         expect(visible(html)).toContain(cv.meta.headline);
         expect(html).toContain(`mailto:${cv.meta.email}`);
         expect(html).toContain(cv.meta.links[0].url);
-        expect(html).not.toMatch(
-          /tel:|href="[^" ]*(?:pdf|chat|courses)|<button/i,
-        );
+        expect(html).not.toMatch(/tel:|href="[^" ]*(?:chat|courses)|<button/i);
         expect(html.match(/<h1[ >]/g)).toHaveLength(1);
       }
       expect(cv.experiences).toHaveLength(4);
