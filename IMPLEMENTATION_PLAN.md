@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,141 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-04 explicit final technical approval and completion (D39)
+
+October 20, 2026: the owner explicitly approves the final M1-04 implementation
+and B01 correction, subject to confirming mandatory acceptance checks. Fresh
+verification passes: 249 pytest (all 11 B01 cases), 323 Vitest, locked environment,
+real deterministic offline output, exact tokenizer integrity/counting, normalization
+regression, schemas/canonicalization/group invalidation, 99 citation anchors,
+content/translation validators, type/lint/format/build/CSP and whitespace checks.
+Approved output remains 33 chunks / 25 groups, tokens 38 / 194 / 285
+(minimum/median/maximum). Approval is effective; **M1-04 is Done**. B01 is closed.
+
+Existing approved tools and prior assessments suffice; no new tool, dependency or
+artifact is added. D08 retains its five existing development findings and original
+deadline; production audit remains clean, no new Python advisory is reported.
+Exhaustive fallback performance remains non-blocking for the bounded offline task.
+See [final verification](docs/verification/M1-04.md) for exact evidence and remaining
+limitations. Only completion/operator documentation changes. Unrelated task and
+release/checklist statuses remain unchanged. No staging, commit, push, deployment,
+embeddings or M1-05 work. D34–D38 below retain historical checkpoint states.
+
+### M1-04 bounded B01 correction and verification (D38)
+
+October 20, 2026: the owner explicitly authorizes correcting fallback splitting
+only, preserving the preferred 350–600 target and hard 800 maximum, exact tokenizer,
+Unicode/text coverage, attribution, existing contracts and hashing formulas.
+Existing approved T07/T08 tooling and prior assessments suffice; no new Skill,
+plugin, MCP, dependency, artifact or external service is installed/activated.
+
+The fallback now checks all safe candidate boundaries without assuming monotonic
+counts and retains a valid hard-limit candidate when no preferred-size fragment
+fits. B01 fails against the old code and passes after correction; 11 new cases,
+249 pytest and 323 Vitest tests pass. Current approved output remains 33 chunks /
+25 groups, tokens 38 / 194 / 285 (minimum/median/maximum). All named validators,
+canonicalization/hash/citation checks, type/lint/format/build/CSP and applicable
+security checks pass except the unchanged five D08 full-audit findings. See
+[correction verification](docs/verification/M1-04.md). **M1-04 remains In progress
+pending explicit final approval of the B01 resolution.** D08/deadline, protected
+content and unrelated statuses/checklists remain unchanged. No staging, commit,
+push, deployment, embeddings or M1-05 work. D37 below is historical evidence.
+
+### M1-04 Stage B conditional review — acceptance blocked (D37)
+
+October 20, 2026: the owner authorizes final verification and completion only if
+all mandatory criteria pass. No new functionality or architecture is requested.
+Existing approved tools suffice; no dependency or tokenizer artifact is added.
+Fresh actual output remains 33 chunks / 25 groups; 238 pytest and 323 Vitest tests,
+validators/types/lint/build/CSP pass. Independent hashing, 99 generated-HTML anchor
+checks, exact counts and prepared-cache candidate-source bootstrap also pass.
+
+**Mandatory blocker B01:** a valid synthetic employment attribution uses 682 tokens;
+its unbroken body has a lossless 12-fragment partition at 732 tokens per complete
+chunk, yet fallback splitting wrongly requires the 600-token target and rejects it.
+The real CLI exits 1 with empty stdout. The current approved corpus is unaffected,
+but passing existing tests does not satisfy this missing edge criterion.
+**M1-04 remains In progress. Conditional final approval is not effective.** No
+source/test/dependency fix or Done transition occurs. See [Stage B verification](docs/verification/M1-04.md)
+for reproduction, distribution, exact commands/results and limitations. D08 and
+unrelated task/milestone/release states remain unchanged. No staging, commit, push,
+deployment, embeddings or M1-05 work.
+
+### M1-04 conditional-lock approval and Stage A implementation (D36)
+
+October 20, 2026: the owner explicitly approves httpx2-jsfetch 1.0 solely as the
+Emscripten-conditional transitive universal-lock entry, with no host installation,
+import, execution or artifact download. Resume the previously approved Stage A
+once the conditional edge and unchanged graph are verified. No additional package,
+platform restriction, tool, service or provider call is authorized.
+
+Verified the exact marker, no declared jsfetch dependencies, matching published
+identity/hashes and unchanged existing external records. All fourteen approved
+host additions have compatible wheel hashes verified before installation, no
+startup hooks and no reported PyPI/OSV advisories across the exact 34-version
+external lock graph. Normal locked offline synchronization checks 33 installed
+packages; jsfetch is absent. Its approval is not a complete source-code audit.
+The approved tokenizer artifact matches size/Git blob/SHA-256, loads locally and
+matches the reviewed official SDK encoding operations with network access denied.
+No Voyage SDK, Transformers, LangChain, model weights or account/key was added.
+
+Stage A adds semantic extraction/splitting, strict versioned chunk/group/artifact
+contracts, separate revision/content/context/input hash domains and the additive
+offline chunk CLI. Existing normalization behavior and protected sources/contracts
+remain unchanged. Actual verification (238 pytest / 323 Vitest tests, all required validators,
+types/lint/format/build/CSP), commands, limitations and owner review are recorded
+in [M1-04 Stage A](docs/verification/M1-04-stage-a.md).
+**M1-04 In progress pending final owner technical approval; not Done.** D08's scope,
+five findings and November 19, 2026 / M1-17 deadline remain unchanged. No later-task
+implementation, staging, commit, push, deployment or release acceptance.
+
+### M1-04 Stage A authorization and dependency-resolution stop (D35)
+
+October 20, 2026: the owner explicitly approves D34's chunking/group/hash design,
+tokenizers 0.23.3, thirteen exact required dependency versions and the pinned
+tokenizer.json. Proceed to implementation after successful tokenizer verification;
+stop for unexpected packages/deviations. Final owner technical approval is still
+required. M1-04 remains **In progress**.
+
+Candidate pyproject/uv.lock preparation preserves every existing external lock
+record and resolves all fourteen approved additions, but universal uv resolution
+also adds **httpx2-jsfetch 1.0**, required by httpx2 only on Emscripten. It was absent
+from the host-only assessment and is not approved. **Stopped before installation,
+tokenizer download or chunk implementation.** No platform restriction, exclusion
+or override was applied to avoid the approval gate. Metadata/advisory research and
+the exact proposed lock-only approval are in the [Stage A checkpoint report](docs/verification/M1-04-stage-a.md).
+Existing approved code/content/contracts, D08 and release checklists are unchanged.
+No installation, service activation, paid API, commit, push or deployment.
+
+### M1-04 task identity and bounded technical design checkpoint (D34)
+
+October 20, 2026: the owner confirms **M1-04 — Produce section-aware chunks and
+ordered context groups** as the next offline knowledge task. There is no M0-11;
+none is created or renamed. Authorization covers technical design and tokenizer
+assessment only. M1-04 is **In progress** and requires implementation, verification
+and explicit final owner technical approval before Done.
+
+Existing approved T07/T08 tools and Python adapters/contracts supply the design
+foundation. Public documentation, SDK source and registry/model metadata were
+reviewed without downloading tokenizer artifacts or packages. The proposed local
+tokenizer is tokenizers 0.23.3 with the official voyage-context-4 tokenizer.json at
+repository revision 8ca946072a18e398cd61f2ad0243b56d0350b1db; the official voyageai
+alias resolves to MongoDB/voyage-context-4. Its package dependency closure and
+artifact setup remain **proposed, not approved or installed**. Exact artifact
+bytes, load compatibility, special-token behavior and boundary counts remain
+unverified pending explicit setup approval. No new Skill/MCP/service activation,
+paid API, provider call or owner-content transmission is authorized.
+
+The checkpoint proposes separate versioned chunk/group contracts, semantic-unit
+groups, no text overlap, whole-group input invalidation, separate stable keys and
+revision/content identities, and an additive offline CLI operation preserving
+normalized-document v1 and normalize output. These are proposals awaiting owner
+decision, not implemented contracts or acceptance evidence. Source content,
+manifest approvals, translations, existing contracts/dependencies, D08 and release
+checklists remain unchanged. D08 retains its five development findings and
+November 19, 2026 or M1-17 review deadline, whichever comes first. No implementation,
+installation, commit, push, deployment or task-completion claim.
 
 ### M0-10 explicit final technical approval and completion (D33)
 
@@ -1505,7 +1640,7 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M1-04 — Produce section-aware chunks and ordered context groups
 
-**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-10 · **Effort:** 4–7 h.
+**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-10 · **Effort:** 4–7 h.
 
 - **Objective/output:** CLI normalization produces stable CV-section/course-module chunks with complete evidence metadata and contextual group hashes.
 - **Files:** Python `chunker.py`, hash/group helpers, chunk JSON Schema and fixtures.
@@ -1513,6 +1648,21 @@ concurrently. Every task's explicit prerequisites below control execution.
 - **Acceptance:** Repeated inputs produce the same keys/order/hashes; a group input change invalidates every dependent embedding input; each chunk maps to an actual section/module.
 - **Verification/rationale:** pytest boundary/group tests catch unstable chunk identity and stale-vector reuse.
 - **Done/evidence:** Record chunking CLI output summary and contract policy. **Assistance:** T08/T10.
+
+- **Final technical approval/completion (D39):** Explicit owner approval is effective following fresh mandatory checks. **Done; B01 resolved.** [Final verification](docs/verification/M1-04.md) records 249 pytest, 323 Vitest, 33 chunks / 25 groups and all remaining gates/limitations.
+
+The following checkpoint states are historical and superseded by D39.
+
+- **B01 correction (D38):** Narrow fallback fix and full verification pass; 33 chunks / 25 groups unchanged. [Current verification](docs/verification/M1-04.md). **In progress pending final owner approval of B01.**
+
+- **Stage B acceptance (D37):** Current-corpus and regression gates pass, but valid long-attribution/unbroken-text input is rejected despite feasible <=800-token chunks. [Final technical review](docs/verification/M1-04.md) records B01. **In progress; conditional completion approval not effective.**
+
+- **Stage A implementation (D36):** Conditional lock entry explicitly approved; approved tokenizer setup and offline chunk/group contracts implemented. [Stage A report](docs/verification/M1-04-stage-a.md) records actual checks and limitations. **In progress pending final owner technical approval; no Done or release-acceptance claim.**
+
+- **Stage A checkpoint (D35):** Architecture and bounded setup explicitly approved;
+  candidate universal resolution adds unapproved Emscripten-only httpx2-jsfetch 1.0.
+  Stopped before installation/artifact download/implementation; [checkpoint report](docs/verification/M1-04-stage-a.md).
+  **In progress; no acceptance or completion claim.**
 
 #### M1-05 — Embed document groups and queries with Voyage
 

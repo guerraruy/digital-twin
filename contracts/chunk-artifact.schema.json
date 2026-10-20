@@ -1,0 +1,914 @@
+{
+  "$defs": {
+    "Chunk": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": ["cv", "course"],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "source_path": {
+          "pattern": "^content/(?:cv\\.md|courses/[a-z][a-z0-9-]*\\.md)$",
+          "title": "Source Path",
+          "type": "string"
+        },
+        "visibility": {
+          "const": "public",
+          "title": "Visibility",
+          "type": "string"
+        },
+        "review_status": {
+          "const": "approved",
+          "title": "Review Status",
+          "type": "string"
+        },
+        "document_revision": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Revision",
+          "type": "string"
+        },
+        "document_content_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Content Hash",
+          "type": "string"
+        },
+        "raw_source_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Raw Source Hash",
+          "type": "string"
+        },
+        "section_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Section Id",
+          "type": "string"
+        },
+        "section_title": {
+          "title": "Section Title",
+          "type": "string"
+        },
+        "unit_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Unit Key",
+          "type": "string"
+        },
+        "chunk_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Chunk Key",
+          "type": "string"
+        },
+        "section_position": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Section Position",
+          "type": "integer"
+        },
+        "evidence_kind": {
+          "enum": [
+            "employment",
+            "cv_section",
+            "syllabus",
+            "learning_progress",
+            "exercise",
+            "course_overview",
+            "course_note"
+          ],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "token_count": {
+          "maximum": 800,
+          "minimum": 1,
+          "title": "Token Count",
+          "type": "integer"
+        },
+        "tokenizer_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Tokenizer Fingerprint",
+          "type": "string"
+        },
+        "attribution": {
+          "discriminator": {
+            "mapping": {
+              "course": "#/$defs/CourseAttribution",
+              "cv": "#/$defs/CvAttribution"
+            },
+            "propertyName": "source_type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CvAttribution"
+            },
+            {
+              "$ref": "#/$defs/CourseAttribution"
+            }
+          ],
+          "title": "Attribution"
+        },
+        "provenance": {
+          "$ref": "#/$defs/EvidenceProvenance"
+        },
+        "content_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "group_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Group Key",
+          "type": "string"
+        },
+        "group_position": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Group Position",
+          "type": "integer"
+        },
+        "context_group_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Context Group Hash",
+          "type": "string"
+        },
+        "embedding_input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Embedding Input Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_id",
+        "source_type",
+        "source_locale",
+        "source_path",
+        "visibility",
+        "review_status",
+        "document_revision",
+        "document_content_hash",
+        "raw_source_hash",
+        "section_id",
+        "section_title",
+        "unit_key",
+        "chunk_key",
+        "section_position",
+        "evidence_kind",
+        "citation",
+        "body",
+        "content",
+        "token_count",
+        "tokenizer_fingerprint",
+        "attribution",
+        "provenance",
+        "content_hash",
+        "group_key",
+        "group_position",
+        "context_group_hash",
+        "embedding_input_hash"
+      ],
+      "title": "Chunk",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["cv", "course"],
+          "title": "Kind",
+          "type": "string"
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Anchor"
+        },
+        "course_slug": {
+          "default": null,
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Course Slug",
+          "type": "string"
+        }
+      },
+      "required": ["kind", "anchor"],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ContextGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "group_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Group Key",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "unit_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Unit Key",
+          "type": "string"
+        },
+        "grouping_policy_version": {
+          "const": "semantic-unit-v1",
+          "title": "Grouping Policy Version",
+          "type": "string"
+        },
+        "ordered_chunk_keys": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9/-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Ordered Chunk Keys",
+          "type": "array"
+        },
+        "tokenizer_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Tokenizer Fingerprint",
+          "type": "string"
+        },
+        "preprocessing_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Preprocessing Fingerprint",
+          "type": "string"
+        },
+        "context_group_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Context Group Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "group_key",
+        "source_id",
+        "unit_key",
+        "grouping_policy_version",
+        "ordered_chunk_keys",
+        "tokenizer_fingerprint",
+        "preprocessing_fingerprint",
+        "context_group_hash"
+      ],
+      "title": "ContextGroup",
+      "type": "object"
+    },
+    "CourseAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "const": "course",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "section_title": {
+          "title": "Section Title",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "enum": [
+            "syllabus",
+            "learning_progress",
+            "exercise",
+            "course_overview",
+            "course_note"
+          ],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "course_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "course_slug": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Course Slug",
+          "type": "string"
+        },
+        "course_title": {
+          "title": "Course Title",
+          "type": "string"
+        },
+        "provider": {
+          "const": "Udemy",
+          "title": "Provider",
+          "type": "string"
+        },
+        "instructor": {
+          "title": "Instructor",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "course_status": {
+          "enum": ["planned", "in_progress", "completed"],
+          "title": "Course Status",
+          "type": "string"
+        },
+        "module_id": {
+          "default": null,
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Module Id",
+          "type": "string"
+        },
+        "module_title": {
+          "default": null,
+          "title": "Module Title",
+          "type": "string"
+        },
+        "module_status": {
+          "default": null,
+          "enum": ["not_started", "in_progress", "completed"],
+          "title": "Module Status",
+          "type": "string"
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress",
+          "default": null
+        },
+        "exercise": {
+          "$ref": "#/$defs/Exercise",
+          "default": null
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "source_locale",
+        "section_title",
+        "evidence_kind",
+        "course_id",
+        "course_slug",
+        "course_title",
+        "provider",
+        "instructor",
+        "source_url",
+        "course_status"
+      ],
+      "title": "CourseAttribution",
+      "type": "object"
+    },
+    "CvAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "const": "cv",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "section_title": {
+          "title": "Section Title",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "enum": ["employment", "cv_section"],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "employment": {
+          "$ref": "#/$defs/Employment",
+          "default": null
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "source_locale",
+        "section_title",
+        "evidence_kind"
+      ],
+      "title": "CvAttribution",
+      "type": "object"
+    },
+    "DocumentRevision": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": ["cv", "course"],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "document_revision": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Revision",
+          "type": "string"
+        },
+        "document_content_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Content Hash",
+          "type": "string"
+        },
+        "raw_source_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Raw Source Hash",
+          "type": "string"
+        },
+        "parser_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Parser Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_path",
+        "source_type",
+        "source_locale",
+        "document_revision",
+        "document_content_hash",
+        "raw_source_hash",
+        "parser_fingerprint"
+      ],
+      "title": "DocumentRevision",
+      "type": "object"
+    },
+    "EmbeddingProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "const": "voyage",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "const": "voyage-context-4",
+          "title": "Model",
+          "type": "string"
+        },
+        "dimensions": {
+          "const": 1024,
+          "title": "Dimensions",
+          "type": "integer"
+        },
+        "input_type": {
+          "const": "document",
+          "title": "Input Type",
+          "type": "string"
+        },
+        "output_dtype": {
+          "const": "float",
+          "title": "Output Dtype",
+          "type": "string"
+        },
+        "enable_auto_chunking": {
+          "const": false,
+          "title": "Enable Auto Chunking",
+          "type": "boolean"
+        },
+        "verification": {
+          "const": "configuration-only",
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "dimensions",
+        "input_type",
+        "output_dtype",
+        "enable_auto_chunking",
+        "verification"
+      ],
+      "title": "EmbeddingProfile",
+      "type": "object"
+    },
+    "Employment": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "title": "Company",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])$",
+              "type": "string"
+            },
+            {
+              "const": "Present",
+              "type": "string"
+            }
+          ],
+          "title": "End"
+        },
+        "location": {
+          "default": null,
+          "title": "Location",
+          "type": "string"
+        }
+      },
+      "required": ["company", "role", "start", "end"],
+      "title": "Employment",
+      "type": "object"
+    },
+    "EvidenceProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "normalized_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Normalized Refs",
+          "type": "array"
+        }
+      },
+      "required": ["normalized_refs"],
+      "title": "EvidenceProvenance",
+      "type": "object"
+    },
+    "Exercise": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "moduleId": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Moduleid",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "completionConfirmed": {
+          "const": true,
+          "title": "Completionconfirmed",
+          "type": "boolean"
+        },
+        "completedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completedat"
+        },
+        "evidenceUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidenceurl"
+        }
+      },
+      "required": ["id", "moduleId", "description", "completionConfirmed"],
+      "title": "Exercise",
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "projection": {
+          "const": "markdown-and-typed-evidence-v1",
+          "title": "Projection",
+          "type": "string"
+        },
+        "grouping": {
+          "const": "semantic-unit-v1",
+          "title": "Grouping",
+          "type": "string"
+        },
+        "target_min": {
+          "const": 350,
+          "title": "Target Min",
+          "type": "integer"
+        },
+        "target_max": {
+          "const": 600,
+          "title": "Target Max",
+          "type": "integer"
+        },
+        "max_tokens": {
+          "const": 800,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "overlap": {
+          "const": 0,
+          "title": "Overlap",
+          "type": "integer"
+        },
+        "max_group_text_tokens": {
+          "const": 32000,
+          "title": "Max Group Text Tokens",
+          "type": "integer"
+        },
+        "splitting": {
+          "const": "ast-list-paragraph-sentence-space-unicode-v1",
+          "title": "Splitting",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "projection",
+        "grouping",
+        "target_min",
+        "target_max",
+        "max_tokens",
+        "overlap",
+        "max_group_text_tokens",
+        "splitting"
+      ],
+      "title": "Policy",
+      "type": "object"
+    },
+    "Progress": {
+      "additionalProperties": false,
+      "properties": {
+        "completedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completedat"
+        },
+        "completionConfirmed": {
+          "const": true,
+          "default": null,
+          "title": "Completionconfirmed",
+          "type": "boolean"
+        },
+        "completionEvidence": {
+          "default": null,
+          "title": "Completionevidence",
+          "type": "string"
+        },
+        "moduleId": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Moduleid",
+          "type": "string"
+        },
+        "status": {
+          "enum": ["not_started", "in_progress", "completed"],
+          "title": "Status",
+          "type": "string"
+        },
+        "startedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Startedat"
+        }
+      },
+      "required": ["moduleId", "status"],
+      "title": "Progress",
+      "type": "object"
+    },
+    "TokenizerIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "voyage-context-4",
+          "title": "Model",
+          "type": "string"
+        },
+        "repository": {
+          "const": "MongoDB/voyage-context-4",
+          "title": "Repository",
+          "type": "string"
+        },
+        "revision": {
+          "const": "8ca946072a18e398cd61f2ad0243b56d0350b1db",
+          "title": "Revision",
+          "type": "string"
+        },
+        "artifact_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Artifact Sha256",
+          "type": "string"
+        },
+        "package": {
+          "const": "tokenizers",
+          "title": "Package",
+          "type": "string"
+        },
+        "package_version": {
+          "const": "0.23.3",
+          "title": "Package Version",
+          "type": "string"
+        },
+        "add_special_tokens": {
+          "const": true,
+          "title": "Add Special Tokens",
+          "type": "boolean"
+        },
+        "truncation": {
+          "const": false,
+          "title": "Truncation",
+          "type": "boolean"
+        },
+        "padding": {
+          "const": false,
+          "title": "Padding",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "model",
+        "repository",
+        "revision",
+        "artifact_sha256",
+        "package",
+        "package_version",
+        "add_special_tokens",
+        "truncation",
+        "padding"
+      ],
+      "title": "TokenizerIdentity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "canonical_json_version": {
+      "const": 1,
+      "title": "Canonical Json Version",
+      "type": "integer"
+    },
+    "policy": {
+      "$ref": "#/$defs/Policy"
+    },
+    "tokenizer": {
+      "$ref": "#/$defs/TokenizerIdentity"
+    },
+    "tokenizer_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Tokenizer Fingerprint",
+      "type": "string"
+    },
+    "preprocessing_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Preprocessing Fingerprint",
+      "type": "string"
+    },
+    "requested_embedding_profile": {
+      "$ref": "#/$defs/EmbeddingProfile"
+    },
+    "requested_embedding_profile_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Requested Embedding Profile Fingerprint",
+      "type": "string"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/DocumentRevision"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "chunks": {
+      "items": {
+        "$ref": "#/$defs/Chunk"
+      },
+      "title": "Chunks",
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/ContextGroup"
+      },
+      "title": "Groups",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "canonical_json_version",
+    "policy",
+    "tokenizer",
+    "tokenizer_fingerprint",
+    "preprocessing_fingerprint",
+    "requested_embedding_profile",
+    "requested_embedding_profile_fingerprint",
+    "documents",
+    "chunks",
+    "groups"
+  ],
+  "title": "ChunkArtifact",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:digital-twin:chunk-artifact:1",
+  "description": "Offline evidence v1. Structural validation is necessary; current manifest eligibility, source-bound semantic validation, tokenizer integrity, references and recomputed hashes are also required. Not a published corpus release."
+}

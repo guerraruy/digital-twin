@@ -630,8 +630,8 @@ For offline operation after preparation, add `--offline` to uv commands or set
 
 The project uses the owner-approved build-only `uv_build==0.12.3` backend with
 `module-name = "knowledge"`, `module-root = "src"`. Matching uv 0.12.3 uses its
-bundled backend. The lock records the local project as editable; external locked
-packages/versions remain unchanged. Standard editable installation keeps source
+bundled backend. The lock records the local project as editable; M1-04 adds the explicitly approved tokenizer
+graph while preserving every earlier external package record. Standard editable installation keeps source
 under `services/knowledge/src/knowledge`; no application sys.path manipulation.
 A blanket `--no-build` would prevent initial installation of the local project,
 so it is not part of the current setup command. Only the local pure-Python package
@@ -669,3 +669,82 @@ Safe diagnostics omit source values/excerpts and underlying tracebacks. Private
 contact fields/links fail validation; arbitrary prose still needs editorial review.
 Learning progress and publication approval remain independent. Initial implementation
 and artifact provenance: [Stage A report](docs/verification/M0-10-stage-a.md).
+
+### Offline semantic chunks (M1-04)
+
+M1-04 is **Done**, with explicit final owner approval and verified B01 closure
+([verification](docs/verification/M1-04.md)). It adds an
+independent offline `chunk` operation; normalized-document v1 and `normalize`
+output remain unchanged. No embeddings, provider calls or database writes occur.
+
+After the approved locked dependency setup above, explicitly provision the single
+approved public tokenizer artifact once:
+
+```sh
+UV_PYTHON_DOWNLOADS=never uv run --locked --project services/knowledge python -m knowledge.provision_tokenizer
+```
+
+This explicit preparation operation fetches only `tokenizer.json` from
+`MongoDB/voyage-context-4` at revision
+`8ca946072a18e398cd61f2ad0243b56d0350b1db`. The official `voyageai` alias resolves
+to this repository. Expected size: 7,031,645 bytes; Git blob:
+`443909a61d429dff23010e5bddd28ff530edda00`; SHA-256:
+`c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539`.
+It stores verified bytes under the Git-ignored project-local directory
+`services/knowledge/.cache/tokenizers/voyage-context-4/<revision>/tokenizer.json`.
+An existing artifact is verified without downloading again. No model weights,
+account/key or remote Python code is required. Missing/corrupt artifacts fail;
+normalization, chunking and tests never implicitly provision them.
+
+Then run offline:
+
+```sh
+env -u PYTHONPATH uv run --locked --offline --project services/knowledge python -m knowledge.cli chunk
+```
+
+The output is one canonical JSON artifact and newline. All registered sources
+validate first; only public/approved sources contribute evidence. The entire
+artifact validates before stdout. Source, tokenizer, citation or contract failures
+return exit 1 with empty stdout and redacted English stderr; invalid arguments
+return exit 2. `--root PATH` selects publication inputs, not a tokenizer download
+or alternative authority. There is no implicit artifact-output file. Set
+`PYTHONDONTWRITEBYTECODE=1` if Python bytecode cache writes must also be disabled.
+Shell redirection remains the caller's responsibility, not an atomic file API.
+
+The exact pinned `tokenizers==0.23.3` encoder counts complete text including its
+canonical factual attribution. Padding/truncation are disabled and the approved
+artifact adds zero special tokens. Target 350–600 tokens; hard maximum 800.
+Short semantic units remain short. Oversized bodies split without overlap, with
+AST/list/paragraph/sentence/whitespace preference and conservative Unicode-safe
+fallback. Fragment bodies reconstruct their semantic unit exactly; split Markdown
+fragments are evidence text, not independently renderable Markdown documents.
+
+CV employment/capability/section bodies are emitted once. Course module groups
+contain distinct syllabus/progress/exercise categories; empty exercises/notes emit
+no evidence. Provenance references normalized fields, not invented raw line spans.
+Citations preserve evidence identity separately from validated rendered anchors.
+
+[Chunk](contracts/chunk.schema.json), [group](contracts/context-group.schema.json)
+and [artifact](contracts/chunk-artifact.schema.json) contracts are version 1.
+JSON Schema checks structure; `validate_artifact` additionally binds output to the
+supplied authoritative normalized sources and recomputes extraction, coverage,
+counts, identities, citation destinations, ordering and hashes. It must receive
+fresh manifest-resolved envelopes, never caller-asserted publication approval.
+Developers can explicitly regenerate the new schemas with
+`python -m knowledge.schema_chunks` inside the approved environment.
+
+Stable keys use source/unit identity and fragment ordinal, never content hashes
+or timestamps. Repartitioning can renumber later fragments within the same unit.
+Revision/content/context/input hashes have separate meanings; a changed effective
+group member invalidates every member's embedding-input hash. Unchanged groups
+retain their effective hashes despite document-wide revision changes. Tokenizer,
+preprocessing and requested-profile fingerprints are explicit. The Voyage
+1024-dimensional document profile is configuration only; no account/API validation
+is claimed. The 32K local group-text check is a planning constraint, not proof of
+provider billing, server prompt overhead or live request acceptance (M1-05).
+
+The universal lock retains `httpx2-jsfetch==1.0` only under
+`sys_platform == 'emscripten'`. It is not a direct dependency and is not installed
+on this macOS host. Its conditional-lock approval is not a full source-code audit.
+See [Stage A verification](docs/verification/M1-04-stage-a.md) for dependency,
+artifact, security, execution and regression evidence.

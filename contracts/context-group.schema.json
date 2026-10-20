@@ -1,0 +1,70 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "group_key": {
+      "pattern": "^[a-z][a-z0-9/-]*$",
+      "title": "Group Key",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "unit_key": {
+      "pattern": "^[a-z][a-z0-9/-]*$",
+      "title": "Unit Key",
+      "type": "string"
+    },
+    "grouping_policy_version": {
+      "const": "semantic-unit-v1",
+      "title": "Grouping Policy Version",
+      "type": "string"
+    },
+    "ordered_chunk_keys": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9/-]*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Ordered Chunk Keys",
+      "type": "array"
+    },
+    "tokenizer_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Tokenizer Fingerprint",
+      "type": "string"
+    },
+    "preprocessing_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Preprocessing Fingerprint",
+      "type": "string"
+    },
+    "context_group_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Context Group Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "group_key",
+    "source_id",
+    "unit_key",
+    "grouping_policy_version",
+    "ordered_chunk_keys",
+    "tokenizer_fingerprint",
+    "preprocessing_fingerprint",
+    "context_group_hash"
+  ],
+  "title": "ContextGroup",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:digital-twin:context-group:1",
+  "description": "Offline evidence v1. Structural validation is necessary; current manifest eligibility, source-bound semantic validation, tokenizer integrity, references and recomputed hashes are also required. Not a published corpus release."
+}
