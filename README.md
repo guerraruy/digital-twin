@@ -337,8 +337,8 @@ exercises; `contracts/sources.schema.json` describes the registry. They are
 versioned structural JSON Schemas generated from Zod. Semantic constraints
 (chronology, completion evidence, uniqueness, matching paths/IDs, approval and
 Markdown safety) also require the canonical parser/resolver; JSON Schema alone
-never grants publication authority. Future Python adapters must mirror these
-checks in M0-10. See [M0-03 verification](docs/verification/M0-03.md).
+never grants publication authority. M0-10 Stage A mirrors these checks in the
+offline Python adapters and tests them against the unchanged TypeScript parsers. See [M0-03 verification](docs/verification/M0-03.md).
 
 ## Locale routing
 
@@ -605,3 +605,67 @@ Open the local visual review directly on macOS:
 ```sh
 open "/Users/ruyguerra/__portfolio/digital-twin/browser-output/M0-09/index.html"
 ```
+
+## Offline source normalization (M0-10)
+
+M0-10 is **Done following explicit final owner technical approval**.
+The corrected package and [final verification](docs/verification/M0-10.md) pass
+all technical gates, including the exact CLI command without an import-path
+workaround. The read-only CLI validates every registered source before emitting
+only public/approved CV/course documents. It performs no indexing, provider call,
+network fetching, database access or public-content writes.
+
+Use Python **3.14.5** and uv **0.12.3**, from the repository root:
+
+```sh
+UV_PYTHON_DOWNLOADS=never uv sync --locked --project services/knowledge
+env -u PYTHONPATH uv run --locked --project services/knowledge python -m knowledge.cli normalize
+```
+
+The first command installs the local `digital-twin-knowledge` package and approved
+locked dependencies into `services/knowledge/.venv`. A fresh machine needs registry
+access for external dependency wheels; do not download a different interpreter.
+For offline operation after preparation, add `--offline` to uv commands or set
+`UV_OFFLINE=1`. No manual import-path configuration is needed.
+
+The project uses the owner-approved build-only `uv_build==0.12.3` backend with
+`module-name = "knowledge"`, `module-root = "src"`. Matching uv 0.12.3 uses its
+bundled backend. The lock records the local project as editable; external locked
+packages/versions remain unchanged. Standard editable installation keeps source
+under `services/knowledge/src/knowledge`; no application sys.path manipulation.
+A blanket `--no-build` would prevent initial installation of the local project,
+so it is not part of the current setup command. Only the local pure-Python package
+is built; external dependencies use their reviewed wheels.
+
+Output is one deterministic JSON array on stdout. Exit 0 means the entire registry
+validated; exit 1 is a safe source/normalization failure with empty stdout; exit 2
+is invalid CLI usage. `--root PATH` selects a repository/fixture root, whose sole
+publication authority remains `content/sources.yaml`. There is no output-file flag;
+normalization serializes fully before writing stdout. Callers must check exit
+status before consuming output or promoting a redirected file.
+
+Normalized-document v1 envelopes contain the manifest `source`, `sourceLocale`,
+exact-byte `provenance.rawSourceHash`, `contentHash`, `canonicalJsonVersion: 1`,
+`schemaVersion: 1` and structured `document`. See the unchanged
+[envelope schema](contracts/normalized-document.schema.json). Nested CV/course
+payloads match existing TypeScript contracts. CV hashes exclude their own hash
+field; course hashes apply canonical JSON v1/SHA-256 to the complete parsed course
+payload. These are distinct from translation/corpus/context/embedding hashes.
+
+Run tests with the existing pinned Node runtime for live TypeScript comparisons:
+
+```sh
+fnm exec --using=22.23.3 env -u PYTHONPATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 UV_PYTHON_DOWNLOADS=never uv run --locked --offline --project services/knowledge python -m pytest -c services/knowledge/pyproject.toml -q
+```
+
+pytest no longer inserts src into the import path. CLI subprocess tests use the
+installed package, and separate smoke tests launch the exact uv command with
+ambient import-path configuration removed. Isolated Python checks installed
+metadata/import origin; a poison ambient package cannot supply or mask an import.
+Tests cover real/synthetic files, all-or-nothing errors and publication filtering;
+Python socket access is denied during normalization checks. No paid services.
+
+Safe diagnostics omit source values/excerpts and underlying tracebacks. Private
+contact fields/links fail validation; arbitrary prose still needs editorial review.
+Learning progress and publication approval remain independent. Initial implementation
+and artifact provenance: [Stage A report](docs/verification/M0-10-stage-a.md).

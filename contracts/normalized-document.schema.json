@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:digital-twin:normalized-document:1",
+  "title": "Normalized approved source document v1",
+  "description": "Offline adapter output only, not a published corpus release. Content hashes identify normalized CV/course payloads; rawSourceHash identifies exact input bytes. Current manifest approval must be rechecked by later publication/retrieval.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "canonicalJsonVersion": {
+      "const": 1
+    },
+    "source": {
+      "allOf": [
+        {
+          "$ref": "sources.schema.json#/properties/sources/items"
+        },
+        {
+          "properties": {
+            "visibility": {
+              "const": "public"
+            },
+            "status": {
+              "const": "approved"
+            }
+          }
+        }
+      ]
+    },
+    "sourceLocale": {
+      "enum": ["pt-BR", "it-IT", "en-US"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rawSourceHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": ["rawSourceHash"]
+    },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "document": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "canonicalJsonVersion",
+    "source",
+    "sourceLocale",
+    "provenance",
+    "contentHash",
+    "document"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "source_type": {
+                "const": "cv"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "document": {
+            "$ref": "cv.schema.json"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "document": {
+            "$ref": "course.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[project]
+name = "digital-twin-knowledge"
+version = "0.1.0"
+requires-python = "==3.14.5"
+dependencies = [
+  "pydantic==2.14.1",
+  "ruamel.yaml==0.19.1",
+  "markdown-it-py==4.2.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "jsonschema==4.26.0"]
+
+[build-system]
+requires = ["uv_build==0.12.3"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "knowledge"
+module-root = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short"

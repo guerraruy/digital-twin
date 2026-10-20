@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,124 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M0-10 explicit final technical approval and completion (D33)
+
+October 20, 2026: the owner explicitly approves the complete M0-10 technical
+implementation and uv_build 0.12.3 packaging solution, and authorizes marking Done
+once final acceptance passes. No additional functionality or architectural change
+is requested. Prior D30–D32 decisions/evidence remain historical records.
+
+Existing approved T07/T08 tools and prior T10/backend assessment suffice; no new
+Skill, MCP, dependency, account or service setup. Fresh locked offline uv sync and
+lock/inventory checks, exact CLI twice with PYTHONPATH unset, all **168 pytest
+cases** (including seven packaging regressions), independent TS serialization/hash
+comparison, validators, **323 Vitest tests**, types/lint/format/build and 14-policy
+CSP verification pass. Both approved sources normalize with unchanged payloads,
+hashes and deterministic bytes. All-or-nothing/publication/privacy cases pass.
+
+Fresh npm production audit is clean; full audit reports only D08's same five high
+development entries. The unchanged exact Python/build graph retains the prior
+zero-known-advisory PyPI/OSV evidence, explicitly identified as preserved rather
+than newly queried. D08 scope/chain/restrictions and November 19, 2026 / M1-17
+review deadline remain unchanged. No suppression, new exception or CI bypass.
+
+**M0-10 Done.** [Final verification](docs/verification/M0-10.md) records actual
+fresh versus preserved evidence, final owner approval, versions and limitations.
+Finalization changes documentation/status only; code/content/contracts/dependencies,
+all unrelated task states and release checklists are preserved. No staging,
+commit, push, deployment, integrated milestone acceptance or later task.
+
+### M0-10 approved packaging correction and verification (D32)
+
+October 20, 2026: the owner explicitly approves **uv_build==0.12.3** solely as the
+services/knowledge build backend. Remove package=false, declare the exact backend,
+module-name knowledge/module-root src, preserve distribution name and external
+dependency versions, install locally and verify without manual PYTHONPATH. No
+other tool/dependency/architecture change or task completion is authorized.
+
+Pre-approval research reviewed official Astral uv project/backend guidance,
+uv_build 0.12.3 artifact metadata/source/license (MIT OR Apache-2.0), Python >=3.8,
+compatible macOS wheel SHA-256 and zero declared/runtime/hook dependencies. PyPI
+and OSV reported no advisories; fresh post-fix checks cover all 20 external/build
+versions. T07/T08 and existing tooling suffice; no Skill/MCP/service activation.
+
+The exact approved configuration is applied. Offline uv lock/sync succeeds using
+uv 0.12.3's **bundled uv_build backend**, confirmed by verbose build diagnostics;
+only digital-twin-knowledge 0.1.0 is newly installed editable. All external lock
+records remain identical; backend pin is in build-system.requires, not a new
+runtime/dev dependency. No separate uv_build distribution or compiler installed.
+No pytest src insertion or subprocess PYTHONPATH injection remains. Seven new
+packaging/uv smoke cases pass; **168 pytest and 323 Vitest tests** plus all required
+validators/types/lint/format/build/CSP checks pass. Exact command without PYTHONPATH
+returns the two approved documents with unchanged TS-equivalent payloads/hashes.
+
+Production npm audit clean; full audit only the same five D08 development entries.
+D08 exact scope/chain/restrictions and November 19, 2026 / M1-17 deadline unchanged.
+[Current final verification](docs/verification/M0-10.md) and updated Stage A report
+record provenance, setup, regressions and limitations. **M0-10 remains In progress,
+pending final owner authorization to mark Done; no technical blocker remains.**
+No unrelated task/checklist/content/contract change, staging, commit, push or deploy.
+
+### M0-10 Stage B conditional technical approval and final verification (D31)
+
+October 20, 2026: the owner explicitly approves the implemented M0-10 technical
+approach **subject to successful final acceptance verification**, requesting no
+architectural or functional changes and no additional dependency installation.
+The exact requested `uv run --locked --project services/knowledge python -m
+knowledge.cli normalize`, without PYTHONPATH, exits 1 before normalization with
+`ModuleNotFoundError: No module named 'knowledge'` (zero documents). Stage A
+explicitly documented a virtual uv project requiring `PYTHONPATH=services/knowledge/src`.
+That documented configured form exits 0 for both approved sources; no import-path
+workaround was silently applied to the exact-command check.
+
+Fresh 161 pytest cases, 323 Vitest tests, validators, typecheck/lint, format,
+production build/CSP, locked environment/dependency checks, full TS payload and
+independent serialization/SHA-256 comparisons pass. Production npm audit clean;
+full audit retains only D08's same five high development findings. Exact Python
+graph rechecked with PyPI/OSV: no reported advisories. D08 scope, restrictions,
+chain and November 19, 2026 / M1-17 review deadline are unchanged.
+
+Existing approved T07/T08 tools and prior T10 assessment suffice; no new Skill,
+MCP, connection, dependency, packaging change or interpreter setup. The conditional
+approval does not convert the failed command gate to a pass. **M0-10 remains In
+progress**, with blocker and successful evidence in [Stage B final acceptance
+report](docs/verification/M0-10.md). No source/application/dependency or unrelated
+task/checklist changes; no staging, commit, push, deployment or next task.
+
+### M0-10 Stage A dependency approval and implementation checkpoint (D30)
+
+October 19, 2026: the owner explicitly authorizes M0-10 Stage A and only the
+project-local Python pin/environment/configuration plus runtime
+`pydantic==2.14.1`, `ruamel.yaml==0.19.1`, `markdown-it-py==4.2.0`, development
+`pytest==9.1.1`, `jsonschema==4.26.0`, and reviewed normal required transitives.
+No additional library, interpreter, LangChain, external account, paid service or
+publication action is approved. M0-10 stays In progress until final technical
+review and explicit owner approval.
+
+T07/T08/T10 assessment reused/refreshed for the actual offline task. Session
+Skills/plugins/MCP catalog inspected; no new Skill/connector activation needed.
+T14 is available but not applicable to these non-React changes; deferred tools
+remain inactive. Exact official registry artifacts, SHA-256, Python requirements,
+macOS x86-64 CPython 3.14 native wheels, licenses, dependency graph and known
+advisories reviewed before installation. All 19 external locked packages reviewed;
+18 apply on macOS, with colorama conditional on Windows. PyPI and OSV reported no
+known advisories for these versions. No wheel startup `.pth` or wheel install
+scripts found. Existing Python 3.14.5 and uv 0.12.3 reused; wheel-only installation
+and approved import checks passed. No source builds, build backend, interpreter
+download or global configuration. An explicit `PYTHONPATH` supplies the src layout.
+
+Real adapters, strict contracts, safe CLI and 161 Python checks pass, including
+live unchanged TypeScript parser/resolver comparisons, real approved inputs,
+known-answer hashes, publication failures and synthetic privacy checks. Existing
+323 Vitest tests, validators, typecheck/lint/format and normal build/CSP pass.
+Production npm audit clean; full audit retains only D08's five high development
+entries. D08 scope, exact chain/configuration, restrictions and **November 19,
+2026 / M1-17** review deadline are unchanged; no new waiver or CI exception.
+[Stage A technical report](docs/verification/M0-10-stage-a.md) records exact setup,
+commands, versions, hashes, safeguards and limitations. MVP/V1 checklists and all
+other task statuses remain unchanged. No staging, commit, push, deployment or
+later task.
 
 ### M0-09 final owner visual approval and completion (D29)
 
@@ -1335,14 +1453,20 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M0-10 — Normalize approved sources with real Python adapters
 
-**Epic:** E4 · **Milestone:** M0 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-02, M0-03 · **Effort:** 5–8 h.
+**Epic:** E4 · **Milestone:** M0 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-02, M0-03 · **Effort:** 5–8 h.
 
 - **Objective/output:** An offline uv-managed CLI validates/normalizes manifest-approved CV/course inputs using real adapters and shared contracts.
 - **Files:** `services/knowledge/pyproject.toml`, Python pin/uv lockfile, `cli.py`, `sources/{cv,courses}.py`, normalization code, contracts/fixtures.
 - **Steps/bounds:** Select compatible Python/Pydantic/LangChain helpers; implement CLI normalization output with provenance/IDs/hash conventions, public-source filtering and actionable errors. Cross-check representative TS/Python fixtures. No Python server, future adapters, or DB writes yet.
 - **Acceptance:** Approved inputs normalize consistently; templates/private/draft/missing/revoked entries are excluded; schema/hash disagreement fails visibly.
 - **Verification/rationale:** pytest adapter integration with actual fixture files and cross-runtime contract checks catch parser divergence without provider calls.
-- **Done/evidence:** Record uv command and contract results; document Python setup. **Assistance:** T07/T08/T10.
+- **Historical Stage A evidence (D30):** Approved project-local Python 3.14.5/uv setup, real CV/course adapters, manifest-only all-or-nothing normalization, versioned envelope, 161 pytest cases and live TypeScript payload/hash comparisons delivered. Existing 323 Vitest tests, validators, types/lint/format/build and CSP finalization pass. See [Stage A report](docs/verification/M0-10-stage-a.md). **In progress pending final technical review and explicit owner approval; not Done.** No later task, release completion, staging, commit, push or deployment. **Assistance:** T07/T08/T10.
+
+- **Historical Stage B review (D31):** Conditional owner technical approval received October 20, 2026. All implemented adapter/contract/privacy and regression checks pass, but the exact unprefixed CLI invocation exits 1 (module not importable). Documented PYTHONPATH-prefixed CLI exits 0 for two approved sources. **In progress; not Done.** See [final acceptance report](docs/verification/M0-10.md). No functional/packaging/dependency changes made.
+
+- **Historical packaging correction (D32):** Exact uv_build 0.12.3 approved and used through bundled uv; local package installed editable, external lock records unchanged. All src-path workarounds removed. Exact CLI without PYTHONPATH, seven new packaging checks, 168 pytest cases, 323 Vitest tests and required regression/security gates pass. [Current verification](docs/verification/M0-10.md). **In progress pending final owner authorization to mark Done; no remaining technical blocker.** No later work or Git/publication actions.
+
+- **Done/evidence (D33):** Explicit final owner approval received October 20, 2026 for the full implementation and uv_build packaging solution. Fresh locked environment/exact no-PYTHONPATH CLI, two approved sources, 168 pytest cases, 323 Vitest tests, complete TS payload/canonical SHA-256 parity, validators/types/lint/format/build/CSP and security/preservation checks pass. [Final report](docs/verification/M0-10.md). **M0-10 Done; no remaining mandatory blocker.** D08 and unrelated task/release checklists unchanged. No source/dependency change, staging, commit, push, deployment or later work during finalization.
 
 ### M1 — Functional MVP
 
