@@ -37,7 +37,7 @@ const locales = ["en-US", "it-IT", "pt-BR"];
 for (const [route, raw] of Object.entries(manifest.routes)) {
   const entry = raw as Record<string, unknown>;
   if (
-    !/^\/(?:_not-found|_global-error|(?:en-US|it-IT|pt-BR)(?:\/cv|\/courses(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?)$/.test(
+    !/^\/(?:_not-found|_global-error|(?:en-US|it-IT|pt-BR)(?:\/cv(?:\/print)?|\/courses(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?)$/.test(
       route,
     )
   )
@@ -55,9 +55,13 @@ const courses = (await resolvePublicSources(process.cwd()))
   .map((source) => (source.document as CourseDocument).meta.slug);
 const required = new Set(
   locales.flatMap((locale) =>
-    ["", "/cv", "/courses", ...courses.map((slug) => "/courses/" + slug)].map(
-      (suffix) => locale + suffix + ".html",
-    ),
+    [
+      "",
+      "/cv",
+      "/cv/print",
+      "/courses",
+      ...courses.map((slug) => "/courses/" + slug),
+    ].map((suffix) => locale + suffix + ".html"),
   ),
 );
 for (const file of required)
@@ -74,6 +78,7 @@ for (const [route, raw] of Object.entries(manifest.dynamicRoutes)) {
     ![
       "/[locale]",
       "/[locale]/cv",
+      "/[locale]/cv/print",
       "/[locale]/courses",
       "/[locale]/courses/[slug]",
     ].includes(route) ||

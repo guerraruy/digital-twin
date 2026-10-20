@@ -1,0 +1,262 @@
+@media print {
+  .document {
+    color: var(--print-foreground);
+    background: var(--print-background);
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  .document :global(.cv-grid) {
+    display: block;
+  }
+  .document :global(.cv-body) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .document :global(.role),
+  .document :global(.employment-meta),
+  .document :global(.skill-group .prose),
+  .document :global(.employment .prose > p:has(> strong:first-child)) {
+    font-size: 10pt;
+  }
+  .document :global(.employment h3) {
+    font-size: 12pt;
+  }
+  .document :global(.cv-sidebar) {
+    display: none;
+  }
+  .document :global(.cv-intro) {
+    padding-top: 0;
+  }
+  .document :global(.content-section) {
+    padding-block: 1rem;
+  }
+  .document :global(.employment) {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    padding-block: 1rem;
+  }
+  .document :global(h2),
+  .document :global(h3),
+  .document :global(h4) {
+    break-after: avoid;
+  }
+  .document :global(p),
+  .document :global(li) {
+    orphans: 3;
+    widows: 3;
+  }
+  .document :global(.skill-group),
+  .document :global(.education-list > div) {
+    break-inside: avoid;
+  }
+  .document a {
+    color: inherit;
+  }
+}
+
+/* All page-level effects require the print view to be mounted. Next retains
+ * stylesheets across client navigation; loading this module alone hides nothing.
+ * Physical A4 size and 15 mm margins are shared in globals.css's @page rule.
+ */
+:global(html):has(.printView) {
+  color-scheme: light !important;
+}
+:global(body):has(.printView) {
+  background: var(--print-background);
+  color: var(--print-foreground);
+}
+:global(body):has(.printView) :global(.site-header),
+:global(body):has(.printView) :global(.site-footer),
+:global(body):has(.printView) :global(.skip-link) {
+  display: none;
+}
+
+.printView {
+  --background: var(--print-background);
+  --foreground: var(--print-foreground);
+  --muted-foreground: var(--print-foreground);
+  --primary: var(--print-foreground);
+  --accent: var(--print-foreground);
+  --border: var(--print-border);
+  box-sizing: border-box;
+  width: min(100%, 210mm);
+  max-width: none;
+  margin-inline: auto;
+  padding: 15mm;
+  background: var(--print-background);
+  color: var(--print-foreground);
+  font-family: var(--font-body);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color-scheme: light;
+}
+.printView :global(.cv-grid),
+.printView :global(.employment),
+.printView :global(.skill-grid),
+.printView :global(.education-list) {
+  display: block;
+}
+.printView :global(.cv-body),
+.printView :global(.prose) {
+  max-width: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+.printView :global(.cv-intro) {
+  padding: 0 0 5mm;
+  break-inside: avoid;
+}
+.printView :global(.eyebrow) {
+  margin-bottom: 1mm;
+  font-size: 10.5pt;
+}
+.printView h1 {
+  font-size: 24pt;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.printView h1,
+.printView h2,
+.printView :global(.employment h3) {
+  color: var(--print-heading);
+}
+.printView :global(.cv-headline) {
+  margin-block: 2mm;
+  font-size: 13pt;
+}
+.printView :global(.contacts) {
+  gap: 1mm 4mm;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+.printView :global(.contacts a),
+.printView :global(.contacts > span) {
+  display: inline;
+  min-height: 0;
+}
+.printView :global(.content-section) {
+  padding-block: 4mm;
+}
+.printView :global(.content-section),
+.printView :global(.employment + .employment) {
+  /* Page-edge dividers can detach from the content they introduce. */
+  border-top: 0;
+}
+.printView :global(.cv-body > section:first-child) {
+  padding-top: 4mm;
+}
+.printView :global(.content-section > h2) {
+  margin-bottom: 2mm;
+  font-size: 14pt;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.printView :global(.employment) {
+  padding-block: 3mm;
+  /* Prefer one-page entries; oversized entries can still fragment naturally. */
+  break-inside: avoid-page;
+}
+.printView :global(.employment:first-child) {
+  padding-top: 0;
+}
+.printView :global(.employment-meta) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 3mm;
+  font-size: 10pt;
+  line-height: 1.45;
+  break-after: avoid;
+}
+.printView :global(.employment-meta p) {
+  margin: 0;
+}
+.printView :global(.dates) {
+  white-space: normal;
+}
+.printView h3,
+.printView :global(.employment h3) {
+  font-size: 11.5pt;
+  line-height: 1.3;
+}
+.printView :global(.role) {
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin-block: 1mm 2mm;
+  break-after: avoid;
+}
+.printView :global(.prose > * + *) {
+  margin-top: 2mm;
+}
+.printView h4 {
+  font-size: 10.5pt;
+  margin-top: 2mm;
+}
+.printView :global(.prose li + li) {
+  margin-top: 1mm;
+}
+.printView :global(.employment .prose > p:has(> strong:first-child)) {
+  font-size: 10pt;
+  line-height: 1.45;
+  padding-top: 0;
+}
+/* Keep the introduction connected to the following responsibility heading and
+ * first complete bullet. Later bullets and the rest of a job may still split.
+ * These structural selectors apply equally to every approved locale.
+ */
+.printView :global(.employment .prose > p:first-child) {
+  break-inside: avoid;
+  break-after: avoid;
+}
+.printView :global(.employment .prose > ul:first-of-type > li:first-child),
+.printView :global(.employment .prose > ol:first-of-type > li:first-child) {
+  break-before: avoid;
+  break-inside: avoid;
+}
+.printView :global(#skills) {
+  /* A preference, not a forced page number; oversized sections may fragment. */
+  break-inside: avoid-page;
+}
+.printView :global(.skill-group),
+.printView :global(.education-list > div) {
+  margin-top: 2mm;
+  break-inside: avoid;
+}
+.printView :global(.skill-group h3),
+.printView :global(.education-list h3) {
+  margin-bottom: 1mm;
+}
+.printView :global(.skill-group .prose) {
+  font-size: inherit;
+  line-height: inherit;
+}
+.printView h2,
+.printView h3,
+.printView h4 {
+  break-after: avoid;
+  break-inside: avoid;
+}
+.printView p,
+.printView li {
+  orphans: 3;
+  widows: 3;
+}
+.printView a {
+  color: var(--print-foreground);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.printView pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media screen and (max-width: 600px) {
+  .printView {
+    padding: 6mm;
+  }
+}
+@media print {
+  .printView {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}

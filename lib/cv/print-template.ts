@@ -1,0 +1,5 @@
+/** Bump for layout CSS, fonts/typography, structural print markup, or relevant
+ * rendering/generation configuration changes. M1-02 consumes this in its input
+ * fingerprint; never derive template identity from generated PDF bytes.
+ */
+export const printTemplateVersion = 4;

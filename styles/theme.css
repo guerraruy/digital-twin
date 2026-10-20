@@ -25,6 +25,8 @@
   --focus-ring: #1d4ed8;
   --print-background: #ffffff;
   --print-foreground: #000000;
+  --print-heading: #1f4e79;
+  --print-border: #b0b0b0;
   --font-body:
     system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius-control: 0.4rem;

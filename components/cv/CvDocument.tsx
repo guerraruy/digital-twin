@@ -1,20 +1,23 @@
 import type { CvContent } from "../../lib/cv/schema";
+import { printTemplateVersion } from "../../lib/cv/print-template";
 import type { Locale } from "../../i18n/routing";
 import type { PageLabels } from "../portfolio/Portfolio";
 import Contacts from "./Contacts";
 import Experience from "./Experience";
 import Markdown from "./Markdown";
 import { Education, Skills } from "./Sections";
-import printStyles from "./CvPrint.module.css";
+import printStyles from "../../styles/CvPrint.module.css";
 
 export default function CvDocument({
   cv,
   locale,
   labels,
+  variant = "screen",
 }: {
   cv: CvContent;
   locale: Locale;
   labels: PageLabels;
+  variant?: "screen" | "print";
 }) {
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
   const groups = ["summary", "experience", "skills", "education", "languages"];
@@ -22,7 +25,10 @@ export default function CvDocument({
     <main
       id="main"
       tabIndex={-1}
-      className={`site-container ${printStyles.document}`}
+      data-print-template-version={
+        variant === "print" ? printTemplateVersion : undefined
+      }
+      className={`site-container ${printStyles.document}${variant === "print" ? ` ${printStyles.printView}` : ""}`}
     >
       <div className="cv-intro">
         <p className="eyebrow">{labels.cv}</p>
@@ -32,24 +38,27 @@ export default function CvDocument({
           meta={cv.meta}
           label={labels.contact}
           newTabLabel={labels.newTab}
+          showUrls={variant === "print"}
         />
       </div>
       <div className="cv-grid grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-20">
-        <aside className="cv-sidebar">
-          <nav aria-label={labels.onThisPage}>
-            <p className="eyebrow">{labels.onThisPage}</p>
-            <ul>
-              {groups.map((id) => (
-                <li key={id}>
-                  <a href={`#${id}`}>{section(id).title}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <a className="text-link" href={`/${locale}`}>
-            ← {labels.backHome}
-          </a>
-        </aside>
+        {variant === "screen" && (
+          <aside className="cv-sidebar">
+            <nav aria-label={labels.onThisPage}>
+              <p className="eyebrow">{labels.onThisPage}</p>
+              <ul>
+                {groups.map((id) => (
+                  <li key={id}>
+                    <a href={`#${id}`}>{section(id).title}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <a className="text-link" href={`/${locale}`}>
+              ← {labels.backHome}
+            </a>
+          </aside>
+        )}
         <article className="cv-body min-w-0" aria-label={labels.cv}>
           <section id="summary" className="content-section">
             <h2>{section("summary").title}</h2>

@@ -12,6 +12,9 @@ import { validateBundle } from "../../lib/cv/localize";
 import { normalizeCv } from "../../lib/cv/normalize";
 import HomePage from "../../app/[locale]/page";
 import CvPage from "../../app/[locale]/cv/page";
+import CvPrintPage, {
+  generateMetadata as printMetadata,
+} from "../../app/[locale]/cv/print/page";
 import en from "../../messages/en-US.json";
 import itMessages from "../../messages/it-IT.json";
 import pt from "../../messages/pt-BR.json";
@@ -157,7 +160,7 @@ describe("approved localized portfolio routes", () => {
     expect(facts(all[2])).toEqual(facts(all[0]));
   });
   it("rejects unsupported locales in both route components", async () => {
-    for (const page of [HomePage, CvPage])
+    for (const page of [HomePage, CvPage, CvPrintPage, printMetadata])
       await expect(
         page({ params: Promise.resolve({ locale: "fr-FR" }) }),
       ).rejects.toThrow("NEXT_NOT_FOUND");
@@ -234,5 +237,90 @@ describe("approved localized portfolio routes", () => {
     expect(html).not.toMatch(/href="(?:javascript|tel):/);
     expect(html).toContain('href="https://example.com"');
     expect(html).toContain('rel="noopener noreferrer"');
+  });
+});
+
+describe("shared approved print routes", () => {
+  for (const locale of locales) {
+    it(`${locale}: retains every approved section and fact without compact rendering`, async () => {
+      const cv = await getPublicCv(locale);
+      const props = { params: Promise.resolve({ locale }) };
+      const html = renderToStaticMarkup(await CvPrintPage(props));
+      const normal = renderToStaticMarkup(await CvPage(props));
+      expect(html).toContain('data-print-template-version="4"');
+      expect(normal).not.toContain("data-print-template-version");
+      expect(html).not.toContain("cv-sidebar");
+      expect(normal).toContain("cv-sidebar");
+      expect(cv.experiences).toHaveLength(4);
+      expect(cv.skills).toHaveLength(6);
+      expect(
+        cv.sections.filter((s) => s.id.startsWith("education-")),
+      ).toHaveLength(2);
+      for (const section of cv.sections) {
+        expect(html).toContain(`id="${section.id}"`);
+        expect(visible(html)).toContain(section.title);
+        const visit = (node: {
+          type: string;
+          value?: string;
+          children?: unknown[];
+        }) => {
+          if (node.type === "text" && node.value)
+            expect(visible(html)).toContain(normalize(node.value));
+          node.children?.forEach((child) => visit(child as typeof node));
+        };
+        visit(fromMarkdown(section.markdown));
+      }
+      for (const job of cv.experiences) {
+        expect(visible(html)).toContain(job.company);
+        expect(visible(html)).toContain(job.role);
+        for (const month of [job.start, job.end]) {
+          expect(html).toContain(`dateTime="${month}"`);
+          const date = new Intl.DateTimeFormat(locale, {
+            month: "short",
+            year: "numeric",
+            timeZone: "UTC",
+          }).format(new Date(`${month}-01T00:00:00Z`));
+          expect(visible(html)).toContain(normalize(date));
+        }
+      }
+      expect(html).toContain(`href="mailto:${cv.meta.email}"`);
+      for (const link of cv.meta.links) {
+        expect(visible(html)).toContain(`${link.label}: ${link.url}`);
+        expect(html).toContain(`href="${link.url}"`);
+      }
+      expect(html).not.toMatch(
+        /tel:|sourceHash|translationHash|reviewer|needs-review|privateContact/,
+      );
+      const metadata = await printMetadata(props);
+      const messages = { "en-US": en, "it-IT": itMessages, "pt-BR": pt }[
+        locale
+      ];
+      expect(metadata.title).toBe(`${cv.meta.name} — ${messages.Portfolio.cv}`);
+      expect(metadata.robots).toEqual({ index: false, follow: true });
+    });
+  }
+
+  it("fails closed for missing publication, stale revisions, unapproved translations and synthetic private fields", async () => {
+    const original = structuredClone(await files.readBundle("it-IT")) as Record<
+      string,
+      unknown
+    >;
+    const read = vi.spyOn(files, "readBundle");
+    for (const mutation of [
+      { sourceHash: "0".repeat(64) },
+      { approval: null },
+      { privateContact: { phone: "+1-202-555-0100" } },
+    ]) {
+      read.mockResolvedValue({ ...original, ...mutation });
+      const props = { params: Promise.resolve({ locale: "it-IT" }) };
+      await expect(CvPrintPage(props)).rejects.toThrow();
+      await expect(printMetadata(props)).rejects.toThrow();
+    }
+    vi.spyOn(files, "approvedCv").mockRejectedValue(
+      new Error("No public approved canonical CV source"),
+    );
+    await expect(
+      CvPrintPage({ params: Promise.resolve({ locale: "en-US" }) }),
+    ).rejects.toThrow("No public approved");
   });
 });

@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,132 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-01 final owner visual/technical acceptance and completion (D45)
+
+October 20, 2026: the owner explicitly approves final M1-01 design and pagination
+following manual review of all three A4 exports, including corrected English:
+Italian three pages, Portuguese three pages, English three pages. Complete English
+Help Lightning now occupies page 2. Owner accepts single-column A4, 15 mm margins,
+#1F4E79 accents, readable complete approved facts, boundaries and no visible
+clipping/overlap; no further visual change requested. Fresh scoped checks pass.
+**M1-01 is Done.** Final print-template version is 4; its documented bump policy
+remains in force. This completes the task, not MVP/V1 release acceptance.
+
+Fresh results: all content/translation validators, 334 Vitest tests, TypeScript,
+lint/format/build/whitespace, 21 print-route checks, 17 CSP documents and 144
+production CSP checks pass. Production audit clean; full audit exits 1 with only
+D08's same five high development entries and exact chain/advisory. D08 scope and
+November 19, 2026 / M1-17 deadline are unchanged; no new waiver or dependency change.
+The existing approved assessment/tools suffice; no new setup or activation.
+
+[Final verification](docs/verification/M1-01.md) distinguishes fresh automated
+results from owner-provided native visual evidence. Browser inventory/CDP remains
+unavailable; automated viewport/theme/no-JS/client-navigation shell restoration
+was not rerun and remains a documented non-blocking verification limitation. No
+application, layout, content, translation, contract, dependency, specification or
+security-policy edit was made during finalization. Unrelated task statuses and
+release checklists remain unchanged. No PDF generation, M1-02/M1-03, staging,
+commit, push or deployment. Earlier D40–D44 entries are historical checkpoints.
+
+### M1-01 final English pagination adjustment (D44)
+
+October 20, 2026: the owner reports reviewing all three template-3 A4 exports and
+visually approves Italian/Portuguese, with one remaining English Help Lightning
+pagination adjustment. Authorizes a semantic locale-independent preference to
+keep employment entries together when they fit one page, while oversized entries
+may split. Reuse existing approved tools/T14/T15 guidance; no new setup.
+
+Changed only the dedicated employment `break-inside` preference to `avoid-page`,
+retaining template-3 opening-content and skills safeguards. Template version is 4.
+No forced company/locale/page-number breaks, text compression or content changes.
+Other locales should retain breaks where jobs already occupy one page; split
+entries may move, so unchanged native pagination is not claimed without review.
+Browser inventory/CDP remains unavailable. [Stage B evidence](docs/verification/M1-01-stage-b.md)
+records results and review URLs. **M1-01 remains In progress pending final revised
+English visual approval.** Prior Italian/Portuguese approval applies to reviewed
+template 3. D08/deadline, CSP, dependencies and unrelated task/release states remain
+unchanged. No PDFs, M1-02, staging, commit, push or deployment.
+
+### M1-01 final pagination refinement authorization (D43)
+
+October 20, 2026: the owner reports reviewing the Italian template-2 Chrome A4
+export, approving the visual direction in principle and requesting two bounded
+pagination fixes: connect each employment opening to a meaningful first
+responsibility and prefer keeping the full skills section together. Reuse the
+approved existing tooling assessment and T14/T15 guidance; no new setup is needed.
+
+Added locale-independent break controls for the employment introduction and first
+list item, preserving naturally splittable job entries, and a soft section-wide
+skills break-avoidance rule. No markup, professional content, typography, palette,
+margins or ordinary-page appearance changed. Template version advances to 3.
+[Stage B report](docs/verification/M1-01-stage-b.md) records exact rules, fresh
+verification and owner-operated review. Browser inventory/CDP remains unavailable;
+revised native page counts and visual acceptance are pending. **M1-01 remains
+In progress pending explicit final owner approval.** D08, CSP, dependencies,
+approved facts/translations and unrelated task/release states remain unchanged.
+No PDF generation, M1-02, staging, commit, push or deployment.
+
+### M1-01 owner-reviewed print refinements (D42)
+
+October 20, 2026: the owner reports reviewing an actual three-page Italian A4
+Chrome export and authorizes restrained #1F4E79 heading accents, improved employment
+fragmentation/page fill and removal of the isolated page-three divider. This is
+owner-reported visual evidence, not an agent-inspected PDF. Complete facts,
+readable typography, single-column A4 and 15 mm margins remain mandatory; no
+forced two-page target or redesign is authorized. Existing approved tooling and
+T14/T15 guidance suffice; no new installation, connection or activation.
+
+Implemented dedicated-print heading tokens/rules, natural employment splitting
+with heading/opening-content safeguards, and removal of decorative section/job
+borders only in the dedicated print view. Template version advances from 1 to 2;
+checks follow that identity. See [Stage B refinement evidence](docs/verification/M1-01-stage-b.md)
+for fresh results and remaining native review. Browser inventory/CDP remains
+unavailable; no new visual/page-count claim is made. **M1-01 remains In progress
+pending explicit final owner visual approval.** D08, dependencies, approved
+content/translations, CSP policy and unrelated task/release states are unchanged.
+No PDFs, later-task implementation, staging, commit, push or deployment.
+
+### M1-01 Stage B authorization and browser-access checkpoint (D41)
+
+October 20, 2026: the owner explicitly authorizes Stage B visual verification and
+only necessary layout corrections, preserving complete approved content, existing
+margins/design/security and the print-template version policy. **M1-01 remains
+In progress; explicit final owner visual and technical approval is still required.**
+
+Reused the approved Stage A tooling assessment and existing tools without new
+installation, connection or activation. Fresh browser inventory exposes no apps
+or browser surfaces; existing CDP ports 9239/9237/9222 refuse connections. The
+local production preview is available. Browser smoke exits before output because
+no existing session is reachable; native preview, computed layout/overflow,
+accents and client-navigation appearance remain unverified. No layout correction
+is justified by current visual evidence; implementation and template version 1
+remain unchanged. [Stage B report](docs/verification/M1-01-stage-b.md) records
+fresh regression results and exact owner-operated review URLs/settings. Await
+owner review results or screenshots before requesting final task acceptance.
+D08's five findings, restrictions and November 19, 2026 / M1-17 deadline, unrelated
+tasks and release checklists are unchanged. No new tooling, fonts, PDFs, later
+implementation, staging, commit, push or deployment.
+
+### M1-01 Stage A implementation authorization (D40)
+
+October 20, 2026: the owner explicitly authorizes M1-01 Stage A using the reviewed
+assessment: shared server-rendered CV components, all three approved locales,
+single-column A4 portrait (210 × 297 mm), existing 15 mm margins/system fonts,
+complete unchanged facts, visible approved LinkedIn URL, light appearance independent
+of preferences, isolated print CSS, template version 1 and a bounded CSP inventory
+update. **M1-01 is In progress; not Done.** Stage B and explicit final owner visual
+approval remain required. No M1-02/M1-03, PDF generation/download, deployment,
+dependency installation, external fonts, staging, commit or push is authorized.
+
+The pre-implementation assessment and current checkpoint reuse approved T08/T14/T15,
+existing Node/npm validators/types/lint/build and installed Chrome tooling. T14
+server caching/serialization/analyzable paths and Next 16.4.2 bundled CSS/font/metadata
+guidance apply. No new tool, connection, credential, privilege, cost or setup is
+needed. Deferred tooling remains inactive. See [Stage A verification](docs/verification/M1-01-stage-a.md)
+for current outcomes and browser-access limitations. D08's five development findings,
+accepted chain/restrictions and November 19, 2026 or M1-17 deadline remain unchanged.
+All unrelated task and release-checklist states are preserved.
 
 ### M1-04 explicit final technical approval and completion (D39)
 
@@ -1607,14 +1733,17 @@ concurrently. Every task's explicit prerequisites below control execution.
 
 #### M1-01 — Render a shared A4 print view
 
-**Epic:** E3 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-07, M0-09 · **Effort:** 3–5 h.
+**Epic:** E3 · **Milestone:** M1 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M0-07, M0-09 · **Effort:** 3–5 h.
 
 - **Objective/output:** `/{locale}/cv/print` reuses reviewed CV data/components and renders light A4 output in each locale.
 - **Files:** print route, `styles/CvPrint.module.css`, print tokens/version definition, reused CV components.
 - **Steps/bounds:** Configure margins, page breaks, links, local font readiness and accented glyphs; omit controls and mark print routes noindex. No PDF API or generation during requests.
 - **Acceptance:** All three print routes show matching public CV facts, readable pagination and approved contacts only, regardless of theme/cookie.
 - **Verification/rationale:** Focused browser print-preview/manual pagination review catches clipping better than broad snapshots.
-- **Done/evidence:** Record three-locale initial visual review and print-template version policy. **Assistance:** T08.
+- **Done/evidence (D45):** Explicit final owner visual/technical acceptance after manual three-page A4 review in all three locales; English Help Lightning fits completely on page 2. Template version 4 and bump policy recorded. Fresh validators, 334 Vitest, types/lint/format/build/whitespace, 21 print-route checks, 17 CSP documents and 144 production CSP checks pass. Production audit clean; full audit only unchanged D08 development findings/deadline. [Final verification](docs/verification/M1-01.md) records criteria, source/privacy guarantees and non-blocking automated-browser limitations. **M1-01 Done; no unrelated task/release-checklist change. Assistance:** existing T08/T14/T15, Node/project tools; no new setup.
+- **Stage A evidence (D40):** Shared static print routes, explicit print presentation variant, consolidated CSS, template version 1 and bounded CSP inventory are implemented. Content validators, 334 Vitest tests, types/lint/build and 17-document CSP checks pass; production route/CSS checks (21) and production CSP checks (144) pass. No dependencies or approved facts changed. [Stage A report](docs/verification/M1-01-stage-a.md) records actual results and limits. Existing Chrome CDP session unavailable; computed viewport/theme/client-navigation checks and native A4 preview remain unverified. **In progress pending separately authorized Stage B and explicit final owner visual approval; not Done.** D08 and unrelated task/release states unchanged. **Assistance:** existing T08/T14/T15 and Node tools; no new setup.
+
+- **Stage B checkpoint (D41):** Visual verification authorized; current browser inventory/CDP unavailable. No implementation/layout/content changes or template bump. Fresh regression results and owner-operated review instructions are in [Stage B verification](docs/verification/M1-01-stage-b.md). Native print-preview page counts and visual acceptance remain pending owner review results/screenshots; do not request final acceptance yet. **M1-01 remains In progress, not Done.**
 
 #### M1-02 — Generate fingerprinted PDFs and a locale manifest
 

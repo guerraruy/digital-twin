@@ -71,6 +71,8 @@ const denied = [
   "/en-US/courses/_template",
   "/fr-FR",
   "/fr-FR/cv",
+  "/fr-FR/cv/print",
+  "/en-US/cv/print/debug",
   "/en-US/missing",
 ];
 for (const route of denied) {
@@ -97,9 +99,10 @@ for (const route of ["/_not-found", "/_global-error"]) {
     true,
   ).policy;
 }
-await mkdir("browser-output/M0-09", { recursive: true });
+const output = process.env.CSP_TEST_OUTPUT ?? "browser-output/M0-09";
+await mkdir(output, { recursive: true });
 await writeFile(
-  "browser-output/M0-09/csp-policies.json",
+  `${output}/csp-policies.json`,
   JSON.stringify(policies, null, 2),
 );
 console.log(

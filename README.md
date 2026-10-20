@@ -532,6 +532,52 @@ Workspace-local interim English captures are in the ignored
 locally. Final multilingual screenshots and a production build await editorial
 approval, followed by separate owner visual approval. M0-07 remains In progress.
 
+## Shared A4 CV print view (M1-01)
+
+The server-rendered `/en-US/cv/print`, `/it-IT/cv/print`, and `/pt-BR/cv/print`
+routes use the same manifest-approved, revision-reviewed content and complete
+presentation components as the ordinary CV. They are explicitly noindex and
+provide a light single-column preview without ordinary website controls. No PDF
+generation or download feature is included in this stage.
+
+`styles/CvPrint.module.css` contains the shared ordinary-print rules and dedicated
+print-view layout. `styles/globals.css` retains the existing A4 portrait / 15 mm
+`@page` policy; preview padding is removed in print media to avoid double margins.
+`styles/theme.css` owns all print colors. Shell suppression requires the local
+print-view class to be mounted, including on client navigation. No theme or
+language cookie selects the printed appearance.
+
+`lib/cv/print-template.ts` defines `printTemplateVersion = 4`. Bump this version
+when print layout CSS, typography/fonts, structural print markup, or relevant
+rendering/generation configuration changes affect output identity. Include shared
+styles/tokens that affect the printed result in that review. M1-02 will consume
+the version in its deterministic input fingerprint; no fingerprinting exists yet.
+
+After the normal production build, run the existing CSP verification and:
+
+```sh
+fnm exec --using=22.23.3 npm run start -- --port 3111
+# In a separate terminal:
+fnm exec --using=22.23.3 node scripts/verify-cv-print.mjs
+THEME_TEST_ORIGIN=http://127.0.0.1:3111 CSP_TEST_OUTPUT=/private/tmp/digital-twin-M1-01-csp fnm exec --using=22.23.3 npm run verify:csp:production
+```
+
+`scripts/verify-cv-print-browser.mjs` reuses an already running isolated Chrome
+CDP session, like the existing theme harness; it installs/launches nothing and
+produces no PDFs. It checks 1440/390/320px previews, light/dark/system/no-JS cases,
+font readiness, overflow, shell restoration through real client navigation and
+print-media emulation. Optional environment inputs are `PRINT_TEST_ORIGIN`,
+`PRINT_TEST_CDP`, and `PRINT_TEST_OUTPUT`; defaults use loopback ports 3111/9239
+and `/private/tmp/digital-twin-M1-01-browser`. Its behavioral execution requires
+browser access; syntax checks alone do not validate those assertions.
+
+M1-01 is **Done following explicit final owner visual/technical approval**. The
+owner reviewed three A4 pages in each locale, including the corrected English
+Help Lightning entry on page 2. Final template version is 4; no generated-PDF
+pipeline or downloadable artifacts are included. Automated browser rechecks
+remain limited by unavailable browser access; see [final verification](docs/verification/M1-01.md)
+and historical [Stage A](docs/verification/M1-01-stage-a.md) / [Stage B](docs/verification/M1-01-stage-b.md) evidence.
+
 ## Persistent themes and production CSP (M0-09)
 
 M0-09 is **Done following explicit owner visual approval and final verification**.

@@ -4,10 +4,12 @@ export default function Contacts({
   meta,
   label,
   newTabLabel,
+  showUrls = false,
 }: {
   meta: CvMeta;
   label: string;
   newTabLabel: string;
+  showUrls?: boolean;
 }) {
   return (
     <address aria-label={label} className="contacts not-italic">
@@ -21,8 +23,9 @@ export default function Contacts({
           rel="noopener noreferrer"
         >
           {link.label}
+          {showUrls ? `: ${link.url}` : ""}
           <span className="sr-only"> ({newTabLabel})</span>
-          <span aria-hidden="true"> ↗</span>
+          {!showUrls && <span aria-hidden="true"> ↗</span>}
         </a>
       ))}
     </address>
