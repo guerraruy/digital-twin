@@ -1,0 +1,612 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Chunk": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": ["cv", "course"],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "source_path": {
+          "pattern": "^content/(?:cv\\.md|courses/[a-z][a-z0-9-]*\\.md)$",
+          "title": "Source Path",
+          "type": "string"
+        },
+        "visibility": {
+          "const": "public",
+          "title": "Visibility",
+          "type": "string"
+        },
+        "review_status": {
+          "const": "approved",
+          "title": "Review Status",
+          "type": "string"
+        },
+        "document_revision": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Revision",
+          "type": "string"
+        },
+        "document_content_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Content Hash",
+          "type": "string"
+        },
+        "raw_source_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Raw Source Hash",
+          "type": "string"
+        },
+        "section_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Section Id",
+          "type": "string"
+        },
+        "section_title": {
+          "title": "Section Title",
+          "type": "string"
+        },
+        "unit_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Unit Key",
+          "type": "string"
+        },
+        "chunk_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Chunk Key",
+          "type": "string"
+        },
+        "section_position": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Section Position",
+          "type": "integer"
+        },
+        "evidence_kind": {
+          "enum": [
+            "employment",
+            "cv_section",
+            "syllabus",
+            "learning_progress",
+            "exercise",
+            "course_overview",
+            "course_note"
+          ],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "token_count": {
+          "maximum": 800,
+          "minimum": 1,
+          "title": "Token Count",
+          "type": "integer"
+        },
+        "tokenizer_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Tokenizer Fingerprint",
+          "type": "string"
+        },
+        "attribution": {
+          "discriminator": {
+            "mapping": {
+              "course": "#/$defs/CourseAttribution",
+              "cv": "#/$defs/CvAttribution"
+            },
+            "propertyName": "source_type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CvAttribution"
+            },
+            {
+              "$ref": "#/$defs/CourseAttribution"
+            }
+          ],
+          "title": "Attribution"
+        },
+        "provenance": {
+          "$ref": "#/$defs/EvidenceProvenance"
+        },
+        "content_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "group_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Group Key",
+          "type": "string"
+        },
+        "group_position": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Group Position",
+          "type": "integer"
+        },
+        "context_group_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Context Group Hash",
+          "type": "string"
+        },
+        "embedding_input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Embedding Input Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_id",
+        "source_type",
+        "source_locale",
+        "source_path",
+        "visibility",
+        "review_status",
+        "document_revision",
+        "document_content_hash",
+        "raw_source_hash",
+        "section_id",
+        "section_title",
+        "unit_key",
+        "chunk_key",
+        "section_position",
+        "evidence_kind",
+        "citation",
+        "body",
+        "content",
+        "token_count",
+        "tokenizer_fingerprint",
+        "attribution",
+        "provenance",
+        "content_hash",
+        "group_key",
+        "group_position",
+        "context_group_hash",
+        "embedding_input_hash"
+      ],
+      "title": "Chunk",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["cv", "course"],
+          "title": "Kind",
+          "type": "string"
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Anchor"
+        },
+        "course_slug": {
+          "default": null,
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Course Slug",
+          "type": "string"
+        }
+      },
+      "required": ["kind", "anchor"],
+      "title": "Citation",
+      "type": "object"
+    },
+    "CourseAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "const": "course",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "section_title": {
+          "title": "Section Title",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "enum": [
+            "syllabus",
+            "learning_progress",
+            "exercise",
+            "course_overview",
+            "course_note"
+          ],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "course_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Course Id",
+          "type": "string"
+        },
+        "course_slug": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Course Slug",
+          "type": "string"
+        },
+        "course_title": {
+          "title": "Course Title",
+          "type": "string"
+        },
+        "provider": {
+          "const": "Udemy",
+          "title": "Provider",
+          "type": "string"
+        },
+        "instructor": {
+          "title": "Instructor",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "course_status": {
+          "enum": ["planned", "in_progress", "completed"],
+          "title": "Course Status",
+          "type": "string"
+        },
+        "module_id": {
+          "default": null,
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Module Id",
+          "type": "string"
+        },
+        "module_title": {
+          "default": null,
+          "title": "Module Title",
+          "type": "string"
+        },
+        "module_status": {
+          "default": null,
+          "enum": ["not_started", "in_progress", "completed"],
+          "title": "Module Status",
+          "type": "string"
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress",
+          "default": null
+        },
+        "exercise": {
+          "$ref": "#/$defs/Exercise",
+          "default": null
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "source_locale",
+        "section_title",
+        "evidence_kind",
+        "course_id",
+        "course_slug",
+        "course_title",
+        "provider",
+        "instructor",
+        "source_url",
+        "course_status"
+      ],
+      "title": "CourseAttribution",
+      "type": "object"
+    },
+    "CvAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "const": "cv",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "section_title": {
+          "title": "Section Title",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "enum": ["employment", "cv_section"],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "employment": {
+          "$ref": "#/$defs/Employment",
+          "default": null
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "source_locale",
+        "section_title",
+        "evidence_kind"
+      ],
+      "title": "CvAttribution",
+      "type": "object"
+    },
+    "EmbeddedChunk": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk": {
+          "$ref": "#/$defs/Chunk"
+        },
+        "vector": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 1024,
+          "minItems": 1024,
+          "title": "Vector",
+          "type": "array"
+        }
+      },
+      "required": ["chunk", "vector"],
+      "title": "EmbeddedChunk",
+      "type": "object"
+    },
+    "Employment": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "title": "Company",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "pattern": "^(?!0000)[0-9]{4}-(0[1-9]|1[0-2])$",
+              "type": "string"
+            },
+            {
+              "const": "Present",
+              "type": "string"
+            }
+          ],
+          "title": "End"
+        },
+        "location": {
+          "default": null,
+          "title": "Location",
+          "type": "string"
+        }
+      },
+      "required": ["company", "role", "start", "end"],
+      "title": "Employment",
+      "type": "object"
+    },
+    "EvidenceProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "normalized_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Normalized Refs",
+          "type": "array"
+        }
+      },
+      "required": ["normalized_refs"],
+      "title": "EvidenceProvenance",
+      "type": "object"
+    },
+    "Exercise": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "moduleId": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Moduleid",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "completionConfirmed": {
+          "const": true,
+          "title": "Completionconfirmed",
+          "type": "boolean"
+        },
+        "completedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completedat"
+        },
+        "evidenceUrl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidenceurl"
+        }
+      },
+      "required": ["id", "moduleId", "description", "completionConfirmed"],
+      "title": "Exercise",
+      "type": "object"
+    },
+    "Progress": {
+      "additionalProperties": false,
+      "properties": {
+        "completedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completedat"
+        },
+        "completionConfirmed": {
+          "const": true,
+          "default": null,
+          "title": "Completionconfirmed",
+          "type": "boolean"
+        },
+        "completionEvidence": {
+          "default": null,
+          "title": "Completionevidence",
+          "type": "string"
+        },
+        "moduleId": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Moduleid",
+          "type": "string"
+        },
+        "status": {
+          "enum": ["not_started", "in_progress", "completed"],
+          "title": "Status",
+          "type": "string"
+        },
+        "startedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Startedat"
+        }
+      },
+      "required": ["moduleId", "status"],
+      "title": "Progress",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "request_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Request Count",
+          "type": "integer"
+        },
+        "total_tokens": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Total Tokens",
+          "type": "integer"
+        },
+        "local_input_tokens": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Local Input Tokens",
+          "type": "integer"
+        }
+      },
+      "required": ["request_count", "total_tokens", "local_input_tokens"],
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "embedding_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Embedding Fingerprint",
+      "type": "string"
+    },
+    "chunks": {
+      "items": {
+        "$ref": "#/$defs/EmbeddedChunk"
+      },
+      "title": "Chunks",
+      "type": "array"
+    },
+    "usage": {
+      "$ref": "#/$defs/Usage"
+    },
+    "provider_verification": {
+      "const": "not-verified",
+      "default": "not-verified",
+      "title": "Provider Verification",
+      "type": "string"
+    }
+  },
+  "required": ["embedding_fingerprint", "chunks", "usage"],
+  "title": "DocumentEmbeddings",
+  "type": "object"
+}

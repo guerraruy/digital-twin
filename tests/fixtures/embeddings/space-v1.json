@@ -1,0 +1,17 @@
+{
+  "space": {
+    "schema_version": 1,
+    "canonical_json_version": 1,
+    "provider": "voyage",
+    "model": "voyage-context-4",
+    "dimensions": 1024,
+    "document_mode": "document",
+    "query_mode": "query",
+    "output_dtype": "float",
+    "enable_auto_chunking": false,
+    "adapter_version": "voyage-contextual-rest-v1",
+    "tokenizer_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "preprocessing_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "fingerprint": "1ef5a6a39fd24577d364ffa47689609b017ffa41c908c36eae8004b55495c926"
+}

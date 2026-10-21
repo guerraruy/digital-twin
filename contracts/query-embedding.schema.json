@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "request_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Request Count",
+          "type": "integer"
+        },
+        "total_tokens": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Total Tokens",
+          "type": "integer"
+        },
+        "local_input_tokens": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Local Input Tokens",
+          "type": "integer"
+        }
+      },
+      "required": ["request_count", "total_tokens", "local_input_tokens"],
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "query_id": {
+      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+      "title": "Query Id",
+      "type": "string"
+    },
+    "embedding_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Embedding Fingerprint",
+      "type": "string"
+    },
+    "vector": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 1024,
+      "minItems": 1024,
+      "title": "Vector",
+      "type": "array"
+    },
+    "usage": {
+      "$ref": "#/$defs/Usage"
+    },
+    "provider_verification": {
+      "const": "not-verified",
+      "default": "not-verified",
+      "title": "Provider Verification",
+      "type": "string"
+    }
+  },
+  "required": ["query_id", "embedding_fingerprint", "vector", "usage"],
+  "title": "QueryEmbedding",
+  "type": "object"
+}

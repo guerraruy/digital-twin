@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "const": "voyage",
+      "default": "voyage",
+      "title": "Provider",
+      "type": "string"
+    },
+    "model": {
+      "const": "voyage-context-4",
+      "default": "voyage-context-4",
+      "title": "Model",
+      "type": "string"
+    },
+    "dimensions": {
+      "const": 1024,
+      "default": 1024,
+      "title": "Dimensions",
+      "type": "integer"
+    },
+    "document_mode": {
+      "const": "document",
+      "default": "document",
+      "title": "Document Mode",
+      "type": "string"
+    },
+    "query_mode": {
+      "const": "query",
+      "default": "query",
+      "title": "Query Mode",
+      "type": "string"
+    },
+    "output_dtype": {
+      "const": "float",
+      "default": "float",
+      "title": "Output Dtype",
+      "type": "string"
+    },
+    "enable_auto_chunking": {
+      "const": false,
+      "default": false,
+      "title": "Enable Auto Chunking",
+      "type": "boolean"
+    },
+    "max_request_tokens": {
+      "default": 30000,
+      "maximum": 30000,
+      "minimum": 1,
+      "title": "Max Request Tokens",
+      "type": "integer"
+    },
+    "max_request_groups": {
+      "default": 100,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Max Request Groups",
+      "type": "integer"
+    },
+    "max_request_chunks": {
+      "default": 64,
+      "maximum": 64,
+      "minimum": 1,
+      "title": "Max Request Chunks",
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "default": 20,
+      "maximum": 30,
+      "minimum": 1,
+      "title": "Timeout Seconds",
+      "type": "integer"
+    },
+    "max_response_bytes": {
+      "default": 8388608,
+      "maximum": 8388608,
+      "minimum": 1024,
+      "title": "Max Response Bytes",
+      "type": "integer"
+    }
+  },
+  "title": "EmbeddingConfig",
+  "type": "object"
+}

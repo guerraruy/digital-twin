@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,143 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-05 explicit final owner approval and completion (D57)
+
+October 21, 2026: the owner explicitly approves Stage D and authorizes final
+M1-05 completion subject to mandatory acceptance verification. Fresh review and
+offline gates pass: **M1-05 Done.** D54, D55 and D56 remain historical decisions.
+No additional provider request is authorized or performed in finalization.
+
+Fresh verification: 353 full pytest (175.29 s), 104 focused embedding pytest
+(42.15 s), 479 Vitest / 16 files (88.27 s), schemas/cross-runtime fixtures,
+normalization/chunk/group regressions, source/translation validators, typecheck,
+lint/format, Python syntax/indentation, offline lock/dependency consistency,
+actual-key scan and protected-input/whitespace checks pass. Existing approved
+T07/T08 tools suffice; no new setup, dependency, service or exception. All 16
+pre-finalization pending files belong to M1-05; the consolidated report makes 17.
+Only five documentation files change during this finalization.
+
+Accepted historical D56 evidence, not rerun: HTTP 200/200; 2 document and 1 query
+vectors, 1024 finite float dimensions with correct mapping/model; 16/6 reported
+tokens, 600/511 ms adapter latency, 2 requests without retry/substitution. Estimated
+cost US$0.00000264 at the documented rate; actual charge/credits/account-wide
+privacy settings remain unverified. No real corpus transmission or DB publication.
+
+Computed embedding fingerprint remains
+`107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c`.
+Canonical content/translation/manifest, original knowledge contracts/code, source/
+group/input hashes and D08's exact five-finding scope/deadline remain unchanged.
+[Consolidated acceptance](docs/verification/M1-05.md) maps all mandatory criteria,
+commands, limitations, complete inventory and downstream prerequisites. Other
+task statuses and MVP/V1 checklists remain unchanged. No staging/commit/push,
+deployment or next task. Ready for a separate M1-05 commit; none created here.
+
+### M1-05 authorized minimal live Stage D smoke (D56)
+
+October 21, 2026: the owner explicitly authorizes only the runbook's two synthetic
+Voyage contextualized requests and accepts current account data-processing settings
+for those texts. Limits: model/endpoint fixed, <=128 local tokens, <=20 seconds per
+request, <=2 attempts, no retries/fallback, US$0.01 expected-usage spending ceiling.
+No real corpus, account changes, database/indexing/publication or later work.
+
+Existing approved standard-library transport and bounded local `.env` loader used;
+no dependency/setup change. The guarded command was executed once at 11:22:02 UTC.
+Both requests returned HTTP 200; document 2 vectors, query 1, all validated at
+1024 finite float dimensions with correct indexed mapping and expected model.
+Shared fingerprint remains
+`107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c`.
+Observed usage: 16 document + 6 query = 22 provider tokens (23 local). Adapter
+latency: 600 ms / 511 ms. Estimated paid-rate charge US$0.00000264 at freshly
+confirmed US$0.12/million; actual invoice/credit/privacy settings not inspected.
+No raw vectors, keys, headers or provider bodies retained in Git evidence.
+
+[Stage D report](docs/verification/M1-05-stage-d.md) records exact bounds/results,
+counting difference, limitations and preservation checks. Live smoke passed;
+**M1-05 remains In progress pending final owner acceptance**, as explicitly
+requested. This authorization is consumed; no further request/retry is implied.
+Protected code/contracts/content, D08/five findings/deadline, other task states and
+release checklists remain unchanged. No staging, commit, push or deployment.
+
+### M1-05 H4 local configuration cleanup (D55)
+
+October 21, 2026: the owner confirms an existing Voyage account and local ignored `.env` containing
+`VOYAGE_API_KEY`; no key is requested again. Authorized cleanup removes the unused
+active `EMBEDDING_FINGERPRINT` example setting and documents automatic derivation.
+Repository search confirms no current implementation/contract/test consumes that
+environment variable. The specification's future runtime/release-pinning setting
+is preserved; no implemented compatibility guard is removed.
+
+The existing guarded command previously read process environment only. The H4
+runbook now provides a narrow standard-library `.env` reader for its documented
+presence check and future smoke: only the named key, bounded input, no shell
+execution/interpolation, no logs, no authorization flag loaded from the file.
+It reads the existing credential without retyping or modifying the local file.
+Account/model authentication, quotas, billing and privacy settings remain
+unverified. **M1-05 In progress; Stage D execution remains unauthorized.**
+
+Offline verification: existing local key presence/basic syntax passes without value
+output; 13 synthetic dotenv parsing cases and the authorization guard pass;
+21 focused existing tests pass. Derived fingerprint is unchanged and the proposed
+two-request payload still totals 23 local tokens. Protected files, formatting and
+whitespace checks pass. No live authentication or provider request occurs.
+
+Existing T07/T08 tools suffice; no Skill, connection, dependency, download or live
+transport activation. See [H4 cleanup evidence](docs/verification/M1-05-h4-readiness.md#configuration-cleanup-checkpoint-d55).
+Approved provider implementation/contracts, fingerprint, content, M1-04 identities,
+D08's exact scope/five findings/deadline, other tasks and release checklists remain
+unchanged. No external requests, indexing, database work, staging, commit or deploy.
+
+### M1-05 offline acceptance and H4/Stage D preparation (D54)
+
+October 21, 2026: the owner explicitly approves completed M1-05 Stages A–C and
+reported deterministic evidence (104 focused / 353 full pytest; 479 Vitest),
+including the 33-chunk/25-group integration and shared fingerprint
+`107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c`.
+**M1-05 remains In progress.** This accepts offline work, not live access or Done.
+
+Authorized scope now: Stage D preparation and read-only H4 readiness assessment,
+public official documentation research and secure owner setup instructions only.
+No inference requests (including free-tier/synthetic), key transmission, account
+creation, payment/privacy/billing changes, installations/downloads, indexing,
+external activation or later work is authorized. A separate explicit owner decision
+is required before the first Voyage POST. Existing T07/T08/T10 tooling suffices;
+no new setup or permission is proposed. Code/contracts/dependencies, content,
+M1-04 identities, approved fingerprint and D08/deadline remain unchanged.
+
+[H4 readiness and prepared smoke](docs/verification/M1-05-h4-readiness.md) records
+current official requirements, 23-token local preflight, credential-presence-only
+check, unresolved account/privacy/billing facts and a guarded two-request proposal.
+No model entitlement, credits, actual account privacy or live smoke result is
+claimed. This checkpoint changes documentation only; earlier test evidence is
+accepted/reused, not represented as newly executed.
+
+### M1-05 offline Stages A–C authorization and tooling checkpoint (D53)
+
+October 21, 2026: the owner explicitly authorized deterministic offline M1-05
+Stages A, B and C using a framework-independent Python contract, existing standard
+library Voyage REST transport, contextual document/query modes and 1024D vectors.
+Stage D, real provider access, new dependencies/downloads, external setup, paid
+requests, indexing, database publication and later tasks remain unauthorized.
+**M1-05 In progress; no Done or release-acceptance claim.**
+
+Reused the completed read-only assessment in the owner conversation, applicable
+specification/plan, M0-10/M1-04 reports and installed code/tests. Existing approved
+T07/T08 tools suffice; T10 maps to the narrow direct REST implementation. No new
+Skill/plugin/MCP/dependency is required or activated. The prior assessment's
+standard-library recommendation is approved by this instruction; Voyage SDK and
+LangChain wrapper remain uninstalled/unneeded for this task. Exact existing pins,
+M1-04 identities, protected content, D08 and its deadline remain unchanged.
+
+Implementation, commands, outcomes and pending Stage D decisions are recorded in
+[the Stages A–C report](docs/verification/M1-05-stages-a-c.md). No live access or
+provider verification is inferred from successful synthetic tests.
+
+Offline verification passes: 104 focused / 353 full pytest cases, 479 Vitest cases,
+shared fingerprint fixtures, content/translation validators, types/lint/format,
+locked environment checks and protected-input comparisons. Current source artifact
+remains 33 chunks / 25 groups with unchanged normalization/chunk hashes. Stage D
+account/usage/privacy evidence remains pending; M1-05 stays In progress.
 
 ### M1-03 final owner acceptance and completion (D52)
 
@@ -1957,7 +2094,7 @@ The following checkpoint states are historical and superseded by D39.
 
 #### M1-05 — Embed document groups and queries with Voyage
 
-**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M1-04 · **Effort:** 6–10 h.
+**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M1-04 · **Effort:** 6–10 h.
 
 - **Objective/output:** A real `EmbeddingProvider` implements contextual document groups and query mode with one explicit fingerprint.
 - **Files:** Python `embeddings.py`, provider config/contracts and HTTP-boundary tests; safe env placeholders.
@@ -1965,6 +2102,13 @@ The following checkpoint states are historical and superseded by D39.
 - **Acceptance:** Stubbed success/error/shape cases pass; one authorized low-cost group/query smoke establishes real account access before live indexing. Missing access stays pending rather than faked.
 - **Verification/rationale:** Provider contract integration plus separately authorized H4 smoke verifies the external boundary, not model quality.
 - **Done/evidence:** Record SDK/fingerprint/access outcome and cost summary, never keys. **Assistance:** T10.
+- **Final acceptance/completion (D57):** Explicit final owner approval effective after all mandatory checks passed. 353 full / 104 focused pytest and 479 Vitest pass; accepted D56 smoke establishes model/account access with 22 provider tokens and US$0.00000264 estimated cost, not a confirmed charge. Fingerprint/content/contracts unchanged. [Consolidated report](docs/verification/M1-05.md) includes exact evidence and complete pending inventory. **Done; no further provider request or next task.**
+
+The following checkpoint states are historical and superseded by D57.
+
+- **Offline checkpoint (D53):** Authorized Stages A–C only; see [verification](docs/verification/M1-05-stages-a-c.md). Stage D/live account access remains unauthorized and pending. **In progress; not Done.**
+- **Owner acceptance/preparation (D54):** Stages A–C and deterministic evidence explicitly approved; H4 readiness/prepared smoke documented. Execution remains unauthorized. **In progress; not Done.**
+- **Live smoke (D56):** Explicitly authorized two-request synthetic Stage D passed: HTTP 200/200, 3 validated 1024D vectors, 22 provider tokens, US$0.00000264 estimated cost. [Evidence](docs/verification/M1-05-stage-d.md). **In progress pending final owner acceptance; not Done.**
 
 #### M1-06 — Migrate an isolated versioned vector store
 

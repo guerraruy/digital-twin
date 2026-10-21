@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "canonical_json_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Canonical Json Version",
+      "type": "integer"
+    },
+    "provider": {
+      "const": "voyage",
+      "default": "voyage",
+      "title": "Provider",
+      "type": "string"
+    },
+    "model": {
+      "const": "voyage-context-4",
+      "default": "voyage-context-4",
+      "title": "Model",
+      "type": "string"
+    },
+    "dimensions": {
+      "const": 1024,
+      "default": 1024,
+      "title": "Dimensions",
+      "type": "integer"
+    },
+    "document_mode": {
+      "const": "document",
+      "default": "document",
+      "title": "Document Mode",
+      "type": "string"
+    },
+    "query_mode": {
+      "const": "query",
+      "default": "query",
+      "title": "Query Mode",
+      "type": "string"
+    },
+    "output_dtype": {
+      "const": "float",
+      "default": "float",
+      "title": "Output Dtype",
+      "type": "string"
+    },
+    "enable_auto_chunking": {
+      "const": false,
+      "default": false,
+      "title": "Enable Auto Chunking",
+      "type": "boolean"
+    },
+    "adapter_version": {
+      "const": "voyage-contextual-rest-v1",
+      "default": "voyage-contextual-rest-v1",
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "tokenizer_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Tokenizer Fingerprint",
+      "type": "string"
+    },
+    "preprocessing_fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Preprocessing Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": ["tokenizer_fingerprint", "preprocessing_fingerprint"],
+  "title": "EmbeddingSpace",
+  "type": "object"
+}
