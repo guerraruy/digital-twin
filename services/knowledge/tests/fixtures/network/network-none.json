@@ -1,0 +1,318 @@
+{
+  "links": [
+    {
+      "index": 1,
+      "name": "lo",
+      "hardware_type": 772,
+      "flags": 65609,
+      "operstate": 0,
+      "carrier": 1,
+      "kind": null,
+      "master": null,
+      "link_index": null,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 6, 7, 13, 14, 16, 17, 23, 26, 27, 30, 31, 32, 33, 35, 39,
+        40, 41, 43, 47, 48, 50, 51, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
+        69
+      ],
+      "linkinfo_attribute_ids": []
+    },
+    {
+      "index": 2,
+      "name": "tunl0",
+      "hardware_type": 768,
+      "flags": 128,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "ipip",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+        68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    },
+    {
+      "index": 3,
+      "name": "gre0",
+      "hardware_type": 778,
+      "flags": 128,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "gre",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+        68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    },
+    {
+      "index": 4,
+      "name": "gretap0",
+      "hardware_type": 1,
+      "flags": 4098,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "gretap",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+        68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    },
+    {
+      "index": 5,
+      "name": "erspan0",
+      "hardware_type": 1,
+      "flags": 4098,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "erspan",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+        68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    },
+    {
+      "index": 6,
+      "name": "ip_vti0",
+      "hardware_type": 768,
+      "flags": 128,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "vti",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+        68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    },
+    {
+      "index": 7,
+      "name": "ip6_vti0",
+      "hardware_type": 769,
+      "flags": 128,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "vti6",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 54, 58, 59, 60, 61, 62, 63, 64, 65, 66,
+        67, 68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    },
+    {
+      "index": 8,
+      "name": "sit0",
+      "hardware_type": 776,
+      "flags": 128,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "sit",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+        68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    },
+    {
+      "index": 9,
+      "name": "ip6tnl0",
+      "hardware_type": 769,
+      "flags": 128,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "ip6tnl",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 54, 58, 59, 60, 61, 62, 63, 64, 65, 66,
+        67, 68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    },
+    {
+      "index": 10,
+      "name": "ip6gre0",
+      "hardware_type": 823,
+      "flags": 128,
+      "operstate": 2,
+      "carrier": 1,
+      "kind": "ip6gre",
+      "master": null,
+      "link_index": 0,
+      "netnsid": null,
+      "attribute_ids": [
+        1, 2, 3, 4, 5, 6, 7, 13, 14, 16, 17, 18, 23, 26, 27, 30, 31, 32, 33, 35,
+        39, 40, 41, 43, 47, 48, 50, 51, 54, 58, 59, 60, 61, 62, 63, 64, 65, 66,
+        67, 68, 69
+      ],
+      "linkinfo_attribute_ids": [1, 2]
+    }
+  ],
+  "addresses": [
+    {
+      "family": 2,
+      "prefixlen": 8,
+      "flags": 128,
+      "scope": 254,
+      "index": 1,
+      "values": { "1": "127.0.0.1", "2": "127.0.0.1" },
+      "attribute_ids": [1, 2, 3, 6, 8]
+    },
+    {
+      "family": 10,
+      "prefixlen": 128,
+      "flags": 128,
+      "scope": 254,
+      "index": 1,
+      "values": { "1": "::1" },
+      "attribute_ids": [1, 6, 8, 11]
+    }
+  ],
+  "routes": [
+    {
+      "family": 2,
+      "dst_len": 8,
+      "src_len": 0,
+      "tos": 0,
+      "table": 255,
+      "protocol": 2,
+      "scope": 254,
+      "type": 2,
+      "flags": 0,
+      "attributes": { "15": 255, "1": "127.0.0.0", "7": "127.0.0.1", "4": 1 }
+    },
+    {
+      "family": 2,
+      "dst_len": 32,
+      "src_len": 0,
+      "tos": 0,
+      "table": 255,
+      "protocol": 2,
+      "scope": 254,
+      "type": 2,
+      "flags": 0,
+      "attributes": { "15": 255, "1": "127.0.0.1", "7": "127.0.0.1", "4": 1 }
+    },
+    {
+      "family": 2,
+      "dst_len": 32,
+      "src_len": 0,
+      "tos": 0,
+      "table": 255,
+      "protocol": 2,
+      "scope": 253,
+      "type": 3,
+      "flags": 0,
+      "attributes": {
+        "15": 255,
+        "1": "127.255.255.255",
+        "7": "127.0.0.1",
+        "4": 1
+      }
+    },
+    {
+      "family": 10,
+      "dst_len": 128,
+      "src_len": 0,
+      "tos": 0,
+      "table": 255,
+      "protocol": 2,
+      "scope": 0,
+      "type": 2,
+      "flags": 0,
+      "attributes": {
+        "15": 255,
+        "1": "::1",
+        "6": 0,
+        "4": 1,
+        "12": "0000000000000000000000000000000000000000000000000000000000000000",
+        "20": 0
+      }
+    }
+  ],
+  "rules": [
+    {
+      "family": 2,
+      "dst_len": 0,
+      "src_len": 0,
+      "tos": 0,
+      "table": 255,
+      "action": 1,
+      "flags": 0,
+      "attributes": { "15": 255, "14": 4294967295, "21": 2 }
+    },
+    {
+      "family": 2,
+      "dst_len": 0,
+      "src_len": 0,
+      "tos": 0,
+      "table": 254,
+      "action": 1,
+      "flags": 0,
+      "attributes": { "15": 254, "14": 4294967295, "21": 2, "6": 32766 }
+    },
+    {
+      "family": 2,
+      "dst_len": 0,
+      "src_len": 0,
+      "tos": 0,
+      "table": 253,
+      "action": 1,
+      "flags": 0,
+      "attributes": { "15": 253, "14": 4294967295, "21": 2, "6": 32767 }
+    },
+    {
+      "family": 10,
+      "dst_len": 0,
+      "src_len": 0,
+      "tos": 0,
+      "table": 255,
+      "action": 1,
+      "flags": 0,
+      "attributes": { "15": 255, "14": 4294967295, "21": 2 }
+    },
+    {
+      "family": 10,
+      "dst_len": 0,
+      "src_len": 0,
+      "tos": 0,
+      "table": 254,
+      "action": 1,
+      "flags": 0,
+      "attributes": { "15": 254, "14": 4294967295, "21": 2, "6": 32766 }
+    }
+  ]
+}

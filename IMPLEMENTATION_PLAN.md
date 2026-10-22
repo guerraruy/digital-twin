@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,510 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-06 final owner approval and completion (D77)
+
+October 22, 2026. Owner explicitly approves Stage B2 and authorizes final M1-06
+completion conditional on independent confirmation of every mandatory criterion.
+The exact task definition and all 20 requested acceptance checks are satisfied;
+[consolidated acceptance report](docs/verification/M1-06.md) maps implementation
+and evidence. **M1-06 is Done.** No live Docker/PostgreSQL/provider operation was
+performed during this final review. Historical D58–D76 decisions and incidents
+remain intact; D76 is retained real execution evidence, not a fresh integration run.
+
+Fresh offline verification: **822 Python tests**, **469 focused tests** (a subset,
+not additional coverage), **479 TypeScript tests / 16 files**, validators, schema
+parity, deterministic normalization/chunking and shared fingerprint, typecheck,
+ESLint, Prettier, Python AST and lock consistency passed. Six previously documented
+optional npm WASM/platform diagnostics remain; no missing/invalid dependencies,
+installation or lock changes. No Python formatter is installed/approved; existing
+style was reviewed manually and syntax parsed, not represented as formatter output.
+D08 and its five development-only findings/deadline remain unchanged.
+
+D76 independently retained evidence confirms PostgreSQL 17.11 / pgvector 0.8.7,
+two fresh builds each 208 passed / zero failed/skipped/not reached, both migrations
+per build, case 188 SQLSTATE 23503, actual restricted-login/FORCE RLS, rollback,
+failure safety, network/ownership attestation and exact-resource cleanup. Execution
+permission was revoked; cached image preserved. Local H5 scope is complete; hosted
+Supabase provisioning/credentials/platform parity still require separate approval.
+Complete image vulnerability analysis remains unavailable. These bounded limitations
+do not waive the isolated task's acceptance criteria. Runtime RPC, real corpus
+publication and incremental/concurrency protocols remain downstream.
+
+M1-07 prerequisites are satisfied and it is eligible for a separately authorized
+start; it remains Not started. No commit, deployment, live execution or later task
+is authorized by this completion. Only finalization documentation changes.
+
+### M1-06 complete two-build B2 verification and final acceptance gate (D76)
+
+October 22, 2026. Owner approves D75 and authorizes one new bounded attempt with
+two fresh builds. Fresh local daemon/context/cached digest/no-old-resources preflight
+and **469 focused tests** passed. Both real PostgreSQL **17.11** / activated pgvector
+**0.8.7** builds committed both unchanged migrations and completed **208/208 SQL
+acceptance cases each**: **416 passed, 0 failed, 0 skipped, 0 not reached**.
+Ten bootstrap calls and 78 result comparisons separately passed. Corrected case
+188 returned **23503 in both builds**; JSONB states also matched in both.
+
+Actual restricted logins, FORCE RLS, fingerprint/revocation policy checks, immutable
+writes/DELETE/TRUNCATE/promotion denials, constraints, injected-failure/seed/final
+transaction rollback and full fresh-build repeatability passed. Real per-container
+network/credential/ownership attestation passed. Both exact container/volume pairs
+were gracefully stopped and removed under existing guards; protected receipts at
+generation 8 retain removed identities/no failure. Postflight confirms zero containers/
+volumes, approved cached image retained, permission revoked/removed. No unrelated
+resource mutation or image download. No code/schema/contract/hash/lock/D08 change.
+[Complete D76 per-build counts, identities, SQLSTATEs and limitations](docs/verification/M1-06-stage-b2.md#current-stage-b2-completion-two-complete-isolated-builds-passed-d76).
+
+**M1-06 technically ready for separate final owner acceptance; remains In progress.**
+Local H5 verification complete for approved standalone scope. Hosted Supabase auth/
+PostgREST/platform parity and future M1-07/M1-08 behavior remain unverified; application
+architecture unchanged. Accepted image-security uncertainty stays scoped to synthetic
+local testing. Only four documentation files changed, no commit/push/deployment.
+No continuing B2 execution authorization or later-task authority.
+
+### M1-06 offline FK fixture isolation and systematic audit (D75)
+
+October 22, 2026. Owner authorizes offline correction/audit only. Case 188 now uses
+a deterministic absent document UUID and an existing unoccupied release/source pair
+(second release + course-synthetic). Both unique keys and the release parent are
+valid; only the composite document/source FK is invalid. Expectation **23503**
+preserved. Helper rejects identity collisions/exhausted pairs and never mutates seed.
+
+Audited **208 prepared cases**, all **166 expected rejections**, including the **20
+unreached cases**. Only case 188 SQL changed; all first 187 passing statements and
+all expected states unchanged. Retained permission/uniqueness overlaps and actual
+state/order dependencies are explicitly recorded, not treated as offline proof of
+PostgreSQL precedence. No additional definite fixture defect found. New regressions
+cover FK isolation, key collisions, compatible parents, ordering and both-build
+construction. **469 focused tests passed**; full Python: **822 passed in 188.23 s**.
+[Complete D75 negative-case ledger, correction and limitations](docs/verification/M1-06-stage-b2.md#current-offline-fk-fixture-correction-and-complete-case-audit-d75).
+
+No Docker/PostgreSQL/SQL, operational authorization, download or provider access.
+D74 real results, failure and cleanup/cache evidence unchanged; no fresh daemon
+inspection. Schema/RLS/contracts/hashes/fingerprints/runner/locks/D08 preserved.
+**M1-06 In progress; prepared for separately authorized full B2 retry**, not final
+acceptance. Corrected FK, later policy cases and two real fresh builds remain pending.
+
+### M1-06 guarded B2 execution and membership-fixture stop (D74)
+
+October 22, 2026. Owner approves D73 and authorizes one new B2 attempt, including
+two planned builds. Fresh local context/daemon/cached digest/no-old-resources
+preflight and **459 focused tests** passed. Existing approved tools reused; no
+installation, image download or provider/hosted access. New private expiring
+permission and durable receipt used. PostgreSQL **17.11**, activated pgvector
+**0.8.7**, both unchanged migrations, actual network/credential isolation passed.
+
+Corrected JSONB string/number/array/object shapes returned **23514**, SQL NULL
+**23502**, malformed JSON **22P02**. **187 acceptance SQL cases passed, 1 failed,
+0 skipped**; 20 remaining first-build cases and all 208 second-build cases blocked.
+Five bootstrap calls and 38 result comparisons separately passed. Real restricted
+logins, owner FORCE RLS, provenance/group/bigint checks and injected/seed rollback
+passed. No claim of complete suite or two-build repeatability.
+
+Failure at `database_cases.py:183`: missing-document membership expected **23503**,
+received **23505**. Static reconstruction confirms that fixture also duplicates
+an existing release/source unique key. No code/schema/expectation changed or retry;
+isolating the FK fixture needs separate offline approval. Guarded exact cleanup
+passed; receipt generation 9 retains failure and removed IDs. Postflight: no test
+resources remain, approved image cached; new permission revoked. No unrelated mutation.
+[Full D74 counts, SQLSTATE evidence, identities and limitations](docs/verification/M1-06-stage-b2.md#current-b2-attempt-jsonb-verified-membership-fixture-blocked-acceptance-d74).
+**M1-06 In progress, not ready for acceptance.** Complete suite and two fresh builds
+require a new B2 decision after fixture correction. Hosted Supabase parity and
+accepted image-security uncertainty remain. Only four documentation files changed;
+all protected implementation/contract/hash/lock bytes and D08 unchanged.
+
+### M1-06 offline JSON fixture correction and retry preparation (D73)
+
+October 22, 2026. Owner accepts D72 evidence and authorizes only offline fixture
+correction/tests/documentation. The builder now JSON-encodes known JSONB columns
+explicitly, including scalar strings/numbers, and preserves SQL NULL and non-JSON
+handling. Original metadata-shape negatives still expect **23514**, required SQL
+NULL expects **23502**; a separate malformed-JSON parser case expects **22P02**.
+No migration, contract, RLS, ownership/auth/network, source/hash/fingerprint or
+lock change. No Docker/PostgreSQL contact, SQL, authorization or B2 retry.
+
+**459 focused tests passed** (65 new fixture cases); full Python: **812 passed in 156.46 s**.
+These prove offline serialization/construction, not real SQLSTATE or RLS behavior.
+[Full D73 correction, review, commands and limitations](docs/verification/M1-06-stage-b2.md#current-offline-fixture-correction-and-retry-preparation-d73).
+D72's 146 real passing cases/two migrations/versions/rollback remain historical;
+its failure is not rewritten as a pass. Its verified cleanup/cache state was not
+reinspected now. Corrected and subsequent cases plus two fresh complete builds
+require new B2 permission and fresh preflight. **M1-06 In progress; prepared for
+separately authorized retry, not final acceptance.** D08 unchanged.
+
+### M1-06 guarded B2 execution and fixture-encoding stop (D72)
+
+October 22, 2026. Owner accepts D71 and authorizes one bounded new B2 attempt,
+including two planned fresh builds. Fresh local context/daemon/image/no-old-resource
+preflight and **394 focused offline tests** passed. Existing approved tools reused;
+no dependency, image pull or hosted/provider access. New private 45-minute permission
+and protected receipt used; corrected network attestation passed on the new running
+container. Authenticated PostgreSQL **17.11**, available/activated pgvector **0.8.7**.
+Both unchanged migrations committed in order; injected-failure rollback and duplicate
+migration detection passed. Real restricted-login anonymous/authenticated/runtime
+table reads/writes denied; indexer seed/read/rollback and vector/revision checks passed.
+
+Acceptance reached **146 passing SQL cases, 1 failed, 0 explicitly skipped**;
+5 separate bootstrap SQL calls and 37 returned-result comparisons passed.
+Later cases and second build **blocked**. Mandatory metadata-scalar test expected
+23514 but received 22P02: unchanged SQL builder emits raw `scalar` text as JSONB,
+instead of encoding a valid JSON string. No schema defect established by this test;
+no code/migration fix or retry was attempted. Proposed column-aware JSONB fixture
+serialization/regressions need separate approval. Full RLS/constraint suite and two
+fresh builds remain incomplete; **M1-06 In progress, not ready for acceptance**.
+
+Same-instance guarded cleanup passed under still-valid execution permission:
+normal stop, exact receipt-bound container/volume removal, both absent, cached image
+preserved. Receipt generation 9 retains original execution failure and removed
+identities; permission revoked/removed. No remaining resources or unrelated mutation.
+[Complete D72 evidence, counts, exact identities and correction proposal](docs/verification/M1-06-stage-b2.md#current-b2-attempt-migrations-passed-acceptance-stopped-on-fixture-encoding-d72).
+Hosted Supabase parity and accepted residual image-security limitations remain.
+Only four documentation files changed; implementation/schema/contracts/locks/D08
+unchanged. Separate offline-fix approval and a new B2 permission are required.
+
+### M1-06 isolated network evidence and conditional correction (D71)
+
+Owner authorizes one isolated network-only probe and conditional correction;
+**probe completed and cleaned up, narrow offline predicate implemented.** No B2,
+PostgreSQL startup, SQL, bootstrap or migration. Cached exact approved image,
+local desktop-linux/expected daemon, pre-creation protected probe receipt and
+private expiring probe-only permission were independently checked. One cap-drop-ALL,
+read-only, UID-65534, no-network/no-ports Perl collector exited 0 and was removed;
+no disk volume/network created, unrelated inventory unchanged, cached image retained,
+permission consumed/removed. No new dependencies or tools installed.
+
+Complete rtnetlink dumps establish actual kinds `ipip`, `gre`, `gretap`, `erspan`,
+`vti`, `vti6`, `sit`, `ip6tnl`, `ip6gre` on the nine exact observed default names.
+All extras DOWN, UP/RUNNING/LOWER_UP clear, no addresses/routes/master/namespace;
+virtual carrier is 1. Only lo has 127.0.0.1/8 and ::1/128, four local routes and
+five default rules. The fixed collector/strict decoder now replace runtime proc-file
+inventory attestation. Both startup/running cleanup require the same complete
+profile; unknown/active links, addresses/routes/rules or missing evidence fail
+closed. Stopped cleanup-only scope and ownership/auth/privilege guards unchanged.
+Fixed safe phase/category/property diagnostics preserve original failure evidence.
+
+[Full D71 evidence, exact resource identity, test commands and limitations](docs/verification/M1-06-stage-b2.md#authoritative-network-probe-and-conditional-offline-correction-d71)
+records the actual probe separately from mocked regressions. Focused tests: **394
+passed**; full regression: **747 passed in 142.46 s**. New B2 postgres-user collection,
+real two-migration/constraint/restricted-login RLS/rollback/two-build testing and
+hosted Supabase parity remain unverified. No automatic B2 retry is authorized.
+M1-06 In progress; D08 unchanged. Separate fresh B2 owner permission and full
+preflight/receipt/isolation checks remain mandatory.
+
+### M1-06 offline network correction evidence checkpoint (D70)
+
+Owner accepts D69 recovery and conditionally authorizes offline narrow network
+hardening, explicitly requiring a stop if observations cannot support classification.
+Reviewed actual retained evidence: nine named down links/flags/hardware types, but
+only summary address/route findings, no independent link kinds/per-interface address
+lists. ARPHRD 1 alone does not identify GRE TAP/ERSPAN; FIB data must not be promoted
+into a complete assigned-address inventory or filled with safe defaults.
+
+**No implementation or regression-test change**. Existing approved Python/filesystem
+tools suffice for this assessment; no Docker/process, new tool/install/dependency,
+private permission, SQL/provider/hosted access or resource operation. Documentation
+format/diff and evidence/source review only. [D70 report](docs/verification/M1-06-stage-b2.md#offline-correction-assessment-stopped-on-evidence-gaps-d70)
+records concrete gaps and separately approved sanitized link/address/route capture/
+collector options; do not assume an image-bundled address utility exists. No broad
+interface exception, guard weakening or ownership/auth change.
+
+M1-06 In progress. Close evidence/collector gaps, implement/test strict network policy
+and safe diagnostics, then separately authorize real verification/B2. No new passing
+implementation evidence or Done/commit. D08's five findings and original deadline
+unchanged; D69 cleanup success preserved.
+
+### M1-06 startup diagnosis and receipt-bound recovery (D69)
+
+Owner authorizes read-only diagnosis, exact-ID graceful stop after independent
+checks and fresh cleanup-only permission for only D68 resources; no B2 retry or
+implementation correction. Existing approved Docker/Python tools suffice.
+
+Actual network file replay confirms `devices != [lo]` rejects nine extra down
+interfaces, despite no nonloopback UP/address/route observation. Current structural,
+receipt/nonce/image/timestamp/mount/capability/port, route and credential stat checks
+pass. Startup and running cleanup share this predicate; original D68 inner trace
+was not retained. [D69 report](docs/verification/M1-06-stage-b2.md#startup-network-attestation-diagnosis-and-receipt-bound-recovery-d69)
+records exact evidence, dormant profile and proposed separately approved policy/
+regression/diagnostic correction. No guard, source or authorization code changed.
+
+One graceful stop succeeded; a temporary stdout assertion stopped its audit, then
+independent exited/code-0 verification established success without retry. New private
+20-minute cleanup-only authorization then enabled unchanged receipt-bound Recovery:
+**exact container/volume removed, both absent, image preserved**. Receipt generation
+9/both removed/original execution failure retained, cleanup permission consumed,
+revoked B2 permission absent. Unrelated inventories/events unchanged apart from the
+expected exact-container `none` disconnect. No SQL, provider/hosted access or B2 run.
+M1-06 In progress; separate policy/diagnostic correction approval and future new B2
+permission/preflight required. D08's five findings and original deadline unchanged.
+
+### M1-06 durable guarded B2 execution and startup stop (D68)
+
+Owner accepts D67 recovery implementation and authorizes one bounded B2 execution,
+cached approved image, synthetic tests/two planned fresh builds and guarded cleanup.
+Fresh local desktop-linux/expected daemon, exact cached amd64 image, source/migration
+pins, no prior test resources, executable/helper/environment/capability/resource
+checks and **322 security tests** passed. No download or new tool/dependency.
+
+New private expiring execution permission and durable pre-creation ownership receipt
+were used. First resource creation/initial attestation passed; `start` then failed
+runtime attestation with IsolationError. Same-instance guarded cleanup under still
+valid permission also failed attestation before stop/removal. Permission removed,
+original failure and receipt retained, **one running no-network/no-host-port container
+and its volume remain**. No retry/second build/SQL/bootstrap/migration/acceptance test.
+PostgreSQL startup log reports 17.11; live SQL/pgvector verification unperformed.
+[D68 report](docs/verification/M1-06-stage-b2.md#current-guarded-b2-attempt-stopped-during-startup-attestation-d68)
+records exact IDs, receipt/modes/states, cleanup result and unresolved inner guard.
+
+M1-06 **In progress**, not ready for acceptance. Separate diagnosis/exact-container
+stop approval, then fresh receipt-bound cleanup-only permission required; none was
+created. Future B2 needs another owner decision. No schema/guard workaround, source
+hash/fingerprint/dependency change, hosted/provider access or commit. D08's five
+findings and original November 19, 2026 or M1-17 deadline unchanged.
+
+### M1-06 durable ownership and cleanup-only recovery (D67)
+
+Owner accepts D66 cleanup and authorizes bounded offline harness recovery hardening
+and tests only. No Docker contact/mutation, real authorization/credential creation,
+SQL, dependency, hosted/provider request or schema change. Existing approved Python
+stdlib/pytest/Node tools suffice; no new Skill/plugin/tool setup.
+
+Private exclusive creation-intent receipts now precede disposable creation, pin
+nonce/context/independently observed daemon/image/names/labels/isolation and original
+permission scope/expiry, then atomically record actual inspected identities and
+lifecycle/failure states. Fsync, checksums, canonical private files, inode checks and
+exclusive locking protect crash evidence. New `M1-06-cleanup` permission is restricted
+to the exact receipt/nonce/intent hash/recorded IDs/context/daemon/digest, at most one
+hour, with no create/start/stop/pull/exec/SQL commands. Fresh stopped/isolation/consumer
+checks precede nonforced exact removal; consumed permission, partial removal intent
+and repeat/no-op checks support bounded recovery. Missing observed identities never
+authorize adoption. Original errors survive recovery/journal errors.
+
+[B1 D67 verification](docs/verification/M1-06-stage-b1.md#durable-ownership-and-cleanup-only-recovery-d67)
+records files and receipt/authorization lifecycle. **Focused suite: 322 passed; full
+Python regression: 675 passed in 200.41 s**; syntax, full formatting and diff checks
+pass. Mock observations are not actual Docker/SQL evidence. Explicit
+limits: no Docker/filesystem transaction, hard-kill revocation guarantee, global
+Docker-administrator lock or hostile-same-UID defense. Real recovery/B2 still require
+separate approval and fresh verification. M1-06 In progress; no real SQL/RLS evidence,
+Done or commit. D08's five findings and original deadline unchanged.
+
+### M1-06 explicit one-time orphan-resource cleanup (D66)
+
+Owner accepts the missing original independent nonce receipt for only the named
+D64 container/full ID and volume, then explicitly authorizes exceptional exact-resource
+removal conditional on fresh checks. No standard runner authorization change or B2
+resumption. Existing approved tools suffice; no dependency/tool/credential setup.
+
+At 17:09 UTC October 21, repeated local desktop-linux/approved daemon ID, exact
+resource/image/timestamp/label/nonce-hash, corrected guard, isolation and consumer
+checks passed. Container removed by full immutable ID without force or automatic
+volume removal; exact volume metadata rechecked unchanged with zero consumers before
+nonforced named removal. **Both absent, approved pinned image retained**. Unrelated
+inventories unchanged and bounded event window contains only expected removals.
+No start/create/download/SQL/migration, revoked authorization reuse or guard change.
+[D66 verification](docs/verification/M1-06-stage-b2.md#one-time-exact-resource-recovery-completed-d66)
+records accepted attribution uncertainty, actual IDs/checks/actions and results.
+
+Future protected creation-intent receipt, atomic created-identity recording and
+separate short-lived cleanup-only authorization are documented, not implemented;
+require separate approval. One-time recovery creates no general adoption permission.
+M1-06 **In progress**, not final acceptance. New B2 authorization/fresh preflight and
+real migration/RLS/constraint/rollback/two-rebuild results remain required. D08's
+five findings and original November 19, 2026 or M1-17 deadline unchanged.
+
+### M1-06 capability normalization and conditional cleanup review (D65)
+
+Owner authorizes targeted offline capability spelling correction/security tests,
+exact-resource read-only Docker inspection and cleanup only if the existing guarded
+mechanism supports fresh cleanup-only permission and independent ownership proof.
+No B2 retry, pull, start, SQL or migration. Existing approved tools suffice.
+
+Docker inspect `.HostConfig.CapAdd` returns Linux `CAP_` names. New strict
+normalization accepts only the original five exact capabilities in unprefixed or
+single uppercase `CAP_` spelling, rejects duplicate semantic entries, malformed,
+unknown/excessive names and nonlist/nonstring data. Complete-set and all other
+security/ownership checks remain. Focused offline runner/storage suite: **255 passed**;
+full Python regression: **608 passed in 144.25 s**.
+
+Read-only local exact-ID inspection confirms the stopped/never-started D64 container,
+matching volume labels/nonce, approved cached image, unchanged recorded host fields,
+no unexpected mounts or consumers, and corrected structural guard success. Prior
+private audit has no independent saved nonce. **No cleanup performed**: authorization
+requires full B2 operations and no cross-run owned-resource adoption exists. No new
+permission created, revoked file reused or direct removal attempted. Exact resource
+IDs and proposed separately approved cleanup-only recovery requirements are in
+[D65 verification](docs/verification/M1-06-stage-b2.md#capability-normalization-and-conditional-cleanup-review-d65).
+M1-06 remains In progress; no real SQL/RLS/rollback/rebuild results or final acceptance.
+D08's five development-only findings and November 19, 2026 or M1-17 deadline unchanged.
+
+### M1-06 reauthorized B2 pull and guarded stop (D64)
+
+Owner accepted D63's helper fix and authorized one new exact-digest pull followed
+by guarded synthetic B2 only while all checks pass. Personal/free Docker Desktop
+acknowledgment remains true; owner explicitly accepts documented incomplete image
+vulnerability analysis for this bounded environment. Existing approved tools suffice;
+no new dependency, installation or architecture exception. Fresh private expiring
+permission was created, validated and removed on failure; old revoked permission
+was not reused.
+
+The single approved amd64 image pull **succeeded**. Fresh local Desktop 4.92.0 /
+CLI/Engine 29.8.0 / desktop-linux, executable/helper and exact-image preflight
+passed. First stopped container/volume creation then hit `IsolationError`: Docker
+reports added capabilities as `CAP_CHOWN` etc., while the unchanged guard expects
+unprefixed names. **Zero startup, bootstrap, SQL statements, migrations or real
+constraint/RLS/rollback/rebuild tests**. No guard/runner/migration correction or
+retry during execution. Cleanup re-attestation failed; one stopped container and
+one volume remain untouched. Exact IDs and evidence are in the
+[B2 execution report](docs/verification/M1-06-stage-b2.md#current-reauthorized-attempt-pull-succeeded-isolation-guard-stopped-execution-d64).
+
+**M1-06 remains In progress, not ready for final acceptance.** Separate owner
+authorization is needed for targeted capability compatibility hardening, verified
+cleanup and any later execution attempt. Full image vulnerability analysis and
+hosted Supabase parity remain unverified. D08's five development-only findings and
+November 19, 2026 or M1-17 deadline remain unchanged. No commit or deployment.
+
+### M1-06 bounded local pull diagnosis and offline correction (D63)
+
+October 21, 2026: owner authorizes local read-only config/executable diagnosis,
+minimal correction only for an established defect, offline tests and docs.
+**No further pull or B2 execution authorized; revoked file stays revoked.**
+Structural config selects desktop credential store without registry overrides;
+existing executable helper is outside the original fixed child PATH. Interactive
+and guarded config/executable selection match. Installed CLI static call/error
+flow confirms helper resolution precedes pull. Original stderr/network trace is
+unavailable; no historical raw error invented. See [B2 diagnosis/evidence](docs/verification/M1-06-stage-b2.md).
+
+Minimal correction adds only the reviewed Docker.app Resources/bin to the fixed
+child PATH and validates exact executable/helper files/permissions. No shell,
+arbitrary PATH/config inheritance, helper invocation, credential-store change or
+new tool. Offline synthetic regression verifies discovery and fail-closed paths;
+all original authorization/digest/context/isolation/ownership/SQL controls stay.
+Read-only exact-digest cache query confirms image absent. No download, lifecycle
+or SQL retry occurred. A new explicit B2 decision/private file is required to
+validate the corrected prerequisite. **M1-06 In progress**, not final acceptance.
+D08's five findings and original November 19, 2026 or M1-17 deadline unchanged.
+
+### M1-06 owner Docker license acknowledgment and B2 attempt (D62)
+
+October 21, 2026: owner confirms individual personal-portfolio use on their own Mac,
+not on behalf of an employer/organization, and eligibility for the free Docker
+Desktop license. Explicitly instructs setting `docker_desktop_license_confirmed:
+true` through the existing private B2 gate and resuming without expiry/guard bypass.
+Initial four-hour private authorization validated; none existed before this owner
+acknowledgment. Same local daemon/resources and reviewed B1 hashes reverified.
+
+One exact digest-pinned pull through the existing fixed process boundary returned
+exit 1 immediately. Stop condition honored: no retry, image substitution, guard
+relaxation, resource creation, SQL or database test. Read-only checks confirm daemon
+reachable, approved image not verifiable locally, zero containers/volumes. Native
+pull failure reason is unconfirmed; bundled credential helper is outside the
+fixed PATH, a possible compatibility gap only. No helper/account/credential-store
+access or code/config correction attempted. Private approval file revoked/removed
+while still unexpired; unrelated resources/cache untouched.
+
+[Stage B2 evidence](docs/verification/M1-06-stage-b2.md) records actual zero migration,
+constraint/RLS/rollback/rebuild execution, sanitized failure and remaining work.
+**M1-06 remains In progress, not ready for acceptance.** Download diagnostics and
+all real DB evidence remain pending. D08/deadline and all protected files unchanged.
+
+### M1-06 Stage B2 local verification authorization (D61)
+
+October 21, 2026: owner accepts completed B1 and explicitly authorizes local B2
+inspection, exact pinned image download, fresh disposable resources, synthetic
+credentials/bootstrap, migrations, real restricted-login SQL/RLS/failure tests,
+two fresh builds and independently verified owned cleanup. **M1-06 remains In
+progress pending final owner technical review.** No hosted Supabase, production
+DB, real corpus/provider, dependency install, Docker auto-start, downstream work,
+commit or deployment is authorized. If daemon is unreachable, owner starts it.
+
+[Stage B2 report](docs/verification/M1-06-stage-b2.md) records actual preflight,
+official metadata/provenance/advisory review, execution status and limitations.
+Docker is already reachable locally, Desktop 4.92.0 / Engine 29.8.0, Linux/amd64,
+12 CPUs/~7.75 GiB VM RAM, ~148 GiB host free disk. Reviewed implementation and
+both migration hashes match B1; all fourteen initial pending paths belong to
+M1-06. Whole-image vulnerability analysis is unavailable, not a clean-image claim.
+Initial license confirmation wait was resolved by D62; see its failed download
+attempt and stop record. No resource/SQL operation was performed. No D08 scope/finding/deadline change.
+
+### M1-06 Stage B1 harness preparation (D60)
+
+October 21, 2026: owner accepts offline hardening and authorizes **B1 preparation
+only**: an offline-testable guarded runner, bootstrap, actual SQL/security test
+definitions, regression verification and documentation. **M1-06 remains In
+progress. B2 execution remains unauthorized.** No Docker/DB contact, activation,
+download, software install, hosted service, real corpus/provider, publication or
+later task is authorized. Existing approved Python stdlib/pytest and Node tools
+suffice; no new dependency, driver, Skill or connector.
+
+Accepted planning candidate: official `pgvector/pgvector:0.8.7-pg17-bookworm`,
+Linux/amd64 manifest
+`sha256:cd4ccfdaf62cbfeb5c6ee19ef0dd663406d4ed740c320b324d016a90e85385b3`,
+PG 17.11 / vector 0.8.7, context `desktop-linux`. This is not image security
+clearance or complete Supabase parity. Supabase PostgreSQL architecture remains.
+The prepared runner requires an external private expiring B2 approval file,
+independently inspects fresh owned resource IDs/effective state and uses container
+loopback with **network none/no published host ports**. No Supabase CLI, arbitrary
+SQL/shell/config target, remote fallback or adoption of existing resources.
+
+[Stage B1 report](docs/verification/M1-06-stage-b1.md) records exact files, bootstrap
+role/grant requirements, real SQL definitions, offline evidence and remaining
+image/Docker/Supabase limitations. Static/fake-transport tests establish no real
+SQL/RLS behavior. Separate B2 approval must cover integrity/security review,
+Desktop activation if needed, pinned download, owned lifecycle/credentials,
+bootstrap/migrations/restricted-role synthetic tests/rebuilds and exact cleanup.
+D08's five findings and November 19, 2026 or M1-17 deadline are unchanged.
+
+### M1-06 Stage A acceptance and H5 offline corrections (D59)
+
+October 21, 2026: owner accepts Stage A offline completion and the conversational
+H5/security findings, authorizing only targeted SQL/provenance/group-shape and
+cast-safety corrections, offline isolation hardening, official patch-version
+research, tests and documentation. **M1-06 remains In progress.** No Stage B
+installation, Docker access/activation, database connection/SQL, hosted service,
+new dependency, publication or implementation of downstream tasks is authorized.
+
+Existing approved Python/Node tools suffice. No new Skill/plugin/connector is
+needed. [H5 hardening and readiness](docs/verification/M1-06-h5-readiness.md)
+records corrections, actual checks, preserved prior Docker evidence, CLI checksum,
+registry digests and approval boundaries. The CLI 2.121.0 pinned image and newer
+Supabase PostgreSQL 17.11.0.006 source still use pgvector 0.8.2; no supported
+patched pairing was established. Official pgvector 0.8.7 / PostgreSQL 17.11 amd64
+image is a bounded alternative A candidate for separate owner approval, not a
+supported CLI replacement. Default is postponed startup; no older-version waiver.
+The execution gate denies even caller-supplied matching attestations until an
+independent Stage B runner is implemented and verified. Static/fixture tests do
+not establish PostgreSQL constraint/RLS enforcement. D08's exact five findings,
+scope and November 19, 2026 or M1-17 deadline remain unchanged.
+
+### M1-06 Stage A authorization and tooling checkpoint (D58)
+
+October 21, 2026: explicit owner authorization covers offline storage design,
+versioned SQL migrations, synthetic fixtures, isolation safeguards, setup guidance
+and verification only. **M1-06 In progress.** The preceding read-only technical
+assessment was reviewed and accepted in the owner's authorization message; it
+exists in the conversation, not as a separately committed repository report.
+
+Reused the applicable specification/plan, M0-10/M1-04/M1-05 acceptance evidence,
+source/chunk/group/embedding contracts and current tool inventory. Existing
+approved T07/T08 Python/Node tools suffice for Stage A; no Skill/MCP activation,
+dependency, package download or external account connection is needed. T09 remains
+a Stage B recommendation, not setup permission. No database client/SQL parser is
+available on PATH. Static text checks do not prove PostgreSQL syntax or RLS.
+
+The [database guide](docs/database-setup.md) records the read-only H5 proposal:
+project-scoped pinned Supabase CLI with existing Docker if compatible, reviewed
+image digests/extension versions and synthetic data only. CLI 2.121.0, PostgreSQL
+17.11 and pgvector 0.8.7 remain candidates; exact CLI checksum and full image
+closure were unverified at this initial checkpoint; D59 records subsequent findings.
+Explicit owner approval is required before installation,
+Docker daemon inspection/activation, image download, local credentials/roles/DB,
+SQL execution or external connection. No such action is performed in Stage A.
+
+[Stage A verification](docs/verification/M1-06-stage-a.md) records actual offline
+results and deferred real-DB requirements. Protected content/contracts/hashes and
+D08's five development-only findings, scope and November 19, 2026 / M1-17 deadline
+remain unchanged. No other task or release checklist is completed; no staging,
+commit, push, CI, deployment, live embeddings or account changes.
 
 ### M1-05 explicit final owner approval and completion (D57)
 
@@ -2112,7 +2616,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-06 — Migrate an isolated versioned vector store
 
-**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M1-04 · **Effort:** 8–14 h.
+**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Done · **Prerequisites:** M1-04 · **Effort:** 8–14 h.
 
 - **Objective/output:** Versioned migrations create sources, document revisions/chunks, corpus releases and membership tables with 1024D vectors.
 - **Files:** `supabase/migrations/`, isolated test setup/seeds, DB integration tests, DB setup guide.
@@ -2120,6 +2624,24 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** Fresh isolated DB migrates; distinct revisions coexist; anonymous access fails; writer credentials stay outside runtime/browser contracts.
 - **Verification/rationale:** Real isolated PostgreSQL/pgvector migration/RLS tests are required because SQL authorization cannot be validated by mocks.
 - **Done/evidence:** Record DB/image/CLI versions and migration/access results. **Dependencies:** H5. **Assistance:** T09.
+- **Final acceptance (D77):** Owner explicitly approves completion; all mandatory criteria mapped and verified in [M1-06 acceptance](docs/verification/M1-06.md), fresh offline checks passed, D76 real evidence independently confirmed. Done; hosted H5 and downstream task boundaries preserved.
+- **Historical checkpoint (D76):** PostgreSQL 17.11/pgvector 0.8.7; both migrations and complete 208-case suite passed on each of two fresh builds (416 passed, zero failed/skipped/not reached). Corrected FK 23503, RLS/rollback/repeatability/isolation and guarded cleanup verified. Authorization revoked. Technically ready for separate final owner acceptance; In progress, not Done.
+- **Historical checkpoint (D75):** Missing-document membership fixture now has only its intended FK defect; 208 cases/166 negatives audited, all prior 187 passing statements preserved. Focused 469 passed; full Python 822 passed in 188.23 s. No Docker/SQL; corrected FK/later cases/two fresh builds need separate B2 authorization.
+- **Historical checkpoint (D74):** Real PostgreSQL 17.11/pgvector 0.8.7 and corrected JSONB states passed; 187 acceptance SQL cases passed, 1 mixed-invalid FK fixture failed (23505 vs 23503). Cleanup passed, authorization revoked. No code change/retry; separately approve fixture isolation then complete two-build verification.
+- **Historical checkpoint (D73):** JSONB scalar fixture encoding corrected offline; CHECK expectation 23514 preserved, malformed JSON tested separately as 22P02. Focused 459 passed; full Python 812 passed in 156.46 s. No Docker/SQL or new authorization; complete real suite/two fresh builds require a separately authorized retry.
+- **Historical checkpoint (D72):** Real PostgreSQL 17.11/pgvector 0.8.7, both migrations and 146 acceptance SQL cases passed; 1 mandatory fixture-serialization case failed. Cleanup passed, authorization revoked. Separate fixture correction and complete two-build verification required; not ready for acceptance.
+- **Historical checkpoint (D71):** Authoritative rtnetlink network-only probe completed and removed; exact dormant-kind policy/collector/diagnostics corrected offline, focused 394 passed. Full regression 747 passed in 142.46 s. Real B2/migration/RLS/two-build checks await separate authorization.
+- **Historical checkpoint (D70):** Offline correction stopped before code on incomplete independent link/address evidence; no guard/test change. Separate bounded evidence/collector decision needed before implementation; B2 remains unauthorized.
+- **Historical recovery (D69):** Reproduced dormant-interface inventory rejection; exact container stopped and unchanged receipt-bound cleanup succeeded. Both resources absent, image retained. No code/B2/SQL; separately approve policy/diagnostic correction and later B2 execution.
+- **Historical B2 result (D68):** Preflight/creation/receipt persistence passed; startup runtime attestation and guarded cleanup blocked with IsolationError. Running owned container/volume retained; zero SQL/migrations/tests. Separate diagnosis/stop/cleanup-only recovery approval required; not ready for acceptance.
+- **Historical preparation (D67):** Protected durable creation receipts and strictly separate cleanup-only recovery implemented/tested offline. No Docker/SQL operations; real recovery/B2 need new owner authorization. See B1 D67 evidence.
+- **Historical recovery (D66):** Explicit one-time owner exception completed after fresh checks: exact stopped container and unused volume removed without force; approved image retained, unrelated inventories unchanged. No general recovery or B2 execution permission; real DB verification still pending.
+- **Historical hardening (D65):** Strict capability spelling normalization and offline tests; exact stopped resources inspected, guard passes. Cleanup blocked by unsupported cleanup-only authorization/adoption and missing independent nonce receipt; resources retained. Separate recovery and B2 retry decisions required.
+- **Historical B2 outcome (D64):** One pinned pull succeeded; first stopped-container attestation rejected capability-name representation. Zero migrations/SQL/RLS tests; cleanup blocked, exact resources reported. Fresh authorization removed. Separate correction/cleanup/retry approval required; not ready for acceptance.
+- **Stage B2 (D61):** Owner authorizes bounded isolated verification under mandatory preflight/stop conditions; [B2 report](docs/verification/M1-06-stage-b2.md). M1-06 remains In progress pending technical acceptance.
+- **Stage B1 (D60):** Owner authorizes offline harness/bootstrap/test preparation only; [B1 report](docs/verification/M1-06-stage-b1.md). No B2 Docker or PostgreSQL execution.
+- **H5 corrections (D59):** Owner accepts offline Stage A and authorizes only targeted offline hardening/research; [readiness report](docs/verification/M1-06-h5-readiness.md). No Stage B access or execution.
+- **Stage A (D58):** Owner authorizes offline schema/migrations, synthetic fixtures, isolation guards and documentation only. No installation, Docker/DB access, SQL execution, real corpus indexing, M1-07/M1-08 or deployment. [Stage A report](docs/verification/M1-06-stage-a.md). M1-06 remains In progress; real migration/RLS acceptance awaits separately approved H5/Stages B–C.
 
 #### M1-07 — Index and publish the first coherent corpus release
 
