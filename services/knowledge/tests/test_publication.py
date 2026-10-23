@@ -55,7 +55,9 @@ def test_existing_migrations_and_stage_a_schemas_are_preserved():
     for name, value in expected.items():
         assert hashlib.sha256((ROOT / 'supabase/migrations' / name).read_bytes()).hexdigest() == value
     assert tuple(pub.PublicationHarness.migration_bytes(object.__new__(pub.PublicationHarness))) == pub.MIGRATIONS
-    assert tuple(p.name for p in sorted((ROOT / 'supabase/migrations').glob('*.sql'))) == pub.MIGRATIONS
+    # The accepted M1-07 harness intentionally remains pinned to its three
+    # migrations; subsequent tasks append migrations without expanding its scope.
+    assert tuple(p.name for p in sorted((ROOT / 'supabase/migrations').glob('*.sql')))[:3] == pub.MIGRATIONS
 
 
 def test_transition_handoff_uses_existing_hash_domains_and_canonical_order():

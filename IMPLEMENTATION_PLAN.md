@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,95 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-08 Phase B accepted and completed (D102)
+
+October 23, 2026. Owner accepts D101 and its **92/92 Phase A SQL cases**, explicitly
+prohibits repeating Phase A, and authorizes a minimal backup credential correction,
+focused tests and one fresh guarded Phase B execution. Owner instructs marking
+Completed if all acceptance criteria pass. **M1-08 Completed**: all required
+backup, migration, retrieval/security and corpus-preservation checks passed.
+
+| Record | Owner decision / authorized scope | Tool/task association and actual evidence |
+| --- | --- | --- |
+| D102 — M1-08 backup handoff and Phase B completion | Reuse accepted Phase A; correct PGPASSFILE using the existing administrator, private 0600 file, exact endpoint, no inherited overrides, no secret arguments/logs or backup privilege changes. Run focused tests, then one fresh Phase B; complete on passing acceptance. No Phase A repeat, providers, reindex, dependencies, accepted migration edits, M1-09 or commit/deployment. | Existing approved tools only; no new setup. Diagnosis confirms prior container passfile **absent**. New stdin-fed 0600 memory-backed passfile removed after use. **95** focused tests and final **18** credential tests passed. One Phase B exit **0**: complete private **247,959-byte** archive, `pg_restore` list/full decode, exact **2/2/33/1/2** exported counts and SHA-256; no full restore claimed. Only migration four committed. Eight exact citations with stable order; mismatch **55000**, unauthorized/vector read **42501**. All corpus/table and binary-vector hashes, existing security and release identities unchanged; temporary migration membership absent; authorization revoked. [D102 full acceptance evidence](docs/verification/M1-08-D102.md). |
+
+Accepted D101 supplies real current-approval/revocation, retained-release,
+input/limit, citation/provenance, RLS and rollback/disposable-cleanup evidence.
+D102 supplies the remaining persistent target/backup/migration/query/preservation
+evidence. No M1-08 acceptance item remains. The owner-only backup stays outside Git
+under `corpus-admin/backups/m1-08-d102/`; retention and full-restore limitations
+are explicit in the report. Original M1-07 receipt/comment/corpus/history remain
+unchanged; separate private administrative evidence records migration four.
+M1-09 stays Not started; integrated MVP/V1 checklist boxes remain pending.
+No staging, commit, push or deployment authorized/performed.
+
+### M1-08 inventory correction and real SQL acceptance (D101)
+
+October 23, 2026. Owner accepts D100 and authorizes a narrow inventory correction,
+focused offline tests and one fresh guarded A/B execution. **M1-08 In progress**:
+Phase A passed completely; Phase B stopped on the required backup failure.
+
+| Record | Owner decision / authorized scope | Tool/task association and actual evidence |
+| --- | --- | --- |
+| D101 — M1-08 inventory correction and fresh execution | Correct/read-only diagnose the preflight, add focused tests, execute one fresh synthetic run; apply persistent migration only after Phase A success and a verified backup. Stop on first mandatory live failure; no automatic retry, dependency/corpus/provider/M1-09 or publication work. | Existing D99-approved tools and validated Docker/PostgreSQL profile reused; no new tool setup or architecture research. Confirmed `label!` invalid for container/network/volume list commands; positive queries plus exact client-side protected-identity checks replace it. **342 focused tests passed**, final **17** handoff checks passed. **92/92 actual SQL cases passed**, rollback/membership/owned cleanup verified. Persistent identity, permissions, ready release and **2/2/33/1/2** counts passed; container-side `pg_dump` failed authentication. Stopped before backup completion or migration, without correction/retry. [D101 evidence and precise remaining blocker](docs/verification/M1-08-D101.md). |
+
+The 92 cases verify original RPC/RLS security and filtering on actual PostgreSQL
+17.11/pgvector 0.8.7; the disposable instance is removed and permission revoked.
+Persistent migration/retrieval/preservation remain pending a corrected verified
+backup handoff and newly authorized execution. Historical D99/D100 evidence remains
+preserved. No existing persistent corpus, accepted migration, dependency, receipt,
+role grant or source approval changed. No staging, commit, push or deployment.
+
+### M1-08 bounded integration preflight failure (D100)
+
+October 23, 2026. Owner accepts D99 and authorizes one synthetic integration,
+then conditional persistent backup/migration/read-only verification only after
+all mandatory synthetic checks pass. **M1-08 remains In progress.**
+
+| Record | Owner decision / authorized scope | Tool/task association and actual evidence |
+| --- | --- | --- |
+| D100 — M1-08 bounded integration | One two-phase attempt using the existing profile; stop on first mandatory failure, no code correction/automatic retry; no paid provider, corpus change, dependency change, M1-09 or commit/publication. | Existing D99-approved tools reused; no new setup. Fresh focused offline tests: **200 passed in 29.38 s**. Temporary read-only preflight verified preceding identity checks, then a Docker inventory command using a negative-label filter returned nonzero. Stderr/loop kind were not retained. Execution stopped; no SQL, disposable creation, cleanup need or Phase B. **0/92 SQL cases executed; all 92 not reached.** [Actual D100 results and diagnostic limitation](docs/verification/M1-08-integration.md). |
+
+No accepted implementation, migration, dependency, publication or persistent
+receipt was changed. A corrected, diagnostically complete inventory handoff and
+new execution authorization are required before the real acceptance can proceed.
+The D99 implementation and historical evidence remain preserved below.
+
+### M1-08 offline implementation checkpoint (D99)
+
+October 23, 2026. Owner explicitly authorizes M1-08 implementation and offline
+verification after accepted M1-07 commit `befed0a4b66627edb0befaf12cfcc161a4046f84`.
+**M1-08 In progress**. Separate approval remains mandatory for any live database
+migration or Docker integration execution. No staging, commit, push, deployment,
+paid provider request, real corpus change, dependency/Python change or M1-09 work.
+
+| Record | Owner decision / authorized scope | Tool/task association and setup evidence |
+| --- | --- | --- |
+| D99 — M1-08 offline implementation | Implement additive restricted retrieval SQL and synthetic positive/negative tests; run offline regressions. Live migration/Docker integration expressly excluded pending separate approval. | Existing approved PostgreSQL 17/pgvector 0.8.7 architecture, Python 3.14.5/pytest, Git/rg and project Prettier reused. Skills/plugin/tool catalog reviewed; no relevant new connector or Skill needed for SQL. Official PostgreSQL function-security documentation and pgvector 0.8.7 SQL source checked; existing exact L2 lookup reused. No tool installed, connected, configured or activated; no permission/cost expansion. [RPC and runtime credential contract](docs/retrieval-rpc.md); [verification and limitations](docs/verification/M1-08.md). |
+
+Existing approved tools suffice; no new setup recommendation or approval request.
+The [PostgreSQL 17 function reference](https://www.postgresql.org/docs/17/sql-createfunction.html)
+and [pgvector 0.8.7 SQL source](https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/sql/vector.sql)
+support the function/search-path and extension interfaces used. Reuse is strongly
+recommended within existing project scope; no additional database plugin, framework,
+SQL parser or testing dependency is justified for this bounded task. Existing
+source/maintainer/license/maintenance assessments remain applicable; the GitHub
+tag HTML fetch failed, and the exact official raw SQL source was inspected instead.
+No executable remote content was downloaded/run. T14 React guidance is inapplicable
+to this SQL/Python-only change; deferred tools remain inactive.
+
+The fourth migration adds `public.retrieve_chunks(vector,text,text,integer,jsonb)`
+with runtime-only EXECUTE, existing publisher definer/FORCE RLS, ready membership,
+current source approval, fingerprint isolation, exact qualified L2 ordering,
+closed filters and bounded inputs. Three accepted migrations remain unchanged.
+Synthetic SQL cases are prepared; offline tests do not establish SQL/RLS behavior.
+Offline verification: **1,246 full Python regressions passed** and **200 final
+focused tests passed**; the [report](docs/verification/M1-08.md) records collection
+timing, corrected fixture assertions and the 92 unexecuted SQL expectations.
+All original task acceptance and integrated MVP/V1 checklists remain pending
+real isolated verification. Persistent receipt/connection attestations and existing
+execution capabilities stay pinned to the accepted three migrations.
 
 ### M1-07 final owner acceptance and completion (D98)
 
@@ -3132,7 +3221,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-08 — Restrict retrieval to ready releases and current approval
 
-**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M1-07 · **Effort:** 6–10 h.
+**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Completed · **Prerequisites:** M1-07 · **Effort:** 6–10 h.
 
 - **Objective/output:** A least-privilege RPC returns only release-member chunks with matching fingerprint and currently public/approved sources.
 - **Files:** retrieval SQL migration, runtime role grants, isolated DB query tests.
@@ -3140,6 +3229,10 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** Cross-release, private/draft/revoked and wrong-fingerprint rows never leak; revoking a source excludes it even from a retained historical release.
 - **Verification/rationale:** Real DB RPC/RLS negative tests catch the actual security boundary; do not mock filters.
 - **Done/evidence:** Record access matrix results and runtime credential contract. **Assistance:** T09.
+- **Offline implementation (D99):** Additive migration and focused synthetic SQL cases authored; [RPC/access contract](docs/retrieval-rpc.md) and [offline verification](docs/verification/M1-08.md). Three accepted migrations and real corpus unchanged. **Acceptance pending:** separately authorized real PostgreSQL RPC/RLS/access-matrix execution, migration rollback and membership cleanup. No live migration or Docker execution authorized/performed; existing execution capabilities unchanged. M1-09 remains Not started.
+- **Bounded attempt (D100):** Owner accepts offline work and authorizes conditional synthetic/persistent verification. Fresh offline regressions **200 passed**; read-only Docker inventory preflight failed before SQL or resource creation. Stopped without code change/retry; **92 SQL cases not reached**, Phase B not entered. No persistent database access/mutation. [Failure and remaining blocker](docs/verification/M1-08-integration.md). Status remains In progress.
+- **Fresh corrected execution (D101):** Exact invalid `label!` filter corrected with positive inventory and verified client-side ownership; **342** focused tests and final **17** handoff checks passed. **92/92 real SQL cases passed**, migration rollback, role cleanup and disposable removal verified. Persistent identity/permissions/release/counts passed; required backup failed authentication before any migration or corpus write. Stopped without retry; persistent migration/retrieval/preservation pending. [Actual results](docs/verification/M1-08-D101.md). **In progress**.
+- **Final completion (D102):** Owner accepts D101 Phase A; not repeated. Missing old passfile diagnosed and replaced with private temporary 0600 PGPASSFILE for the existing administrator; cleanup verified. **95** focused tests and final **18** credential checks passed. One fresh Phase B produced/validated a complete restricted backup, committed only migration four, verified eight exact citation results plus EXECUTE/input-isolation denials, and confirmed all corpus records, binary vectors, fingerprint/release identities and existing security unchanged. Temporary migration membership absent; authorization revoked. [Acceptance and backup evidence](docs/verification/M1-08-D102.md). **Completed** under the owner's conditional completion instruction; no commit, push or M1-09 work.
 
 #### M1-09 — Retrieve matching evidence in the TypeScript runtime
 

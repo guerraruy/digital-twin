@@ -144,14 +144,18 @@ class LocalHarness(PublicationHarness):
             raise IsolationError()
         return metadata
 
-    def create(self):
-        if self.ownership is not None or self.image_id is None:
-            raise IsolationError()
-        permission = self._authorize()
+    def check_project_inventory(self):
+        """Default historical profile permits no existing project resources."""
         for kind in ('container', 'volume', 'network'):
             if self._call(kind, 'ls', *(['--all'] if kind == 'container' else []), '--filter',
                           'label=digital-twin.project', '--format', '{{.ID}}' if kind != 'volume' else '{{.Name}}').stdout.strip():
                 raise IsolationError()  # Never adopt leftover test resources.
+
+    def create(self):
+        if self.ownership is not None or self.image_id is None:
+            raise IsolationError()
+        permission = self._authorize()
+        self.check_project_inventory()
         self.network = self.project + '-network'
         intent = dict(execution_nonce=self.labels['digital-twin.owner'], project=self.project,
             context=db.CONTEXT, endpoint='unix://' + str(Path.home()/'.docker/run/docker.sock'),
