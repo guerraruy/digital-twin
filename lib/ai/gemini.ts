@@ -1,0 +1,317 @@
+import "next/dist/compiled/server-only/index.js";
+import { z } from "zod";
+import {
+  LLMError,
+  llmRequestSchema,
+  type LLMProvider,
+  type LLMUsage,
+} from "./llm-provider";
+
+export const GEMINI_MODEL = "gemini-3.8-flash";
+const configSchema = z.strictObject({
+  model: z.literal(GEMINI_MODEL).default(GEMINI_MODEL),
+  apiKey: z.string().regex(/^[\x21-\x7e]{1,4096}$/),
+  maxOutputTokens: z.number().int().min(1).max(8192).default(1024),
+  timeoutMs: z.number().int().min(1).max(60_000).default(20_000),
+  maxInputBytes: z.number().int().min(1).max(32_768).default(16_384),
+});
+const tokens = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+const chunkSchema = z.object({
+  error: z.never().optional(),
+  modelVersion: z
+    .string()
+    .regex(/^gemini-3\.8-flash(?:-[a-zA-Z0-9.-]+)?$/)
+    .optional(),
+  promptFeedback: z.object({ blockReason: z.string().optional() }).optional(),
+  candidates: z
+    .array(
+      z.object({
+        index: z.literal(0).optional(),
+        finishReason: z.string().optional(),
+        content: z
+          .object({
+            role: z.literal("model").optional(),
+            parts: z
+              .array(
+                z.strictObject({
+                  text: z.string(),
+                  thought: z.boolean().optional(),
+                  thoughtSignature: z.string().optional(),
+                }),
+              )
+              .max(128),
+          })
+          .optional(),
+      }),
+    )
+    .max(1)
+    .optional(),
+  usageMetadata: z
+    .object({
+      promptTokenCount: tokens,
+      candidatesTokenCount: tokens.default(0),
+      thoughtsTokenCount: tokens.default(0),
+      totalTokenCount: tokens,
+      toolUsePromptTokenCount: z.literal(0).optional(),
+    })
+    .optional(),
+});
+
+/** One REST path; no SDK, retries, tools, caching, fallback or import-time I/O. */
+export function createGeminiProvider(
+  options: z.input<typeof configSchema> & { fetcher?: typeof fetch },
+): LLMProvider {
+  const { fetcher = fetch, ...input } = options;
+  const parsed = configSchema.safeParse(input);
+  if (!parsed.success) throw new LLMError("invalid_configuration");
+  const config = parsed.data;
+  return {
+    model: config.model,
+    async *stream(request, signal) {
+      const validated = llmRequestSchema.safeParse(request);
+      if (!validated.success) throw new LLMError("invalid_input");
+      const { system, messages } = validated.data;
+      if (
+        messages[messages.length - 1].role !== "user" ||
+        Buffer.byteLength(
+          system + messages.map((m) => m.text).join(""),
+          "utf8",
+        ) > config.maxInputBytes
+      )
+        throw new LLMError("invalid_input");
+      const controller = new AbortController();
+      const abort = () => controller.abort(new LLMError("cancelled"));
+      signal?.addEventListener("abort", abort, { once: true });
+      if (signal?.aborted) abort();
+      const timer = setTimeout(
+        () => controller.abort(new LLMError("timeout")),
+        config.timeoutMs,
+      );
+      let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+      // Race injected transports too: a non-cooperative mock cannot defeat the deadline.
+      async function bounded<T>(operation: () => Promise<T>): Promise<T> {
+        controller.signal.throwIfAborted();
+        return new Promise<T>((resolve, reject) => {
+          const onAbort = () => reject(controller.signal.reason);
+          controller.signal.addEventListener("abort", onAbort, { once: true });
+          Promise.resolve()
+            .then(() => {
+              controller.signal.throwIfAborted();
+              return operation();
+            })
+            .then(resolve, reject)
+            .finally(() =>
+              controller.signal.removeEventListener("abort", onAbort),
+            );
+        });
+      }
+      let usage: LLMUsage | undefined;
+      try {
+        const response = await bounded(() =>
+          fetcher(
+            `https://generativelanguage.googleapis.com/v1beta/models/${config.model}:streamGenerateContent?alt=sse`,
+            {
+              method: "POST",
+              cache: "no-store",
+              redirect: "error",
+              signal: controller.signal,
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "text/event-stream",
+                "x-goog-api-key": config.apiKey,
+              },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: system }] },
+                contents: messages.map((m) => ({
+                  role: m.role === "assistant" ? "model" : "user",
+                  parts: [{ text: m.text }],
+                })),
+                generationConfig: {
+                  candidateCount: 1,
+                  maxOutputTokens: config.maxOutputTokens,
+                  thinkingConfig: {
+                    thinkingLevel: "LOW",
+                    includeThoughts: false,
+                  },
+                },
+              }),
+            },
+          ).then((response) => {
+            if (controller.signal.aborted) {
+              void response.body?.cancel().catch(() => {});
+              controller.signal.throwIfAborted();
+            }
+            return response;
+          }),
+        );
+        if (!response.ok) {
+          void response.body?.cancel().catch(() => {});
+          throw new LLMError(
+            response.status === 401 || response.status === 403
+              ? "authentication_failure"
+              : response.status === 429
+                ? "rate_limited"
+                : response.status === 404
+                  ? "model_unavailable"
+                  : "provider_failure",
+          );
+        }
+        reader = response.body?.getReader();
+        if (
+          !reader ||
+          response.headers
+            .get("content-type")
+            ?.split(";")[0]
+            .trim()
+            .toLowerCase() !== "text/event-stream"
+        )
+          throw new LLMError("malformed_response");
+        const decoder = new TextDecoder("utf-8", { fatal: true });
+        let pending = "",
+          bytes = 0,
+          outputBytes = 0,
+          hasText = false,
+          finished = false;
+        for (;;) {
+          const { done, value } = await bounded(() => reader!.read());
+          if (value) {
+            bytes += value.byteLength;
+            if (bytes > 2_097_152) throw new LLMError("output_limit", usage);
+          }
+          pending += decoder.decode(value, { stream: !done });
+          let separator: RegExpExecArray | null;
+          while ((separator = /\r?\n\r?\n/.exec(pending))) {
+            controller.signal.throwIfAborted();
+            const frame = pending.slice(0, separator.index);
+            pending = pending.slice(separator.index + separator[0].length);
+            const data = frame
+              .split(/\r?\n/)
+              .filter((line) => line.startsWith("data:"))
+              .map((line) => line.slice(5).replace(/^ /, ""))
+              .join("\n");
+            if (!data) continue;
+            const result = chunkSchema.safeParse(JSON.parse(data));
+            if (!result.success)
+              throw new LLMError("malformed_response", usage);
+            const chunk = result.data;
+            if (
+              !chunk.candidates?.length &&
+              !chunk.usageMetadata &&
+              !chunk.promptFeedback
+            )
+              throw new LLMError("malformed_response", usage);
+            if (chunk.usageMetadata) {
+              const u = chunk.usageMetadata;
+              if (
+                u.totalTokenCount !==
+                u.promptTokenCount +
+                  u.candidatesTokenCount +
+                  u.thoughtsTokenCount
+              )
+                throw new LLMError("malformed_response", usage);
+              const next = {
+                inputTokens: u.promptTokenCount,
+                outputTokens: u.candidatesTokenCount,
+                thinkingTokens: u.thoughtsTokenCount,
+                totalTokens: u.totalTokenCount,
+              };
+              if (
+                usage &&
+                Object.keys(next).some(
+                  (key) =>
+                    next[key as keyof LLMUsage] < usage![key as keyof LLMUsage],
+                )
+              )
+                throw new LLMError("malformed_response", usage);
+              usage = next;
+              if (
+                usage.outputTokens + usage.thinkingTokens >
+                config.maxOutputTokens
+              )
+                throw new LLMError("output_limit", usage);
+            }
+            if (
+              chunk.promptFeedback?.blockReason &&
+              chunk.promptFeedback.blockReason !== "BLOCK_REASON_UNSPECIFIED"
+            )
+              throw new LLMError("blocked", usage);
+            const candidate = chunk.candidates?.[0];
+            if (!candidate) continue;
+            if (finished) throw new LLMError("malformed_response", usage);
+            if (candidate.finishReason && candidate.finishReason !== "STOP")
+              throw new LLMError(
+                candidate.finishReason === "MAX_TOKENS"
+                  ? "output_limit"
+                  : "blocked",
+                usage,
+              );
+            for (const part of candidate.content?.parts ?? []) {
+              controller.signal.throwIfAborted();
+              if (part.thought) continue;
+              outputBytes += Buffer.byteLength(part.text, "utf8");
+              if (outputBytes > config.maxOutputTokens * 32)
+                throw new LLMError("output_limit", usage);
+              hasText ||= !!part.text.trim();
+              if (part.text) yield { type: "text", text: part.text };
+            }
+            finished = candidate.finishReason === "STOP";
+          }
+          if (done) break;
+        }
+        if (
+          pending.trim() ||
+          !finished ||
+          !hasText ||
+          !usage ||
+          usage.inputTokens === 0 ||
+          usage.outputTokens === 0
+        )
+          throw new LLMError("malformed_response", usage);
+        controller.signal.throwIfAborted();
+        yield { type: "done", model: config.model, usage };
+      } catch (error) {
+        if (controller.signal.aborted)
+          throw new LLMError(
+            (controller.signal.reason as LLMError).code,
+            usage,
+          );
+        if (error instanceof LLMError) throw error;
+        throw new LLMError(
+          error instanceof SyntaxError ||
+            (error instanceof TypeError && reader !== undefined)
+            ? "malformed_response"
+            : "provider_failure",
+          usage,
+        );
+      } finally {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", abort);
+        controller.abort();
+        if (reader) void reader.cancel().catch(() => {});
+      }
+    },
+  };
+}
+
+/** Invoke only at runtime; static build/imports require no AI or admin secrets. */
+export function createServerLLMProvider(
+  env: Readonly<Record<string, string | undefined>> = process.env,
+  fetcher?: typeof fetch,
+): LLMProvider {
+  if ((env.LLM_PROVIDER ?? "gemini") !== "gemini")
+    throw new LLMError("invalid_configuration");
+  const number = (key: string) =>
+    env[key] === undefined
+      ? undefined
+      : /^\d+$/.test(env[key]!)
+        ? Number(env[key])
+        : NaN;
+  return createGeminiProvider({
+    apiKey: env.GEMINI_API_KEY ?? "",
+    model: (env.LLM_CHAT_MODEL ?? GEMINI_MODEL) as typeof GEMINI_MODEL,
+    maxOutputTokens: number("LLM_MAX_OUTPUT_TOKENS"),
+    timeoutMs: number("LLM_TIMEOUT_MS"),
+    maxInputBytes: number("LLM_MAX_INPUT_BYTES"),
+    fetcher,
+  });
+}

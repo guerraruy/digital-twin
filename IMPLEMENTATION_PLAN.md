@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; M1-09 and M1-10 are `Completed` under D109/D111/D112; M1-11 is `Completed` under D118 after the successful authorized diagnostic smoke; subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,140 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-11 final owner acceptance and scoped commit (D119)
+
+October 23, 2026. Owner accepts Completed M1-11 and D118, and authorizes exactly
+one commit `feat(ai): implement configured Gemini streaming provider`, containing
+only the six reviewed M1-11 files. No push, deployment, provider calls, timeout
+change or next-task implementation. Reuse existing approved Git/Node/Prettier and
+accepted unchanged-code test/type/lint/build evidence; no tool setup required.
+
+| Decision / task mapping | Authorized review and evidence | Status / follow-up |
+| --- | --- | --- |
+| D119 — final acceptance and one scoped commit | Review `.env.example`, plan/report, provider/interface and tests; compare original criteria with D118's sanitized local result: exact model/OK, HTTP 200/STOP, 18 input + 1 output + 0 thinking = 19, USD 0.00001725, 28.851 seconds under authorized 60 seconds. Check Completed status, exact file set, source integrity, secret-free staged contents, `.env` ignore/untracked status, formatting and whitespace before committing. [Final review record](docs/verification/M1-11.md#d119--final-owner-acceptance-and-scoped-commit). | **M1-11 remains Completed.** Preserve latency follow-up risk: 28.851 seconds exceeds production's unchanged 20-second timeout. Assess it in end-to-end chat integration/testing (M1-13/M1-14/M1-15/M1-16), with M1-12 retaining bounded safe failures; any timeout adjustment needs a separate owner decision. No reopening M1-11 or automatic retry. Commit hash/final status reported from Git after the single authorized commit. |
+
+Next task, not started here: **M1-12 — Enforce request, privacy, and spending
+boundaries**. Listed prerequisites M0-05 and M1-11 are satisfied. H6 still requires
+approved distributed-limiter account/configuration and cost budget; no account or
+limiter is provisioned by this commit. Follow Section 1.4 before separately
+authorized implementation. Integrated MVP/V1 acceptance remains pending.
+
+### M1-11 final bounded diagnostic passed; Completed (D118)
+
+October 23, 2026. Owner authorizes a final offline conformance diagnostic and,
+only if no concrete defect is found, exactly one fresh synthetic request with a
+diagnostic-only 60-second timeout. All other original model/prompt/thinking/output/
+budget/privacy/no-retry limits preserved. No production change, provider switch,
+dependency/account setup, commit, deployment or next-task work authorized.
+
+Existing approved tools and D113/D115 assessment reused. Official model/API/key/
+thinking/generation/pricing documentation reviewed. Exact endpoint, API version,
+payload/SSE, LOW enum, key/header handling and absence of deprecated sampling
+parameters verified. No project/process proxy configuration or startup injection
+found. **72/72 provider tests plus 3/3 offline diagnostic tests passed**; fake-clock
+checks verify unchanged 20-second default and supported 60-second override, with
+timeout/abort at both deadlines. No concrete implementation defect found; no code
+change. Only private diagnostic config/runner use the 60-second override.
+
+| Decision / task mapping | Actual execution and evidence | Acceptance / authority |
+| --- | --- | --- |
+| D118 — final conformance diagnostic and one live request | **HTTP 200**, exact **OK**, actual model **gemini-3.8-flash**, one text event/one done, finish **STOP**; **18 input / 1 output / 0 thinking / 19 total tokens**, estimated **USD 0.00001725**, **28,851 ms**, diagnostic deadline **60,000 ms**. **1 new request / 0 automatic retries**, cumulative three separately authorized requests; D116/D117 evidence preserved. [Offline findings, full sanitized result and original acceptance matrix](docs/verification/M1-11.md#d118--final-offline-diagnostic-and-60-second-live-smoke-passed). | **M1-11 Completed** under the owner's conditional completion instruction. Original provider contract, config/keyless-build and actual-access/stream/usage criteria satisfied. Production default remains 20 seconds: this measured slow response would exceed it, so no production latency/readiness guarantee. No further live authority. Six-file scoped commit proposed only, not staged/committed; no M1-12 or integrated release completion. |
+
+### M1-11 separately authorized single retry timed out (D117)
+
+October 23, 2026. Owner accepts D116's HTTP 503 evidence and grants a fresh,
+separate authorization for exactly one further synthetic request. Same provider,
+model/endpoint, LOW thinking, prompts, server key/loading, 128 input-token bound,
+256 total-output-token/20-second/USD 0.002 limits; no automatic retries, production
+edits, model/account/plan/dependency changes or infrastructure investigation.
+Existing approved tools and D113/D115 assessment suffice; no new setup.
+
+| Decision / task mapping | Actual execution and evidence | Acceptance / authority |
+| --- | --- | --- |
+| D117 — exactly one new attempt | Preserved D116 ledger/result and production file digests; separate private one-attempt ledger. Actual unchanged provider invoked once, start `2026-10-23T20:04:46.205Z`. **Timeout before HTTP headers**, safe `timeout`, runner elapsed **20,017 ms**, configured deadline **20,000 ms**. **1 new request / 0 automatic retries**, cumulative **2 requests** (D116 503 + D117 timeout). No response/model/usage/cost measurement; previous evidence unchanged. [Sanitized diagnostics and classification](docs/verification/M1-11.md#d117--separately-authorized-retry-timed-out-no-further-request). | **M1-11 In progress**. Remaining blocker: actual provider response/completion unavailable within configured deadline; successful access/stream/usage acceptance unmet, root cause unproven. Fresh authorization consumed; stop without further retry or investigation. Actual cost unknown; USD 0.001056 is only the per-request planning estimate. No completed-task commit proposal, implementation/model/dependency change, commit/push/deployment or next-task work. |
+
+### M1-11 one authorized live smoke failed safely (D116)
+
+October 23, 2026. Owner explicitly permits the existing key's current Free or Paid
+tier and accepts applicable synthetic-only data terms, including Free Tier product
+improvement. Active billing/absolute remaining-quota proof no longer prerequisites;
+the single request may establish actual model access. Input limit is clarified as
+a **128-token planning allowance**. All other exact model/prompt/LOW thinking,
+256-output-token/20-second/USD 0.002/no-retry restrictions preserved. This decision
+supersedes D114/D115's account/tier/input-count preflight blockers; no billing/plan
+change or additional provider probe authorized or performed.
+
+| Decision / task mapping | Actual execution and evidence | Acceptance / authority |
+| --- | --- | --- |
+| D116 — one synthetic live attempt | Existing server provider and `@next/env`, same fixed synthetic instructions, per-process smoke limits. **1 request / 0 retries**, started `2026-10-23T20:00:08.751Z`; **HTTP 503 Service Unavailable**, safe `provider_failure`, **7,236 ms**. No streamed answer/model identity/usage returned. Error body cancelled and not logged. Tier/remaining quota inaccessible and not inferred; no auxiliary API call. Production/provider/test/config/dependency digests unchanged. [Sanitized result and acceptance mapping](docs/verification/M1-11.md#d116--single-live-smoke-returned-http-503-no-retry). | **M1-11 In progress**: original successful live-model access criterion remains unmet. Actual token usage and resulting token-based cost unavailable; USD 0.001056 remains only the planning estimate, not a measured charge. Single-request authorization **consumed**; no retry or substitution. No completed-task commit proposed, commit/push/deployment/M1-12. |
+
+### M1-11 environment-key handoff and resumed preflight (D115)
+
+October 23, 2026. Owner supplies `GEMINI_API_KEY` through project `.env` and asks to
+resume the unchanged single synthetic smoke, retaining D114's limits/privacy
+authorization. Existing approved tools/D113 assessment reused; no tool setup,
+new dependency, additional provider request or production implementation change.
+
+| Decision / task mapping | Actual action and result | Status / prerequisite |
+| --- | --- | --- |
+| D115 — key handoff; no transmission pending account readiness | Git confirms `.env` ignored by `.gitignore:2` and absent from tracked files. Existing `@next/env` loads a present, format-valid server key; only booleans/safe classifications output, never a key value. Exact model/provider and 20-second timeout confirmed; existing documented output/input-byte defaults recognized. A private temporary runner uses the actual server provider with smoke-only 256-output-token/128-input-byte overrides: **one offline dry-run passed**, plus **72/72 fresh provider tests**. Official model/pricing/terms/token docs rechecked. **0 live requests / 0 retries**. | **M1-11 In progress.** Key blocker resolved. No account-specific eligibility, active billing or quota evidence established; concise owner confirmation requested and pending. Existing one-request authorization unused. Prior exact input-token measurement limitation remains documented; no countTokens/model-list/account API request made. [D115 evidence](docs/verification/M1-11.md#d115--ignored-env-key-loaded-account-readiness-pending). |
+
+### M1-11 single-smoke authorization and stopped preflight (D114)
+
+October 23, 2026. Owner accepts the offline M1-11 implementation and explicitly
+authorizes exactly one synthetic Gemini generation request: the fixed D113 system
+and user text, exact `gemini-3.8-flash`, low thinking, maximum 128 input / 256
+output tokens including thinking, USD 0.002 estimated cost, 20 seconds, no retries,
+tools, grounding or real portfolio/visitor data. Applicable synthetic-only
+data-processing/safety-retention terms accepted. No production implementation
+change, dependency/account setup, database/Voyage access, commit or downstream work.
+
+Existing approved local read/check tools and public documentation access suffice;
+reuse D113's tooling assessment. No new tool installed, connected or activated.
+Read-only preflight uses existing `@next/env` to inspect process and normal Next.js
+environment loading, printing only availability/validation booleans and safe
+configuration classifications. **GEMINI_API_KEY unavailable**; no public-prefixed
+Gemini key detected and all inspected LLM settings unset (documented defaults).
+No account-specific eligibility, active billing or quota evidence established.
+Stopped before provider construction/transmission, as required by the owner.
+
+| Decision / task mapping | Actual action and result | Status / next prerequisite |
+| --- | --- | --- |
+| D114 — authorize one synthetic smoke; preflight stop | Official model/pricing docs revisited; provider source confirms exact model and `LOW` wire enum. Existing Next environment loader found no server key. No account/API probe or generation request made; **0 Gemini requests, 0 retries**, no actual usage/cost incurred by this attempt. Privacy approval recorded; prior offline acceptance preserved. | **M1-11 In progress.** Single-request allowance unused. Needs server-only key availability and established account/billing/quota readiness; the exact 128-input-token ceiling remains unmeasured (D113 only estimated it). No completion or commit proposal justified. [Sanitized preflight evidence](docs/verification/M1-11.md#d114--owner-authorized-single-smoke-preflight-stopped). |
+
+### M1-11 configured Gemini provider checkpoint (D113)
+
+October 23, 2026. Owner authorizes focused M1-11 server implementation and offline
+verification, plus preparation of one minimal live-smoke proposal. Live Gemini /
+Voyage requests, new dependencies, database/corpus changes, downstream tasks,
+commit, push and deployment remain unauthorized. Starting HEAD verified as
+`9317bdab84c7dec96844a22deaef51528383a153`, with a clean working tree.
+
+Section 1.4 checkpoint: inspected session Skills/plugins/MCP capabilities, actual
+dependencies, existing embedding transport/configuration/tests, specification
+Sections 10/10.1/16/17/18 and original M1-11 criteria. Reuse approved T07/T08,
+Zod and native fetch/Web Streams; apply installed T14 to server boundaries and
+T15's actual Next 16.4.2 bundled environment/server-only guidance. Official Google
+model/API/thinking/SDK/region/quota/price/terms documentation and LangChain's Google
+integration/source reviewed. No LLM interface previously existed: M1-11 introduces
+the planned narrow contract. Exact model `gemini-3.8-flash` is documented; actual
+account entitlement, quota and privacy acceptance remain H4 smoke prerequisites.
+
+| Candidate / maintainer / source | State, task benefit and scope | Permissions, security, compatibility, maintenance and cost | Recommendation / decision |
+| --- | --- | --- | --- |
+| T07/T08 existing Node fetch, Zod, TypeScript, Vitest, ESLint, Prettier; Node/project package maintainers; [Node](https://nodejs.org/api/globals.html), [Zod](https://zod.dev/), [Vitest](https://vitest.dev/) | Installed/approved, project scope; bounded REST/SSE and offline contract checks for M1-11. Node 22.23.3/npm 10.9.9, Zod 4.6.7/Vitest 5.0.5 verified. | No setup, new permissions, credentials or paid calls for offline work. Existing pinned MIT project packages; lockfile unchanged. Provider key only at explicit runtime construction; synthetic injected transport in tests. | **Strongly recommended: reuse.** Existing approved tools suffice; no setup approval needed. |
+| T10 Google GenAI SDK; Google; [official source](https://github.com/googleapis/js-genai), [library guidance](https://ai.google.dev/gemini-api/docs/libraries) | Available but absent; optional project dependency for broader future API support. Current official SDK is `@google/genai`; no SDK version installed or claimed tested. | Maintained Apache-2.0 SDK, server key/external generation costs during live use, extra dependency surface. Official REST supports the required streaming path on existing Node. | **Optional; not adopted.** Any installation requires separate exact-version approval. |
+| T10 LangChain Google integration; LangChain; [official integration](https://docs.langchain.com/oss/javascript/integrations/chat/google_generative_ai), [source](https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-google-genai) | Evaluated, uninstalled; needs `@langchain/google-genai` and `@langchain/core`. No orchestration needed in this bounded provider task. | Maintained MIT framework; additional dependencies/provider wrappers, same live key/privacy/cost obligations. No tracing connection or SDK setup authorized. | **Not recommended for M1-11.** Direct REST is one implementation path with explicit bounds; no tool activated. |
+
+Other advertised artifact/hosting/account plugins offer no task-specific benefit;
+none connected or activated. Prior deferred tools remain deferred. No new
+installation/connection/configuration/activation is proposed. [Implementation,
+verification and live-smoke proposal](docs/verification/M1-11.md).
+
+| Decision / task mapping | Authorized action | Evidence / status |
+| --- | --- | --- |
+| D113 — M1-11 offline implementation | Use exact requested Gemini model with existing approved tools; add narrow server-only stream/cancel/error/usage contract and focused offline tests. Prepare, but do not execute, one synthetic smoke proposal. | M1-11 **In progress**. Actual checks and limitations recorded in [verification report](docs/verification/M1-11.md). H4 account/privacy/budget authorization and successful actual-model access smoke remain pending; integrated checklists unchanged. No SDK installation or live access authorized. |
 
 ### M1-10 final owner acceptance and scoped commit (D112)
 
@@ -3373,7 +3507,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-11 — Implement the configured Gemini provider
 
-**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-01 · **Effort:** 6–10 h.
+**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Completed · **Prerequisites:** M0-01 · **Effort:** 6–10 h.
 
 - **Objective/output:** A working Gemini adapter implements a narrow shared `LLMProvider` streaming/cancellation/error/usage contract.
 - **Files:** `lib/ai/{llm-provider,gemini}.ts`, phase-aware server config, `.env.example`, provider contract tests.
@@ -3381,6 +3515,12 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** Deterministic stream/error/cancel contract passes; an authorized H4 minimal live smoke verifies actual model access. Missing OpenAI/auth keys do not block a Gemini-only runtime or static build.
 - **Verification/rationale:** Stubbed provider integration plus one bounded authorized API smoke, distinct from RAG evaluation.
 - **Done/evidence:** Record verified model/SDK/limits and smoke result; document phase-specific env requirements. **Assistance:** T02/T10.
+- **D113 progress:** Implemented the narrow server-only provider contract and exact-model REST/SSE adapter with existing approved tools, lazy Gemini-only configuration and deterministic offline tests. No SDK dependency or model substitution. [Actual verification, limits and proposed single synthetic live smoke](docs/verification/M1-11.md). **In progress:** authorized H4 live model-access acceptance remains pending; no downstream workflow/UI, paid request, database/corpus change, commit, push or deployment.
+- **D114 preflight:** Owner accepts offline work and authorizes one exact synthetic smoke plus applicable data terms. No server Gemini key available through process/normal project environment loading; account/billing/quota not established. **Stopped before transmission: 0 requests, no retry**, allowance unused. Actual smoke and original live-access acceptance remain pending; production implementation unchanged. [Preflight record](docs/verification/M1-11.md#d114--owner-authorized-single-smoke-preflight-stopped).
+- **D115 continuation:** `.env` verified ignored/untracked; server key now loads securely through existing `@next/env`. Actual-provider smoke runner passed one offline dry-run and 72 provider tests passed again. Account/billing/quota confirmation remains pending; **0 live requests**, no retry or implementation change. **In progress**, unchanged single-request allowance unused. [Evidence](docs/verification/M1-11.md#d115--ignored-env-key-loaded-account-readiness-pending).
+- **D116 live result:** Owner resolves Free/Paid tier/privacy/quota/input-planning preflight decisions and authorizes the one fixed request. Actual provider returns **HTTP 503**, safe `provider_failure`, after **7,236 ms**. **1 attempt / 0 retries**; no answer, returned model identity or token usage. **In progress** for successful actual access/streaming/usage acceptance; authorization consumed, no further request or model change. Production implementation unchanged. [Evidence](docs/verification/M1-11.md#d116--single-live-smoke-returned-http-503-no-retry).
+- **D117 fresh authorization/result:** Exactly one separately authorized new request with identical implementation/configuration times out before HTTP headers: safe `timeout`, **20,017 ms** elapsed with **20,000 ms** deadline. **1 new attempt / 0 automatic retries**, cumulative two requests. No answer, returned identity, usage or measured cost; no investigation/model change. **In progress**; fresh allowance consumed and successful original live acceptance still pending. [Evidence](docs/verification/M1-11.md#d117--separately-authorized-retry-timed-out-no-further-request).
+- **D118 final acceptance:** Offline official-API conformance/proxy/deadline review found no concrete defect; **72 provider + 3 diagnostic tests passed**. One newly authorized 60-second diagnostic request returns **HTTP 200 / exact OK / gemini-3.8-flash / STOP**, valid **18 input + 1 output + 0 thinking = 19 tokens**, estimated **USD 0.00001725**, elapsed **28,851 ms**, no automatic retry. Original criteria satisfied; **Completed**. Production default remains 20 seconds, whose latency limitation is documented; no production behavior changed or integrated release claimed. [Full acceptance and proposed six-file commit](docs/verification/M1-11.md#d118--final-offline-diagnostic-and-60-second-live-smoke-passed). No commit/push/deploy or M1-12.
 
 #### M1-12 — Enforce request, privacy, and spending boundaries
 
