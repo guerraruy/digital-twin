@@ -1,4 +1,5 @@
 import { lstat, readFile, realpath } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { z } from "zod";
 import { fail, readYaml } from "../content/validation.ts";
@@ -21,9 +22,10 @@ export const manifestSchema = z.strictObject({
 });
 export type SourceEntry = z.infer<typeof sourceEntrySchema>;
 export type SourceManifest = z.infer<typeof manifestSchema>;
-export type PublicSource =
+export type PublicSource = { rawSourceHash: string } & (
   | { entry: SourceEntry & { source_type: "course" }; document: CourseDocument }
-  | { entry: SourceEntry & { source_type: "cv" }; document: CvDocument };
+  | { entry: SourceEntry & { source_type: "cv" }; document: CvDocument }
+);
 
 export function parseManifest(input: string): SourceManifest {
   const manifest = readYaml(input, manifestSchema);
@@ -79,6 +81,9 @@ export async function resolvePublicSources(
   const eligible: PublicSource[] = [];
   for (const entry of manifest.sources) {
     const source = await readSafe(entry.path);
+    const rawSourceHash = createHash("sha256")
+      .update(source, "utf8")
+      .digest("hex");
     const approved =
       entry.visibility === "public" && entry.status === "approved";
     if (entry.source_type === "course") {
@@ -93,13 +98,21 @@ export async function resolvePublicSources(
           "Course source ID, slug and path must match the manifest",
         );
       if (approved)
-        eligible.push({ entry: { ...entry, source_type: "course" }, document });
+        eligible.push({
+          entry: { ...entry, source_type: "course" },
+          document,
+          rawSourceHash,
+        });
     } else {
       // The sole canonical CV has no frontmatter source ID. Its manifest ID owns
       // publication identity; slug remains the separate CV presentation identity.
       const document = parseCv(source);
       if (approved)
-        eligible.push({ entry: { ...entry, source_type: "cv" }, document });
+        eligible.push({
+          entry: { ...entry, source_type: "cv" },
+          document,
+          rawSourceHash,
+        });
     }
   }
   return eligible;

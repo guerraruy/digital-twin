@@ -7,6 +7,7 @@ import Experience from "./Experience";
 import Markdown from "./Markdown";
 import { Education, Skills } from "./Sections";
 import printStyles from "../../styles/CvPrint.module.css";
+import { cvSectionOrder } from "../../lib/content/anchors";
 
 export default function CvDocument({
   cv,
@@ -22,7 +23,7 @@ export default function CvDocument({
   download?: { url: string; filename: string };
 }) {
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
-  const groups = ["summary", "experience", "skills", "education", "languages"];
+  const groups = cvSectionOrder;
   return (
     <main
       id="main"

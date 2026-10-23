@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": ["cv", "course"]
+    },
+    "documentId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "documentRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "chunkVersionId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sectionId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "moduleId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "href": {
+      "type": "string",
+      "pattern": "^\\/(?:pt-BR|it-IT|en-US)\\/(?:cv|courses\\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?:#[a-z][a-z0-9]*(?:-[a-z0-9]+)*)?(?![\\s\\S])"
+    },
+    "excerpt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceLocale": {
+      "type": "string",
+      "enum": ["pt-BR", "it-IT", "en-US"]
+    }
+  },
+  "required": [
+    "sourceId",
+    "sourceType",
+    "documentId",
+    "documentRevision",
+    "chunkVersionId",
+    "title",
+    "sectionId",
+    "href",
+    "excerpt",
+    "sourceLocale"
+  ],
+  "additionalProperties": false,
+  "$id": "urn:digital-twin:citation:1",
+  "title": "Verified public citation v1",
+  "description": "Computed server output. Resolution additionally requires retrieved membership, pinned release descriptors, current public approval, exact source hashes, existing rendered anchors and literal evidence excerpts."
+}

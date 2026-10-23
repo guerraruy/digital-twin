@@ -1,3 +1,4 @@
+import { courseAnchorIds } from "../../lib/content/anchors";
 import type { Locale } from "../../i18n/routing";
 import type { CourseDocument } from "../../lib/courses/schema";
 import type { CourseLabels } from "../../lib/courses/labels";
@@ -146,13 +147,7 @@ export function CourseDetail({
     (item) => item.progress.status === "completed",
   ).length;
   const hasExercises = course.exercises.length > 0;
-  const ids = course.sections
-    .filter(
-      (s) =>
-        (s.id !== "notes" || s.markdown.trim()) &&
-        (s.id !== "exercises" || hasExercises),
-    )
-    .map((s) => s.id);
+  const ids = courseAnchorIds(course);
   const body = (id: string) => (
     <div lang={course.meta.sourceLocale}>
       <Markdown

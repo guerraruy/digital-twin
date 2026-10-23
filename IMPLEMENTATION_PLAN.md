@@ -225,6 +225,35 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M1-10 final owner acceptance and scoped commit (D112)
+
+October 23, 2026. Owner accepts M1-10 Completed and authorizes exactly one commit
+`feat(rag): complete M1-10 verified citation anchors`, containing only the ten
+reviewed M1-10 files. No push, deployment, provider/database access or next-task
+implementation. Existing approved Git, Python standard library and Prettier
+suffice; no tool setup or implementation change. Reuse D111 test/build/browser
+evidence rather than rerunning expensive checks.
+
+| Decision / task mapping | Authorized action | Evidence / status |
+| --- | --- | --- |
+| D112 — final acceptance and scoped commit | Review ten-file inventory, documentation consistency, canonical-source/retrieval-contract integrity, secrets, staged-file contents, formatting and whitespace; then one exact-message commit if checks pass. | M1-10 remains **Completed**; original acceptance and D111 evidence retained: **612 tests, 54 citation cases, 99 real-content resolutions, three locale browser groups**, passing typecheck/lint/format/build. [Final review and commit authorization](docs/verification/M1-10.md#d112--final-owner-acceptance-and-scoped-commit). Commit identity and final Git status are reported from Git after the authorized commit. M1-11 remains Not started; integrated release checklists unchanged. |
+
+### M1-10 verified citation resolution (D111)
+
+October 23, 2026. Owner authorizes M1-10 implementation and offline verification
+only; no providers, embeddings/reindex/publication, persistent database/migration
+changes, dependencies, commit, push or deployment. Section 1.4 checkpoint reuses
+approved pinned TypeScript/Zod/Vitest/ESLint/Prettier, T14 and local Playwright /
+Chromium plus the existing offline Python parser/tokenizer. Tool catalogs and
+current official Zod/Node URL references checked. Existing approved tools suffice;
+additional citation/RAG frameworks are not recommended, and none are activated.
+The bounded local browser command received outside-sandbox execution approval
+after sandbox Chromium aborted; no new tool setup or external service access.
+
+| Decision / task mapping | Authorized action | Evidence / status |
+| --- | --- | --- |
+| D111 — M1-10 offline citation implementation | Reuse existing retrieval/provenance and immutable release contracts, current manifest approval and rendered anchors; focused offline tests and local browser flow. | Server-only resolver, versioned output schema, shared anchor lookup, source hashes and tests. [Architecture, tooling, exact checks and original acceptance](docs/verification/M1-10.md). **612 tests pass**, including 54 citation cases; typecheck/lint/format/whitespace checks, production build and three locale browser groups pass. All original M1-10 criteria verified; **Completed**. No unrelated task or integrated-release completion claimed. |
+
 ### M1-09 final owner acceptance and commit (D110)
 
 October 23, 2026. Owner accepts M1-09 Completed and authorizes exactly one commit
@@ -3333,14 +3362,14 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-10 — Resolve citations to verified public anchors
 
-**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-08, M1-09 · **Effort:** 3–5 h.
+**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Completed · **Prerequisites:** M0-08, M1-09 · **Effort:** 3–5 h.
 
 - **Objective/output:** Retrieved chunk-version IDs resolve to safe locale-preserving CV/course links and literal excerpts.
 - **Files:** `lib/rag/citations.ts`, shared citation schema, anchor lookup, citation tests.
 - **Steps/bounds:** Allow only retrieved IDs and current approved metadata; validate actual CV-section/course-module HTML anchors. Reject fabricated IDs/URLs; use approved course detail fallback when module anchor cannot be used, or fail validation. Keep official external course URL separate.
 - **Acceptance:** A real cited module opens at its heading; revoked/missing/nonretrieved citations and unsafe hrefs never display; quotation text matches evidence literally.
 - **Verification/rationale:** Citation unit boundary cases and reuse the existing course anchor browser flow; no third-party Udemy UI checks.
-- **Done/evidence:** Record ID/link rejection and valid-anchor results. **Assistance:** T08.
+- **Done/evidence:** **Completed under D111**: retrieved membership, existing release/revision/chunk descriptor hashes, fresh source approval/hash checks, shared rendered anchors, literal excerpts and safe locale paths. **612 tests / 54 citation cases**, typecheck/lint/format/whitespace checks and production build pass; all 33 real local chunks resolve to rendered HTML anchors in each locale and three fresh Chromium locale groups reach the cited module heading. All original task acceptance verified offline; no live provider/database integration required. Integrated release checklists remain pending. [Verification and original-criteria matrix](docs/verification/M1-10.md). **Assistance:** approved existing T08 tooling and T14; no new setup.
 
 #### M1-11 — Implement the configured Gemini provider
 
