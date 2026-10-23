@@ -1,0 +1,1165 @@
+{
+  "base_image_digest": "sha256:cd4ccfdaf62cbfeb5c6ee19ef0dd663406d4ed740c320b324d016a90e85385b3",
+  "build_approved": false,
+  "build_inputs": {
+    "assembled_runtime": false,
+    "count": 80,
+    "files_sha256": "a930ecd08a0ca69f97f91b5ab5de931c0426104018861de3490788cd684089ad",
+    "inventory_sha256": "965fd0ca5522b2feaf7c6d63e3eb1cdb38f94d018aadc3313dbe65fffecefb7a",
+    "wheels_installed": false
+  },
+  "execution_permission": false,
+  "external_sonames": [
+    "ld-linux-x86-64.so.2",
+    "libc.so.6",
+    "libdl.so.2",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libpthread.so.0",
+    "libresolv.so.2",
+    "librt.so.1",
+    "libstdc++.so.6",
+    "libutil.so.1",
+    "libz.so.1"
+  ],
+  "lock_sha256": "607cd93e1d1e021e24c8d92f98fef94425ec5d10bf8d8d41958147349ebb0c17",
+  "migrations": {
+    "20261021000100_vector_store.sql": "3b69c58de38c19f39f15dfeca3a0957503d58d0b6712b8286a2aa41e32837d1e",
+    "20261021000200_vector_store_permissions.sql": "a29a337148109339e782e89c807623021ef37b34601490aedc50c6336ce16077",
+    "20261022000100_corpus_publication.sql": "2cf8d602b2bee6177e76d689c198a892d86aa57061f60c5eefb2a3877c188e41"
+  },
+  "parent_catalog_sha256": "9eb7c9515c59b4f48a025ba4678fdcbf6b38d644f7becc1ef41b3717cba72c0f",
+  "preflight_bindings_sha256": "012a4b0d21b259ee67efbf0aa224297ae6e48ce012b1d2de5352fb48ee2014b2",
+  "remaining": [
+    "Native-library versions/notice completeness and CVE applicability review",
+    "Exact base-image shared-library inventory; no Docker inspection authorized",
+    "Runtime extraction/wheel installation and revised offline build inputs/procedure approval",
+    "Derived-image credential/authorization/receipt/cleanup handoff implementation",
+    "Fresh image build inspection and Stage C H5 operational authorization"
+  ],
+  "runtime": {
+    "archive": "cpython-3.14.5+20260510-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "asset": {
+      "browser_download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260510/cpython-3.14.5%2B20260510-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "digest": "sha256:dc10977b0db3bef1ee2275107fde6fe9c148135b556fa352e83c6baa67d17ed6",
+      "id": 416920105,
+      "name": "cpython-3.14.5+20260510-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "size": 35955046
+    },
+    "bundled_distributions": [
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/METADATA"
+    ],
+    "bundled_pip": "26.1.1",
+    "byte_verified": true,
+    "checksums": {
+      "browser_download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260510/SHA256SUMS",
+      "digest": "sha256:52933bb25b684e4b241cc67748b183c125187447cf258293bc82a2177809a4b6",
+      "id": 416920974,
+      "name": "SHA256SUMS",
+      "size": 121896
+    },
+    "elf": {
+      "python/bin/python3.14": {
+        "glibc_max": "GLIBC_2.17",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [
+          "OpenSSL 3.0.0 and newer it returns the state of the default prov",
+          "OpenSSL 3.5.6 7 Apr 2026"
+        ],
+        "needed": [
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "librt.so.1",
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "rpaths": ["$ORIGIN/../lib"],
+        "sha256": "a1512f9a07029c4a9b02a1bb63bbd156d36b0dcb26f49cb7f5ee175f19b222da",
+        "soname": null
+      },
+      "python/lib/itcl4.3.5/libtcl9itcl4.3.5.so": {
+        "glibc_max": "GLIBC_2.14",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [],
+        "needed": ["libc.so.6"],
+        "rpaths": [],
+        "sha256": "0d2ee26d04d4b34cf430af9ed6ce41cf0c6090838f876c1d906d0a84e556048b",
+        "soname": null
+      },
+      "python/lib/libpython3.14.so.1.0": {
+        "glibc_max": "GLIBC_2.17",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [
+          "OpenSSL 3.0.0 and newer it returns the state of the default prov",
+          "OpenSSL 3.5.6 7 Apr 2026"
+        ],
+        "needed": [
+          "libdl.so.2",
+          "librt.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libutil.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "rpaths": [],
+        "sha256": "2a90035fc92ab2685a1df6679fc2a4d1a23f48bb7a5689d9cc674c6cf2eb6691",
+        "soname": "libpython3.14.so.1.0"
+      },
+      "python/lib/libpython3.so": {
+        "glibc_max": "GLIBC_2.2",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [],
+        "needed": [
+          "$ORIGIN/../lib/libpython3.14.so.1.0",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "rpaths": [],
+        "sha256": "3556416ffd223a3cfc029133cbaa1548c902de6829c85826cadf386fa62923b9",
+        "soname": "libpython3.so"
+      },
+      "python/lib/libtcl9.0.so": {
+        "glibc_max": "GLIBC_2.14",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [],
+        "needed": ["libdl.so.2", "libpthread.so.0", "libm.so.6", "libc.so.6"],
+        "rpaths": ["/tools/deps/lib"],
+        "sha256": "cdbf818b9dc5c19cc965968593de43641a75e580990672a68459e33f733ea8c8",
+        "soname": null
+      },
+      "python/lib/libtcl9tk9.0.so": {
+        "glibc_max": "GLIBC_2.14",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [],
+        "needed": ["libdl.so.2", "libpthread.so.0", "libm.so.6", "libc.so.6"],
+        "rpaths": ["/tools/deps/lib:/tools/deps/lib"],
+        "sha256": "59a2958123b86d7622bed460d099f06ce36b6f6eaec936f9681567189cd8c415",
+        "soname": null
+      },
+      "python/lib/python3.14/lib-dynload/_dbm.cpython-314-x86_64-linux-gnu.so": {
+        "glibc_max": "GLIBC_2.17",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [],
+        "needed": ["libpthread.so.0", "libc.so.6"],
+        "rpaths": [],
+        "sha256": "66aaed4dd696450fd0a75ce94d7e9c69c77ca626249b05943a778cb2cc0558bb",
+        "soname": null
+      },
+      "python/lib/python3.14/lib-dynload/_tkinter.cpython-314-x86_64-linux-gnu.so": {
+        "glibc_max": "GLIBC_2.2",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [],
+        "needed": [
+          "libtcl9.0.so",
+          "libtcl9tk9.0.so",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "rpaths": [],
+        "sha256": "ef0572c4a35c5d8b83341b29d87acbf79bc26841ca0abc7029aa56b91b7f0b83",
+        "soname": null
+      },
+      "python/lib/thread3.0.4/libtcl9thread3.0.4.so": {
+        "glibc_max": "GLIBC_2.14",
+        "machine": "ELF64 x86_64",
+        "native_version_strings": [],
+        "needed": ["libc.so.6"],
+        "rpaths": [],
+        "sha256": "984b3fa0fc86435554b7fd1fb3870db5707fd68f41fed569035bf813552f53e1",
+        "soname": null
+      }
+    },
+    "execution_verified": false,
+    "immutable": true,
+    "licenses": {
+      "python/lib/python3.14/LICENSE.txt": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/AUTHORS.txt": "b04d1b704ffd3cc4650f3cdbfaaf1b8df84a5d84c4426dc8c4b2cc0ebda77c93",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/LICENSE.txt": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/certifi/LICENSE": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/distro/LICENSE": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md": "b7a336abf3b04e180ec065cdd16e705d079e1cc7a14f910aa6e9187f36b9cd87",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/msgpack/COPYING": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/pygments/LICENSE": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/requests/LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/rich/LICENSE": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/tomli/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/truststore/LICENSE": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+      "python/lib/python3.14/site-packages/pip-26.1.1.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "python/lib/python3.14/site-packages/pip/_vendor/cachecontrol/LICENSE.txt": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+      "python/lib/python3.14/site-packages/pip/_vendor/certifi/LICENSE": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "python/lib/python3.14/site-packages/pip/_vendor/distlib/LICENSE.txt": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+      "python/lib/python3.14/site-packages/pip/_vendor/distro/LICENSE": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "python/lib/python3.14/site-packages/pip/_vendor/idna/LICENSE.md": "b7a336abf3b04e180ec065cdd16e705d079e1cc7a14f910aa6e9187f36b9cd87",
+      "python/lib/python3.14/site-packages/pip/_vendor/msgpack/COPYING": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+      "python/lib/python3.14/site-packages/pip/_vendor/packaging/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "python/lib/python3.14/site-packages/pip/_vendor/packaging/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "python/lib/python3.14/site-packages/pip/_vendor/packaging/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "python/lib/python3.14/site-packages/pip/_vendor/packaging/licenses/__init__.py": "fc9c745d1883ff9f296a5b169f22eb2ee879f59a4608f20f5cb29d668f4e26f4",
+      "python/lib/python3.14/site-packages/pip/_vendor/packaging/licenses/_spdx.py": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314",
+      "python/lib/python3.14/site-packages/pip/_vendor/pkg_resources/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "python/lib/python3.14/site-packages/pip/_vendor/platformdirs/LICENSE": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "python/lib/python3.14/site-packages/pip/_vendor/pygments/LICENSE": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "python/lib/python3.14/site-packages/pip/_vendor/pyproject_hooks/LICENSE": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "python/lib/python3.14/site-packages/pip/_vendor/requests/LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "python/lib/python3.14/site-packages/pip/_vendor/resolvelib/LICENSE": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "python/lib/python3.14/site-packages/pip/_vendor/rich/LICENSE": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "python/lib/python3.14/site-packages/pip/_vendor/tomli/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "python/lib/python3.14/site-packages/pip/_vendor/tomli_w/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "python/lib/python3.14/site-packages/pip/_vendor/truststore/LICENSE": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+      "python/lib/python3.14/site-packages/pip/_vendor/urllib3/LICENSE.txt": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    },
+    "members": 4557,
+    "newly_downloaded": true,
+    "observed_openssl": "3.5.6",
+    "release": "https://github.com/astral-sh/python-build-standalone/releases/tag/20260510",
+    "release_commit": "f0ae464f527498d6c4b13f19977447d603cd5edd",
+    "release_id": 320197575,
+    "sha256": "dc10977b0db3bef1ee2275107fde6fe9c148135b556fa352e83c6baa67d17ed6",
+    "standard_gil": true,
+    "target": "x86_64-unknown-linux-gnu",
+    "version": "3.14.5"
+  },
+  "scope": "M1-07-stage-c1-artifact-verification",
+  "security_gates": {
+    "advisory": "https://www.openssl-library.org/news/vulnerabilities-3.5/index.html",
+    "decision": "No upgrade or risk waiver authorized; require owner review before build/execution",
+    "example_advisory": "CVE-2026-35189; affected 3.5.0 before 3.5.9",
+    "psycopg_binary_openssl": "3.5.8",
+    "python_security_release": "https://www.python.org/downloads/release/python-3148/",
+    "runtime_openssl": "3.5.6"
+  },
+  "staging_directory": "/private/tmp/digital-twin-m1-07-c1-20261022",
+  "static_elf_objects": 30,
+  "status": "acquired-and-statically-verified; security/license/base-library gates remain",
+  "version": 1,
+  "wheels": {
+    "annotated-types": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "annotated-types",
+      "elf": {},
+      "executed": false,
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "annotated_types-0.8.0.dist-info/licenses/LICENSE": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d"
+      },
+      "name": "annotated_types-0.8.0-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.10",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "size": 13427,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+      "version": "0.8.0"
+    },
+    "anyio": {
+      "active_dependencies": ["idna", "typing-extensions"],
+      "byte_verified": true,
+      "distribution": "anyio",
+      "elf": {},
+      "executed": false,
+      "filename": "anyio-4.15.1-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "anyio-4.15.1.dist-info/licenses/LICENSE": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+      },
+      "name": "anyio-4.15.1-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 4,
+      "requires_dist_sha256": "f0a0f6e575559f7cae847871253d5f45f5d98f7e6a7318ed679fdf0ef222323f",
+      "requires_python": ">=3.10",
+      "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101",
+      "size": 132079,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/12/b8/4bd346e22b28902df4d651910f5242c28d84e4a5c2435ca5c3f797ed7e2e/anyio-4.15.1-py3-none-any.whl",
+      "version": "4.15.1"
+    },
+    "click": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "click",
+      "elf": {},
+      "executed": false,
+      "filename": "click-8.5.0-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "BSD-3-Clause",
+      "license_files": {
+        "click-8.5.0.dist-info/licenses/LICENSE.txt": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      },
+      "name": "click-8.5.0-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.10",
+      "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+      "size": 125251,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/58/50/6c0d534c5f134586a8e1ba4e330569e32f057e33372ae556463212fb4cd3/click-8.5.0-py3-none-any.whl",
+      "version": "8.5.0"
+    },
+    "filelock": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "filelock",
+      "elf": {},
+      "executed": false,
+      "filename": "filelock-4.2.4-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "filelock-4.2.4.dist-info/licenses/LICENSE": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
+      },
+      "name": "filelock-4.2.4-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.11",
+      "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+      "size": 162475,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl",
+      "version": "4.2.4"
+    },
+    "fsspec": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "fsspec",
+      "elf": {},
+      "executed": false,
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "BSD-3-Clause",
+      "license_files": {
+        "fsspec-2026.9.0.dist-info/licenses/LICENSE": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+      },
+      "name": "fsspec-2026.9.0-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 103,
+      "requires_dist_sha256": "56f531afdf4a2b25d83cc427d70ee00c3ad433a0210d05e35080491c691d4df8",
+      "requires_python": ">=3.10",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "size": 221738,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "version": "2026.9.0"
+    },
+    "h11": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "h11",
+      "elf": {},
+      "executed": false,
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+      },
+      "name": "h11-0.16.0-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.8",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "size": 37515,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "version": "0.16.0"
+    },
+    "hf-xet": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "hf-xet",
+      "elf": {
+        "hf_xet/hf_xet.abi3.so": {
+          "glibc_max": "GLIBC_2.16",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libgcc_s.so.1",
+            "librt.so.1",
+            "libpthread.so.0",
+            "libm.so.6",
+            "libdl.so.2",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpaths": [],
+          "sha256": "a4e40058860f3ad4ca9b0193d47b47e0e7bf8ca7e5ae0735696274c6c4c1706b",
+          "soname": null
+        }
+      },
+      "executed": false,
+      "filename": "hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "Apache-2.0",
+      "license_files": {
+        "hf_xet-1.7.0.dist-info/licenses/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "name": "hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 1,
+      "requires_dist_sha256": "067fb61bb0464d404133a027cde8de210bf2e006083885734046932e2e0a0604",
+      "requires_python": ">=3.8",
+      "sha256": "2814a6e999d13464c4d679b788cc5d784eb5a4edfc638a31f10e9a11ab531ef8",
+      "size": 4212180,
+      "tags": [
+        "cp38-abi3-manylinux2014_x86_64",
+        "cp38-abi3-manylinux_2_17_x86_64"
+      ],
+      "url": "https://files.pythonhosted.org/packages/a3/4c/2bf3b66c215d409655f28de1622393dde04c9461280d48c7924bb3b2decd/hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "1.7.0"
+    },
+    "httpcore2": {
+      "active_dependencies": ["h11", "truststore"],
+      "byte_verified": true,
+      "distribution": "httpcore2",
+      "elf": {},
+      "executed": false,
+      "filename": "httpcore2-2.15.1-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "BSD-3-Clause",
+      "license_files": {
+        "httpcore2-2.15.1.dist-info/licenses/LICENSE.md": "c4df125c807b0613501e943a5c92496dd11d2c16604ce396097a8dde396304d9"
+      },
+      "name": "httpcore2-2.15.1-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 6,
+      "requires_dist_sha256": "11220a91c04fd3abe7bed5b0eb938ea432e04dbb5abf161ad7a75e172d8c5290",
+      "requires_python": ">=3.11",
+      "sha256": "730f603058c260a3288378217b464713350c23e3b8fe8bba753701054032d98a",
+      "size": 85055,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/0d/9b/e2b556e26fbc67716ab1dfc18832eb6fe196d88363f7094cb1da3d7c0d3e/httpcore2-2.15.1-py3-none-any.whl",
+      "version": "2.15.1"
+    },
+    "httpx2": {
+      "active_dependencies": ["anyio", "httpcore2", "idna", "truststore"],
+      "byte_verified": true,
+      "distribution": "httpx2",
+      "elf": {},
+      "executed": false,
+      "filename": "httpx2-2.15.1-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "BSD-3-Clause",
+      "license_files": {
+        "httpx2-2.15.1.dist-info/licenses/LICENSE.md": "7e7d6dbaf7fe160d39fd6e84fd02c33cab96bcbea34d36998d545bceb4a19c30"
+      },
+      "name": "httpx2-2.15.1-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 15,
+      "requires_dist_sha256": "ab341a3640441cd2e852af9497b931b124cecee1c242476514fb4addc7bd9061",
+      "requires_python": ">=3.11",
+      "sha256": "75841cd83d16b417f7d6da8f2089ce8120806efdbf96af37d46c5129c49015be",
+      "size": 96411,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/7a/bf/56068f774620330c8330e4b4915fae889a5b2d4b52667b3b7c8f66c4a9ad/httpx2-2.15.1-py3-none-any.whl",
+      "version": "2.15.1"
+    },
+    "huggingface-hub": {
+      "active_dependencies": [
+        "click",
+        "filelock",
+        "fsspec",
+        "hf-xet",
+        "httpx2",
+        "packaging",
+        "pyyaml",
+        "tqdm",
+        "typing-extensions"
+      ],
+      "byte_verified": true,
+      "distribution": "huggingface-hub",
+      "elf": {},
+      "executed": false,
+      "filename": "huggingface_hub-2.2.0-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "Apache-2.0",
+      "license_files": {
+        "huggingface_hub-2.2.0.dist-info/licenses/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "name": "huggingface_hub-2.2.0-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 109,
+      "requires_dist_sha256": "37ef7e9e9eb2cbc89ce3ba34c1223f04f78e26a4f9af86670289bc7876733e4e",
+      "requires_python": ">=3.10.0",
+      "sha256": "1667f145dc56dc210d60966069397df9ecfca9607a5d43db88b308c89dae56b3",
+      "size": 839884,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/eb/b0/0f7b430fd100b3a3b037fdbb314878200241082e607b3383c63d91a13a72/huggingface_hub-2.2.0-py3-none-any.whl",
+      "version": "2.2.0"
+    },
+    "idna": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "idna",
+      "elf": {},
+      "executed": false,
+      "filename": "idna-3.20-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "BSD-3-Clause",
+      "license_files": {
+        "idna-3.20.dist-info/licenses/LICENSE.md": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+      },
+      "name": "idna-3.20-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 6,
+      "requires_dist_sha256": "fb3a16b3fa6bd187d7a4135e7cd1baa1d5968b0fa867b127965b63b43bc9adfa",
+      "requires_python": ">=3.9",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "size": 69583,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+      "version": "3.20"
+    },
+    "markdown-it-py": {
+      "active_dependencies": ["mdurl"],
+      "byte_verified": true,
+      "distribution": "markdown-it-py",
+      "elf": {},
+      "executed": false,
+      "filename": "markdown_it_py-4.2.0-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "License :: OSI Approved :: MIT License",
+      "license_files": {
+        "markdown_it_py-4.2.0.dist-info/licenses/LICENSE": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+        "markdown_it_py-4.2.0.dist-info/licenses/LICENSE.markdown-it": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473"
+      },
+      "name": "markdown_it_py-4.2.0-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 28,
+      "requires_dist_sha256": "c420cd4cda3b603500e0d797612f594f41a5737b06a20d8dc987fff7d56fe51f",
+      "requires_python": ">=3.10",
+      "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+      "size": 91687,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/b3/81/4da04ced5a082363ecfa159c010d200ecbd959ae410c10c0264a38cac0f5/markdown_it_py-4.2.0-py3-none-any.whl",
+      "version": "4.2.0"
+    },
+    "mdurl": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "mdurl",
+      "elf": {},
+      "executed": false,
+      "filename": "mdurl-0.1.2-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "License :: OSI Approved :: MIT License",
+      "license_files": {
+        "mdurl-0.1.2.dist-info/LICENSE": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955"
+      },
+      "name": "mdurl-0.1.2-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.7",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "size": 9979,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+      "version": "0.1.2"
+    },
+    "packaging": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "packaging",
+      "elf": {},
+      "executed": false,
+      "filename": "packaging-26.3-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "license_files": {
+        "packaging-26.3.dist-info/licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "packaging-26.3.dist-info/licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "packaging-26.3.dist-info/licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "packaging/licenses/__init__.py": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b",
+        "packaging/licenses/_spdx.py": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+      },
+      "name": "packaging-26.3-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.9",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "size": 129956,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+      "version": "26.3"
+    },
+    "psycopg": {
+      "active_dependencies": ["psycopg-binary"],
+      "byte_verified": true,
+      "distribution": "psycopg",
+      "elf": {},
+      "executed": false,
+      "filename": "psycopg-3.3.6-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "LGPL-3.0-only",
+      "license_files": {
+        "psycopg-3.3.6.dist-info/licenses/LICENSE.txt": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+      },
+      "name": "psycopg-3.3.6-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 28,
+      "requires_dist_sha256": "7d9b5ad52a73f72ee492de5a240de7a81a88577ab74b27aaf177f41ea11e4cb1",
+      "requires_python": ">=3.10",
+      "sha256": "a1db9f7148b06a28606767efaca51fa6f9398c5c0a3810519be69d7000bdb631",
+      "size": 215490,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/4e/de/748bd7609c71cae5d737f0ba9192f19329f70180ecda8fff3cac02c5abe3/psycopg-3.3.6-py3-none-any.whl",
+      "version": "3.3.6"
+    },
+    "psycopg-binary": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "psycopg-binary",
+      "elf": {
+        "psycopg_binary.libs/libcom_err-2abe824b.so.2.1": {
+          "glibc_max": "GLIBC_2.17",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": ["libpthread.so.0", "libc.so.6", "ld-linux-x86-64.so.2"],
+          "rpaths": [],
+          "sha256": "5426dcb54dd01c9eedda05e2179f0e47114e8b48a534ffe9e94916e79471b257",
+          "soname": "libcom_err-2abe824b.so.2.1"
+        },
+        "psycopg_binary.libs/libcrypt-bc2db45e.so.1": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": ["libc.so.6"],
+          "rpaths": [],
+          "sha256": "e2a6f6ff300e287a60dfc0c6fdb76ee01e333068df7c60b4e87453d942ccda65",
+          "soname": "libcrypt-bc2db45e.so.1"
+        },
+        "psycopg_binary.libs/libcrypto-2d1629ee.so.3": {
+          "glibc_max": "GLIBC_2.17",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": ["OpenSSL 3.5.8 25 Aug 2026"],
+          "needed": ["libz.so.1", "libdl.so.2", "libpthread.so.0", "libc.so.6"],
+          "rpaths": [],
+          "sha256": "ac767da23afff24a34a1a86e6464f65ff45c8e3374850c117c1cffbfcd879da0",
+          "soname": "libcrypto-2d1629ee.so.3"
+        },
+        "psycopg_binary.libs/libgssapi_krb5-497db0c6.so.2.2": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libkrb5-fcafa220.so.3.3",
+            "libk5crypto-b1f99d5c.so.3.1",
+            "libcom_err-2abe824b.so.2.1",
+            "libkrb5support-d0bcff84.so.0.1",
+            "libdl.so.2",
+            "libkeyutils-dfe70bd6.so.1.5",
+            "libresolv.so.2",
+            "libc.so.6"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "ef73998b86c24e54667a843be6d589442dd082e1b9fc605aa15bcc2293858806",
+          "soname": "libgssapi_krb5-497db0c6.so.2.2"
+        },
+        "psycopg_binary.libs/libk5crypto-b1f99d5c.so.3.1": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libkrb5support-d0bcff84.so.0.1",
+            "libkeyutils-dfe70bd6.so.1.5",
+            "libresolv.so.2",
+            "libc.so.6"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "bf04d7ebe3937aba3855c15acbd991482286a484aeea38bb9ced85e772ea2fb0",
+          "soname": "libk5crypto-b1f99d5c.so.3.1"
+        },
+        "psycopg_binary.libs/libkeyutils-dfe70bd6.so.1.5": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": ["libdl.so.2", "libc.so.6"],
+          "rpaths": [],
+          "sha256": "c29e41b03cf4b2dffbfb4960946e2b42f82c0ca5d53d231d3f0fc597ba274488",
+          "soname": "libkeyutils-dfe70bd6.so.1.5"
+        },
+        "psycopg_binary.libs/libkrb5-fcafa220.so.3.3": {
+          "glibc_max": "GLIBC_2.16",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libk5crypto-b1f99d5c.so.3.1",
+            "libcom_err-2abe824b.so.2.1",
+            "libkrb5support-d0bcff84.so.0.1",
+            "libkeyutils-dfe70bd6.so.1.5",
+            "libresolv.so.2",
+            "libc.so.6"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "94dc6413050486a6c8de4b6f3bfdd288390892b72bc68580c6c53929721fa07b",
+          "soname": "libkrb5-fcafa220.so.3.3"
+        },
+        "psycopg_binary.libs/libkrb5support-d0bcff84.so.0.1": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libkeyutils-dfe70bd6.so.1.5",
+            "libresolv.so.2",
+            "libselinux-0922c95c.so.1",
+            "libdl.so.2",
+            "libc.so.6"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "0eb5322b05ac46e4db7ddb779ee0269006dd01801aaa67b84f8e7f753bfdddf2",
+          "soname": "libkrb5support-d0bcff84.so.0.1"
+        },
+        "psycopg_binary.libs/liblber-a44a5afb.so.2.0.200": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": ["libresolv.so.2", "libc.so.6"],
+          "rpaths": [],
+          "sha256": "862a4715f500831283bebf04347491b17a3adb93e56a335d00a6e1b278258929",
+          "soname": "liblber-a44a5afb.so.2.0.200"
+        },
+        "psycopg_binary.libs/libldap-7c3a4b12.so.2.0.200": {
+          "glibc_max": "GLIBC_2.17",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "liblber-a44a5afb.so.2.0.200",
+            "libresolv.so.2",
+            "libsasl2-84219a89.so.3.0.0",
+            "libssl-8bd944e8.so.3",
+            "libcrypto-2d1629ee.so.3",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "1408b751ee5e666470af890e13a508b38a57870b6a261697e27f9c6493b645fc",
+          "soname": "libldap-7c3a4b12.so.2.0.200"
+        },
+        "psycopg_binary.libs/libpcre-9513aab5.so.1.2.0": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": ["libpthread.so.0", "libc.so.6"],
+          "rpaths": [],
+          "sha256": "02eda850e04931656d8af81f5171bff74d8bec1553d3d85c3d32d7fc5efe8864",
+          "soname": "libpcre-9513aab5.so.1.2.0"
+        },
+        "psycopg_binary.libs/libpq-e9b5c9ac.so.5.18": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libssl-8bd944e8.so.3",
+            "libcrypto-2d1629ee.so.3",
+            "libgssapi_krb5-497db0c6.so.2.2",
+            "libm.so.6",
+            "libldap-7c3a4b12.so.2.0.200",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "adee4abe45a36e8f147b15e08aceca893c255dfd4133a047884807931ca8046d",
+          "soname": "libpq-e9b5c9ac.so.5.18"
+        },
+        "psycopg_binary.libs/libsasl2-84219a89.so.3.0.0": {
+          "glibc_max": "GLIBC_2.15",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libdl.so.2",
+            "libresolv.so.2",
+            "libcrypt-bc2db45e.so.1",
+            "libgssapi_krb5-497db0c6.so.2.2",
+            "libkrb5-fcafa220.so.3.3",
+            "libk5crypto-b1f99d5c.so.3.1",
+            "libcom_err-2abe824b.so.2.1",
+            "libkrb5support-d0bcff84.so.0.1",
+            "libc.so.6"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "e84be55110f16f7ca930af373e9f41fa7f4ec60733c013d933d1443ae5056a98",
+          "soname": "libsasl2-84219a89.so.3.0.0"
+        },
+        "psycopg_binary.libs/libselinux-0922c95c.so.1": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libpcre-9513aab5.so.1.2.0",
+            "libdl.so.2",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "99e60178aed625f6d2e2af58bccf605b13619b1544058e9f985a2772affb4a88",
+          "soname": "libselinux-0922c95c.so.1"
+        },
+        "psycopg_binary.libs/libssl-8bd944e8.so.3": {
+          "glibc_max": "GLIBC_2.17",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libcrypto-2d1629ee.so.3",
+            "libz.so.1",
+            "libdl.so.2",
+            "libpthread.so.0",
+            "libc.so.6"
+          ],
+          "rpaths": ["$ORIGIN"],
+          "sha256": "ef566b112dc7532a689c07de999c16efda3b4872df0c9d011bdcf00b94dd8a2e",
+          "soname": "libssl-8bd944e8.so.3"
+        },
+        "psycopg_binary/_psycopg.cpython-314-x86_64-linux-gnu.so": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": ["libpq-e9b5c9ac.so.5.18", "libpthread.so.0", "libc.so.6"],
+          "rpaths": ["$ORIGIN/../psycopg_binary.libs"],
+          "sha256": "182e9ec4ed5424a83e57f5c2a26c9e94c93bc9e87bef9587e50ac10a4839a2b4",
+          "soname": null
+        },
+        "psycopg_binary/pq.cpython-314-x86_64-linux-gnu.so": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": ["libpq-e9b5c9ac.so.5.18", "libpthread.so.0", "libc.so.6"],
+          "rpaths": ["$ORIGIN/../psycopg_binary.libs"],
+          "sha256": "582046ad2a92964b06703efb7fc6c59ce7985712773e2520110770be87890d05",
+          "soname": null
+        }
+      },
+      "executed": false,
+      "filename": "psycopg_binary-3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "LGPL-3.0-only",
+      "license_files": {
+        "psycopg_binary-3.3.6.dist-info/licenses/LICENSE.txt": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+      },
+      "name": "psycopg_binary-3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.10",
+      "sha256": "31cd942c23f613276b81a6e6598cefa12960058b0f46e1e874b540c793f6aca5",
+      "size": 5246902,
+      "tags": [
+        "cp314-cp314-manylinux2014_x86_64",
+        "cp314-cp314-manylinux_2_17_x86_64"
+      ],
+      "url": "https://files.pythonhosted.org/packages/49/6d/7692d0d4e656b6cc9868d8acc2e3b42f17a0db4a625400a6d093cb0533a1/psycopg_binary-3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "3.3.6"
+    },
+    "pydantic": {
+      "active_dependencies": [
+        "annotated-types",
+        "pydantic-core",
+        "typing-extensions",
+        "typing-inspection"
+      ],
+      "byte_verified": true,
+      "distribution": "pydantic",
+      "elf": {},
+      "executed": false,
+      "filename": "pydantic-2.14.1-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "pydantic-2.14.1.dist-info/licenses/LICENSE": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+      },
+      "name": "pydantic-2.14.1-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 6,
+      "requires_dist_sha256": "2564e4698b97163e105014c2498e4839c733cc61ef0a2e568b06b82d2503637f",
+      "requires_python": ">=3.10",
+      "sha256": "9195d967ec791692a04438115466764fb8b9a27b31f14a760437694f40d6b454",
+      "size": 488106,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/35/ea/a56b9fe5066f3537b7882f77e9c5dfb26d8c2eefdaed9b5fc73d57b4dc22/pydantic-2.14.1-py3-none-any.whl",
+      "version": "2.14.1"
+    },
+    "pydantic-core": {
+      "active_dependencies": ["typing-extensions"],
+      "byte_verified": true,
+      "distribution": "pydantic-core",
+      "elf": {
+        "pydantic_core/_pydantic_core.cpython-314-x86_64-linux-gnu.so": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libgcc_s.so.1",
+            "librt.so.1",
+            "libpthread.so.0",
+            "libdl.so.2",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpaths": [],
+          "sha256": "f1c6034d9d708521893241e1f597532aab8c334fddc10b8773f6a73e0503577b",
+          "soname": null
+        }
+      },
+      "executed": false,
+      "filename": "pydantic_core-2.50.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "pydantic_core-2.50.1.dist-info/licenses/LICENSE": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+      },
+      "name": "pydantic_core-2.50.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 1,
+      "requires_dist_sha256": "a3be53d8407a9fd0979d5a091385bd1d64d631a10bbf1d98fe6f699919d12900",
+      "requires_python": ">=3.10",
+      "sha256": "42b54c2c90ad348b5e3a85e03e715d572c1fde357ef104cdfe3b03b697a404ea",
+      "size": 2159857,
+      "tags": [
+        "cp314-cp314-manylinux2014_x86_64",
+        "cp314-cp314-manylinux_2_17_x86_64"
+      ],
+      "url": "https://files.pythonhosted.org/packages/45/35/38f6d6564fae57d9b12e5676dfa947e0e7d5c46dbeaa7eb3352261d6d299/pydantic_core-2.50.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "2.50.1"
+    },
+    "pyyaml": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "pyyaml",
+      "elf": {
+        "yaml/_yaml.cpython-314-x86_64-linux-gnu.so": {
+          "glibc_max": "GLIBC_2.14",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": ["libpthread.so.0", "libc.so.6"],
+          "rpaths": [],
+          "sha256": "458bd0cb0030102b9bcffb7689696ac87bedcbd5384bc4c7883e7bbe0ce4e0a1",
+          "soname": null
+        }
+      },
+      "executed": false,
+      "filename": "pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "pyyaml-6.0.3.dist-info/licenses/LICENSE": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+      },
+      "name": "pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.8",
+      "sha256": "c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5",
+      "size": 794175,
+      "tags": [
+        "cp314-cp314-manylinux2014_x86_64",
+        "cp314-cp314-manylinux_2_17_x86_64",
+        "cp314-cp314-manylinux_2_28_x86_64"
+      ],
+      "url": "https://files.pythonhosted.org/packages/88/f9/16491d7ed2a919954993e48aa941b200f38040928474c9e85ea9e64222c3/pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "6.0.3"
+    },
+    "ruamel-yaml": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "ruamel-yaml",
+      "elf": {},
+      "executed": false,
+      "filename": "ruamel_yaml-0.19.1-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "ruamel_yaml-0.19.1.dist-info/licenses/LICENSE": "3e7632bb0dc1150f15f8161f5eec48dec8a99aaa1dfc9e8f63c02931e0fba7f8"
+      },
+      "name": "ruamel_yaml-0.19.1-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 5,
+      "requires_dist_sha256": "0087c33343a3fb66d4a0ae5ebd43a7fa3839fb45e9a55e48b25ff696005819f6",
+      "requires_python": ">=3.9",
+      "sha256": "27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93",
+      "size": 118102,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/b8/0c/51f6841f1d84f404f92463fc2b1ba0da357ca1e3db6b7fbda26956c3b82a/ruamel_yaml-0.19.1-py3-none-any.whl",
+      "version": "0.19.1"
+    },
+    "tokenizers": {
+      "active_dependencies": ["huggingface-hub"],
+      "byte_verified": true,
+      "distribution": "tokenizers",
+      "elf": {
+        "tokenizers/tokenizers.abi3.so": {
+          "glibc_max": "GLIBC_2.16",
+          "machine": "ELF64 x86_64",
+          "native_version_strings": [],
+          "needed": [
+            "libstdc++.so.6",
+            "libgcc_s.so.1",
+            "librt.so.1",
+            "libpthread.so.0",
+            "libm.so.6",
+            "libdl.so.2",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpaths": [],
+          "sha256": "4b1458a379296762a034d3bc89299c0c35b4eefb0577acca922f481b262c65a1",
+          "soname": null
+        }
+      },
+      "executed": false,
+      "filename": "tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "License :: OSI Approved :: Apache Software License",
+      "license_files": {},
+      "name": "tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 12,
+      "requires_dist_sha256": "6684fc60cdabdcf905dff247f8f98c24e784e80460532081348f6dd10b0c187c",
+      "requires_python": ">=3.10",
+      "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87",
+      "size": 3396193,
+      "tags": [
+        "cp310-abi3-manylinux2014_x86_64",
+        "cp310-abi3-manylinux_2_17_x86_64"
+      ],
+      "url": "https://files.pythonhosted.org/packages/3a/40/6706b82693715581457c6d5423eaa7faae576bb0526c5738a57085eb4449/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "0.23.3"
+    },
+    "tqdm": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "tqdm",
+      "elf": {},
+      "executed": false,
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MPL-2.0 AND MIT",
+      "license_files": {
+        "tqdm-4.70.1.dist-info/licenses/LICENCE": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+      },
+      "name": "tqdm-4.70.1-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 8,
+      "requires_dist_sha256": "24f1184974bfc5df5237a5f9f96cb3d32653030320a1f72b416c42282ea2a3e8",
+      "requires_python": ">=3.8",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "size": 80199,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+      "version": "4.70.1"
+    },
+    "truststore": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "truststore",
+      "elf": {},
+      "executed": false,
+      "filename": "truststore-0.10.5-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "truststore-0.10.5.dist-info/licenses/LICENSE": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca"
+      },
+      "name": "truststore-0.10.5-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">= 3.10",
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "size": 19017,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+      "version": "0.10.5"
+    },
+    "typing-extensions": {
+      "active_dependencies": [],
+      "byte_verified": true,
+      "distribution": "typing-extensions",
+      "elf": {},
+      "executed": false,
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "PSF-2.0",
+      "license_files": {
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+      },
+      "name": "typing_extensions-4.16.0-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 0,
+      "requires_dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "requires_python": ">=3.9",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "size": 45571,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "version": "4.16.0"
+    },
+    "typing-inspection": {
+      "active_dependencies": ["typing-extensions"],
+      "byte_verified": true,
+      "distribution": "typing-inspection",
+      "elf": {},
+      "executed": false,
+      "filename": "typing_inspection-0.4.4-py3-none-any.whl",
+      "final_host": "files.pythonhosted.org",
+      "installed": false,
+      "license": "MIT",
+      "license_files": {
+        "typing_inspection-0.4.4.dist-info/licenses/LICENSE": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3"
+      },
+      "name": "typing_inspection-0.4.4-py3-none-any.whl",
+      "newly_downloaded": true,
+      "requires_dist_count": 1,
+      "requires_dist_sha256": "6bbbcad3e7e0bd8cd8edb927bd6aaa53fad023be273097c500417daa402f9c4a",
+      "requires_python": ">=3.10",
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+      "size": 14750,
+      "tags": ["py3-none-any"],
+      "url": "https://files.pythonhosted.org/packages/67/81/4add07e5172b7ac40d8ed5ff580409a7801a4fe26d529bdd915401dabfbe/typing_inspection-0.4.4-py3-none-any.whl",
+      "version": "0.4.4"
+    }
+  }
+}

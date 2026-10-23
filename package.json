@@ -8,6 +8,7 @@
   },
   "packageManager": "npm@10.9.9",
   "scripts": {
+    "rag:index": "node scripts/rag-index.mjs",
     "prebuild": "npm run validate:translations",
     "dev": "NEXT_TELEMETRY_DISABLED=1 next dev --hostname 127.0.0.1",
     "build": "node --experimental-strip-types scripts/build-site.ts",

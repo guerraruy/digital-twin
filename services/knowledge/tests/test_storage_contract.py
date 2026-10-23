@@ -244,8 +244,11 @@ def test_destructive_identity_requires_all_attestations(target):
 
 def test_migration_safety_inventory():
     # Textual guardrails only. PostgreSQL parsing, roles and RLS remain unverified.
-    paths = sorted((ROOT / 'supabase/migrations').glob('*.sql'))
-    assert len(paths) == 2
+    # Keep all original M1-06 assertions scoped to its two accepted migrations.
+    # M1-07's additive function has separate publication/security tests.
+    from knowledge.database_harness import MIGRATIONS
+    paths = [ROOT / 'supabase/migrations' / name for name in MIGRATIONS]
+    assert len(paths) == 2 and all(path.is_file() for path in paths)
     sql = '\n'.join(path.read_text().lower() for path in paths)
     for table in ('sources', 'documents', 'document_chunks', 'corpus_releases', 'corpus_release_documents'):
         assert f'create table public.{table} (' in sql

@@ -1,0 +1,23 @@
+# Generated context only; an exact catalog audit is mandatory before building.
+**
+!stage-c.Dockerfile
+!stage-c-entry.py
+!.dockerignore
+!runtime/
+!runtime/**
+!application/
+!application/**
+!fixtures/
+!fixtures/cv/
+!fixtures/cv/valid.md
+!fixtures/courses/
+!fixtures/courses/valid.md
+**/.env*
+**/.git
+**/.git/**
+**/__pycache__
+**/*.pyc
+application/content
+application/content/**
+application/public
+application/public/**

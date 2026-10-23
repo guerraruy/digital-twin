@@ -1,0 +1,409 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ApprovedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": ["cv", "course"],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "path": {
+          "pattern": "^content/(?:cv\\.md|courses/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\\.md)$",
+          "title": "Path",
+          "type": "string"
+        },
+        "visibility": {
+          "const": "public",
+          "title": "Visibility",
+          "type": "string"
+        },
+        "status": {
+          "const": "approved",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": ["id", "source_type", "path", "visibility", "status"],
+      "title": "ApprovedSource",
+      "type": "object"
+    },
+    "ChunkExpectation": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Chunk Key",
+          "type": "string"
+        },
+        "group_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Group Key",
+          "type": "string"
+        },
+        "group_position": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Group Position",
+          "type": "integer"
+        },
+        "content_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "context_group_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Context Group Hash",
+          "type": "string"
+        },
+        "embedding_input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Embedding Input Hash",
+          "type": "string"
+        },
+        "descriptor_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Descriptor Hash",
+          "type": "string"
+        },
+        "token_count": {
+          "maximum": 800,
+          "minimum": 1,
+          "title": "Token Count",
+          "type": "integer"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation"
+        },
+        "provenance": {
+          "$ref": "#/$defs/EvidenceProvenance"
+        }
+      },
+      "required": [
+        "chunk_key",
+        "group_key",
+        "group_position",
+        "content_hash",
+        "context_group_hash",
+        "embedding_input_hash",
+        "descriptor_hash",
+        "token_count",
+        "citation",
+        "provenance"
+      ],
+      "title": "ChunkExpectation",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["cv", "course"],
+          "title": "Kind",
+          "type": "string"
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Anchor"
+        },
+        "course_slug": {
+          "default": null,
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Course Slug",
+          "type": "string"
+        }
+      },
+      "required": ["kind", "anchor"],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ContextGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "group_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Group Key",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "unit_key": {
+          "pattern": "^[a-z][a-z0-9/-]*$",
+          "title": "Unit Key",
+          "type": "string"
+        },
+        "grouping_policy_version": {
+          "const": "semantic-unit-v1",
+          "title": "Grouping Policy Version",
+          "type": "string"
+        },
+        "ordered_chunk_keys": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9/-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Ordered Chunk Keys",
+          "type": "array"
+        },
+        "tokenizer_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Tokenizer Fingerprint",
+          "type": "string"
+        },
+        "preprocessing_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Preprocessing Fingerprint",
+          "type": "string"
+        },
+        "context_group_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Context Group Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "group_key",
+        "source_id",
+        "unit_key",
+        "grouping_policy_version",
+        "ordered_chunk_keys",
+        "tokenizer_fingerprint",
+        "preprocessing_fingerprint",
+        "context_group_hash"
+      ],
+      "title": "ContextGroup",
+      "type": "object"
+    },
+    "CorpusManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "canonical_json_version": {
+          "const": 1,
+          "title": "Canonical Json Version",
+          "type": "integer"
+        },
+        "publication_policy": {
+          "const": "manifest-public-approved-snapshot-v1",
+          "title": "Publication Policy",
+          "type": "string"
+        },
+        "embedding_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Embedding Fingerprint",
+          "type": "string"
+        },
+        "tokenizer_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Tokenizer Fingerprint",
+          "type": "string"
+        },
+        "preprocessing_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Preprocessing Fingerprint",
+          "type": "string"
+        },
+        "documents": {
+          "items": {
+            "$ref": "#/$defs/ReleaseDocument"
+          },
+          "minItems": 1,
+          "title": "Documents",
+          "type": "array"
+        },
+        "counts": {
+          "$ref": "#/$defs/ReleaseCounts"
+        }
+      },
+      "required": [
+        "schema_version",
+        "canonical_json_version",
+        "publication_policy",
+        "embedding_fingerprint",
+        "tokenizer_fingerprint",
+        "preprocessing_fingerprint",
+        "documents",
+        "counts"
+      ],
+      "title": "CorpusManifest",
+      "type": "object"
+    },
+    "DocumentRevision": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": ["cv", "course"],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "document_revision": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Revision",
+          "type": "string"
+        },
+        "document_content_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Document Content Hash",
+          "type": "string"
+        },
+        "raw_source_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Raw Source Hash",
+          "type": "string"
+        },
+        "parser_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Parser Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_path",
+        "source_type",
+        "source_locale",
+        "document_revision",
+        "document_content_hash",
+        "raw_source_hash",
+        "parser_fingerprint"
+      ],
+      "title": "DocumentRevision",
+      "type": "object"
+    },
+    "EvidenceProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "normalized_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Normalized Refs",
+          "type": "array"
+        }
+      },
+      "required": ["normalized_refs"],
+      "title": "EvidenceProvenance",
+      "type": "object"
+    },
+    "ReleaseCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Sources",
+          "type": "integer"
+        },
+        "documents": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Documents",
+          "type": "integer"
+        },
+        "chunks": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Chunks",
+          "type": "integer"
+        },
+        "groups": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Groups",
+          "type": "integer"
+        }
+      },
+      "required": ["sources", "documents", "chunks", "groups"],
+      "title": "ReleaseCounts",
+      "type": "object"
+    },
+    "ReleaseDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/ApprovedSource"
+        },
+        "revision": {
+          "$ref": "#/$defs/DocumentRevision"
+        },
+        "chunks": {
+          "items": {
+            "$ref": "#/$defs/ChunkExpectation"
+          },
+          "minItems": 1,
+          "title": "Chunks",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/ContextGroup"
+          },
+          "minItems": 1,
+          "title": "Groups",
+          "type": "array"
+        }
+      },
+      "required": ["source", "revision", "chunks", "groups"],
+      "title": "ReleaseDocument",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "release_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Release Id",
+      "type": "string"
+    },
+    "manifest": {
+      "$ref": "#/$defs/CorpusManifest"
+    }
+  },
+  "required": ["release_id", "manifest"],
+  "title": "ReleaseManifest",
+  "type": "object"
+}

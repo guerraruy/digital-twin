@@ -133,7 +133,7 @@ class Harness:
     def __init__(self, authorization_file, *, _process=None):
         reject_environment(dict(os.environ))
         self._authorization_file = authorization_file
-        self._migrations = migration_bytes()
+        self._migrations = self.migration_bytes()
         self._authorize()  # Before process discovery or any Docker request.
         self._process = _process if _process is not None else Process()
         self.container = None
@@ -150,6 +150,9 @@ class Harness:
         self.receipts = []
         self.ownership = None
         self.daemon_id = None
+
+    def migration_bytes(self):
+        return migration_bytes()
 
     def __repr__(self):
         return 'Harness(<redacted>)'

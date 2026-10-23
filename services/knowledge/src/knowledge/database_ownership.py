@@ -86,7 +86,7 @@ def validate(value):
                 or not re.fullmatch('sha256:[a-f0-9]{64}', intent['image_id'])
                 or intent['endpoint'] != 'unix://' + str(Path.home() / '.docker/run/docker.sock')
                 or not re.fullmatch('[A-Za-z0-9:-]{8,128}', intent['daemon_id'])
-                or intent['authorization_scope'] != 'M1-06-stage-b2'
+                or intent['authorization_scope'] not in ('M1-06-stage-b2', 'M1-07-stage-c')
                 or intent['labels'] != {'digital-twin.project': intent['project'], 'digital-twin.owner': intent['execution_nonce']}
                 or intent['types'] != {'container': 'container', 'volume': 'volume'}
                 or intent['names'] != {'container': intent['project'], 'volume': intent['project'] + '-data'}
@@ -125,6 +125,8 @@ def validate(value):
 
 class Receipt:
     """Single writer, exclusive directory, fsync + atomic replacement, no reuse."""
+    validate = staticmethod(validate)
+    kinds = ('container', 'volume')
     def __init__(self, path):
         self.path = Path(path)
         if self.path.name != 'receipt.json':
@@ -145,7 +147,7 @@ class Receipt:
             envelope = json.loads(self.raw, object_pairs_hook=unique)
             if set(envelope) != {'payload', 'sha256'} or digest(envelope['payload']) != envelope['sha256']:
                 raise IsolationError()
-            validate(envelope['payload'])
+            self.validate(envelope['payload'])
             self.value = envelope['payload']
             info = self.path.lstat()
             self.file_identity = (info.st_dev, info.st_ino)
@@ -161,8 +163,8 @@ class Receipt:
             raise IsolationError()
         value = {'version': 1, 'intent': copy.deepcopy(intent), 'intent_sha256': digest(intent),
                  'generation': 0, 'failure': None,
-                 'resources': {k: {'state': 'planned', 'metadata': None} for k in ('container', 'volume')}}
-        validate(value)
+                 'resources': {k: {'state': 'planned', 'metadata': None} for k in cls.kinds}}
+        cls.validate(value)
         path.parent.mkdir(mode=0o700)  # Exclusive; never replace an existing run.
         for name, raw in [('lock', b''), ('receipt.json', canonical({'payload': value, 'sha256': digest(value)}))]:
             fd = os.open(path.parent / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
@@ -205,7 +207,7 @@ class Receipt:
         else:
             raise IsolationError()
         value['generation'] += 1
-        validate(value)
+        self.validate(value)
         raw = canonical({'payload': value, 'sha256': digest(value)})
         temporary = self.path.parent / 'receipt.pending'
         fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
@@ -358,6 +360,8 @@ def cleanup_owned(receipt, call, get, check_context):
 
 class Recovery:
     """Separate cleanup scope; never constructs a Harness or credentials."""
+    AUTHORIZATION_SCOPE = 'M1-06-cleanup'
+    EXECUTION_SCOPE = 'M1-06-stage-b2'
     def __init__(self, authorization_file, *, _process=None):
         from . import database_harness as db
         db.reject_environment(dict(os.environ))
@@ -380,7 +384,7 @@ class Recovery:
             p = self.permission
             if (set(p) != {'scope', 'operations', 'expires_at', 'context', 'daemon_id', 'image_digest',
                            'receipt_path', 'execution_nonce', 'intent_sha256', 'resources'}
-                    or p['scope'] != 'M1-06-cleanup' or p['operations'] != ['cleanup']
+                    or p['scope'] != self.AUTHORIZATION_SCOPE or p['operations'] != ['cleanup']
                     or p['context'] != db.CONTEXT or p['image_digest'] != db.DIGEST):
                 raise IsolationError()
             expiry = datetime.fromisoformat(p['expires_at'])
@@ -400,7 +404,8 @@ class Recovery:
         value = self.receipt.value; intent = value['intent']
         expected = {kind: (item['metadata']['id' if kind == 'container' else 'name'] if item['metadata'] else None)
                     for kind, item in value['resources'].items()}
-        if (self.permission['execution_nonce'] != intent['execution_nonce']
+        if (intent['authorization_scope'] != self.EXECUTION_SCOPE
+                or self.permission['execution_nonce'] != intent['execution_nonce']
                 or self.permission['intent_sha256'] != value['intent_sha256']
                 or self.permission['daemon_id'] != intent['daemon_id'] or self.permission['resources'] != expected):
             raise IsolationError()

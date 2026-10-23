@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "scope": "M1-07-stage-c",
+  "base_image_digest": "sha256:cd4ccfdaf62cbfeb5c6ee19ef0dd663406d4ed740c320b324d016a90e85385b3",
+  "platform": "linux/amd64",
+  "python_version": "3.14.5",
+  "runner_uid": 39431,
+  "result_image_digest": null,
+  "runtime_artifact_sha256": null,
+  "application_artifact_sha256": null,
+  "fixture_artifact_sha256": null,
+  "owner_approved": false
+}

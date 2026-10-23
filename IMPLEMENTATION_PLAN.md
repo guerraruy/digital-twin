@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `In progress` under D95: D94 Stage C accepted; guarded first-real-publication CLI/dry-run and retained localhost target preparation are offline only; persistent resource creation, actual Voyage processing and real publication remain separately gated; all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,377 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-07 first-real-publication offline preparation (D95)
+
+October 23, 2026. Owner accepts D94 Stage C and authorizes minimum offline CLI,
+dry-run and persistent-local target preparation using the existing indexer/store,
+Voyage adapter, Python 3.14.5, dependencies and fingerprint. Existing approved tools
+suffice; no new tool, image/runtime research, migration or deployment work.
+Real corpus transmission, expense, persistent resources/migrations and publication
+remain separately gated. Proposed persistent endpoint `127.0.0.1:55474`, distinct
+owned volume and restricted SCRAM login require explicit execution approval.
+The persistent connector has no resource cleanup/removal operation; Stage C's
+disposable profile remains unchanged. [Preparation evidence and next approvals](docs/verification/M1-07-publication-readiness.md).
+Fresh offline verification: **1,239 Python**, **479 TypeScript** (unchanged isolated
+rerun after four initial timing failures), focused **149**, types/lint/content/
+translation/format checks passed; final assertion correction and target-preflight
+hardening are included. Dry-run: two documents, 33 chunks, 25 groups, 5,744 tokens,
+one request, USD 0.00068928 estimate / USD 0.0036 conservative envelope; no charge.
+No staging/commit authorized; preserve the accepted 52-file Stage C checkpoint
+separately from D95 changes. M1-07 **In progress**, not Done; D08/D78–D94 preserved.
+
+### M1-07 qualified test vector lookup and fresh run (D94)
+
+October 23, 2026. Owner accepts D93 and authorizes minimal test-only vector
+operator qualification, focused offline regressions and one conditional fresh
+localhost synthetic run. Existing approved tools suffice; no new infrastructure,
+dependency, grant, migration, global search-path, indexing logic or fingerprint change.
+The legacy suite retains its empty-schema migration rollback tests; a read-only,
+rolled-back restricted-role smoke runs immediately after migration two's existing
+grants and repeats after migration three. Historical 208 checks remain intact.
+Fresh authority, first-failure stop and exact cleanup remain mandatory.
+[Actual Stage C evidence](docs/verification/M1-07-stage-c.md): focused **272 passed**;
+both live operator smokes, original **208 SQL invocations**, **60 publication
+cases**, five role probes and complete real adapter integration passed. Initial
+ready/repeat, lookup/isolation, revision coexistence and all three failure/rollback/
+revocation/previous-ready scenarios passed. All owned resources removed, temporary
+memberships and authority revoked, port free; inventories unchanged. **Stage C
+local synthetic acceptance complete** (one authorized fresh build). Real-corpus
+provider/privacy/expense/publication remain separately gated. M1-07 **In progress**,
+not Done; historical D08/D78–D93 preserved.
+
+### M1-07 publication fixture role correction and fresh run (D93)
+
+October 23, 2026. Owner accepts D92 and authorizes narrow fixture corrections,
+preventive role-context review of all 60 publication definitions, full applicable
+offline regressions and one conditional fresh localhost synthetic Stage C run.
+No grants, migrations, RLS, dependencies, fingerprints or canonical content may
+change. Existing approved tools suffice; no new tooling or infrastructure research.
+Fresh authority must replace all revoked attempts; first mandatory live failure
+stops execution without retry or code changes. Exact cleanup remains mandatory.
+[Actual results](docs/verification/M1-07-stage-c.md): 1,198 Python / 479 TypeScript
+passed. All 60 publication definitions, five role probes and 208 legacy SQL
+invocations passed. Real adapter initial persistence/readiness and idempotent
+repeat passed; the first test vector lookup failed with 42883 (unqualified
+extension operator). Later revision/failure-injection phases not reached. Exact
+cleanup and revocations verified; no retry. Separate narrow query correction and
+fresh execution approval required. Historical D08/D78–D92 remain unchanged. M1-07 **In progress**, not Done.
+
+### M1-07 lifecycle-aware stopped-container correction (D92)
+
+October 22, 2026. Owner authorizes a narrow stopped-container NetworkID correction,
+focused/full offline verification and one conditional fresh synthetic execution
+on `127.0.0.1:55473:5432` with the cached immutable Trixie image. Earlier permissions
+remain revoked. Existing approved tools suffice; no new infrastructure research,
+dependency, runtime, migration, content or fingerprint change.
+
+Stopped configuration/ownership is verified without requiring an assigned runtime
+endpoint. Running attachment must correlate the full network ID, endpoint ID,
+IPv4 address and independent network membership; contradictory state fails closed.
+[Actual Stage C outcome](docs/verification/M1-07-stage-c.md) records the fresh
+execution and cleanup after offline gates. Historical D08/D78–D91 and M1-06 remain
+unchanged. Final offline evidence: 1,128 Python / 479 TypeScript passed. The one
+October 23 execution started PostgreSQL 17.11/pgvector 0.8.7, applied three
+migrations and completed the 208-invocation legacy suite. It stopped on publication
+case 10 (`unknown-release`: expected 55000, actual 42501; missing restricted-role
+selection in the test). Nine of 60 new definitions completed; real indexer phase
+not reached. All owned resources removed and authority revoked; no retry or live
+correction. Separate bounded test correction/execution approval required.
+M1-07 remains **In progress**, not Done.
+
+### M1-07 orphan recovery and bounded localhost correction (D91)
+
+October 22, 2026. Owner authorizes exact D90 orphan-network recovery, strict
+acceptance of Docker's verified IPv4 option, durable creation identity before
+configuration validation, focused/full offline checks and one conditional fresh
+synthetic run on `127.0.0.1:55473:5432`. D90 permission stays revoked. Existing
+approved tools suffice; no architecture, dependency, migration or fingerprint change.
+
+[Current recovery and Stage C evidence](docs/verification/M1-07-stage-c.md).
+The exact orphan was independently verified, removed once, absence confirmed and
+its receipt reconciled. A built-in bridge ID change was observed and retained;
+no command targeted that bridge. Strict option validation and private fsynced
+creation acknowledgement now permit empty, identity-verified cleanup even after
+configuration failure; missing/corrupt identity or foreign endpoints still block.
+Final offline verification: 1,100 Python tests, 479 TypeScript tests, 79 focused
+local and 264 legacy security tests pass. One fresh run passed network validation
+but stopped before startup because the existing attestation rejects Docker's empty
+`NetworkID` on a stopped container. Zero SQL/migrations/indexer tests executed;
+no retry or live implementation edits. All exact owned resources were independently
+verified and removed under cleanup authority; both permissions revoked, port free,
+cached images and fresh-run unrelated inventory preserved. A small stopped-state
+attestation/test correction and fresh execution approval remain required. M1-06/D08
+and historical evidence preserved. M1-07 remains **In progress**, not Done.
+
+### M1-07 one local synthetic execution stopped (D90)
+
+October 22, 2026. Owner accepts D89 and authorizes one local synthetic execution,
+exact `127.0.0.1:55473:5432`, cached immutable Trixie image, restricted SCRAM
+credentials, three migrations, fixed tests and exact-resource cleanup. The scoped
+native-library residual risk is accepted only for this test; no general clearance,
+production permission or change to M1-06/D08. Existing tools suffice.
+
+[Actual Stage C results and recovery identity](docs/verification/M1-07-stage-c.md):
+local Docker Desktop Engine 29.8.0/image/port preflight passed. One bridge created;
+mandatory validation rejected Docker-added `com.docker.network.enable_ipv4=true`.
+Stopped without retry: no container/volume/DB, zero migrations/SQL/indexer tests.
+Cleanup refused the unrecorded network identity; one empty, precisely identified
+network remains for separately approved guarded recovery. Execution permission
+revoked; unrelated resource inventories and cached images preserved. No code,
+expectation, dependency, migration or fingerprint correction made during execution.
+A bounded offline validator/creation-recording correction and fresh live approval
+are needed. M1-07 remains **In progress**, not Done; no real corpus publication.
+
+### M1-07 simplified localhost integration (D89)
+
+October 22, 2026. Owner explicitly authorizes offline implementation of the Mac
+Python 3.14.5/Psycopg 3.3.6 synthetic test path using the cached immutable Trixie
+image and one separately authorized IPv4 localhost mapping. This narrowly
+supersedes custom-image/container-Python/network-none/zero-port/3.14.9-rollover and
+comprehensive native-clearance prerequisites for M1-07 local synthetic testing
+only. Historical D78–D88, M1-06, production protections and D08 remain unchanged.
+
+[Offline implementation and execution gates](docs/verification/M1-07-local-integration.md):
+fixed loopback connection/identity/SCRAM guards, dedicated private bridge and independent
+socket observation, existing SQL cases plus real shared-indexer wiring, durable
+ownership/membership cleanup and separate cleanup-only recovery. Existing tools
+suffice; no dependency, runtime, migration or fingerprint change. No Docker,
+PostgreSQL or provider contact authorized this turn. Fresh operational approval
+must bind exact daemon, image, port, hashes and expiry before one disposable run.
+M1-07 remains **In progress**, not Done; real corpus/provider/publication separate.
+
+### M1-07 Stage C3 immutable Trixie qualification (D88)
+
+October 22, 2026. Owner accepts D87 and authorizes one exact Linux/amd64 Trixie
+image acquisition plus local metadata/static package/ELF/security assessment only.
+No build, container/SQL execution, dependency/runtime change, identity activation or
+publication is approved. M1-07 remains **In progress**; D08 and D78–D87 preserved.
+
+[Stage C3 qualification](docs/verification/M1-07-stage-c3.md): local daemon and
+resolved ownership preflight passed; exact manifest
+`sha256:c9f9997c9a711499b212133bc33ea05055d11dfb1e2ce243b516b1f55f0e5eb4`
+acquired once and retained, with the Bookworm image unchanged. Debian 13.7,
+PostgreSQL 17.11/pgvector 0.8.7 artifacts, libpq 18.6 and patched OpenSSL
+3.5.7-1~deb13u3 verified statically. Eleven SONAMEs and historical/new-runtime
+symbol checks pass. **Overall security/build qualification withheld:** affected
+XZ/libxml2 and unresolved glibc/client-library and Python-bundled SQLite/zlib
+findings need bounded native remediation/provenance review. No new waiver.
+CPython 3.14.9/plain Psycopg 3.3.6 remain conditional version/API directions;
+specific artifact approval and coordinated rollover remain separate from builds
+and fresh Stage C H5 execution. Existing approved tools suffice.
+
+### M1-07 Stage C2 candidate acquisition and shadow assessment (D87)
+
+October 22, 2026. Owner accepts D86, approves coordinated CPython 3.14.9 as the
+preferred direction subject to deterministic verification/regressions, and authorizes
+only exact official candidate artifacts, isolated shadow preparation, Trixie registry/
+security assessment and a rollover plan. No accepted runtime/lock/fingerprint/base
+replacement, Docker/SQL execution or publication is authorized. M1-07 remains
+**In progress**; D08 and historical D78–D86 evidence remain unchanged.
+
+[Stage C2 evidence and bounded rollover plan](docs/verification/M1-07-stage-c2.md)
+records verified Astral 20261021 Mac/Linux 3.14.9 archives, the isolated Mac candidate,
+twice-per-runtime deterministic approved/synthetic preparation and an explicit
+[old/new identity mapping](docs/verification/M1-07-stage-c2-identities.json).
+Normalized content/citations are unchanged; the candidate embedding fingerprint is
+`3bc7e3721dca33e104421317801906203271ec03b0a03c7a5ba0842e4250a964`, not a
+replacement accepted baseline. Trixie amd64 manifest metadata is verified, but its
+installed packages/security and actual runtime are not cleared. Plain Psycopg remains
+a conditional plan. Exact dependency/runtime rollover, patched native prerequisites,
+image acquisition/build, credential handoff, recovery and fresh H5 execution remain
+separate gates. Existing approved tools suffice; no additional tool or dependency version introduced.
+
+### M1-07 cached-base and runtime identity follow-up (D86)
+
+October 22, 2026. Owner accepts D85 and authorizes only verified cached local
+Docker context/daemon/image metadata and static export inspection, offline identity
+analysis and documentation. No containers, registry access, SQL, replacements or
+status change authorized. M1-07 remains **In progress**; D08 and D78–D85 preserved.
+
+[Read-only findings and rollover proposal](docs/verification/M1-07-d85-follow-up.md):
+exact approved base verified; Debian 12.15, libpq 18.6 and OpenSSL
+3.0.22-1~deb12u1. Debian identifies affected SSL revisions; all eleven old unresolved
+SONAMEs are statically present, but this does not clear security or prove runtime
+execution. Recommend coordinated CPython 3.14.9 with newly derived, versioned
+identities and plain Psycopg 3.3.6, conditional on separately approved patched base,
+runtime/dependency/artifact and identity rollover work. Preserve the original
+fingerprint and evidence; no new fingerprint calculated or contract formula changed.
+Existing tools suffice; static checks only, no full application rerun. Image assembly,
+credential handoff, membership recovery and fresh Stage C execution remain gated.
+
+### M1-07 D84 security/runtime assessment (D85)
+
+October 22, 2026. Owner accepts D84 as historical acquisition evidence, rejects an
+image with unresolved vulnerable native libraries, and authorizes bounded metadata,
+static compatibility/security/license assessment and documentation only. No runtime,
+dependency/base replacement, installation, Docker/SQL action or new waiver approved.
+M1-07 remains **In progress**; D08 and D78–D84 are preserved.
+
+[Assessment and proposed remediation](docs/verification/M1-07-d84-security-assessment.md)
+recommends Option A conditionally: newest verified Astral CPython 3.14.9/20261021
+(OpenSSL 3.5.9), plain Psycopg 3.3.6 and verified patched system libpq. System SSL
+status in the exact cached base is unverified; relevant Bookworm advisories remain
+open. Python patch versions participate in parser/preprocessing/embedding identities,
+so a patched image-only runtime cannot silently retain the approved fingerprint.
+Read-only scoped H5 base-image inventory plus explicit runtime/identity decisions
+must precede replacement approval. All existing artifacts/hashes remain unchanged.
+Only lightweight metadata/static/documentation checks; no full application rerun.
+
+### M1-07 Stage C1 artifact acquisition and verification (D84)
+
+October 22, 2026. Owner accepts D83 and authorizes only exact Linux runtime/wheel
+artifact acquisition, hash/provenance/static compatibility review and local staging.
+Existing approved tools suffice; no tool installation, dependency upgrade, remote
+installer, host package installation, Linux executable, Docker or database action.
+M1-07 remains **In progress**.
+
+Acquired Astral's immutable 20260510 standard-GIL CPython 3.14.5 Linux x86_64 stripped
+archive and 25 exact lock/catalog wheels; all hashes and active metadata dependencies
+match. Downloaded SHA256SUMS also matches its published digest. A private local
+80-file input set and supplementary verification catalog preserve the unchanged
+57 operational bindings, three migrations and dependency locks. No active runtime
+approval or execution permission is enabled.
+
+**Stopped before final build readiness:** observed runtime OpenSSL 3.5.6 and Psycopg
+OpenSSL 3.5.8 fall in a published affected range; Python 3.14.5 predates later security
+fixes. Native-library availability in the exact base and complete redistribution
+notices are unverified. No version substitution or risk waiver. Runtime assembly,
+package installation, revised Dockerfile/derived-image handoff, image build and fresh
+H5 execution require separate decisions/approval. [Acquisition, exact hashes and
+verification](docs/verification/M1-07-stage-c1.md). Fresh offline checks: **1,021
+Python**, **68 focused**, **479 Vitest / 16 files**; types/lint/content/format/lock/
+artifact-preservation checks pass. D78–D83 and D08 remain unchanged.
+
+### M1-07 offline Stage C runtime readiness (D83)
+
+October 22, 2026. Owner accepts D82 and authorizes narrowly scoped offline runtime,
+security/test and documentation preparation only. Existing approved tools suffice;
+no tool activation, installation, artifact acquisition, Docker/SQL/provider access,
+authorization issuance or publication. M1-07 remains **In progress**.
+
+Root-owned runtime controls, repository-relative schema/tokenizer layout and fresh
+synthetic first-run persistence are corrected. A deterministic artifact catalog
+records 25 locked Linux wheels, 45 application files, two synthetic source fixtures,
+the verified local tokenizer and CPython's published source checksum. All application
+paths are included in 57 fixed harness test bindings; three migrations remain exact.
+Linux runtime/toolchain/shared libraries, assembled artifact hashes and final image
+identity remain unresolved. The harness continues to refuse resource creation;
+derived-image receipt/credential/cleanup handoff still needs bounded implementation
+once exact artifacts are approved. No static/fake check proves real isolation/RLS.
+
+[Runtime readiness, verification and next approval](docs/verification/M1-07-runtime-readiness.md).
+D78–D82 evidence, approved migrations, canonical content/source approvals, upstream
+hashes/fingerprint and D08's five findings/deadline are preserved. Fresh offline verification: **1,021 Python**, **71 final focused**, **479 Vitest /
+16 files**; types/lint/content/schema/format/lock and preservation checks pass.
+No build or Stage C execution is authorized by this record.
+
+### M1-07 Stage C0 Psycopg architecture and implementation (D82)
+
+October 22, 2026. Owner approves Psycopg 3, project-local exact
+`psycopg[binary]==3.3.6` installation and bounded offline adapter/orchestration,
+membership security remediation, integrity bindings, synthetic tests and an unbuilt
+derived-image definition. No custom psql transport. M1-07 remains **In progress**.
+
+Official PyPI metadata/artifact hashes reviewed before installation. Only Psycopg,
+matching binary and expected Windows-only tzdata 2026.5 enter the lock; existing
+package records remain unchanged. No new ORM/pool/SDK/formatter. Local import:
+3.3.6 binary, libpq 180006. No database connection or credential inspection.
+The actual adapter uses fixed bound SQL/native transactions; shared indexing retains
+default-deny CLI and stops on uncertain COMMIT without retries/failure marking.
+Publisher membership now has durable receipt-bound intent, checked grant/revoke,
+failure blocking and separately authorized exact-resource disposal recovery.
+
+[Implementation and evidence](docs/verification/M1-07-stage-c0.md) preserves D81
+history. Derived runtime artifacts/result digest are unapproved and absent; no image
+build/pull/start or Docker/SQL/provider/hosted call. Stage C execution remains closed
+until image review and matching authorization/receipt/handoff preparation. Stage D
+remains separately gated. D78–D81, SQL migrations, canonical inputs/fingerprint and
+D08's five findings/deadline are preserved. Final offline verification: **997 full
+Python**, **44 focused C0**, **479 Vitest / 16 files**; types/lint/content/schema/
+format/lock and protected-history checks pass. Static/fake tests do not prove real
+PostgreSQL transactions, RLS or runtime isolation.
+
+### M1-07 Stage C0 offline authorization and transport gate (D81)
+
+October 22, 2026. Owner accepts D80 and authorizes bounded offline adapter/indexer
+integration, publisher-membership security remediation and test/hash expansion,
+conditional on an approved executable parameterized PostgreSQL transport.
+**Stopped at that feasibility gate:** no installed/approved Python driver or
+persistent parameterized connector exists. The existing fixed-suite psql SQL-text
+API creates a new session per call and is not a production adapter.
+
+The [C0 feasibility report](docs/verification/M1-07-stage-c0.md) proposes a separately
+reviewed fixed-operation persistent container-local psql transport, retaining real
+parameter binding and network-none isolation, with no dependency installation.
+Psycopg 3.3.6/binary 3.3.6 is an unapproved optional alternative; host installation
+alone does not solve container isolation/connection placement. No adapter, indexer,
+membership or harness changes were made. New transport-design approval is required
+before continuing implementation; no operational authorization was issued.
+M1-07 remains **In progress** and Stage C is not ready. D80 and D08 are unchanged.
+
+### M1-07 Stage B acceptance and guarded Stage C preflight (D80)
+
+October 22, 2026. Owner accepts Stage B under D79 and authorizes two independent
+synthetic PostgreSQL builds, conditional on the mandatory integration/security
+preflight. **Stopped before Docker contact or resource creation:** no PostgreSQL
+`CorpusStore` adapter exists and `rehearse_index` permits only the memory double.
+The prepared SQL fixture runner cannot prove end-to-end indexer persistence.
+No authorization file/receipt was created, SQL executed or operational retry made.
+M1-07 remains **In progress**; Stage C is not complete or database-verified.
+
+The [Stage C preflight report](docs/verification/M1-07-stage-c.md) records the missing
+adapter/transaction/orchestration/test work requiring separate offline approval.
+It also identifies that unexpected failure before the harness's successful
+publisher-membership revoke has no guaranteed failure-finally revocation; this
+needs review before execution. No accepted migration or implementation was changed.
+Existing approved tools suffice for this documentation/offline review; no tool,
+dependency, image, provider or hosted connection was added. D78/D79 evidence and
+D08's exact findings/deadline remain unchanged. Stage D remains separately gated.
+
+### M1-07 Stage A acceptance and Stage B offline authorization (D79)
+
+October 22, 2026. Owner accepts D78 Stage A and authorizes Stage B only: one
+additive publication-permission migration, strict synthetic SQL acceptance cases,
+and a separately scoped M1-07 harness/authorization extension, all offline.
+**M1-07 remains In progress.** D78 and historical evidence remain unchanged.
+Reviewed the complete 14-path Stage A inventory and actual contracts; no material
+Stage A defect invalidating the SQL design was found. Existing T07/T08/T09 tools
+suffice, with official PostgreSQL 17 RLS/function/ownership/hash documentation;
+no dependency, tool installation or new connection is needed.
+
+No Docker inspection/lifecycle, PostgreSQL/SQL/migration execution, Voyage request,
+hosted Supabase, actual publication, CI/deployment or later task is authorized.
+Stage C requires fresh, separately scoped expiring permission and real restricted-role
+verification. Stage D processing/expense/publication approval remains outstanding.
+See [Stage B verification](docs/verification/M1-07-stage-b.md).
+Offline Stage B is complete: final 953 Python, 516 focused (subset), 479 Vitest,
+validators/types/lint/format/schema/hash/lock/preservation checks pass. Sixty new
+SQL cases (42 expected-error definitions) are prepared, none executed. A setup-order
+correction defers temporary publisher membership until after the unchanged legacy
+suite. Ready for separately authorized Stage C; real PostgreSQL behavior is unverified.
+
+### M1-07 Stage A offline integration authorization (D78)
+
+October 22, 2026. Owner accepts the completed read-only M1-07 assessment and
+explicitly authorizes Stage A only: deterministic release contracts, approved
+source/snapshot preparation, fake-provider orchestration, persistence interfaces,
+guarded Python/npm delegation, offline tests and documentation. **M1-07 In progress**.
+Existing approved T07/T08/T10 tools suffice; no dependencies or tools added.
+Stage A delivers the deterministic manifest/schema and fake lifecycle implementation.
+Verification: 900 full Python, 78 focused plus seven final schema checks (one
+overlap), 479 Vitest; validators/types/lint/format/lock/preservation gates pass.
+No real database/provider behavior is claimed; Python autoformatting is unavailable
+without an unapproved tool, so syntax/indentation/manual style were checked.
+The assessment's two sources / 33 chunks / 25 groups / 5,744 local tokens and
+unchanged derived embedding fingerprint are the preparation baseline, not live
+indexing evidence. D77 and all historical evidence remain intact.
+
+No Stage B permission migration, Docker/PostgreSQL/SQL, real Voyage transmission,
+real publication, hosted Supabase, CI/deployment or later task is authorized.
+The proposed narrow publication permission design requires separate owner approval.
+See [Stage A implementation and verification](docs/verification/M1-07-stage-a.md).
+D08 and the MVP/V1 acceptance checklists remain unchanged.
 
 ### M1-06 final owner approval and completion (D77)
 
@@ -2645,7 +3016,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-07 — Index and publish the first coherent corpus release
 
-**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-04, M1-05, M1-06 · **Effort:** 8–14 h.
+**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** In progress · **Prerequisites:** M0-04, M1-05, M1-06 · **Effort:** 8–14 h.
 
 - **Objective/output:** `npm run rag:index` delegates to Python and publishes a validated full-rebuild `ready` release without changing prior published evidence.
 - **Files:** Python `indexer.py`/CLI, release manifest contract, npm delegate, index integration tests.
@@ -2653,6 +3024,21 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** Real approved CV/course release is queryable; repeat run cannot duplicate/change published evidence; forced mid-run failure cannot publish partial data or remove the last ready release.
 - **Verification/rationale:** Real DB state-before/after failure integration with provider stubs, then authorized H4/H5 content indexing smoke.
 - **Done/evidence:** Record actual release ID/fingerprint, approved-source counts, and failure results. **Assistance:** T09/T10.
+- **Stage A (D78):** Owner authorizes offline integration only; [verification/design](docs/verification/M1-07-stage-a.md). No live provider/database/publication permission; Stage B/C/D remain separately gated. Not Done.
+- **Stage B (D79):** Owner accepts Stage A and authorizes additive publication permissions, synthetic SQL cases and a new scoped harness, offline only. [Verification](docs/verification/M1-07-stage-b.md). No SQL/Docker/provider execution; Stage C/D remain separately gated. In progress, not Done.
+- **Stage C preflight (D80):** Owner accepts Stage B and conditionally authorizes two synthetic builds. Stopped before resources: real PostgreSQL persistence adapter/orchestration absent. [Blocker and bounded offline work](docs/verification/M1-07-stage-c.md). No SQL executed; separate integration-work approval required. In progress, not Done.
+- **Stage C0 (D81):** Offline integration/security work authorized conditionally; stopped at the parameterized-transport feasibility gate. [Transport review and required approval](docs/verification/M1-07-stage-c0.md). No implementation or database execution; In progress, not Done.
+- **Stage C0 implementation (D82):** Owner approves Psycopg 3.3.6/binary installation and offline adapter/shared indexing/security remediation. [Current evidence](docs/verification/M1-07-stage-c0.md). No image or database execution; runtime artifacts and final Stage C handoff remain separately gated. In progress, not Done.
+- **Offline runtime readiness (D83):** Owner accepts D82; fixed control permissions/layout/first-run fixture and cataloged exact offline inputs. [Readiness and blockers](docs/verification/M1-07-runtime-readiness.md). Runtime artifacts, derived-image handoff, build and fresh H5 execution remain gated; In progress, not Done.
+- **Artifact acquisition (D84):** Exact Astral CPython 3.14.5 archive and 25 locked wheels verified; [Stage C1 evidence](docs/verification/M1-07-stage-c1.md). Security/license/base-library gates prevent final build readiness. No Docker/SQL execution; In progress, not Done.
+- **D84 security follow-up (D85):** Assessment only; [conditional pure-Psycopg/patched-runtime recommendation](docs/verification/M1-07-d84-security-assessment.md). Base SSL and runtime-dependent identity decisions block implementation; no version/dependency approval or status change.
+- **Simplified local integration (D89):** Owner explicitly replaces earlier local synthetic isolation/runtime/build prerequisites. [Offline implementation](docs/verification/M1-07-local-integration.md) retains accepted Python/fingerprint and prepares one guarded localhost database run using the existing adapter/indexer; live execution and real publication remain separately gated. In progress, not Done.
+- **One local synthetic execution (D90):** [Actual Stage C evidence](docs/verification/M1-07-stage-c.md). First mandatory failure at new bridge validation (Docker-added IPv4 option); zero DB/migration/SQL/indexer execution. One empty network requires guarded recovery; authorization revoked. No retry or code correction; In progress, not Done.
+- **Recovery/correction and fresh run (D91):** [Actual results](docs/verification/M1-07-stage-c.md). D90 orphan removed; strict IPv4/durable network identity corrections verified offline (1,100 Python / 479 TypeScript). One fresh attempt stopped before startup at empty stopped-container NetworkID; zero SQL/migrations/indexer execution. All owned resources removed, permissions revoked; no retry. Narrow stopped-state correction and another fresh approval required; In progress, not Done.
+- **Lifecycle-aware attestation and fresh run (D92):** [Actual results](docs/verification/M1-07-stage-c.md). Offline 1,128 Python / 479 TypeScript passed; startup, three migrations and legacy 208-invocation SQL suite passed. Stopped at publication case 10 (missing SET ROLE; expected 55000, actual 42501), nine of 60 new definitions completed; indexer not reached. Exact cleanup/authorization revocation verified. Separate narrow test correction and fresh execution approval required; In progress, not Done.
+- **Publication fixture correction and fresh run (D93):** [Actual results](docs/verification/M1-07-stage-c.md). Offline 1,198 Python / 479 TypeScript passed; all 60 publication cases, five caller probes and legacy 208 SQL invocations passed. Real indexer persisted/promoted a synthetic release and reused it idempotently, then test vector lookup failed (42883; unqualified extension operator). Later scenarios pending. Cleanup/privilege and authorization revocations verified; separate bounded query correction and fresh run approval required. In progress, not Done.
+- **Qualified vector lookup and completed Stage C (D94):** [Actual results](docs/verification/M1-07-stage-c.md). Focused 272 passed; two real restricted L2 smokes, all original 208 SQL invocations, 60 publication cases, five role probes and complete PostgresCorpusStore integration passed. Ready/repeat, vector isolation/read-back, revision coexistence and three adapter rollback/revocation/previous-ready injections verified. Exact cleanup, membership/authority revocation, free port and unchanged inventories verified. Stage C local synthetic acceptance completed for one authorized fresh build; M1-07 remains In progress pending real approved-corpus processing/publication.
+- **First real publication preparation (D95):** [Offline evidence, exact corpus/cost and target plan](docs/verification/M1-07-publication-readiness.md). Guarded Python/ npm mode, credential-free dry-run, private bounded capability and persistent-only connection prepared. No Docker/SQL/provider execution or real release; persistent target and content/provider/cost/publication approvals remain required. Accepted 52-file Stage C checkpoint preserved separately for optional owner-approved commit; no staging. In progress, not Done.
 
 #### M1-08 — Restrict retrieval to ready releases and current approval
 

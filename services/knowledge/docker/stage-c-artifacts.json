@@ -1,0 +1,474 @@
+{
+  "application_files": {
+    "LICENSE": "0845e03cd4df24ed8827451f73b51329a0ac4f99578c47f8fd6aba86d9542ef8",
+    "contracts/course.schema.json": "48a04b5b6c01ee4c2a755e12fdf450423e2a2e187524aa08d572586297766c62",
+    "contracts/cv.schema.json": "389989f833b37c9a7c99392037a1332824c3391f49e179877cefd3d28e35c182",
+    "contracts/normalized-document.schema.json": "b8d6a2ce1017102c3928115ee8e9d5c69573e113b0a9746180092e5e27e0639c",
+    "contracts/sources.schema.json": "13e5c1df9dd565a5e82c05eca570417bd4cd110048b0d705d8d43e1e2ce26abc",
+    "services/knowledge/pyproject.toml": "eeedaba3d3851dd2f2cb7b0f527b255f95c08a42bdf3a316d01ef27e9d98370f",
+    "services/knowledge/src/knowledge/__init__.py": "d0d95b138556cc667c47d669d8d4b6c9ae5bf9c128d9fce2ba5954a735d5d598",
+    "services/knowledge/src/knowledge/chunk_models.py": "f7be7b5c0b80b0da8090ad49759cad6b4844286682a6b3b35e28e2100547e645",
+    "services/knowledge/src/knowledge/chunker.py": "4f4f9728b19a66046e8d5464035873f7485fce60f09e1a066a9e720d7be07a0f",
+    "services/knowledge/src/knowledge/chunking.py": "c4a2fe5f6cd97d1774d1082376cd9ccbbc1ea9308a2ddcb51ed40112040c1efc",
+    "services/knowledge/src/knowledge/cli.py": "498a4d166a42a6c79ac194b5dee2e71066205ceb62a13cc45bab24869658451e",
+    "services/knowledge/src/knowledge/corpus_preparation.py": "cdd4f1b3d8e23bab40a00563d1ba7cc1c2a1d75103631d65a704f70f7e5ef927",
+    "services/knowledge/src/knowledge/corpus_store.py": "86569a693fe3416ceded77772caa2315460258113e239dff1d0e9cd394324c91",
+    "services/knowledge/src/knowledge/database_connection.py": "e6758bf91bd50338e478827f1e243f9f3becda0d5c90f6525db772531d5d3172",
+    "services/knowledge/src/knowledge/database_harness.py": "fd5e785dbcc877c9cf7739b6000f3362d3a9a0118b958a654bc720df02b0ed9a",
+    "services/knowledge/src/knowledge/database_ownership.py": "d9735a0129ad9e8ffdd1e38ffe80b1a3863eded06da6e428d709400c763ae0ec",
+    "services/knowledge/src/knowledge/database_target.py": "9414b60c1798d3334dce8a99467702fdfddb124a52d16e9d3ae05ee9e3185332",
+    "services/knowledge/src/knowledge/embedding_http.py": "ad2c11d8e6c6de176b1154c0723828968424cfe18823d2c9a7af5238cad253e0",
+    "services/knowledge/src/knowledge/embedding_models.py": "f5a7578a52293813271334c3bdb04f3fdd268c6906c084ef8320b5dc0a4ed9df",
+    "services/knowledge/src/knowledge/embeddings.py": "4c415ad048b255fefdb41fd2196f886dff3e40134f02fa0bb4b5735db3e4eb7e",
+    "services/knowledge/src/knowledge/fake_embeddings.py": "efb8a1ac5032fa254c47717907ff1757be049208f8ab0c2eb3966be703324f23",
+    "services/knowledge/src/knowledge/index_cli.py": "08b708228c99fb6f4eb8745e78759cd41fc44a1343b218e504293fcedb908611",
+    "services/knowledge/src/knowledge/indexer.py": "581488be25e6b32f3a8744b2690b381dae1f7fdd831f10756793656c3b5f3f25",
+    "services/knowledge/src/knowledge/manifest.py": "ffcbc7c9f3202add9387891c70e7a7c82b9487890c61b98c6b8ad4993a2e37ae",
+    "services/knowledge/src/knowledge/markdown.py": "0f60bfad1b1e836191cfc96a1db1c3cb7b39c4486934e95afe335cb0a9fb1a77",
+    "services/knowledge/src/knowledge/models.py": "899d79e6e136ae0875ee01413d513cc1fb8d80f600b60fedcbeaf20688cf7512",
+    "services/knowledge/src/knowledge/network_attestation.py": "f0fc41037c201b689c811a19a235655815698ddeb47206de731fe65336733ec3",
+    "services/knowledge/src/knowledge/normalize.py": "ab0a840c3aae2fb36cc90ff8ad00f93e784730ceaa14bacfb42cb5f6285b35b4",
+    "services/knowledge/src/knowledge/postgres_store.py": "1b7a742d232aa84f22070c94f1ffded0c70a189b5e2437411f869fc32419c1da",
+    "services/knowledge/src/knowledge/provision_tokenizer.py": "2d4b00ed665492033fd8c4537628c8734eb8eef7ecb1ebe23d5ef0c5cdfd0159",
+    "services/knowledge/src/knowledge/publication_contract.py": "ce0b0e76cfa75174f125f122a9daed51cca8a309d54169b6308cf3b0a4448942",
+    "services/knowledge/src/knowledge/publication_harness.py": "358b939bebdbc68a32d2548fa03cfe112ad2a9d397756194a060cdcdaf414524",
+    "services/knowledge/src/knowledge/publication_integration.py": "f5246db66d10cafac179ff3fa748602f1d4bfe64f87a8e1ae05c40d2d2ad2e57",
+    "services/knowledge/src/knowledge/publisher_membership.py": "d7a5d321bc03587a4c416efbd345a40f381735b929adec3068ceecd644f1f962",
+    "services/knowledge/src/knowledge/releases.py": "e42f1acf079ca424c7cbf93a6adbe5f9db9b3a9b81aceddef8625b5abdb5ea72",
+    "services/knowledge/src/knowledge/schema_chunks.py": "763ab00454672540e02d0b0d8fb7739734b90e48699cd0f89e73d3713a2c2ad9",
+    "services/knowledge/src/knowledge/schema_embeddings.py": "023c13db684c7a7e0c4681ea612a02e99f61dc40225ea31977b80fcad00a8045",
+    "services/knowledge/src/knowledge/sources/__init__.py": "bac592dab6610ace352d45e83ab480d7b3be700499b2540165559ded1ea4a622",
+    "services/knowledge/src/knowledge/sources/courses.py": "aa4af48164ec78dab71d9fe67998f6902f1303a7e2b564eb6d3fc66d486a0b59",
+    "services/knowledge/src/knowledge/sources/cv.py": "07f6a1743bf9b208fd453d68dc69019bb9b19884500963dbb83d4c93bbb6c0a7",
+    "services/knowledge/src/knowledge/stage_c_readiness.py": "1a8dacd6cd4b59a51cc14deb73f856672c55118d3de82506803716d23c26cb3d",
+    "services/knowledge/src/knowledge/storage_contract.py": "c0b96facbdf5d6805a97e05149fbf597858f44f51877ff101b806af91f629f55",
+    "services/knowledge/src/knowledge/tokenizer.py": "eb28f9569391c4221c762240554b7e9c2d964433a8f7307050e378c7fd2cd732",
+    "services/knowledge/src/knowledge/validation.py": "25a25d6b5df82c58892af23118fbc81ca222315c86a350ae476ab9269aceba49",
+    "services/knowledge/uv.lock": "607cd93e1d1e021e24c8d92f98fef94425ec5d10bf8d8d41958147349ebb0c17"
+  },
+  "application_inputs_sha256": "0b40deff5bf772dd3fc50bc6a805324b37bc852549e88acf815035a4c6dafdeb",
+  "base_image_digest": "sha256:cd4ccfdaf62cbfeb5c6ee19ef0dd663406d4ed740c320b324d016a90e85385b3",
+  "base_local_status": "historical cache evidence only; no daemon inspection",
+  "build_files": {
+    ".dockerignore": "bcecd843c924cddcbec31f07d6da7620f001676c8405bbfef7ef5040e76b328b",
+    "stage-c-entry.py": "29a23748722885bbfb4cd7095b93602b55444a86f4b9609cc03e6e1a86b5df40",
+    "stage-c-runtime.json": "3ad8d4718621a5690f1bfaad46ca8b8aa022b8005a30a86007fe16a5d64b0721",
+    "stage-c.Dockerfile": "097f9f2aca8d47dc7437f658b9b7f4de032cb83652e0f47b7cc97b1bf37c3393"
+  },
+  "dependencies": {
+    "annotated-types": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "url": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+      "version": "0.8.0"
+    },
+    "anyio": {
+      "dependencies": [
+        {
+          "name": "idna"
+        },
+        {
+          "name": "typing-extensions"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101",
+      "url": "https://files.pythonhosted.org/packages/12/b8/4bd346e22b28902df4d651910f5242c28d84e4a5c2435ca5c3f797ed7e2e/anyio-4.15.1-py3-none-any.whl",
+      "version": "4.15.1"
+    },
+    "click": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "BSD-3-Clause",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+      "url": "https://files.pythonhosted.org/packages/58/50/6c0d534c5f134586a8e1ba4e330569e32f057e33372ae556463212fb4cd3/click-8.5.0-py3-none-any.whl",
+      "version": "8.5.0"
+    },
+    "filelock": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+      "url": "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl",
+      "version": "4.2.4"
+    },
+    "fsspec": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "BSD-3-Clause",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "version": "2026.9.0"
+    },
+    "h11": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "version": "0.16.0"
+    },
+    "hf-xet": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "Apache-2.0",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "2814a6e999d13464c4d679b788cc5d784eb5a4edfc638a31f10e9a11ab531ef8",
+      "url": "https://files.pythonhosted.org/packages/a3/4c/2bf3b66c215d409655f28de1622393dde04c9461280d48c7924bb3b2decd/hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "1.7.0"
+    },
+    "httpcore2": {
+      "dependencies": [
+        {
+          "name": "h11"
+        },
+        {
+          "name": "truststore"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "BSD-3-Clause",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "730f603058c260a3288378217b464713350c23e3b8fe8bba753701054032d98a",
+      "url": "https://files.pythonhosted.org/packages/0d/9b/e2b556e26fbc67716ab1dfc18832eb6fe196d88363f7094cb1da3d7c0d3e/httpcore2-2.15.1-py3-none-any.whl",
+      "version": "2.15.1"
+    },
+    "httpx2": {
+      "dependencies": [
+        {
+          "marker": "sys_platform != 'emscripten'",
+          "name": "anyio"
+        },
+        {
+          "marker": "sys_platform != 'emscripten'",
+          "name": "httpcore2"
+        },
+        {
+          "marker": "sys_platform == 'emscripten'",
+          "name": "httpx2-jsfetch"
+        },
+        {
+          "name": "idna"
+        },
+        {
+          "marker": "sys_platform != 'emscripten'",
+          "name": "truststore"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "BSD-3-Clause",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "75841cd83d16b417f7d6da8f2089ce8120806efdbf96af37d46c5129c49015be",
+      "url": "https://files.pythonhosted.org/packages/7a/bf/56068f774620330c8330e4b4915fae889a5b2d4b52667b3b7c8f66c4a9ad/httpx2-2.15.1-py3-none-any.whl",
+      "version": "2.15.1"
+    },
+    "huggingface-hub": {
+      "dependencies": [
+        {
+          "name": "click"
+        },
+        {
+          "name": "filelock"
+        },
+        {
+          "name": "fsspec"
+        },
+        {
+          "marker": "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'",
+          "name": "hf-xet"
+        },
+        {
+          "name": "httpx2"
+        },
+        {
+          "name": "packaging"
+        },
+        {
+          "name": "pyyaml"
+        },
+        {
+          "name": "tqdm"
+        },
+        {
+          "name": "typing-extensions"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "Apache-2.0",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "1667f145dc56dc210d60966069397df9ecfca9607a5d43db88b308c89dae56b3",
+      "url": "https://files.pythonhosted.org/packages/eb/b0/0f7b430fd100b3a3b037fdbb314878200241082e607b3383c63d91a13a72/huggingface_hub-2.2.0-py3-none-any.whl",
+      "version": "2.2.0"
+    },
+    "idna": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "BSD-3-Clause",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+      "version": "3.20"
+    },
+    "markdown-it-py": {
+      "dependencies": [
+        {
+          "name": "mdurl"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "License :: OSI Approved :: MIT License",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+      "url": "https://files.pythonhosted.org/packages/b3/81/4da04ced5a082363ecfa159c010d200ecbd959ae410c10c0264a38cac0f5/markdown_it_py-4.2.0-py3-none-any.whl",
+      "version": "4.2.0"
+    },
+    "mdurl": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "License :: OSI Approved :: MIT License",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+      "version": "0.1.2"
+    },
+    "packaging": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "url": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+      "version": "26.3"
+    },
+    "psycopg": {
+      "dependencies": [
+        {
+          "marker": "sys_platform == 'win32'",
+          "name": "tzdata"
+        }
+      ],
+      "extras": ["binary"],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "LGPL-3.0-only",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {
+        "binary": [
+          {
+            "marker": "implementation_name != 'pypy'",
+            "name": "psycopg-binary"
+          }
+        ]
+      },
+      "sha256": "a1db9f7148b06a28606767efaca51fa6f9398c5c0a3810519be69d7000bdb631",
+      "url": "https://files.pythonhosted.org/packages/4e/de/748bd7609c71cae5d737f0ba9192f19329f70180ecda8fff3cac02c5abe3/psycopg-3.3.6-py3-none-any.whl",
+      "version": "3.3.6"
+    },
+    "psycopg-binary": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "LGPL-3.0-only",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "31cd942c23f613276b81a6e6598cefa12960058b0f46e1e874b540c793f6aca5",
+      "url": "https://files.pythonhosted.org/packages/49/6d/7692d0d4e656b6cc9868d8acc2e3b42f17a0db4a625400a6d093cb0533a1/psycopg_binary-3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "3.3.6"
+    },
+    "pydantic": {
+      "dependencies": [
+        {
+          "name": "annotated-types"
+        },
+        {
+          "name": "pydantic-core"
+        },
+        {
+          "name": "typing-extensions"
+        },
+        {
+          "name": "typing-inspection"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "9195d967ec791692a04438115466764fb8b9a27b31f14a760437694f40d6b454",
+      "url": "https://files.pythonhosted.org/packages/35/ea/a56b9fe5066f3537b7882f77e9c5dfb26d8c2eefdaed9b5fc73d57b4dc22/pydantic-2.14.1-py3-none-any.whl",
+      "version": "2.14.1"
+    },
+    "pydantic-core": {
+      "dependencies": [
+        {
+          "name": "typing-extensions"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "42b54c2c90ad348b5e3a85e03e715d572c1fde357ef104cdfe3b03b697a404ea",
+      "url": "https://files.pythonhosted.org/packages/45/35/38f6d6564fae57d9b12e5676dfa947e0e7d5c46dbeaa7eb3352261d6d299/pydantic_core-2.50.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "2.50.1"
+    },
+    "pyyaml": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5",
+      "url": "https://files.pythonhosted.org/packages/88/f9/16491d7ed2a919954993e48aa941b200f38040928474c9e85ea9e64222c3/pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "6.0.3"
+    },
+    "ruamel-yaml": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93",
+      "url": "https://files.pythonhosted.org/packages/b8/0c/51f6841f1d84f404f92463fc2b1ba0da357ca1e3db6b7fbda26956c3b82a/ruamel_yaml-0.19.1-py3-none-any.whl",
+      "version": "0.19.1"
+    },
+    "tokenizers": {
+      "dependencies": [
+        {
+          "name": "huggingface-hub"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "License :: OSI Approved :: Apache Software License",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87",
+      "url": "https://files.pythonhosted.org/packages/3a/40/6706b82693715581457c6d5423eaa7faae576bb0526c5738a57085eb4449/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "0.23.3"
+    },
+    "tqdm": {
+      "dependencies": [
+        {
+          "marker": "sys_platform == 'win32'",
+          "name": "colorama"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MPL-2.0 AND MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+      "version": "4.70.1"
+    },
+    "truststore": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "url": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+      "version": "0.10.5"
+    },
+    "typing-extensions": {
+      "dependencies": [],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "PSF-2.0",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "version": "4.16.0"
+    },
+    "typing-inspection": {
+      "dependencies": [
+        {
+          "name": "typing-extensions"
+        }
+      ],
+      "extras": [],
+      "hash_status": "approved-lock-metadata; wheel bytes not verified in this stage",
+      "license": "MIT",
+      "local_status": "host distribution installed; target wheel archive availability unverified",
+      "optional_dependencies": {},
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+      "url": "https://files.pythonhosted.org/packages/67/81/4add07e5172b7ac40d8ed5ff580409a7801a4fe26d529bdd915401dabfbe/typing_inspection-0.4.4-py3-none-any.whl",
+      "version": "0.4.4"
+    }
+  },
+  "execution_permission": false,
+  "fixtures": {
+    "tests/fixtures/courses/valid.md": "0b2038987d9443efbdab19dce84deacdc92c1f837ed3ee1f79bc16d78663b115",
+    "tests/fixtures/cv/valid.md": "a242ee33ed17dc6db5a7d4f1b0894d66bbb3a83dbea6dcf4e24d291133f7b936"
+  },
+  "lock_sha256": "607cd93e1d1e021e24c8d92f98fef94425ec5d10bf8d8d41958147349ebb0c17",
+  "python_source": {
+    "acquisition_authorized": false,
+    "hash_status": "published python.org release checksum; bytes not acquired",
+    "license": "PSF-2.0 and bundled component notices",
+    "local_status": "no approved Linux runtime artifact",
+    "name": "Python-3.14.5.tar.xz",
+    "sha256": "7e32597b99e5d9a39abed35de4693fa169df3e5850d4c334337ffd6a19a36db6",
+    "url": "https://www.python.org/ftp/python/3.14.5/Python-3.14.5.tar.xz"
+  },
+  "target": "linux/amd64; Debian bookworm glibc 2.36; CPython 3.14.5",
+  "tokenizer": {
+    "destination": "application/services/knowledge/.cache/tokenizers/voyage-context-4/8ca946072a18e398cd61f2ad0243b56d0350b1db/tokenizer.json",
+    "local_status": "approved bytes verified locally",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "size": 7031645
+  },
+  "unresolved": [
+    "Linux runtime/toolchain/shared-library closure and exact build artifact hashes",
+    "source/runtime security and redistribution review",
+    "assembled runtime/application/fixture archive hashes",
+    "authorized build procedure and final derived image ID/digest",
+    "derived-image authorization/receipt/cleanup handoff; execution remains disabled"
+  ],
+  "version": 1
+}
