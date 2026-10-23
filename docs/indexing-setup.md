@@ -1,5 +1,40 @@
 # Indexing setup — M1-07
 
+**Final acceptance (D98): M1-07 Completed.** The owner accepted the first real
+publication; [the plan's final review](../IMPLEMENTATION_PLAN.md#m1-07-final-owner-acceptance-and-completion-d98)
+maps the original criteria to D94–D97 evidence, with no unsatisfied M1-07 criterion.
+The ready release and fingerprint are unchanged. The USD 0.00068928 cost remains
+an estimate from returned usage; the final account charge is unverified. Preserve
+the persistent database/volume, credentials and receipts. No repeat provider call
+or publication is authorized. M1-08 remains Not started; no push or deployment.
+The checkpoint descriptions below retain their historical status; D98 supersedes
+their pending-final-review language. The original D97 publication report is unchanged.
+
+**Latest real publication (D97):** [Authorized execution, usage and independent
+read-only verification](verification/M1-07-first-real-publication.md).
+The exact approved CV/course corpus is now persisted as a `ready` release:
+`7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c`.
+One Voyage request returned HTTP 200 and 5,744 provider tokens, with USD 0.00068928
+estimated cost; actual account billing was not inspected. Verified 2 documents,
+33 finite 1024D vectors, 25 groups, 2 release memberships and bounded vector lookup.
+The existing persistent volume/database/receipt and fingerprint remain unchanged.
+The execution capability is revoked and the temporary provider-key copy removed;
+no repeat publication is authorized. Preserve all persisted data and operational
+receipts. M1-07 remains In progress pending final owner review; no commit/push/deploy.
+
+The D96 and earlier sections below preserve their original checkpoint state;
+D97 supersedes their empty-database and pending-first-publication descriptions.
+
+**Current persistent target (D96):** [Initialization, permissions, persistence,
+private handoff and remaining publication approvals](verification/M1-07-persistent-database.md).
+The retained database is initialized and running at `127.0.0.1:55474`, database
+`digital_twin_corpus`, volume `digital-twin-corpus-data`. Restricted SCRAM and
+stop/start persistence are verified; all corpus tables are empty. Ordinary shutdown
+must preserve the volume and private operational receipts. No real-publication
+capability/provider request was issued. The D95 checkpoint is committed; the first
+real corpus still requires explicit content, processing, expense and publication
+approval plus secure key handoff. No production/hosted approval is implied.
+
 **Current first-real-publication preparation (D95):** [Guarded CLI, exact dry-run,
 persistent database plan, credentials and separate execution approvals](verification/M1-07-publication-readiness.md).
 D94 Stage C synthetic acceptance is complete. This preparation opens no external

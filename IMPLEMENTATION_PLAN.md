@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `In progress` under D95: D94 Stage C accepted; guarded first-real-publication CLI/dry-run and retained localhost target preparation are offline only; persistent resource creation, actual Voyage processing and real publication remain separately gated; all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; all other subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,91 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-07 final owner acceptance and completion (D98)
+
+October 23, 2026. Owner accepts the successful first real publication and explicitly
+authorizes final acceptance review, documentation-only closure and one commit
+`docs: complete M1-07 real corpus publication`, without push. **M1-07 is Completed.**
+This review compares the original task objective, steps/bounds, acceptance,
+verification and evidence requirements below against accepted D94–D97 records;
+it adds no new product criterion. No original mandatory criterion remains unsatisfied.
+
+| Original requirement / final review item | Accepted evidence and conclusion |
+| --- | --- |
+| Python-delegated full rebuild publishes a queryable, validated ready release | [D95](docs/verification/M1-07-publication-readiness.md) documents the npm/Python delegation and guarded CLI; [D97](docs/verification/M1-07-first-real-publication.md) records successful execution of that unchanged CLI and ready promotion. Satisfied. |
+| Approved source selection, normalization, contextual embeddings and complete persisted membership | D95 exact manifest-bound snapshot matches D97: two public/approved CV/course documents, 33 chunks and finite 1024D embeddings, 25 ordered contextual groups, two memberships; exact revision/hash/provenance/anchor/completeness validation passed. Real Voyage HTTP 200, one request and 5,744 provider tokens. Satisfied. |
+| Release/fingerprint isolation and bounded retrieval | D97 independent read-only lookup returned three member citation IDs; wrong-release and wrong-fingerprint lookups returned zero. [D94](docs/verification/M1-07-stage-c.md#completed-real-indexer-scenarios) additionally proves synthetic release coexistence and isolation on actual PostgreSQL. Satisfied. |
+| Repeat run cannot duplicate or change published evidence | D94 repeated identical indexing resolved the same ready release with `reused_ready=True` and zero embedding requests; existing UUID/vector/citation evidence retained. No repeat real publication was needed. Satisfied. |
+| Mid-run failure cannot publish partial evidence or remove the last ready release | D94 persistence, pre-readiness and post-completeness revocation injections all rolled back preparation, retained independent revocation and preserved both prior ready releases. Actual PostgreSQL/role/RLS checks, not mock-only evidence. Satisfied. |
+| Authorized real indexing smoke and required identity/count/failure records | D94 real-DB integration with fake vectors plus D97 explicitly authorized real-content/provider smoke match the original verification split. Release ID, fingerprint, counts and failure outcomes are recorded below and in those reports. Satisfied. |
+| Preserved persistent storage and temporary-authority cleanup | [D96](docs/verification/M1-07-persistent-database.md) proves retained-volume stop/start persistence, SCRAM/RLS and publisher-membership revocation; D97 verifies the same receipt-bound target and committed corpus, expired/rejected execution capability and removed task-created provider-key copy. Required persistent database/admin credentials and receipts are deliberately retained outside Git. Satisfied. |
+
+Accepted immutable release:
+`7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c` (`ready`).
+Unchanged embedding fingerprint:
+`107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c`.
+D97 cost is **USD 0.00068928 estimated from 5,744 returned usage tokens**;
+**the final account charge remains unverified**. Owner privacy-settings attestation
+and one-request/10,000-local-token/USD-0.01 limits remain documented in D97.
+
+Closure uses existing local Git, text review and installed Prettier only; no new
+tool/Skill setup, provider request, DB connection, Stage C rerun, reindex, publication
+or resource operation. Original D94–D97 reports (including D97's pre-acceptance
+status) remain unchanged historical evidence. Current status here supersedes them.
+Closure checks passed: full working-tree/path review; 184 local documentation
+link targets; original requirement/status/release/fingerprint consistency;
+byte-identical D94–D97 reports and unchanged MVP/V1 checklists; installed Prettier
+checks on the setup guide and D96/D97 reports; and `git diff --check`. The plan
+retains its configured formatting exclusion. Protected application/content/migration/
+dependency/specification paths have no diff. Application tests are not rerun for
+documentation-only work. The same whitespace check also gates the staged commit.
+Only the expected plan, setup guide and existing uncommitted D96/D97 reports belong
+in this commit; no secrets, generated binary artifacts or application changes.
+MVP/V1 checkboxes remain pending; no integrated release readiness is inferred.
+**Next task: M1-08**, still Not started; this closure authorizes no work on it.
+
+### M1-07 first real corpus publication (D97)
+
+October 23, 2026. Owner explicitly authorizes exactly the two approved documents,
+existing Voyage model/fingerprint and persistent target, one request, 10,000 local
+tokens and USD 0.01 estimated cost. Transmission waited for separate explicit owner
+confirmation of review/acceptance of Voyage organization retention/training settings.
+Existing approved tooling reused; no new setup, dependency or architecture change.
+[Actual publication evidence](docs/verification/M1-07-first-real-publication.md):
+fresh snapshot/code/receipt/security preflight matched D95/D96; initially stopped
+receipt-bound container verified and started without recreation or migration replay.
+One guarded CLI publication returned HTTP 200, 5,744 provider tokens, USD 0.00068928
+estimated from returned usage (actual account charge unverified), zero retries.
+Expected release `7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c`
+committed ready; fresh read-only verification confirmed 2 sources/documents,
+33 chunks/finite 1024D vectors, 25 groups and 2 memberships, exact completeness,
+three valid lookup results and zero wrong-release/fingerprint results. Capability
+expired/rejection verified and temporary key copy removed; retained volume/data,
+credentials and receipts preserved. D94 acceptance reused without another Stage C
+run or publication. M1-07 **In progress pending final owner review**, not Done.
+No staging/commit/push/deploy; D96 documentation and D08/deferred tasks preserved.
+
+### M1-07 checkpoint and persistent initialization (D96)
+
+October 23, 2026. Owner accepts D95 and authorizes one reviewed checkpoint through
+D95 and persistent localhost creation/bootstrap/verification only. Existing tools,
+image/runtime/dependencies and migrations retained; no provider expense, real
+content transmission/publication, hosted operation, push or deployment approval.
+Checkpoint `79cc83c972dd7610bac32fddba01c51be68da54a` contains 56 reviewed files;
+only one trailing blank line was corrected during staged whitespace validation.
+Focused 37 tests / formatting / validators passed. No push.
+[Actual persistent verification](docs/verification/M1-07-persistent-database.md):
+PostgreSQL 17.11/vector 0.8.7, three unchanged migrations, restricted SCRAM
+connectivity/RLS/publication checks and private synthetic stop/start persistence
+passed; probe removed and all five corpus tables empty. Original final inventory
+assertion stopped at an observed built-in bridge ID replacement; evidence preserved,
+then read-only reconciliation and exact-owned-container verification/start completed
+without recreation, migration replay, privilege or data changes. Persistent volume
+retained, service running at `127.0.0.1:55474`, publisher membership absent and both
+execution permissions revoked. Real provider key availability confirmed without
+exposure/authentication; private handoff and processing/cost/publication approval
+remain pending. M1-07 **In progress**, not Done; D08/D78–D95 preserved.
 
 ### M1-07 first-real-publication offline preparation (D95)
 
@@ -3016,7 +3101,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-07 — Index and publish the first coherent corpus release
 
-**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** In progress · **Prerequisites:** M0-04, M1-05, M1-06 · **Effort:** 8–14 h.
+**Epic:** E4 · **Milestone:** M1 · **Priority:** P0 · **Status:** Completed · **Prerequisites:** M0-04, M1-05, M1-06 · **Effort:** 8–14 h.
 
 - **Objective/output:** `npm run rag:index` delegates to Python and publishes a validated full-rebuild `ready` release without changing prior published evidence.
 - **Files:** Python `indexer.py`/CLI, release manifest contract, npm delegate, index integration tests.
@@ -3039,6 +3124,11 @@ The following checkpoint states are historical and superseded by D57.
 - **Publication fixture correction and fresh run (D93):** [Actual results](docs/verification/M1-07-stage-c.md). Offline 1,198 Python / 479 TypeScript passed; all 60 publication cases, five caller probes and legacy 208 SQL invocations passed. Real indexer persisted/promoted a synthetic release and reused it idempotently, then test vector lookup failed (42883; unqualified extension operator). Later scenarios pending. Cleanup/privilege and authorization revocations verified; separate bounded query correction and fresh run approval required. In progress, not Done.
 - **Qualified vector lookup and completed Stage C (D94):** [Actual results](docs/verification/M1-07-stage-c.md). Focused 272 passed; two real restricted L2 smokes, all original 208 SQL invocations, 60 publication cases, five role probes and complete PostgresCorpusStore integration passed. Ready/repeat, vector isolation/read-back, revision coexistence and three adapter rollback/revocation/previous-ready injections verified. Exact cleanup, membership/authority revocation, free port and unchanged inventories verified. Stage C local synthetic acceptance completed for one authorized fresh build; M1-07 remains In progress pending real approved-corpus processing/publication.
 - **First real publication preparation (D95):** [Offline evidence, exact corpus/cost and target plan](docs/verification/M1-07-publication-readiness.md). Guarded Python/ npm mode, credential-free dry-run, private bounded capability and persistent-only connection prepared. No Docker/SQL/provider execution or real release; persistent target and content/provider/cost/publication approvals remain required. Accepted 52-file Stage C checkpoint preserved separately for optional owner-approved commit; no staging. In progress, not Done.
+- **Checkpoint / persistent target (D96):** [Actual evidence](docs/verification/M1-07-persistent-database.md). Reviewed 56-file D95 checkpoint committed (`79cc83c`), not pushed. Persistent `127.0.0.1:55474/digital_twin_corpus` initialized with three unchanged migrations; restricted SCRAM/RLS/publication checks and normal stop/start persistence passed; synthetic probe removed, corpus empty. Built-in bridge ID inventory assertion documented and reconciled non-destructively; owned service running, retained volume/receipts, membership and temporary authority revoked. Real content/provider/cost/publication approval remains pending; In progress, not Done.
+
+- **First real publication (D97):** [Actual authorized publication and read-only verification](docs/verification/M1-07-first-real-publication.md). Explicit privacy-settings attestation received; one Voyage HTTP 200 request, 5,744 provider tokens, USD 0.00068928 usage-based estimate, no retry. Expected release committed ready; 2 documents, 33 finite 1024D vectors, 25 groups, exact membership/completeness and bounded positive/negative vector lookups passed. Capability revoked/key handoff removed; existing volume/runtime/migrations/fingerprint preserved. Proposed final acceptance; In progress pending owner review, not Done.
+
+- **Final acceptance (D98):** Owner accepts D97; the Section 1 D98 review maps every original M1-07 acceptance criterion to D94–D97 evidence with no remaining gap. Real ready corpus/queryability, synthetic idempotence/failure safety, retained storage and temporary-authority cleanup are accepted. **Completed**; D97 report/release/fingerprint unchanged; final account charge unverified. Documentation-only closure commit authorized; no push or M1-08 work.
 
 #### M1-08 — Restrict retrieval to ready releases and current approval
 
