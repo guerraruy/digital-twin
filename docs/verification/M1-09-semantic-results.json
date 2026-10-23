@@ -1,0 +1,1986 @@
+{
+  "fixture_sha256": "0d0536bd2536614c3fcb333d4bde70cd1455a07de258d42b9fbbc001cac4fbcf",
+  "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+  "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+  "k": 8,
+  "model": "voyage-context-4",
+  "input_type": "query",
+  "dimensions": 1024,
+  "price_usd_per_million": 0.12,
+  "aggregate_recall_at_8": 1.0,
+  "total_cases": 9,
+  "numeric_acceptance_threshold": null,
+  "actual_account_charge_usd": null,
+  "failed_request_usage_reported": false,
+  "security_before_sha256": "36216095efcbe54a9bdfce5ba1e17e18f2389d82c4d9c36ac6ecabb46e9a07d2",
+  "security_after_sha256": "36216095efcbe54a9bdfce5ba1e17e18f2389d82c4d9c36ac6ecabb46e9a07d2",
+  "corpus_before": {
+    "sources": {
+      "count": 2,
+      "sha256": "ca96b507ee9f622bfff4a38fedb37069e13aec602d91e3abed91b1d1b7153250"
+    },
+    "documents": {
+      "count": 2,
+      "sha256": "c3b9b58dbad316243910fee1966db5de187b51961dde77bf2a2a9cb48ff914dd"
+    },
+    "document_chunks": {
+      "count": 33,
+      "sha256": "b29527fef229fc633d59204eee03cae171ddd164839f9c43deabd639d2549f07"
+    },
+    "corpus_releases": {
+      "count": 1,
+      "sha256": "4150599f7474ce87b6c557fea28f119028b3399d871cc060f2ed4ced6b814685"
+    },
+    "corpus_release_documents": {
+      "count": 2,
+      "sha256": "9b5bf20333cefac6916e5bc998440540fd01e5ac39b011ae8013070da75cba2f"
+    },
+    "binary_vectors": "eecbd598c00e6ed42118468026f4626319e6606fc63656981d25a39472e98df5"
+  },
+  "corpus_after": {
+    "sources": {
+      "count": 2,
+      "sha256": "ca96b507ee9f622bfff4a38fedb37069e13aec602d91e3abed91b1d1b7153250"
+    },
+    "documents": {
+      "count": 2,
+      "sha256": "c3b9b58dbad316243910fee1966db5de187b51961dde77bf2a2a9cb48ff914dd"
+    },
+    "document_chunks": {
+      "count": 33,
+      "sha256": "b29527fef229fc633d59204eee03cae171ddd164839f9c43deabd639d2549f07"
+    },
+    "corpus_releases": {
+      "count": 1,
+      "sha256": "4150599f7474ce87b6c557fea28f119028b3399d871cc060f2ed4ced6b814685"
+    },
+    "corpus_release_documents": {
+      "count": 2,
+      "sha256": "9b5bf20333cefac6916e5bc998440540fd01e5ac39b011ae8013070da75cba2f"
+    },
+    "binary_vectors": "eecbd598c00e6ed42118468026f4626319e6606fc63656981d25a39472e98df5"
+  },
+  "price_source": "https://docs.voyageai.com/docs/pricing",
+  "date": "2026-10-23",
+  "schema_version": 1,
+  "scope": "M1-09-combined-semantic-evidence",
+  "status": "complete",
+  "complete": true,
+  "error": null,
+  "cases": [
+    {
+      "id": "employment-pt",
+      "locale": "pt-BR",
+      "expected_chunk_version_ids": ["afb9ef2a-80c5-46ce-a552-5f4103787037"],
+      "expected_evidence": {
+        "source_id": "canonical-cv",
+        "section_id": "experience-chegg",
+        "evidence_kind": "employment"
+      },
+      "reported_input_tokens": 10,
+      "elapsed_ms": 606,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "afb9ef2a-80c5-46ce-a552-5f4103787037",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-chegg",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.1233963663054314,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-chegg"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/0"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "3a64bff6-5348-4b21-a50e-2b9c3f3d3276",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-rsp-technology-do-brasil",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2433138844721996,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-rsp-technology-do-brasil"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/3"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "a50d54b0-7aad-4341-80e9-bc4f53b22fda",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-help-lightning",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2634206342267282,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-help-lightning"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/1"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "12ec1ca0-ed55-4144-b332-3058446188bc",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "progress",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2805102003555933,
+          "citation": {
+            "kind": "course",
+            "anchor": "progress",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/meta"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "56c6db68-33e6-4627-a56f-f702d6da630e",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-avatria",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2956905241322758,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-avatria"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/2"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "8857ebac-b44b-4df6-ba26-1db30a2c7f14",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "summary",
+          "evidence_kind": "cv_section",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.3082591981394978,
+          "citation": {
+            "kind": "cv",
+            "anchor": "summary"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.3108570169652378,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "88fb721b-a107-4ae8-87ef-2cd346044ad8",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-2-apis-multimodal-chatbots",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.3120901739516164,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-2-apis-multimodal-chatbots",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/1/markdown"]
+          }
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "id": "employment-it",
+      "locale": "it-IT",
+      "expected_chunk_version_ids": ["afb9ef2a-80c5-46ce-a552-5f4103787037"],
+      "expected_evidence": {
+        "source_id": "canonical-cv",
+        "section_id": "experience-chegg",
+        "evidence_kind": "employment"
+      },
+      "reported_input_tokens": 14,
+      "elapsed_ms": 376,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "afb9ef2a-80c5-46ce-a552-5f4103787037",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-chegg",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0902947480540652,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-chegg"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/0"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "3a64bff6-5348-4b21-a50e-2b9c3f3d3276",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-rsp-technology-do-brasil",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2347222817478993,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-rsp-technology-do-brasil"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/3"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "a50d54b0-7aad-4341-80e9-bc4f53b22fda",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-help-lightning",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2432569782207752,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-help-lightning"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/1"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "12ec1ca0-ed55-4144-b332-3058446188bc",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "progress",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2626990416339703,
+          "citation": {
+            "kind": "course",
+            "anchor": "progress",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/meta"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "8857ebac-b44b-4df6-ba26-1db30a2c7f14",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "summary",
+          "evidence_kind": "cv_section",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2763980549448724,
+          "citation": {
+            "kind": "cv",
+            "anchor": "summary"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "88fb721b-a107-4ae8-87ef-2cd346044ad8",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-2-apis-multimodal-chatbots",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2780219094781835,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-2-apis-multimodal-chatbots",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/1/markdown"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "56c6db68-33e6-4627-a56f-f702d6da630e",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-avatria",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2790099775955626,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-avatria"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/2"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2855306619127742,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "id": "employment-en",
+      "locale": "en-US",
+      "expected_chunk_version_ids": ["afb9ef2a-80c5-46ce-a552-5f4103787037"],
+      "expected_evidence": {
+        "source_id": "canonical-cv",
+        "section_id": "experience-chegg",
+        "evidence_kind": "employment"
+      },
+      "reported_input_tokens": 9,
+      "elapsed_ms": 355,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "afb9ef2a-80c5-46ce-a552-5f4103787037",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-chegg",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.1154655577687,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-chegg"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/0"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "a50d54b0-7aad-4341-80e9-bc4f53b22fda",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-help-lightning",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2609088294115287,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-help-lightning"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/1"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "3a64bff6-5348-4b21-a50e-2b9c3f3d3276",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-rsp-technology-do-brasil",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2647848284017134,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-rsp-technology-do-brasil"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/3"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "12ec1ca0-ed55-4144-b332-3058446188bc",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "progress",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2864540295651168,
+          "citation": {
+            "kind": "course",
+            "anchor": "progress",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/meta"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "56c6db68-33e6-4627-a56f-f702d6da630e",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "experience-avatria",
+          "evidence_kind": "employment",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2905788404139749,
+          "citation": {
+            "kind": "cv",
+            "anchor": "experience-avatria"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/experiences/2"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.2982660210184878,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "8857ebac-b44b-4df6-ba26-1db30a2c7f14",
+          "document_id": "1fde9aa4-bc73-4716-a646-7aada2626977",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "section_id": "summary",
+          "evidence_kind": "cv_section",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.299754611110414,
+          "citation": {
+            "kind": "cv",
+            "anchor": "summary"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "88fb721b-a107-4ae8-87ef-2cd346044ad8",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-2-apis-multimodal-chatbots",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.3023061434528458,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-2-apis-multimodal-chatbots",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/1/markdown"]
+          }
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "id": "syllabus-pt",
+      "locale": "pt-BR",
+      "expected_chunk_version_ids": ["9d8f9c88-5b4b-406f-8b28-953b870c4835"],
+      "expected_evidence": {
+        "source_id": "course-ai-engineer-core-track-llm-engineering",
+        "section_id": "week-5-retrieval-rag",
+        "evidence_kind": "syllabus"
+      },
+      "reported_input_tokens": 28,
+      "elapsed_ms": 1055,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.8398829606240023,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "3cc4bdb9-20cf-4e5a-94a0-3603c77ada48",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.8813373089550146,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/progress"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "a055bfe3-da8c-46eb-aa11-b0b5b51e061d",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "overview",
+          "evidence_kind": "course_overview",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.039463682812756,
+          "citation": {
+            "kind": "course",
+            "anchor": "overview",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "6c9751c6-d99f-4cc3-bc93-4262701b2b8f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "syllabus",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0543178899705143,
+          "citation": {
+            "kind": "course",
+            "anchor": "syllabus",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/1/markdown"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "9968056e-0e13-4a28-9531-90e3e0fa706c",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0819271877666266,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/markdown"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "d236c468-c09f-4b7f-8cc2-3ecd71197a79",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-1-models-applications",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.091576569360312,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-1-models-applications",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/0/markdown"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "afc0951d-8c9f-4a87-b2b4-329fc3b2943f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-7-open-source-qlora",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0961414895024022,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-7-open-source-qlora",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/6/markdown"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "6de9c547-fb7d-407d-be4e-72e8d93a35b0",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-4-model-selection-evaluation",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0992669610768295,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-4-model-selection-evaluation",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/3/markdown"]
+          }
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "id": "syllabus-it",
+      "locale": "it-IT",
+      "expected_chunk_version_ids": ["9d8f9c88-5b4b-406f-8b28-953b870c4835"],
+      "expected_evidence": {
+        "source_id": "course-ai-engineer-core-track-llm-engineering",
+        "section_id": "week-5-retrieval-rag",
+        "evidence_kind": "syllabus"
+      },
+      "reported_input_tokens": 31,
+      "elapsed_ms": 910,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.9050261356204905,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "3cc4bdb9-20cf-4e5a-94a0-3603c77ada48",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.9372884193720841,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/progress"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "a055bfe3-da8c-46eb-aa11-b0b5b51e061d",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "overview",
+          "evidence_kind": "course_overview",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0560120918455833,
+          "citation": {
+            "kind": "course",
+            "anchor": "overview",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "6c9751c6-d99f-4cc3-bc93-4262701b2b8f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "syllabus",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0603021441200435,
+          "citation": {
+            "kind": "course",
+            "anchor": "syllabus",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/1/markdown"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "9968056e-0e13-4a28-9531-90e3e0fa706c",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0754796621402787,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/markdown"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "d236c468-c09f-4b7f-8cc2-3ecd71197a79",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-1-models-applications",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0966875682354034,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-1-models-applications",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/0/markdown"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "7c6b8895-dcf1-45bc-8e72-4ea60c403b08",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0991999404263098,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/progress"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "afc0951d-8c9f-4a87-b2b4-329fc3b2943f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-7-open-source-qlora",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.106196241635104,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-7-open-source-qlora",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/6/markdown"]
+          }
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "id": "syllabus-en",
+      "locale": "en-US",
+      "expected_chunk_version_ids": ["9d8f9c88-5b4b-406f-8b28-953b870c4835"],
+      "expected_evidence": {
+        "source_id": "course-ai-engineer-core-track-llm-engineering",
+        "section_id": "week-5-retrieval-rag",
+        "evidence_kind": "syllabus"
+      },
+      "reported_input_tokens": 18,
+      "elapsed_ms": 439,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.83939740052374,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "3cc4bdb9-20cf-4e5a-94a0-3603c77ada48",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.898287155177078,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/progress"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "a055bfe3-da8c-46eb-aa11-b0b5b51e061d",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "overview",
+          "evidence_kind": "course_overview",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0678026607373818,
+          "citation": {
+            "kind": "course",
+            "anchor": "overview",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "6c9751c6-d99f-4cc3-bc93-4262701b2b8f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "syllabus",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.080277767665849,
+          "citation": {
+            "kind": "course",
+            "anchor": "syllabus",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/1/markdown"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "9968056e-0e13-4a28-9531-90e3e0fa706c",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0950034452410282,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/markdown"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "d236c468-c09f-4b7f-8cc2-3ecd71197a79",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-1-models-applications",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.1026909641608644,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-1-models-applications",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/0/markdown"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "afc0951d-8c9f-4a87-b2b4-329fc3b2943f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-7-open-source-qlora",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.1078276790552843,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-7-open-source-qlora",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/6/markdown"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "6de9c547-fb7d-407d-be4e-72e8d93a35b0",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-4-model-selection-evaluation",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.108984112714338,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-4-model-selection-evaluation",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/3/markdown"]
+          }
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "id": "progress-pt",
+      "locale": "pt-BR",
+      "expected_chunk_version_ids": ["3cc4bdb9-20cf-4e5a-94a0-3603c77ada48"],
+      "expected_evidence": {
+        "source_id": "course-ai-engineer-core-track-llm-engineering",
+        "section_id": "week-5-retrieval-rag",
+        "evidence_kind": "learning_progress"
+      },
+      "reported_input_tokens": 26,
+      "elapsed_ms": 490,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "3cc4bdb9-20cf-4e5a-94a0-3603c77ada48",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.8242582338828391,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/progress"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.8429367950293952,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "7c6b8895-dcf1-45bc-8e72-4ea60c403b08",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0130541027002773,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/progress"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "a055bfe3-da8c-46eb-aa11-b0b5b51e061d",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "overview",
+          "evidence_kind": "course_overview",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.020851070224014,
+          "citation": {
+            "kind": "course",
+            "anchor": "overview",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "3c599381-11bf-4297-8d77-3e60721a187f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-1-models-applications",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0343440486276299,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-1-models-applications",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/0/progress"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "9968056e-0e13-4a28-9531-90e3e0fa706c",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.036246880410426,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/markdown"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "60eb4345-a30d-4732-ad79-c856ea32dd8f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-7-open-source-qlora",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.044669889209778,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-7-open-source-qlora",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/6/progress"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "97de533f-d5ab-423a-96f8-8188ef5d2c62",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-3-open-source-hugging-face",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0490849072265294,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-3-open-source-hugging-face",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/2/progress"]
+          }
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "id": "progress-it",
+      "locale": "it-IT",
+      "expected_chunk_version_ids": ["3cc4bdb9-20cf-4e5a-94a0-3603c77ada48"],
+      "expected_evidence": {
+        "source_id": "course-ai-engineer-core-track-llm-engineering",
+        "section_id": "week-5-retrieval-rag",
+        "evidence_kind": "learning_progress"
+      },
+      "reported_input_tokens": 30,
+      "elapsed_ms": 511,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "3cc4bdb9-20cf-4e5a-94a0-3603c77ada48",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.8759843534635593,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/progress"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.8823218881294447,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "a055bfe3-da8c-46eb-aa11-b0b5b51e061d",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "overview",
+          "evidence_kind": "course_overview",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0616110841842248,
+          "citation": {
+            "kind": "course",
+            "anchor": "overview",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "7c6b8895-dcf1-45bc-8e72-4ea60c403b08",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0743150147740341,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/progress"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "9968056e-0e13-4a28-9531-90e3e0fa706c",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0899185100331485,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/markdown"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "3c599381-11bf-4297-8d77-3e60721a187f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-1-models-applications",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0944956826115722,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-1-models-applications",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/0/progress"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "60eb4345-a30d-4732-ad79-c856ea32dd8f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-7-open-source-qlora",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.1025516046396897,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-7-open-source-qlora",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/6/progress"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "6c9751c6-d99f-4cc3-bc93-4262701b2b8f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "syllabus",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.103866980327321,
+          "citation": {
+            "kind": "course",
+            "anchor": "syllabus",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/1/markdown"]
+          }
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "id": "progress-en",
+      "locale": "en-US",
+      "expected_chunk_version_ids": ["3cc4bdb9-20cf-4e5a-94a0-3603c77ada48"],
+      "expected_evidence": {
+        "source_id": "course-ai-engineer-core-track-llm-engineering",
+        "section_id": "week-5-retrieval-rag",
+        "evidence_kind": "learning_progress"
+      },
+      "reported_input_tokens": 19,
+      "elapsed_ms": 528,
+      "recall_at_8": 1,
+      "missing_expected_chunk_ids": [],
+      "results": [
+        {
+          "rank": 1,
+          "chunk_version_id": "9d8f9c88-5b4b-406f-8b28-953b870c4835",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.7977090846094947,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/markdown"]
+          }
+        },
+        {
+          "rank": 2,
+          "chunk_version_id": "3cc4bdb9-20cf-4e5a-94a0-3603c77ada48",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-5-retrieval-rag",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 0.8175910493036034,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-5-retrieval-rag",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/4/progress"]
+          }
+        },
+        {
+          "rank": 3,
+          "chunk_version_id": "a055bfe3-da8c-46eb-aa11-b0b5b51e061d",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "overview",
+          "evidence_kind": "course_overview",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0349806150749552,
+          "citation": {
+            "kind": "course",
+            "anchor": "overview",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/0/markdown"]
+          }
+        },
+        {
+          "rank": 4,
+          "chunk_version_id": "d236c468-c09f-4b7f-8cc2-3ecd71197a79",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-1-models-applications",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.066865815009708,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-1-models-applications",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/0/markdown"]
+          }
+        },
+        {
+          "rank": 5,
+          "chunk_version_id": "9968056e-0e13-4a28-9531-90e3e0fa706c",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0672581103354724,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/markdown"]
+          }
+        },
+        {
+          "rank": 6,
+          "chunk_version_id": "7c6b8895-dcf1-45bc-8e72-4ea60c403b08",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-6-learning-frontier-fine-tuning",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0675836009538713,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-6-learning-frontier-fine-tuning",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/5/progress"]
+          }
+        },
+        {
+          "rank": 7,
+          "chunk_version_id": "3c599381-11bf-4297-8d77-3e60721a187f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "week-1-models-applications",
+          "evidence_kind": "learning_progress",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0697372449919929,
+          "citation": {
+            "kind": "course",
+            "anchor": "week-1-models-applications",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/modules/0/progress"]
+          }
+        },
+        {
+          "rank": 8,
+          "chunk_version_id": "6c9751c6-d99f-4cc3-bc93-4262701b2b8f",
+          "document_id": "24e992c4-68c2-4bc0-ad52-f3029088c0a4",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "section_id": "syllabus",
+          "evidence_kind": "syllabus",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+          "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+          "distance": 1.0759111978339055,
+          "citation": {
+            "kind": "course",
+            "anchor": "syllabus",
+            "course_slug": "ai-engineer-core-track-llm-engineering"
+          },
+          "provenance": {
+            "normalized_refs": ["/document/sections/1/markdown"]
+          }
+        }
+      ],
+      "status": "measured"
+    }
+  ],
+  "requests": 10,
+  "successful_provider_requests": 9,
+  "http_429_count": 1,
+  "additional_http_429_count": 0,
+  "reported_input_tokens": 185,
+  "estimated_cost_usd": 2.22e-5,
+  "measured_cases": 9,
+  "previous_public_evidence_sha256": "6a2b0a881000e40a004bf3cc22734f1f8d47ece5de9d68e9769ab6090b54c54b",
+  "previous_measured_cases_sha256": "11f3d9e52c1e70f72cd3f77d74bc6bf9a7d99f3e8179ce75e33abc0eed2d3edb",
+  "evaluations": [
+    {
+      "id": "D108",
+      "scope": "M1-09-D108-semantic",
+      "status": "incomplete_provider_http_429",
+      "requests": 4,
+      "reported_input_tokens": 33,
+      "estimated_cost_usd": 3.96e-6,
+      "limits": {
+        "max_provider_requests": 9,
+        "max_reported_input_tokens": 1024,
+        "max_estimated_cost_usd": 0.01,
+        "automatic_retries": false
+      },
+      "provider_events": [
+        {
+          "event": "attempt",
+          "request": 1,
+          "case_id": "employment-pt",
+          "request_sha256": "e682792799cca92fc88f78c2fd360b02008064805fe1193aa114e6b04c416ea2"
+        },
+        {
+          "event": "http",
+          "request": 1,
+          "status": 200
+        },
+        {
+          "event": "usage",
+          "request": 1,
+          "case_id": "employment-pt",
+          "reported_input_tokens": 10,
+          "total_reported_input_tokens": 10
+        },
+        {
+          "event": "attempt",
+          "request": 2,
+          "case_id": "employment-it",
+          "request_sha256": "301d21d24e41c85222e738765bd918e37d5c00c66747dfc257e8be3fec50f577"
+        },
+        {
+          "event": "http",
+          "request": 2,
+          "status": 200
+        },
+        {
+          "event": "usage",
+          "request": 2,
+          "case_id": "employment-it",
+          "reported_input_tokens": 14,
+          "total_reported_input_tokens": 24
+        },
+        {
+          "event": "attempt",
+          "request": 3,
+          "case_id": "employment-en",
+          "request_sha256": "20c0904d5dd947a647a6951985c22e004f71d6cc5e1d70260df78941e905d22e"
+        },
+        {
+          "event": "http",
+          "request": 3,
+          "status": 200
+        },
+        {
+          "event": "usage",
+          "request": 3,
+          "case_id": "employment-en",
+          "reported_input_tokens": 9,
+          "total_reported_input_tokens": 33
+        },
+        {
+          "event": "attempt",
+          "request": 4,
+          "case_id": "syllabus-pt",
+          "request_sha256": "f00e1a54e44b0bd91ac552813fa9012645a3a1a01b2162c2046cf8dcd4bfb0af"
+        },
+        {
+          "event": "http",
+          "request": 4,
+          "status": 429
+        }
+      ],
+      "cleanup": {
+        "children_exited": true,
+        "temporary_login_removed": true,
+        "original_security_preserved": true,
+        "corpus_preserved": true,
+        "temporary_secrets_removed": true,
+        "authorization_retired": true,
+        "downloaded_gateway_and_tls_files_removed": true
+      },
+      "executed_handoff_sha256": "f37b03bbef0bcd88f9fd3c375d45cb615a8460d6d8d498c82350aaa9bf969fb7",
+      "executed_evaluation_sha256": "a24d46b29e12da49204836d04dcbaaa8a103bf6beec641dca1ce1d4ec5e6a8f8"
+    },
+    {
+      "id": "D109",
+      "scope": "M1-09-D109-semantic",
+      "status": "complete",
+      "requests": 6,
+      "reported_input_tokens": 152,
+      "estimated_cost_usd": 1.824e-5,
+      "limits": {
+        "max_provider_requests": 6,
+        "max_cumulative_attempts": 10,
+        "max_reported_input_tokens": 1024,
+        "max_estimated_cost_usd": 0.01,
+        "min_attempt_interval_seconds": 65,
+        "automatic_retries": false
+      },
+      "provider_events": [
+        {
+          "event": "attempt",
+          "request": 1,
+          "case_id": "syllabus-pt",
+          "request_sha256": "f00e1a54e44b0bd91ac552813fa9012645a3a1a01b2162c2046cf8dcd4bfb0af",
+          "cumulative_attempt": 5,
+          "attempted_at": "2026-10-23T18:38:17.614Z",
+          "seconds_since_previous_attempt": 1140.974
+        },
+        {
+          "event": "http",
+          "request": 1,
+          "status": 200,
+          "retry_after_seconds": null
+        },
+        {
+          "event": "usage",
+          "request": 1,
+          "case_id": "syllabus-pt",
+          "reported_input_tokens": 28,
+          "total_reported_input_tokens": 28
+        },
+        {
+          "event": "attempt",
+          "request": 2,
+          "case_id": "syllabus-it",
+          "request_sha256": "3aa0b5bc7ee385cdbdcf6d7435f88e8efc97d56540074192f940966e00576030",
+          "cumulative_attempt": 6,
+          "attempted_at": "2026-10-23T18:39:22.618Z",
+          "seconds_since_previous_attempt": 65.004
+        },
+        {
+          "event": "http",
+          "request": 2,
+          "status": 200,
+          "retry_after_seconds": null
+        },
+        {
+          "event": "usage",
+          "request": 2,
+          "case_id": "syllabus-it",
+          "reported_input_tokens": 31,
+          "total_reported_input_tokens": 59
+        },
+        {
+          "event": "attempt",
+          "request": 3,
+          "case_id": "syllabus-en",
+          "request_sha256": "f6446f7b8b1e34e6774a389f56f2287b1904618ce0243aadd17fbdb5703c37f0",
+          "cumulative_attempt": 7,
+          "attempted_at": "2026-10-23T18:40:27.621Z",
+          "seconds_since_previous_attempt": 65.003
+        },
+        {
+          "event": "http",
+          "request": 3,
+          "status": 200,
+          "retry_after_seconds": null
+        },
+        {
+          "event": "usage",
+          "request": 3,
+          "case_id": "syllabus-en",
+          "reported_input_tokens": 18,
+          "total_reported_input_tokens": 77
+        },
+        {
+          "event": "attempt",
+          "request": 4,
+          "case_id": "progress-pt",
+          "request_sha256": "66e7577c69a7e7b91b58a0eea71ff16bb3ed65ce95e44d39124f1f2873e1b3ed",
+          "cumulative_attempt": 8,
+          "attempted_at": "2026-10-23T18:41:32.625Z",
+          "seconds_since_previous_attempt": 65.004
+        },
+        {
+          "event": "http",
+          "request": 4,
+          "status": 200,
+          "retry_after_seconds": null
+        },
+        {
+          "event": "usage",
+          "request": 4,
+          "case_id": "progress-pt",
+          "reported_input_tokens": 26,
+          "total_reported_input_tokens": 103
+        },
+        {
+          "event": "attempt",
+          "request": 5,
+          "case_id": "progress-it",
+          "request_sha256": "b8825fdd62137eb84499f60846200ac501bcdc8a58fc57ed684c97968285bef2",
+          "cumulative_attempt": 9,
+          "attempted_at": "2026-10-23T18:42:37.627Z",
+          "seconds_since_previous_attempt": 65.002
+        },
+        {
+          "event": "http",
+          "request": 5,
+          "status": 200,
+          "retry_after_seconds": null
+        },
+        {
+          "event": "usage",
+          "request": 5,
+          "case_id": "progress-it",
+          "reported_input_tokens": 30,
+          "total_reported_input_tokens": 133
+        },
+        {
+          "event": "attempt",
+          "request": 6,
+          "case_id": "progress-en",
+          "request_sha256": "f73a526be94737bc3748248955444815235485ec602cefb1ebfaeb0515831bd3",
+          "cumulative_attempt": 10,
+          "attempted_at": "2026-10-23T18:43:42.631Z",
+          "seconds_since_previous_attempt": 65.004
+        },
+        {
+          "event": "http",
+          "request": 6,
+          "status": 200,
+          "retry_after_seconds": null
+        },
+        {
+          "event": "usage",
+          "request": 6,
+          "case_id": "progress-en",
+          "reported_input_tokens": 19,
+          "total_reported_input_tokens": 152
+        }
+      ],
+      "cleanup": {
+        "children_exited": true,
+        "temporary_login_removed": true,
+        "original_security_preserved": true,
+        "corpus_preserved": true,
+        "temporary_secrets_removed": true,
+        "authorization_retired": true,
+        "downloaded_gateway_and_tls_files_removed": true
+      },
+      "executed_handoff_sha256": "c092273760e8059c020bff7b4214975eb040505363afa314cc77a01634a0394f",
+      "executed_evaluation_sha256": "ba08198b636aca8f5c12213046bfd47040b060bee01a5c56d61272bf541cde29"
+    }
+  ]
+}

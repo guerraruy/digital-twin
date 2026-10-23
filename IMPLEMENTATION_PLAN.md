@@ -225,6 +225,92 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M1-09 final owner acceptance and commit (D110)
+
+October 23, 2026. Owner accepts M1-09 Completed and authorizes exactly one commit
+`feat(rag): implement validated TypeScript evidence retrieval`, staging only the
+14 reviewed M1-09 files, without push/deployment or next-task implementation.
+
+| Record | Owner decision / authorized scope | Tool/task association and evidence |
+| --- | --- | --- |
+| D110 — final acceptance and scoped commit | Final local acceptance/inventory/secret/source-integrity/documentation/format/whitespace review, then one exact-message commit if checks pass; no provider, database, infrastructure or live test rerun. | Existing Git, Python standard library and Prettier only; no new setup. Plan/report confirm Completed and original acceptance. The fixed evidence retains **9/9 hits, Recall@8 1.0, 10 attempts including one 429, 185 reported tokens, USD 0.00002220 estimated**; actual account charge remains unknown/null. Exact 14-file inventory includes runtime, tests, fixture, configuration and sanitized evidence; no secrets/temporary artifacts. [Final review record](docs/verification/M1-09.md#d110--final-owner-acceptance-and-scoped-commit-authorization). Commit identity/final status are reported from Git after the single authorized commit. M1-10 remains Not started; integrated release checklists unchanged. |
+
+### M1-09 paced continuation and completion (D109)
+
+October 23, 2026. Owner accepts D108 and authorizes only the six unmeasured questions,
+at most six additional/ten cumulative attempts, 1,024 continuation reported tokens,
+USD 0.01 additional estimated cost, at least 65 seconds between sequential attempts,
+no automatic retries/account changes/repetition of successful employment queries.
+
+| Record | Owner decision / authorized scope | Tool/task association and evidence |
+| --- | --- | --- |
+| D109 — complete multilingual measurements; M1-09 Completed | Same six texts/IDs/K=8/model/fingerprint and restricted gateway procedure; preserve applicable D108 privacy attestation, original corpus/permissions and accepted three results. | Six real HTTP 200 responses, **0 new 429 / 0 automatic retries**; attempt intervals **1140.974** seconds from previous response then **65.004/65.003/65.004/65.002/65.004**. Six Recall@8 values **1.0**; expected ranks **1/1/1/1/1/2**. Continuation **152 reported tokens / USD 0.00001824 estimated**; cumulative **10 attempts (9 successes, 1 earlier 429), 185 reported tokens / USD 0.00002220 estimated**. All nine measured: **macro Recall@8 1.0**, satisfying original qualitative acceptance without a new numeric threshold. Prior three result objects preserved exactly; runtime/migration/fixture/dependency code unchanged. Independent role/session/credential/process cleanup, retired authorization and identical corpus/vector/original-security hashes verified. [Final acceptance matrix and scoped commit proposal](docs/verification/M1-09.md#d109--six-paced-queries-passed-m1-09-completed), [complete evidence](docs/verification/M1-09-semantic-results.json). **M1-09 Completed**; integrated MVP/V1 checklists unchanged, no commit/push/deploy/M1-10. |
+
+### M1-09 real semantic evaluation and HTTP 429 stop (D108)
+
+October 23, 2026. Owner accepts D106, explicitly attests current Voyage retention/
+training acceptance for the nine fixed questions, authorizes temporary restricted
+persistent authentication and measured Recall@8 without a retroactive threshold.
+Limits: nine requests, 1,024 reported input tokens, USD 0.01; no retry/publication.
+
+| Record | Owner decision / authorized scope | Tool/task association and evidence |
+| --- | --- | --- |
+| D108 — real multilingual attempt, partial measurements | One guarded nine-question run through existing Voyage/TypeScript/PostgREST against the accepted persistent ready release, temporary runtime-only login and complete cleanup. | No package/runtime/fixture/migration change. Actual **4 attempts**: three HTTP 200 employment queries recover the exact expected CV chunk at **rank 1**, each Recall@8 **1.0**; fourth (`syllabus-pt`) returns **HTTP 429**, then stop/no retry; five later questions not attempted. **33 reported tokens, USD 0.00000396 estimated** on successful usage; rejected-request usage/account billing unknown. Full-nine Recall@8 unmeasured; three-query subset 1.0 is not full acceptance. Temporary login/membership/CONNECT, credentials, child processes, downloads and authority removed/retired; independent role/session absence plus identical corpus/vector and original security hashes verified. **80 focused tests pass**; accepted integration/SQL suites not repeated. [Measured rankings, usage and cleanup](docs/verification/M1-09.md#d108--real-multilingual-evaluation-stopped-at-provider-http-429) and [sanitized result evidence](docs/verification/M1-09-semantic-results.json). M1-09 **In progress** for six unmeasured course cases; a paced six-request continuation needs fresh authority because 4+6 exceeds the existing nine-attempt ceiling. |
+
+### M1-09 bounded semantic evaluation preflight (D107)
+
+October 23, 2026. Owner accepts D106 and authorizes only the nine fixed Voyage
+questions, at most nine calls/1,024 estimated input tokens/USD 0.01, no retries,
+reindex or publication. No provider call occurred; required preflight gates remain.
+
+| Record | Owner decision / authorized scope | Tool/task association and evidence |
+| --- | --- | --- |
+| D107 — semantic evaluation authorized; preflight pending | Fixed nine-question query-only Voyage evaluation through the existing TypeScript retriever against the persistent ready release; no corpus changes. | Fixture SHA-256 `0d0536bd2536614c3fcb333d4bde70cd1455a07de258d42b9fbbc001cac4fbcf`, K=8, 194 local tokens and all nine expected UUIDs verified; local prepared identity matches actual ready release/fingerprint. Current official price USD 0.12/million; 1,024-token estimate USD 0.00012288. All five tables and binary vectors unchanged across read-only preflight. Current privacy acceptance cannot be inspected (no account/browser connection); only postgres can SET runtime, so a temporary restricted-login provisioning decision is required. Plan/specification contains no numeric Recall threshold; requested an explicit all-nine-at-K8 or baseline-only decision. **0 requests/0 tokens/USD 0 incurred**; no tool install, role/grant, key copy, authority or resource created. [Exact findings and pending owner questions](docs/verification/M1-09.md#d107--authorized-semantic-evaluation-preflight-gates-remain-open). M1-09 In progress; D106 acceptance retained. |
+
+### M1-09 libpq reuse and real gateway acceptance (D106)
+
+October 23, 2026. Owner accepts D105 and authorizes compatible existing-libpq reuse
+or bounded Homebrew dependency setup after inspection, then one guarded synthetic
+integration. No Voyage, persistent change, migration edit, live retry or deployment.
+
+| Record | Owner decision / authorized scope | Tool/task association and evidence |
+| --- | --- | --- |
+| D106 — native dependency resolved; real TypeScript integration passed | Reuse compatible existing libraries application-locally; verify official PostgREST 16.5, then one disposable integration with restricted runtime credentials and real gateway. | Homebrew dry-run inspected; no packages installed/upgraded. Existing approved Psycopg-binary 3.3.6 supplies native libpq 18.6 with matching ABI; all 10 library hashes verified. Process-only DYLD configuration yields `PostgREST 16.5` and successful startup. One hash/expiry/receipt-bound execution applies four unchanged migrations: **15/15 actual TypeScript→HTTPS relay→PostgREST→restricted RPC tests pass**, including exact evidence/L2/citations, JWT/role denials, ready/release/space isolation, current revocation and outage. Owned Docker resources, child processes, secrets/downloads cleaned; permission retired; protected Docker identity preserved, no persistent SQL. Fresh **558 full / 80 focused** offline tests and type/lint/format checks pass. [Detailed acceptance and cleanup](docs/verification/M1-09.md#d106--libpq-resolved-actual-typescriptpostgrest-integration-passed). M1-09 In progress only for actual multilingual semantic verification; nine cases unchanged, Voyage remains unauthorized. |
+
+### M1-09 approved native gateway setup (D105)
+
+October 23, 2026. Owner approves isolated official native PostgREST v16.5 and one
+bounded disposable integration run; Node HTTPS relay only if unchanged client
+requires it. No global service, extra dependency, Voyage, persistent changes or
+retry authorized.
+
+| Record | Owner decision / authorized scope | Tool/task association and evidence |
+| --- | --- | --- |
+| D105 — temporary PostgREST approval and setup failure | Install/verify official macOS x86-64 v16.5 in private temporary storage; real restricted gateway run on existing disposable profile, with conditional built-in Node TLS relay. | Existing client rejects all HTTP and requires `/rest/v1`, so a relay would be necessary without changing production code. Official archive checksum/architecture verified; `--version` aborts exit 134 because `/usr/local/opt/libpq/lib/libpq.5.dylib` is absent. Stopped without retry, dependency install or library override. No integration/database/gateway/credentials/authority created. Exact downloaded files removed after ownership/hash checks; private textual evidence retained. M1-09 In progress: compatible libpq setup requires explicit review/approval before real integration; multilingual semantic verification remains separately unauthorized. [Actual setup and acceptance limits](docs/verification/M1-09.md#d105--approved-native-gateway-setup-stopped-on-missing-libpq). |
+
+### M1-09 real-gateway preflight (D104)
+
+October 23, 2026. Owner accepts D103 and authorizes one bounded local synthetic
+integration through the actual gateway, plus offline regressions; no Voyage,
+persistent corpus/migration/dependency changes, commit or deployment.
+
+| Record | Owner decision / authorized scope | Tool/task association and evidence |
+| --- | --- | --- |
+| D104 — M1-09 bounded integration preflight | Existing disposable PostgreSQL profile, four unchanged migrations, real runtime gateway, stub embeddings; stop on mandatory live failure. | Original 11 pending files verified. Actual transport requires HTTPS/PostgREST, absent locally. No live attempt/resource/credential/authorization created. Official native macOS x86-64 PostgREST v16.5 asset and SHA-256 reviewed; temporary install/activation decision explicitly requested and pending, superseding container suggestion. No tool installed/activated. Nine multilingual known-answer cases prepared and checked against approved chunks (194 local query tokens). Fresh 558 full / 80 focused offline tests and type/lint/format checks pass. [Exact preflight, setup proposal and remaining acceptance](docs/verification/M1-09.md#d104--accepted-offline-work-bounded-real-integration-preflight). |
+
+### M1-09 offline runtime retrieval (D103)
+
+October 23, 2026. Owner authorizes M1-09 implementation and offline verification
+only; no providers, embeddings, database/infrastructure changes, dependency setup,
+commit, push or deployment. Existing D07/D10-approved TypeScript/Zod/Vitest/lint/
+format tools and built-in fetch suffice; session catalog and relevant official
+Voyage/Supabase sources checked. T14 server guidance applied. No new tool installed,
+connected, configured or activated; SDKs/LangChain JS remain unnecessary here.
+
+| Record | Owner decision / authorized scope | Tool/task association and evidence |
+| --- | --- | --- |
+| D103 — M1-09 offline implementation | Implement one TypeScript retriever around the accepted RPC with mockable query embeddings and focused synthetic tests; keep In progress until full acceptance. | Existing approved project tools reused; no setup approval needed. Shared schema/fingerprint checks, bounded server-only Voyage/RPC adapters, safe typed evidence and offline tests implemented. Restricted runtime credential/gateway provisioning and real seeded-RPC verification remain pending. [Implementation, actual commands and acceptance limits](docs/verification/M1-09.md). |
+
 ### M1-08 Phase B accepted and completed (D102)
 
 October 23, 2026. Owner accepts D101 and its **92/92 Phase A SQL cases**, explicitly
@@ -3236,14 +3322,14 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-09 — Retrieve matching evidence in the TypeScript runtime
 
-**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M1-05, M1-08 · **Effort:** 6–10 h.
+**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Completed · **Prerequisites:** M1-05, M1-08 · **Effort:** 6–10 h.
 
 - **Objective/output:** One server-only retriever embeds a question and queries the configured ready release with safe typed results.
 - **Files:** `lib/ai/{embedding-provider,voyage}.ts`, `lib/rag/{retriever,types}.ts`, `lib/supabase/server.ts`, focused integration tests.
 - **Steps/bounds:** Consume shared fingerprint/config, validate metadata and vector shape, select bounded useful chunks (initially 5–8), expose safe ranks/scores and provenance. Preserve multilingual recall and category distinctions. No second indexer, arbitrary SQL, or live provider requirement in ordinary tests.
 - **Acceptance:** Queries in supported languages can retrieve original-language sources; DB outage/mismatch yields safe failure; server sets release/fingerprint regardless of visitor input.
 - **Verification/rationale:** TS retrieval integration with a real seeded RPC and stub query embeddings verifies runtime/DB mapping.
-- **Done/evidence:** Record runtime contract results. **Assistance:** T08/T09/T10.
+- **Done/evidence:** **Completed under D109** after the owner-authorized paced six-query continuation. D106's **15/15** real restricted gateway/RPC integration tests and D103/D108 offline contracts/security/error checks remain accepted. D108/D109 measured all nine fixed real multilingual CV/course queries: **macro Recall@8 1.0**, exact expected evidence at ranks 1 for eight questions and rank 2 for English progress. Six continuation requests all HTTP 200, each separated by ≥65 seconds; **0 new 429 / 0 automatic retries**, no successful employment query repeated. Cumulative **10 attempts (9 successes, 1 earlier 429), 185 reported tokens, USD 0.00002220 estimated**. Prior results preserved; temporary access/processes/secrets/authority cleaned and corpus/vector/original-security hashes unchanged, independently verified. [Final original-criteria acceptance matrix](docs/verification/M1-09.md#d109--six-paced-queries-passed-m1-09-completed) and [full ranked/usage evidence](docs/verification/M1-09-semantic-results.json). No numeric threshold invented or original acceptance gap remains. No M1-10, reindex, commit, push or deployment; integrated release checklists remain pending. **Assistance:** approved existing T08/T14, temporary PostgREST/libpq path; no new dependency/tool setup.
 
 #### M1-10 — Resolve citations to verified public anchors
 

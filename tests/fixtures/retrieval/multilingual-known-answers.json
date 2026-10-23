@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "purpose": "Prepared semantic recall cases; no stored query embeddings or execution authority",
+  "match_count": 8,
+  "cases": [
+    {
+      "id": "employment-pt",
+      "locale": "pt-BR",
+      "question": "Qual foi o cargo de Ruy na Chegg?",
+      "source_id": "canonical-cv",
+      "section_id": "experience-chegg",
+      "evidence_kind": "employment"
+    },
+    {
+      "id": "employment-it",
+      "locale": "it-IT",
+      "question": "Quale ruolo ha ricoperto Ruy presso Chegg?",
+      "source_id": "canonical-cv",
+      "section_id": "experience-chegg",
+      "evidence_kind": "employment"
+    },
+    {
+      "id": "employment-en",
+      "locale": "en-US",
+      "question": "What role did Ruy hold at Chegg?",
+      "source_id": "canonical-cv",
+      "section_id": "experience-chegg",
+      "evidence_kind": "employment"
+    },
+    {
+      "id": "syllabus-pt",
+      "locale": "pt-BR",
+      "question": "Quais tópicos de recuperação e RAG constam na semana 5 do curso de engenharia de LLM?",
+      "source_id": "course-ai-engineer-core-track-llm-engineering",
+      "section_id": "week-5-retrieval-rag",
+      "evidence_kind": "syllabus"
+    },
+    {
+      "id": "syllabus-it",
+      "locale": "it-IT",
+      "question": "Quali argomenti di recupero e RAG sono previsti nella settimana 5 del corso di ingegneria LLM?",
+      "source_id": "course-ai-engineer-core-track-llm-engineering",
+      "section_id": "week-5-retrieval-rag",
+      "evidence_kind": "syllabus"
+    },
+    {
+      "id": "syllabus-en",
+      "locale": "en-US",
+      "question": "Which retrieval and RAG topics are covered in week 5 of the LLM engineering course?",
+      "source_id": "course-ai-engineer-core-track-llm-engineering",
+      "section_id": "week-5-retrieval-rag",
+      "evidence_kind": "syllabus"
+    },
+    {
+      "id": "progress-pt",
+      "locale": "pt-BR",
+      "question": "Qual é o progresso registrado na semana 5 de recuperação e RAG do curso de engenharia de LLM?",
+      "source_id": "course-ai-engineer-core-track-llm-engineering",
+      "section_id": "week-5-retrieval-rag",
+      "evidence_kind": "learning_progress"
+    },
+    {
+      "id": "progress-it",
+      "locale": "it-IT",
+      "question": "Qual è il progresso registrato nella settimana 5 su recupero e RAG del corso di ingegneria LLM?",
+      "source_id": "course-ai-engineer-core-track-llm-engineering",
+      "section_id": "week-5-retrieval-rag",
+      "evidence_kind": "learning_progress"
+    },
+    {
+      "id": "progress-en",
+      "locale": "en-US",
+      "question": "What progress is recorded for week 5 on retrieval and RAG in the LLM engineering course?",
+      "source_id": "course-ai-engineer-core-track-llm-engineering",
+      "section_id": "week-5-retrieval-rag",
+      "evidence_kind": "learning_progress"
+    }
+  ]
+}
