@@ -59,13 +59,17 @@ type Preparation = Awaited<
 /** Offline construction only. No bootstrap/reset, remote readiness probe or
  * deployment authorization inferred from VERCEL=1. Redis acquisition subsequently
  * verifies the durable health/epoch and month counters on every admitted request. */
-export async function createProductionChatBoundary(
+export async function createProductionChatBoundary<T = undefined>(
   dependencies: {
     prepare: (
       payload: ChatPayload,
       signal: AbortSignal,
       query: QueryEmbeddingProvider,
+      requestId: string,
     ) => Promise<Preparation>;
+    validateResult?: Parameters<
+      typeof createChatBoundary<T>
+    >[0]["validateResult"];
     provider?: GeminiProvider;
     createQueryProvider?: (
       observe: (usage: { inputTokens: number }) => void,
@@ -134,7 +138,7 @@ export async function createProductionChatBoundary(
       typeof provider.countInput !== "function"
     )
       throw new BoundaryError("invalid_configuration");
-    const run = createChatBoundary({
+    const run = createChatBoundary<T>({
       environment: "production",
       config,
       identitySecret: gate.data.identitySecret,
@@ -149,7 +153,8 @@ export async function createProductionChatBoundary(
       provider,
       providerMaxOutputTokens: output,
       limiter,
-      prepare: async (payload, signal, observe) => {
+      validateResult: dependencies.validateResult,
+      prepare: async (payload, signal, observe, requestId) => {
         const embeddings =
           dependencies.createQueryProvider?.(observe) ??
           createVoyageProvider({
@@ -170,7 +175,7 @@ export async function createProductionChatBoundary(
           },
         };
         try {
-          return await dependencies.prepare(payload, signal, query);
+          return await dependencies.prepare(payload, signal, query, requestId);
         } finally {
           open = false;
         }

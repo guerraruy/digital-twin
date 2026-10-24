@@ -32,11 +32,19 @@ export const chatPayloadSchema = z.strictObject({
     .default([]),
 });
 export type ChatPayload = z.infer<typeof chatPayloadSchema>;
-type PreparedRequest = {
+export type PreparedRequest = {
   request: LLMRequest;
   context: string[];
   /** Descriptive legacy hint only; never evidence for a spending refund. */
   embeddingTokens?: number;
+  /** Trusted preparation may return a safe refusal without provider work. */
+  answerWithoutGeneration?: string;
+};
+export type BoundaryResult = {
+  requestId: string;
+  text: string;
+  usage: LLMUsage | undefined;
+  countedInputTokens?: number;
 };
 
 /** Reusable offline boundary, not an HTTP route or grounded-answer implementation.
@@ -47,7 +55,7 @@ type PreparedRequest = {
  * and any provider overhead at approved current prices. Refund only complete,
  * validated successful Gemini and query-embedding usage.
  */
-export function createChatBoundary(options: {
+export function createChatBoundary<T = undefined>(options: {
   environment: "production" | "development" | "test";
   config: unknown;
   identitySecret: string;
@@ -71,7 +79,14 @@ export function createChatBoundary(options: {
     payload: ChatPayload,
     signal: AbortSignal,
     onEmbeddingUsage: (usage: { inputTokens: number }) => void,
+    requestId: string,
   ) => Promise<PreparedRequest>;
+  /** Runs inside the admitted deadline BEFORE settlement or public delivery. */
+  validateResult?: (
+    result: BoundaryResult,
+    prepared: PreparedRequest,
+    signal: AbortSignal,
+  ) => Promise<T>;
   log?: (event: ReturnType<typeof safeBoundaryLog>) => void;
 }) {
   const parsed = boundaryConfigSchema.safeParse(options.config);
@@ -207,7 +222,12 @@ export function createChatBoundary(options: {
         throw new BoundaryError("unavailable");
       });
       const prepared = await bounded(() =>
-        options.prepare(payload.data, controller.signal, reportEmbeddingUsage),
+        options.prepare(
+          payload.data,
+          controller.signal,
+          reportEmbeddingUsage,
+          requestId,
+        ),
       );
       const request = llmRequestSchema.safeParse(prepared.request);
       if (
@@ -226,6 +246,24 @@ export function createChatBoundary(options: {
           config.maxRequestBytes
       )
         throw new BoundaryError("invalid_input");
+      if (prepared.answerWithoutGeneration !== undefined) {
+        if (
+          typeof prepared.answerWithoutGeneration !== "string" ||
+          !prepared.answerWithoutGeneration.trim() ||
+          !options.validateResult
+        )
+          throw new BoundaryError("invalid_input");
+        const result: BoundaryResult = {
+          requestId,
+          text: prepared.answerWithoutGeneration,
+          usage: undefined,
+        };
+        const validated = await bounded(() =>
+          options.validateResult!(result, prepared, controller.signal),
+        );
+        // No complete Gemini usage: retain reservation, including any query cost.
+        return { ...result, validated };
+      }
       let countedInputTokens: number | undefined;
       if (options.countGenerationInput) {
         try {
@@ -262,6 +300,7 @@ export function createChatBoundary(options: {
           text: "",
           usage: undefined,
           countedInputTokens: countedInputTokens!,
+          validated: undefined as T | undefined,
         };
       iterator = options.provider
         .stream(request.data, controller.signal)
@@ -292,6 +331,17 @@ export function createChatBoundary(options: {
         }
       }
       if (!done) throw new BoundaryError("provider_failure");
+      const result: BoundaryResult = {
+        requestId,
+        text: answer,
+        usage: usage!,
+        countedInputTokens,
+      };
+      const validated = options.validateResult
+        ? await bounded(() =>
+            options.validateResult!(result, prepared, controller.signal),
+          )
+        : undefined;
       let settlement: UsageSettlement | undefined;
       // Returned hints are not usage evidence. Only one request-local validated
       // observer report plus a complete provider stream can authorize a refund.
@@ -310,8 +360,8 @@ export function createChatBoundary(options: {
         throw new BoundaryError("unavailable");
       });
       finished = true;
-      // Provisional answer only. M1-13 must validate grounding/citations.
-      return { requestId, text: answer, usage: usage!, countedInputTokens };
+      // Raw text stays internal; answer workflows expose only validated results.
+      return { ...result, validated };
     } catch (error) {
       if (error instanceof LLMError) usage = error.usage;
       const safe = controller.signal.aborted
