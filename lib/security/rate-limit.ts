@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 import { z } from "zod";
 import type { LLMUsage } from "../ai/llm-provider";
 import { completeUsageSchema } from "./usage";

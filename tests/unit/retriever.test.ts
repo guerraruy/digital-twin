@@ -448,9 +448,7 @@ describe("server transports", () => {
       "lib/rag/retriever.ts",
       "lib/supabase/server.ts",
     ])
-      expect(readFileSync(path, "utf8")).toContain(
-        'import "next/dist/compiled/server-only/index.js"',
-      );
+      expect(readFileSync(path, "utf8")).toContain('import "server-only"');
     expect(() =>
       execFileSync(
         process.execPath,

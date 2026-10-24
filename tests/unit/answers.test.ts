@@ -1,3 +1,4 @@
+import { createChatPost } from "../../lib/chat/transport";
 import {
   afterAll,
   afterEach,
@@ -803,5 +804,143 @@ describe("grounded answer integration with real retrieval, resolver, provider an
     } finally {
       fetcher.mockRestore();
     }
+  });
+});
+
+// Transport exercises the existing real M1-13 policy/provider/security fixture;
+// no second retriever/citation setup and no external service request.
+describe("transport through the existing M1-13 workflow", () => {
+  function post(s: ReturnType<typeof setup>) {
+    return createChatPost(async () => ({
+      run: (payload, headers, signal) =>
+        s.run(payload, headers.get("x-synthetic-test-ip") ?? ip, signal),
+    }));
+  }
+  function req(address = ip) {
+    return new Request("https://portfolio.test/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-synthetic-test-ip": address,
+      },
+      body: JSON.stringify(input()),
+    });
+  }
+  const frames = (text: string) =>
+    text
+      .trim()
+      .split("\n\n")
+      .map((f) => ({
+        event: f.split("\n")[0].slice(7),
+        data: JSON.parse(f.split("\n")[1].slice(6)),
+      }));
+  it("delivers exactly the M1-13 accepted text/citations/release/request IDs and reconciles successful usage", async () => {
+    const s = setup();
+    let accepted: ChatResponse | undefined;
+    const handle = createChatPost(async () => ({
+      run: async (p, _h, signal) => {
+        accepted = await s.run(p, ip, signal);
+        return accepted;
+      },
+    }));
+    const response = await handle(req());
+    const output = frames(await response.text());
+    expect(output.map((f) => f.event)).toEqual(["status", "response"]);
+    expect(output[1].data).toEqual(accepted);
+    expect(s.fetcher).toHaveBeenCalledTimes(2);
+    expect(s.embed).toHaveBeenCalledOnce();
+    expect(s.limiter.snapshot().reservedMicrousd).toBeLessThan(20000);
+  });
+  it("delivers the no-answer contract without counting or generation", async () => {
+    const s = setup({ evidence: [] });
+    const response = await post(s)(req());
+    const output = frames(await response.text());
+    expect(output[1].data.answer).toBe(noAnswer["en-US"]);
+    expect(output[1].data.citations).toEqual([]);
+    expect(s.fetcher).not.toHaveBeenCalled();
+    expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
+  });
+  it("a provisional draft followed by missing-usage failure emits only a safe error", async () => {
+    const s = setup({
+      output: '{"answer":"synthetic-secret-draft"}',
+      reportedUsage: null,
+    });
+    const response = await post(s)(req());
+    const text = await response.text();
+    expect(frames(text).map((f) => f.event)).toEqual(["status", "error"]);
+    expect(text).not.toContain("synthetic-secret-draft");
+    expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
+  });
+  it("retrieval failure after status cannot expose internal diagnostics or an answer", async () => {
+    const s = setup({ retrievalFailure: true });
+    const text = await (await post(s)(req())).text();
+    expect(frames(text).map((f) => f.event)).toEqual(["status", "error"]);
+    expect(text).not.toContain(key);
+    expect(s.fetcher).not.toHaveBeenCalled();
+  });
+  it("reader disconnect cancels a partial Gemini stream, cleans its reader and retains unknown cost", async () => {
+    const s = setup({ stall: "stream" });
+    const response = await post(s)(req());
+    const reader = response.body!.getReader();
+    await reader.read();
+    await vi.waitFor(() => expect(s.fetcher).toHaveBeenCalledTimes(2));
+    await reader.cancel("synthetic-secret-reason");
+    await vi.waitFor(() => expect(s.streamCleanup).toHaveBeenCalledOnce());
+    expect(s.fetcher.mock.calls.every((c) => c[1]!.signal!.aborted)).toBe(true);
+    expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
+  });
+  it("atomic budget contention still blocks a second query/count through separate HTTP requests", async () => {
+    const s = setup({ budget: 20000 });
+    const handle = post(s);
+    const results = await Promise.all([
+      handle(req()),
+      handle(req("192.0.2.2")),
+    ]);
+    const bodies = await Promise.all(results.map((r) => r.text()));
+    expect(bodies.map((b) => frames(b)[1].event).sort()).toEqual([
+      "error",
+      "response",
+    ]);
+    expect(s.embed).toHaveBeenCalledOnce();
+    expect(s.fetcher).toHaveBeenCalledTimes(2);
+  });
+  it("transport timeout cancels actual counted generation and keeps the full reservation", async () => {
+    vi.useFakeTimers();
+    const s = setup({ stall: "generation" });
+    const response = await post(s)(req());
+    const reading = response.text();
+    await vi.advanceTimersByTimeAsync(20000);
+    const text = await reading;
+    expect(frames(text).map((f) => f.event)).toEqual(["status", "error"]);
+    expect(s.fetcher.mock.calls.every((c) => c[1]!.signal!.aborted)).toBe(true);
+    expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
+  });
+  it("token overflow behind HTTP status never starts generation", async () => {
+    const s = setup({ count: 2347 });
+    const response = await post(s)(req());
+    expect(frames(await response.text()).map((f) => f.event)).toEqual([
+      "status",
+      "error",
+    ]);
+    expect(s.fetcher).toHaveBeenCalledOnce();
+    expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
+  });
+  it("global concurrency stays enforced across separate open response streams", async () => {
+    const s = setup({ stall: "generation" });
+    const handle = post(s);
+    const a = await handle(req());
+    await vi.waitFor(() => expect(s.fetcher).toHaveBeenCalledTimes(2));
+    const b = await handle(req("192.0.2.2"));
+    await vi.waitFor(() => expect(s.fetcher).toHaveBeenCalledTimes(4));
+    const rejected = await handle(req("192.0.2.3"));
+    expect(frames(await rejected.text()).map((f) => f.event)).toEqual([
+      "status",
+      "error",
+    ]);
+    expect(s.embed).toHaveBeenCalledTimes(2);
+    await a.body!.cancel();
+    await b.body!.cancel();
+    await vi.waitFor(() => expect(s.limiter.snapshot().completed).toBe(2));
+    expect(s.limiter.snapshot().reservedMicrousd).toBe(40000);
   });
 });

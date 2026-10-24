@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 import { canonicalJson } from "../cv/normalize";
 import type { QueryEmbeddingProvider } from "../ai/embedding-provider";
 import { embeddingFingerprint } from "../ai/embedding-provider";

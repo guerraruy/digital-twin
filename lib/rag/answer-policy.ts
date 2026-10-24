@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 import type { Citation } from "./citation-schema";
 import type { ChatPayload } from "../security/chat-boundary";
 import type { RetrievedEvidence } from "./types";

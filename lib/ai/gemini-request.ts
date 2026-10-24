@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 import { LLMError, llmRequestSchema, type LLMRequest } from "./llm-provider";
 
 /** The only input serializer for counting AND generation. No schemas/tools/cache,

@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import {

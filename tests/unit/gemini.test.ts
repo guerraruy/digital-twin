@@ -504,9 +504,7 @@ describe("Gemini LLM provider contract (offline)", () => {
   it("keeps provider entry points server-only and secrets out of public configuration/logging", () => {
     for (const file of ["lib/ai/llm-provider.ts", "lib/ai/gemini.ts"]) {
       const text = readFileSync(file, "utf8");
-      expect(text).toContain(
-        'import "next/dist/compiled/server-only/index.js"',
-      );
+      expect(text).toContain('import "server-only"');
       expect(text).not.toMatch(/console\.|NEXT_PUBLIC_|process\.env\./);
     }
     const provider = createGeminiProvider({ apiKey: key });

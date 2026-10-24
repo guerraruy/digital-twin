@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 import {
   embeddingFingerprint,
   queryVectorSchema,

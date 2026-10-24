@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
 import { BoundaryError, type BoundaryCode } from "./rate-limit";

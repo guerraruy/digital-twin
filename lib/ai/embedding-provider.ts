@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import spaceContract from "../../contracts/embedding-space.schema.json";

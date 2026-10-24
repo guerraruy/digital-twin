@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 
 /** Bound the entire exchange, including streamed body consumption. Never cache or retry. */
 export async function postJson(

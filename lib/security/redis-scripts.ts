@@ -1,4 +1,4 @@
-import "next/dist/compiled/server-only/index.js";
+import "server-only";
 
 /** One Redis primary, explicit keys and server TIME. No prompt or raw IP data.
  * Scripts serialize mutations, but Redis Lua errors do NOT roll writes back.
