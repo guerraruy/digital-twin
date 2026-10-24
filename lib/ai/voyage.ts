@@ -14,6 +14,8 @@ export function createVoyageProvider(options: {
   space: unknown;
   apiKey: string;
   fetcher?: typeof fetch;
+  /** Request-local aggregate metering only; never pass text or keys to observers. */
+  onUsage?: (usage: { inputTokens: number }) => void;
 }): QueryEmbeddingProvider {
   validateEmbeddingConfig({});
   const fingerprint = embeddingFingerprint(options.space);
@@ -64,9 +66,11 @@ export function createVoyageProvider(options: {
           },
           signal,
         );
-        const result = schema.parse(raw).data[0].data[0];
+        const validated = schema.parse(raw);
+        const result = validated.data[0].data[0];
         if (result.text !== undefined && result.text !== text)
           throw new Error("Text mismatch");
+        options.onUsage?.({ inputTokens: validated.usage.total_tokens });
         return { embedding_fingerprint: fingerprint, vector: result.embedding };
       } catch {
         throw new RetrievalError("embedding_failure");

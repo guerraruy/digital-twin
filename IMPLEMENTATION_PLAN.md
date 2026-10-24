@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; M1-09 and M1-10 are `Completed` under D109/D111/D112; M1-11 is `Completed` under D118 after the successful authorized diagnostic smoke; subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; M1-09 and M1-10 are `Completed` under D109/D111/D112; M1-11 is `Completed` under D118 after the successful authorized diagnostic smoke; M1-12 is `Completed` under D124: accepted D122 Redis evidence, D123 cost/production/privacy contracts and verified official Gemini whole-input counting with one successful synthetic count-only request; production activation settings remain separate; subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,108 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-12 final owner acceptance and scoped commit (D125)
+
+October 24, 2026. Owner authorizes one commit after final review; no push or
+external requests. All original M1-12 criteria satisfied. Reviewed all 24 files;
+unchanged-source evidence is 856 passed / 11 justified conditional skips,
+accepted D122 real Redis and D124 HTTP 200 / 79-token count. Fresh formatting,
+whitespace, protected-source, build-input integrity and secret checks passed.
+Existing approved tools suffice; no new setup. [Final acceptance, skip reasons,
+exact scope and production-only gates](docs/verification/M1-12.md#d125--final-owner-acceptance-and-scoped-commit).
+Single authorized message: `feat: enforce chat request privacy and spending boundaries`.
+M1-12 remains **Completed**; deployment readiness and release checklists remain
+pending. M1-13 is next, Not started; no subsequent task performed here.
+
+### M1-12 verified Gemini counting and final acceptance (D124)
+
+October 24, 2026. Owner accepts D122/D123, authorizes official countTokens runtime
+integration and exactly one synthetic count-only request, plus offline regression
+verification. No generation, Voyage, Redis replay, new dependency or deployment.
+Reused approved Node fetch/Zod/Vitest/TypeScript/ESLint/Prettier and T14 server-only
+guidance; tool catalog inspected and official Google token/billing contracts checked.
+Existing tools suffice; no local tokenizer, SDK or new tool proposed/installed.
+
+| Decision / scope | Implementation and evidence | Outcome |
+| --- | --- | --- |
+| D124 — official full-input counting and acceptance | Shared strict count/generation serializer; complete system/history/RAG generateContentRequest; positive integral <=2,346, fixed <=1,024 output/thinking; immutable single-use proof; atomic admission and USD 0.02 reservation before counting; whole-input stricter context ceiling; safe unknown-usage settlement. One synthetic count: HTTP 200, 79 tokens, 322 ms, one request, zero retries/generation/Voyage/Redis. Full offline suite 856 passed / 11 gated tests skipped; typecheck/lint/build passed. [Exact evidence and acceptance](docs/verification/M1-12.md#d124--verified-gemini-counting-and-final-acceptance) | **M1-12 Completed**; original boundary criteria satisfied, accepted D122 reused without repeat. Production ledger/namespace/epoch, HMAC/ingress, explicit deployment/privacy review and notice display remain activation gates; no production readiness or integrated release completion. Scoped commit proposed only, not performed. |
+
+### M1-12 token/cost/privacy contract acceptance review (D123)
+
+October 24, 2026. Owner accepts D122's five real Redis cases and prohibits repeat
+without regression evidence. Remaining M1-12 offline contracts only; no service
+API calls, new tools, provider/model change, UI, PostgreSQL/corpus edit, commit,
+push or deployment. Existing approved tools suffice.
+
+| Tool / official source / maintainer | Assessment, scope and access | Recommendation / decision |
+| --- | --- | --- |
+| Existing Node/Zod/Vitest/TypeScript/ESLint/Prettier and server-only guidance | Approved pinned project tools; unchanged dependency/license/permission scope; no relevant connected tokenizer tool found | **Strongly recommended: reuse**, no installation |
+| [Google JS local loader](https://github.com/googleapis/js-genai/blob/main/src/cross/tokenizer/_loader.ts), [Python loader](https://github.com/googleapis/python-genai/blob/main/google/genai/_local_tokenizer_loader.py); Google | Apache-2.0 sources inspected. Neither maps gemini-3.8-flash; SDK/model downloads would not establish supported counting | **Not recommended for installation to close this gap**, no model/tokenizer substitution |
+| Existing Voyage tokenizer / [official limits](https://docs.voyageai.com/docs/contextualized-chunk-embeddings); MongoDB/Voyage | Local approved metadata inspected; no online Python or second tokenizer needed. Published 120K total envelope conservatively covers fixed singleton query | **Reuse source evidence**, no download/provider call |
+| [Gemini countTokens REST](https://ai.google.dev/api/tokens); Google | Minimum documented alternative for exact assembled request; extra authenticated operation, quota/pricing/data-handling verification and explicit owner authority required | **Pending decision only**, no implementation/activation/request |
+
+| Record | Verification / implementation | Acceptance |
+| --- | --- | --- |
+| D123 — accept D122; independent offline contracts | Lazy production factory validates explicit deployment/privacy decisions, production ledger scope, HMAC/drained rotation, trusted ingress and approved CV contact. One scoped query and complete-usage-only reconciliation. Integer money derivation: Voyage 120K plus Gemini 2,346 input / 1,024 output+thinking within USD 0.02; UTC USD 5 month and Redis scripts unchanged. [Proof, configuration, exact counter decision and checks](docs/verification/M1-12.md#d123--offline-token-cost-identity-and-privacy-acceptance-review) | **M1-12 In progress**: no verified selected-model counter to enforce input/context caps. This implementation/authorization gap is distinct from deployment-only settings. No bytes approximation/default stub, production activation or completion commit proposed. D122 accepted, not repeated; no new milestone |
+
+### M1-12 one authorized Upstash integration execution (D122)
+
+October 24, 2026. Owner supplies test namespace `digital-twin-m1-12-test` / epoch
+`v1`, attests Free/selected region/eviction off/automatic paid upgrades off, and
+authorizes **one bounded** synthetic Upstash run plus exact independently verified
+owned-key cleanup. No infrastructure/billing change, provider call, production
+counter/traffic, commit, push or deployment. Stop on mandatory failure; no retries.
+
+Existing approved Node/Vitest/Zod and native REST/EVAL adapter suffice. Reused
+current source/license/permission assessments and existing Upstash documentation;
+no install or new tool/service. Added only an opt-in hosted test harness and
+sanitized evidence. Actual adapter/scripts/policy/provider/corpus unchanged.
+
+| Record | Authorized scope / verification | Result / remaining gate |
+| --- | --- | --- |
+| D122 — one real test execution | Silent .env load and schema/root/epoch checks; .env ignored/untracked/unstaged. One-use private ledger; nonce-scoped child namespaces; exact absence/ownership/type/member checks; maximum 160 requests, three-minute test deadline, reserved cleanup. Five real scenarios use actual Redis scripts | **5/5 passed, 42.93 s, 56 HTTP requests, 0 retries, 0 Gemini/Voyage**. Atomic ceiling, visitor/global concurrency, complete-cost reconciliation, real 40-second expiry/recovery, quotas and missing-ledger fail closed. Cleanup deleted **36 remaining owned keys**; every manifest key verified absent. [Full evidence and test limits](docs/verification/M1-12.md#d122--one-authorized-upstash-integration-passed). Authorization consumed; no further external requests. **M1-12 In progress** for verified token/cost envelope, production metering/ledger/ingress/HMAC/privacy setup; no production readiness or untested failover/rollover claims |
+
+### M1-12 approved H6 policy and offline distributed adapter (D121)
+
+October 24, 2026. Owner explicitly selects **Upstash Redis Free**, preferably
+**EU Central/Frankfurt** subject to runtime compatibility; approves **3 requests
+per minute and 20 per day**, **1 per-visitor / 2 global concurrent requests**,
+**USD 0.02 per request**, **USD 5 per calendar month** across Gemini/applicable
+Voyage query embeddings, **1,024 generated tokens including thinking**, fail-closed
+production behavior and preservation of stricter bounds. Existing 10/10-minute
+guard remains. UTC defines calendar days/months. These decisions supersede D120's
+pending service/plan/numeric budget/concurrency choices, without authorizing cloud
+provisioning, billing, production credential connection, provider calls or traffic.
+
+| Tool / official source / maintainer | Status / benefits / scope | Permissions, maintenance, privacy and cost | Recommendation / decision |
+| --- | --- | --- | --- |
+| Existing T07/T08/T14/T15: Node fetch, Zod, Vitest, TypeScript/ESLint/Prettier, local Vercel guidance; respective project maintainers | Approved/installed project tools; existing source/version/license assessments reused. Narrow M1-12 REST/EVAL adapter, synthetic tests and relevant Next documentation | Unchanged permissions, no dependency or credential setup; no new fees. Available tool catalog inspected; no connected Redis service | **Strongly recommended: reuse. Existing tools suffice for offline implementation** |
+| [Upstash Redis REST/EVAL](https://upstash.com/docs/redis/features/restapi); Upstash | Owner-selected external service, unprovisioned/unconnected. Server-only atomic quota/concurrency/budget operations | Free plan approved; region/eviction/durability/account/data-term verification pending. Store HMAC identifiers and bounded counters only; no raw IPs/chat. Hosted service terms apply | **Selected and approved; adapter only. No account creation, cloud database, billing or production credential connection** |
+| [Official @upstash/redis](https://github.com/upstash/redis-js); Upstash | Conditional installation approval if needed; MIT official client | Existing fetch supports the documented command path. No SDK dependency changes or install required; no additional framework | **Not needed; not installed. Exact dependency changes: none** |
+| Existing Docker / local Redis integration; Docker Inc. / Redis maintainers | Docker reused only for read-only cache inventory; no redis-server/redis-cli on PATH and no cached Redis image | No image download, install or server activation. Isolated Unix-socket test harness prepared but skipped, not passing evidence | **No new tooling setup. Real Lua acceptance remains pending approved local binaries/image or separately authorized isolated service** |
+
+| Record | Owner decision / scope | Evidence / remaining gate |
+| --- | --- | --- |
+| D121 — H6 MVP approval and adapter increment | Offline code/tests approved; official client allowed only if necessary after dependency verification. Selected Free service and values above. No production traffic until notice/region/retention/contact are complete; preserve M1-11 latency/timeout | [Current M1-12 report](docs/verification/M1-12.md): atomic scripts, lazy native REST adapter, conservative unknown-usage handling, complete usage reconciliation, UTC budget rollover, expiring HMAC quotas/leases, trusted Vercel-only ingress and request-local Voyage metering. Remaining: real exact-Lua/distributed acceptance, verified input/context/query token caps/counter and cost envelope, actual account/region/eviction/credentials/proxy/rotation/privacy setup. Approved CV email available for privacy contact. No production activation or subsequent task; **M1-12 In progress** |
+
+### M1-12 offline boundary checkpoint and H6 handoff (D120)
+
+October 24, 2026. Owner authorizes offline M1-12 implementation and synthetic
+verification with existing approved tools. No service provisioning, new tool
+setup, production budget selection, provider request, database/corpus change,
+subsequent task, commit, push or deployment. **M1-12 In progress**; H6 remains open.
+
+| Tool / official source / maintainer | Status, task benefit and scope | Access, privacy, maintenance, compatibility and cost | Recommendation / decision |
+| --- | --- | --- | --- |
+| T07/T08: [Node](https://nodejs.org/api/), [Zod](https://zod.dev/), [Vitest](https://vitest.dev/), TypeScript/ESLint/Prettier; respective established project maintainers | Installed/approved project tools; Node 22.23.3/npm 10.9.9, Zod 4.6.7, Vitest 5.0.5. M1-12 validation, synthetic admission/concurrency/cancellation/privacy tests and quality checks | Existing pinned local tools; no installation, credentials, service access or extra service fee. Existing package/lockfile unchanged; licenses/maintenance assessments reused within unchanged scope | **Strongly recommended: reuse. Existing approved tools suffice for offline work.** |
+| T14/T15: installed [Vercel React guidance](https://github.com/vercel-labs/agent-skills) and Next 16.4.2 bundled documentation; Vercel | Approved local guidance; server/client isolation, environment and headers. Read task-relevant installed docs; no React UI added | Existing MIT guidance/framework; no external account, new dependency or full documentation download | **Strongly recommended: reuse.** Deferred MCPs remain inactive |
+| [Upstash Redis REST](https://upstash.com/docs/redis/features/restapi), [pricing](https://upstash.com/pricing/redis); Upstash | External service candidate, unconnected; atomic cross-worker quota/concurrency/cost reservation for H6/M1-12. Recommend one regional database and trusted server-only credentials | TLS hosted API; sends HMAC identifiers, timestamps/counters and aggregate usage only. Requires account/region, data terms, least privilege, TTLs and cost approval. Listed Free 500K commands/month; PAYG USD 0.20/100K commands; managed service terms apply. Actual account readiness unverified | **Strongly recommended candidate; setup pending explicit owner decision.** No provisioning/connection/configuration/activation |
+| [Upstash rate-limit SDK](https://github.com/upstash/ratelimit-js); Upstash | Evaluated uninstalled option; serverless HTTP limiter, MIT, maintained official repository | Adds npm dependencies; combined cost/concurrency reservation still needs atomic store behavior. Documented default timeout behavior can allow requests; must not be used fail-open. No installation necessary here | **Not recommended for installation in this increment.** No new framework/SDK; injectable contract suffices |
+
+| Record | Authorized scope / decision | Evidence / remaining gate |
+| --- | --- | --- |
+| D120 — offline M1-12 | Reuse approved tools only under the owner's current explicit offline authorization. Original specification provides initial 800-character/approximately six-turn/eight-chunk/10-IP-per-10-minute policy, locale sharing, distributed production enforcement, cancellation and privacy. It does not approve new accounts, retention durations or numeric production spending/token/concurrency caps | [M1-12 verification and operator handoff](docs/verification/M1-12.md). Independently testable boundary implemented; production construction fails closed without a distributed limiter. H6 needs service/account/region/credentials/cost plan; explicit concurrency/byte/token limits and verified token counter; per-request worst-case cost allowance plus aggregate spending ceiling/window; trusted IP and secret rotation policy; retention/privacy-contact configuration. No new service or production values selected. M1-11's 28.851-second success versus unchanged 20-second production timeout retained |
 
 ### M1-11 final owner acceptance and scoped commit (D119)
 
@@ -3524,7 +3626,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-12 — Enforce request, privacy, and spending boundaries
 
-**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-05, M1-11 · **Effort:** 6–10 h.
+**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Completed · **Prerequisites:** M0-05, M1-11 · **Effort:** 6–10 h.
 
 - **Objective/output:** Reusable validation and distributed production usage controls reject unsafe/excessive requests before costly work.
 - **Files:** `lib/security/rate-limit.ts`, chat payload schema, security headers/server config, request-boundary tests, privacy notice/messages.
@@ -3532,6 +3634,13 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** Invalid/overquota/cost-cap paths fail before provider calls; locale switching cannot reset quota; missing production limiter cannot enable unlimited chat; secrets never enter client config.
 - **Verification/rationale:** Route-boundary integration with deterministic limiter/provider boundaries catches bypasses, not vendor uptime.
 - **Done/evidence:** Record enforcement checks and operator-configured limits/retention instructions. **Dependencies:** H6. **Assistance:** T08.
+- **D120 offline progress:** Reusable strict payload/token/context boundary; atomic request/concurrency/spending reservation interface; development-only memory policy; fail-closed production construction/storage failures; cancellation/deadline/cleanup; safe request IDs, allowlist logs, localized errors/privacy notices and baseline headers preserving existing hash CSP/PDF caching. [Verification, exact H6 decisions and operator handoff](docs/verification/M1-12.md). No production budgets, distributed service, live provider requests or subsequent task implemented. Original acceptance remains pending real approved distributed configuration, token/cost envelope and retained operator policy. **In progress**; no release checklist changed.
+- **D121 distributed progress:** Owner approves H6 service/Free plan and explicit limits. Implemented native REST/EVAL adapter, atomic admission/settlement scripts, UTC monthly integer money accounting, safe unknown/crashed reservations, daily HMAC aliases, verified-proxy-only extraction and optional request-local Voyage usage observer. Existing retrieval/citation contracts and Gemini 20-second timeout unchanged. [Verification, approved policy, precise token gap and deployment handoff](docs/verification/M1-12.md). No new dependency, Redis provisioning/production connection or paid provider call. Real Lua/distributed acceptance and remaining runtime/privacy/token configuration are pending; **In progress**.
+- **D122 real integration:** One newly authorized run passes **all five real Upstash cases**, 56 HTTP requests/0 retries/0 AI calls; exact owned-key cleanup and absence verified. [Results and limits](docs/verification/M1-12.md#d122--one-authorized-upstash-integration-passed). Test account/configuration gate resolved within the authorized test scope. Verified production token bounds/cost envelope, production metering/ledger/proxy/HMAC and final privacy/deployment gates remain; **In progress**. No production activation, subsequent task or integrated release acceptance.
+
+- **D123 offline acceptance review:** Owner accepts/reuses D122. Production configuration, one-query scope, usage provenance, safe refunds, approved-source privacy contact and monetary envelope now have offline enforcement/tests. [Proof and remaining counter decision](docs/verification/M1-12.md#d123--offline-token-cost-identity-and-privacy-acceptance-review). Voyage 120K reservation plus 2,346 Gemini input / 1,024 generated tokens fits USD 0.02; no budget increase. Missing verified Gemini input/context counting keeps the factory fail-closed and **M1-12 In progress**. Deployment values remain separate activation gates; no service API calls or Redis replay.
+
+- **D124 completed:** Owner accepts D122/D123 and authorizes official countTokens. Implemented exact whole-input counting after reservation, same-payload single-use generation proof, strict count/error/timeout/privacy validation and conservative usage handling. One authorized synthetic count passes (79 tokens / HTTP 200 / 322 ms); no generation/Voyage/Redis calls. All 856 offline tests pass, 11 gated cases skipped; typecheck, lint and production build pass. [Final original acceptance and deployment-only handoff](docs/verification/M1-12.md#d124--verified-gemini-counting-and-final-acceptance). **Completed**; no deployment, subsequent task, commit or release-checklist change.
 
 #### M1-13 — Generate grounded answers and validate the response contract
 

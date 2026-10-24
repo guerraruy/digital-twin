@@ -292,10 +292,12 @@ describe("server transports", () => {
   });
   it("uses contextual query mode with the approved vector space", async () => {
     const fetcher = fetchResponse(providerBody());
+    const onUsage = vi.fn();
     const provider = createVoyageProvider({
       space: fixture.space,
       apiKey: "synthetic",
       fetcher,
+      onUsage,
     });
     expect(await provider.embedQuery("Test")).toEqual({
       embedding_fingerprint: fingerprint,
@@ -312,6 +314,20 @@ describe("server transports", () => {
       enable_auto_chunking: false,
     });
     expect(init).toMatchObject({ cache: "no-store", redirect: "error" });
+    expect(onUsage).toHaveBeenCalledExactlyOnceWith({ inputTokens: 8 });
+  });
+  it("does not report invented usage for malformed embeddings", async () => {
+    const onUsage = vi.fn();
+    const provider = createVoyageProvider({
+      space: fixture.space,
+      apiKey: "synthetic",
+      fetcher: fetchResponse({ ...providerBody(), usage: {} }),
+      onUsage,
+    });
+    await expect(provider.embedQuery("Synthetic query")).rejects.toMatchObject({
+      code: "embedding_failure",
+    });
+    expect(onUsage).not.toHaveBeenCalled();
   });
   it.each([
     {},

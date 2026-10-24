@@ -1,0 +1,350 @@
+import "next/dist/compiled/server-only/index.js";
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+import {
+  llmRequestSchema,
+  LLMError,
+  type LLMProvider,
+  type LLMRequest,
+  type LLMUsage,
+} from "../ai/llm-provider";
+import { locales } from "../../i18n/routing";
+import { privateIdentity, safeBoundaryLog } from "./privacy";
+import {
+  BoundaryError,
+  boundaryConfigSchema,
+  type UsageLimiter,
+  type UsageSettlement,
+} from "./rate-limit";
+import { completeUsageSchema } from "./usage";
+
+const text = z
+  .string()
+  .min(1)
+  .max(800)
+  .refine((s) => !!s.trim());
+export const chatPayloadSchema = z.strictObject({
+  message: text,
+  locale: z.enum(locales),
+  conversation: z
+    .array(z.strictObject({ role: z.enum(["user", "assistant"]), text }))
+    .max(12)
+    .default([]),
+});
+export type ChatPayload = z.infer<typeof chatPayloadSchema>;
+type PreparedRequest = {
+  request: LLMRequest;
+  context: string[];
+  /** Descriptive legacy hint only; never evidence for a spending refund. */
+  embeddingTokens?: number;
+};
+
+/** Reusable offline boundary, not an HTTP route or grounded-answer implementation.
+ * prepare is trusted server code and may perform ONE bounded query retrieval.
+ * countTokens MUST be a verified upper bound/exact counter for the selected
+ * model including message envelopes; no bytes/4 guess or paid counting call.
+ * requestCostMicrousd MUST cover capped embedding + prompt + output/thinking
+ * and any provider overhead at approved current prices. Refund only complete,
+ * validated successful Gemini and query-embedding usage.
+ */
+export function createChatBoundary(options: {
+  environment: "production" | "development" | "test";
+  config: unknown;
+  identitySecret: string;
+  previousIdentitySecret?: string;
+  readTrustedIp?: (headers: Headers) => string;
+  assertCostEnvelope?: () => void;
+  settleCost?: (usage: LLMUsage, embeddingTokens: number) => UsageSettlement;
+  maxEmbeddingTokens?: number;
+  limiter?: UsageLimiter;
+  provider: LLMProvider;
+  providerMaxOutputTokens: number;
+  /** Offline counters remain useful in tests. Production uses the admitted async path. */
+  countTokens?: (request: LLMRequest) => number;
+  countGenerationInput?: (
+    request: LLMRequest,
+    signal: AbortSignal,
+  ) => Promise<number>;
+  /** Explicit synthetic/development verification only; never public production. */
+  countOnly?: boolean;
+  prepare: (
+    payload: ChatPayload,
+    signal: AbortSignal,
+    onEmbeddingUsage: (usage: { inputTokens: number }) => void,
+  ) => Promise<PreparedRequest>;
+  log?: (event: ReturnType<typeof safeBoundaryLog>) => void;
+}) {
+  const parsed = boundaryConfigSchema.safeParse(options.config);
+  if (
+    !parsed.success ||
+    !options.limiter ||
+    (!options.countTokens && !options.countGenerationInput) ||
+    (options.countOnly &&
+      (options.environment === "production" ||
+        !options.countGenerationInput)) ||
+    options.identitySecret.length < 32 ||
+    (options.environment === "production" &&
+      (options.limiter.kind !== "distributed" ||
+        !options.countGenerationInput ||
+        !options.readTrustedIp ||
+        !options.assertCostEnvelope ||
+        !options.settleCost)) ||
+    (options.previousIdentitySecret !== undefined &&
+      options.previousIdentitySecret.length < 32) ||
+    !Number.isSafeInteger(options.providerMaxOutputTokens) ||
+    options.providerMaxOutputTokens < 1 ||
+    options.providerMaxOutputTokens >
+      (parsed.success ? parsed.data.maxOutputTokens : 0)
+  )
+    throw new BoundaryError("invalid_configuration");
+  const config = parsed.data,
+    limiter = options.limiter;
+  function tokens(request: LLMRequest, ceiling: number) {
+    const count = options.countTokens!(request);
+    if (!Number.isSafeInteger(count) || count < 1)
+      throw new BoundaryError("invalid_configuration");
+    if (count > ceiling) throw new BoundaryError("token_limit");
+  }
+  return async (
+    input: unknown,
+    trustedIp: string | Headers,
+    externalSignal?: AbortSignal,
+  ) => {
+    const requestId = randomUUID(),
+      started = Date.now();
+    const controller = new AbortController();
+    const abort = () => controller.abort(new BoundaryError("cancelled"));
+    externalSignal?.addEventListener("abort", abort, { once: true });
+    if (externalSignal?.aborted) abort();
+    const timer = setTimeout(
+      () => controller.abort(new BoundaryError("timeout")),
+      config.timeoutMs,
+    );
+    let acquired = false,
+      finished = false,
+      usage: LLMUsage | undefined;
+    let embeddingReports = 0,
+      embeddingTokens: number | undefined,
+      ambiguousEmbeddingUsage = false;
+    const reportEmbeddingUsage = (value: { inputTokens: number }) => {
+      embeddingReports++;
+      const checked = z
+        .strictObject({
+          inputTokens: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+        })
+        .safeParse(value);
+      if (embeddingReports !== 1 || !checked.success) {
+        ambiguousEmbeddingUsage = true;
+        return;
+      }
+      embeddingTokens = checked.data.inputTokens;
+    };
+    let iterator:
+      AsyncIterator<import("../ai/llm-provider").LLMEvent> | undefined;
+    let code: Parameters<typeof safeBoundaryLog>[0]["code"] = "ok";
+    async function bounded<T>(operation: () => Promise<T>): Promise<T> {
+      controller.signal.throwIfAborted();
+      return new Promise<T>((resolve, reject) => {
+        const onAbort = () => reject(controller.signal.reason);
+        controller.signal.addEventListener("abort", onAbort, { once: true });
+        Promise.resolve()
+          .then(() => {
+            controller.signal.throwIfAborted();
+            return operation();
+          })
+          .then(resolve, reject)
+          .finally(() =>
+            controller.signal.removeEventListener("abort", onAbort),
+          );
+      });
+    }
+    try {
+      controller.signal.throwIfAborted();
+      const payload = chatPayloadSchema.safeParse(input);
+      if (
+        !payload.success ||
+        Buffer.byteLength(JSON.stringify(payload.data), "utf8") >
+          config.maxRequestBytes
+      )
+        throw new BoundaryError("invalid_input");
+      const incoming: LLMRequest = {
+        system: "Visitor request",
+        messages: [
+          ...payload.data.conversation,
+          { role: "user", text: payload.data.message },
+        ],
+      };
+      if (!options.countGenerationInput)
+        tokens(incoming, config.maxInputTokens);
+      options.assertCostEnvelope?.();
+      const ip =
+        options.environment === "production"
+          ? trustedIp instanceof Headers
+            ? options.readTrustedIp!(trustedIp)
+            : ""
+          : typeof trustedIp === "string"
+            ? trustedIp
+            : "";
+      const identity = privateIdentity(
+        ip,
+        options.identitySecret,
+        options.previousIdentitySecret,
+      );
+      await bounded(() =>
+        limiter
+          .acquire({ requestId, ...identity, config }, controller.signal)
+          .then(() => {
+            if (controller.signal.aborted) {
+              void Promise.resolve()
+                .then(() => limiter.finish(requestId))
+                .catch(() => {});
+              return;
+            }
+            acquired = true;
+          }),
+      ).catch((error: unknown) => {
+        if (error instanceof BoundaryError) throw error;
+        throw new BoundaryError("unavailable");
+      });
+      const prepared = await bounded(() =>
+        options.prepare(payload.data, controller.signal, reportEmbeddingUsage),
+      );
+      const request = llmRequestSchema.safeParse(prepared.request);
+      if (
+        embeddingTokens !== undefined &&
+        options.maxEmbeddingTokens !== undefined &&
+        embeddingTokens > options.maxEmbeddingTokens
+      )
+        throw new BoundaryError("token_limit");
+      if (
+        !request.success ||
+        request.data.messages.at(-1)?.role !== "user" ||
+        !Array.isArray(prepared.context) ||
+        prepared.context.length > 8 ||
+        prepared.context.some((s) => typeof s !== "string") ||
+        Buffer.byteLength(JSON.stringify(prepared), "utf8") >
+          config.maxRequestBytes
+      )
+        throw new BoundaryError("invalid_input");
+      let countedInputTokens: number | undefined;
+      if (options.countGenerationInput) {
+        try {
+          countedInputTokens = await bounded(() =>
+            options.countGenerationInput!(request.data, controller.signal),
+          );
+        } catch (error) {
+          if (error instanceof LLMError && error.code === "invalid_input")
+            throw new BoundaryError("token_limit");
+          throw error;
+        }
+        if (!Number.isSafeInteger(countedInputTokens) || countedInputTokens < 1)
+          throw new BoundaryError("provider_failure");
+        // Context is a subset of this same final input, not separately tokenized
+        // text. Applying its ceiling to ALL input is deliberately more restrictive.
+        if (
+          countedInputTokens > config.maxInputTokens ||
+          countedInputTokens > config.maxContextTokens
+        )
+          throw new BoundaryError("token_limit");
+      } else if (prepared.context.length)
+        tokens(
+          {
+            system: "Context",
+            messages: [{ role: "user", text: prepared.context.join("\n") }],
+          },
+          config.maxContextTokens,
+        );
+      if (!options.countGenerationInput)
+        tokens(request.data, config.maxInputTokens);
+      if (options.countOnly)
+        return {
+          requestId,
+          text: "",
+          usage: undefined,
+          countedInputTokens: countedInputTokens!,
+        };
+      iterator = options.provider
+        .stream(request.data, controller.signal)
+        [Symbol.asyncIterator]();
+      let answer = "",
+        done = false;
+      for (;;) {
+        const next = await bounded(() => iterator!.next());
+        if (next.done) break;
+        if (done) throw new BoundaryError("provider_failure");
+        if (next.value.type === "text") {
+          answer += next.value.text;
+          if (Buffer.byteLength(answer, "utf8") > config.maxOutputTokens * 32)
+            throw new BoundaryError("token_limit");
+        } else {
+          const validatedUsage = completeUsageSchema.safeParse(
+            next.value.usage,
+          );
+          if (!validatedUsage.success)
+            throw new BoundaryError("provider_failure");
+          usage = validatedUsage.data;
+          if (
+            usage.inputTokens > config.maxInputTokens ||
+            usage.outputTokens + usage.thinkingTokens > config.maxOutputTokens
+          )
+            throw new BoundaryError("token_limit");
+          done = true;
+        }
+      }
+      if (!done) throw new BoundaryError("provider_failure");
+      let settlement: UsageSettlement | undefined;
+      // Returned hints are not usage evidence. Only one request-local validated
+      // observer report plus a complete provider stream can authorize a refund.
+      if (
+        options.settleCost &&
+        !ambiguousEmbeddingUsage &&
+        embeddingReports === 1 &&
+        embeddingTokens !== undefined
+      )
+        settlement = options.settleCost(usage!, embeddingTokens);
+      await bounded(() =>
+        settlement
+          ? limiter.finish(requestId, usage, settlement)
+          : limiter.finish(requestId, usage),
+      ).catch(() => {
+        throw new BoundaryError("unavailable");
+      });
+      finished = true;
+      // Provisional answer only. M1-13 must validate grounding/citations.
+      return { requestId, text: answer, usage: usage!, countedInputTokens };
+    } catch (error) {
+      if (error instanceof LLMError) usage = error.usage;
+      const safe = controller.signal.aborted
+        ? (controller.signal.reason as BoundaryError)
+        : error instanceof BoundaryError
+          ? error
+          : error instanceof LLMError &&
+              (error.code === "rate_limited" ||
+                error.code === "timeout" ||
+                error.code === "cancelled")
+            ? new BoundaryError(error.code)
+            : new BoundaryError("provider_failure");
+      code = safe.code;
+      throw Object.assign(new BoundaryError(safe.code), { requestId });
+    } finally {
+      clearTimeout(timer);
+      externalSignal?.removeEventListener("abort", abort);
+      controller.abort();
+      void Promise.resolve()
+        .then(() => iterator?.return?.())
+        .catch(() => {});
+      // A failed finish retains the full reservation; never enables more spend.
+      if (acquired && !finished)
+        void Promise.resolve()
+          .then(() => limiter.finish(requestId, usage))
+          .catch(() => {});
+      try {
+        options.log?.(
+          safeBoundaryLog({ requestId, code, elapsedMs: Date.now() - started }),
+        );
+      } catch {
+        /* Logging cannot change request outcome. */
+      }
+    }
+  };
+}

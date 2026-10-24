@@ -2,10 +2,11 @@ import "next/dist/compiled/server-only/index.js";
 import { z } from "zod";
 import {
   LLMError,
-  llmRequestSchema,
   type LLMProvider,
+  type LLMRequest,
   type LLMUsage,
 } from "./llm-provider";
+import { serializeGeminiRequest } from "./gemini-request";
 
 export const GEMINI_MODEL = "gemini-3.8-flash";
 const configSchema = z.strictObject({
@@ -14,7 +15,32 @@ const configSchema = z.strictObject({
   maxOutputTokens: z.number().int().min(1).max(8192).default(1024),
   timeoutMs: z.number().int().min(1).max(60_000).default(20_000),
   maxInputBytes: z.number().int().min(1).max(32_768).default(16_384),
+  requireCountedInput: z.boolean().default(false),
 });
+export interface GeminiProvider extends LLMProvider {
+  readonly requiresCountedInput: boolean;
+  countInput(request: LLMRequest, signal?: AbortSignal): Promise<number>;
+}
+const countSchema = z
+  .strictObject({
+    totalTokens: z.number().int().positive().max(2346),
+    cachedContentTokenCount: z.literal(0).optional(),
+    promptTokensDetails: z
+      .array(
+        z.strictObject({
+          modality: z.literal("TEXT"),
+          tokenCount: z.number().int().positive().max(2346),
+        }),
+      )
+      .length(1)
+      .optional(),
+    cacheTokensDetails: z.array(z.never()).max(0).optional(),
+  })
+  .refine(
+    (v) =>
+      !v.promptTokensDetails ||
+      v.promptTokensDetails[0].tokenCount === v.totalTokens,
+  );
 const tokens = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 const chunkSchema = z.object({
   error: z.never().optional(),
@@ -60,23 +86,167 @@ const chunkSchema = z.object({
 /** One REST path; no SDK, retries, tools, caching, fallback or import-time I/O. */
 export function createGeminiProvider(
   options: z.input<typeof configSchema> & { fetcher?: typeof fetch },
-): LLMProvider {
+): GeminiProvider {
   const { fetcher = fetch, ...input } = options;
   const parsed = configSchema.safeParse(input);
   if (!parsed.success) throw new LLMError("invalid_configuration");
   const config = parsed.data;
+  const proofs = new WeakMap<
+    LLMRequest,
+    { body: string; tokens: number; expires: number }
+  >();
   return {
     model: config.model,
+    requiresCountedInput: config.requireCountedInput,
+    async countInput(request, signal) {
+      proofs.delete(request);
+      const body = serializeGeminiRequest(
+        request,
+        config.maxOutputTokens,
+        config.maxInputBytes,
+      );
+      if (config.maxOutputTokens > 1024)
+        throw new LLMError("invalid_configuration");
+      const controller = new AbortController();
+      const abort = () => controller.abort(new LLMError("cancelled"));
+      signal?.addEventListener("abort", abort, { once: true });
+      if (signal?.aborted) abort();
+      const timer = setTimeout(
+        () => controller.abort(new LLMError("timeout")),
+        config.timeoutMs,
+      );
+      let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+      async function bounded<T>(operation: () => Promise<T>): Promise<T> {
+        controller.signal.throwIfAborted();
+        return new Promise<T>((resolve, reject) => {
+          const stop = () => reject(controller.signal.reason);
+          controller.signal.addEventListener("abort", stop, { once: true });
+          Promise.resolve()
+            .then(() => {
+              controller.signal.throwIfAborted();
+              return operation();
+            })
+            .then(resolve, reject)
+            .finally(() =>
+              controller.signal.removeEventListener("abort", stop),
+            );
+        });
+      }
+      try {
+        const response = await bounded(() =>
+          fetcher(
+            `https://generativelanguage.googleapis.com/v1beta/models/${config.model}:countTokens`,
+            {
+              method: "POST",
+              cache: "no-store",
+              redirect: "error",
+              signal: controller.signal,
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+                "x-goog-api-key": config.apiKey,
+              },
+              body: JSON.stringify({
+                generateContentRequest: {
+                  model: `models/${config.model}`,
+                  ...JSON.parse(body),
+                },
+              }),
+            },
+          ).then((response) => {
+            if (controller.signal.aborted) {
+              void response.body?.cancel().catch(() => {});
+              controller.signal.throwIfAborted();
+            }
+            return response;
+          }),
+        );
+        if (!response.ok) {
+          void response.body?.cancel().catch(() => {});
+          throw new LLMError(
+            response.status === 429
+              ? "rate_limited"
+              : response.status === 401 || response.status === 403
+                ? "authentication_failure"
+                : response.status === 404
+                  ? "model_unavailable"
+                  : "provider_failure",
+          );
+        }
+        reader = response.body?.getReader();
+        if (
+          !reader ||
+          response.headers
+            .get("content-type")
+            ?.split(";")[0]
+            .trim()
+            .toLowerCase() !== "application/json"
+        )
+          throw new LLMError("malformed_response");
+        const chunks: Uint8Array[] = [];
+        let bytes = 0;
+        for (;;) {
+          const { done, value } = await bounded(() => reader!.read());
+          if (done) break;
+          bytes += value.byteLength;
+          if (bytes > 16384) throw new LLMError("malformed_response");
+          chunks.push(value);
+        }
+        const text = new TextDecoder("utf-8", { fatal: true }).decode(
+          Buffer.concat(chunks),
+        );
+        // Reject duplicate JSON keys, including escaped spellings. The allowed
+        // text-only response has no repeated keys, even in optional details.
+        const keys = [...text.matchAll(/"(?:[^"\\]|\\.)*"\s*:/g)].map((m) =>
+          JSON.parse(m[0].slice(0, m[0].lastIndexOf(":"))),
+        );
+        if (new Set(keys).size !== keys.length)
+          throw new LLMError("malformed_response");
+        const raw: unknown = JSON.parse(text);
+        const counted = countSchema.safeParse(raw);
+        if (!counted.success) throw new LLMError("malformed_response");
+        controller.signal.throwIfAborted();
+        if (
+          serializeGeminiRequest(
+            request,
+            config.maxOutputTokens,
+            config.maxInputBytes,
+          ) !== body
+        )
+          throw new LLMError("invalid_input");
+        proofs.set(request, {
+          body,
+          tokens: counted.data.totalTokens,
+          expires: Date.now() + config.timeoutMs,
+        });
+        return counted.data.totalTokens;
+      } catch (error) {
+        if (controller.signal.aborted)
+          throw new LLMError((controller.signal.reason as LLMError).code);
+        if (error instanceof LLMError) throw error;
+        throw new LLMError(
+          error instanceof SyntaxError || (error instanceof TypeError && reader)
+            ? "malformed_response"
+            : "provider_failure",
+        );
+      } finally {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", abort);
+        controller.abort();
+        if (reader) void reader.cancel().catch(() => {});
+      }
+    },
     async *stream(request, signal) {
-      const validated = llmRequestSchema.safeParse(request);
-      if (!validated.success) throw new LLMError("invalid_input");
-      const { system, messages } = validated.data;
+      const body = serializeGeminiRequest(
+        request,
+        config.maxOutputTokens,
+        config.maxInputBytes,
+      );
+      const proof = proofs.get(request);
+      proofs.delete(request);
       if (
-        messages[messages.length - 1].role !== "user" ||
-        Buffer.byteLength(
-          system + messages.map((m) => m.text).join(""),
-          "utf8",
-        ) > config.maxInputBytes
+        config.requireCountedInput &&
+        (!proof || proof.body !== body || proof.expires <= Date.now())
       )
         throw new LLMError("invalid_input");
       const controller = new AbortController();
@@ -120,21 +290,7 @@ export function createGeminiProvider(
                 Accept: "text/event-stream",
                 "x-goog-api-key": config.apiKey,
               },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: system }] },
-                contents: messages.map((m) => ({
-                  role: m.role === "assistant" ? "model" : "user",
-                  parts: [{ text: m.text }],
-                })),
-                generationConfig: {
-                  candidateCount: 1,
-                  maxOutputTokens: config.maxOutputTokens,
-                  thinkingConfig: {
-                    thinkingLevel: "LOW",
-                    includeThoughts: false,
-                  },
-                },
-              }),
+              body,
             },
           ).then((response) => {
             if (controller.signal.aborted) {
@@ -225,6 +381,11 @@ export function createGeminiProvider(
                 throw new LLMError("malformed_response", usage);
               usage = next;
               if (
+                config.requireCountedInput &&
+                usage.inputTokens > proof!.tokens
+              )
+                throw new LLMError("malformed_response", usage);
+              if (
                 usage.outputTokens + usage.thinkingTokens >
                 config.maxOutputTokens
               )
@@ -297,7 +458,8 @@ export function createGeminiProvider(
 export function createServerLLMProvider(
   env: Readonly<Record<string, string | undefined>> = process.env,
   fetcher?: typeof fetch,
-): LLMProvider {
+  requireCountedInput = false,
+): GeminiProvider {
   if ((env.LLM_PROVIDER ?? "gemini") !== "gemini")
     throw new LLMError("invalid_configuration");
   const number = (key: string) =>
@@ -313,5 +475,6 @@ export function createServerLLMProvider(
     timeoutMs: number("LLM_TIMEOUT_MS"),
     maxInputBytes: number("LLM_MAX_INPUT_BYTES"),
     fetcher,
+    requireCountedInput,
   });
 }
