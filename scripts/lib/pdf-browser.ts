@@ -137,7 +137,10 @@ export async function preparePrintServer(root: string) {
   }
 }
 
-export async function launchPdfBrowser(root: string) {
+export async function launchPdfBrowser(
+  root: string,
+  options: { headless?: boolean } = {},
+) {
   const pkg = JSON.parse(
     await readFile(
       resolve(root, "node_modules/playwright-core/package.json"),
@@ -162,7 +165,7 @@ export async function launchPdfBrowser(root: string) {
   const server = await chromium.launchServer({
     executablePath,
     channel: "chromium",
-    headless: true,
+    headless: options.headless ?? true,
     chromiumSandbox: true,
     timeout: 20000,
     host: "127.0.0.1",

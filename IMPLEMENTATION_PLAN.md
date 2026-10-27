@@ -2,7 +2,7 @@
 
 **Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; M1-09 and M1-10 are `Completed` under D109/D111/D112; M1-11 is `Completed` under D118 after the successful authorized diagnostic smoke; M1-12 is `Completed` under D124: accepted D122 Redis evidence, D123 cost/production/privacy contracts and verified official Gemini whole-input counting with one successful synthetic count-only request; production activation settings remain separate; M1-13 is `Completed` under D126 after grounded answer/citation validation and 918 passing offline tests; M1-14 is `Completed` under D128 after safe POST/SSE transport, 971 passing offline tests and successful dynamic-route build; subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
+**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; M1-09 and M1-10 are `Completed` under D109/D111/D112; M1-11 is `Completed` under D118 after the successful authorized diagnostic smoke; M1-12 is `Completed` under D124: accepted D122 Redis evidence, D123 cost/production/privacy contracts and verified official Gemini whole-input counting with one successful synthetic count-only request; production activation settings remain separate; M1-13 is `Completed` under D126 after grounded answer/citation validation and 918 passing offline tests; M1-14 is `Completed` under D128 after safe POST/SSE transport, 971 passing offline tests and successful dynamic-route build; M1-15 is `In progress` under D130 for accessible public chat UI and offline verification; subsequent tasks remain `Not started`. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -224,6 +224,397 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M1-15 provider blocker review and safe checkpoint (D143)
+
+October 27, 2026. Owner stops repeated live tests and explicitly authorizes one
+scoped checkpoint commit, `feat(chat): add accessible chat UI and local acceptance tooling`,
+after offline scope/integrity/secrets and production-isolation review. No provider,
+database or Redis contact, model/configuration/budget/timeout change, push or deploy.
+Existing approved Git/Node/Vitest/Python tools suffice; T14 React Best Practices
+is reused for UI review. No installation, new tool/service or online research.
+
+Reviewed all 48 pending files: completed UI/localization/fallback and synthetic
+browser tooling, approved-source corpus release metadata, prepared-context sizing,
+Gemini compatibility/sanitized diagnostics, and explicit private acceptance policy
+with focused regressions. Credential-value/pattern/artifact scans find no secrets;
+`.env` stays ignored, no temporary credentials/logs/binaries/screenshots included.
+Offline reconstruction matches accepted D97 release and fingerprint. Public route,
+ingress gates, pricing/Redis Lua, canonical sources, dependencies and migrations
+are unchanged. Public factory cannot mint/pass the private capability; production
+remains **20-second deadline / 40-second lease**.
+
+D142 confirms generation **HTTP 503**, 14,191 ms (total 15,274 ms), after official
+count 1,419 and valid retrieval/context. No additional Google code/status was
+retained; Retry-After and request-ID headers were absent. Suspected provider
+availability/overload is consistent with owner-reported Google guidance, **not a
+proven root cause**. No valid answer/citations or successful real grounded acceptance.
+Current accounting is not queried; D142's last verified USD 0.10 history is preserved.
+
+[Offline review, verification and checkpoint scope](docs/verification/M1-15.md#d143--provider-blocker-review-and-safe-checkpoint).
+**M1-15 remains In progress**. Future minimum diagnostic starts with Google
+status/support review for the recorded UTC/model/account context; any new minimal
+synthetic generation diagnostic requires separate explicit authorization, retained
+controls and no automatic retry. No new RAG attempt is authorized by this checkpoint.
+
+### M1-15 isolated 60-second acceptance policy (D142)
+
+October 26–27, 2026. Owner explicitly authorizes the minimal private test policy,
+offline checks and, only after mandatory checks pass, one React question with a
+60-second overall deadline, 80-second lease and at most USD 0.02 additional reserve.
+Production remains 20/40 seconds. Reuse approved Node/Vitest, Python/Psycopg,
+PostgREST 16.5 bridge and existing provider/ledger infrastructure; no new tool,
+SDK, dependency, service, model or deployment. Native Codex tools inspected;
+no applicable frontend Skill or newly activated plugin is needed.
+
+| Tool/category | Existing approval, source and scope | Decision / permissions |
+| --- | --- | --- |
+| Node/Vitest; OpenJS/Vitest maintainers | Installed project runtime/offline tests; [Node](https://nodejs.org/), [Vitest](https://vitest.dev/) | Reuse approved pinned versions, synthetic tests only before execution; no installation |
+| Python/Psycopg/PostgREST; respective maintainers | Existing private operator harness and restricted bridge; [Psycopg](https://www.psycopg.org/), [PostgREST](https://github.com/PostgREST/postgrest) | Reuse existing permissions; approved binary reacquisition only with recorded publisher/archive/binary integrity checks and cleanup |
+| Redis integration tooling | Existing REST adapter and persistent approved Upstash account | No new SDK/server/image; local Redis binaries unavailable, real local Lua suite remains skipped; synthetic adapter tests exercise changed lease arguments/expiry/settlement; live ledger must pass identity/continuity checks |
+
+Opaque frozen in-process capability, minted and checked only in a test process,
+must match at boundary and distributed limiter; transport receives the same
+capability explicitly. No HTTP/header/query/body/env-only activation. Public route
+and production factory never mint/pass it. Strict public/configuration schemas
+still reject deadlines over 20 seconds. Private boundary additionally requires
+exact counting, cost envelope, embedding limit, settlement and final validation.
+Existing Redis Lua applies the 80-second argument to active leases, receipts,
+expiration and cross-month reservation without changing scripts or namespaces.
+
+Offline: 19 new policy tests; full suite **1,125 passed, 11 opt-in skipped**;
+focused security/provider/answer suites **415 passed**; typecheck, lint, formatting
+and production build pass. Test-only provider construction uses a private config
+copy; global environment and production timeout remain unchanged. Live result and
+cleanup are recorded in [D142 verification](docs/verification/M1-15.md#d142--isolated-60-second-local-acceptance).
+Real result: official count **1,419**, two approved chunks, 6,644 prepared bytes;
+Gemini generation **HTTP 503** in 14,191 ms (total 15,274 ms), no timeout/answer.
+Voyage/RPC/count/generation each once. Prior USD 0.08 retained plus USD 0.02
+conservative charge, **USD 0.10** reconciled; all bridge/credential cleanup and
+corpus/security postchecks pass. No retry. Longer deadline success is unproven.
+**M1-15 remains In progress**; this authorization does not approve production
+activation or a production timeout change.
+
+### M1-15 offline 60-second eligibility review (D141)
+
+October 26, 2026. Owner conditionally authorizes one 60-second real test only if
+safe isolation preserves all production/security/accounting limits; otherwise
+explicitly requires stop before external access and a minimal-change report.
+Reused installed local search/Node/Vitest; no new tool/dependency, documentation
+network request, provider/database/Redis call, model/timeout/budget change or commit.
+
+Offline checks: transport, boundary (including test environment) and distributed
+admission reject >20,000 ms; Gemini alone permits 60,000. Redis adapter fixes the
+concurrency/settlement lease at **40,000 ms**, shorter than the proposed 60 seconds.
+One synthetic Vitest check passes, confirming all rejections, provider construction
+without calls, and the lease argument using one fake in-process evaluation.
+**Conditional real test not executed**: zero questions/calls/reservations, existing
+last-verified USD 0.08 ledger untouched, no bridge credentials/resources created.
+
+Smallest required change is an explicit non-production deadline policy consistently
+accepted by transport/boundary/admission, with lease/receipt lifetime covering 60
+seconds plus settlement headroom (e.g. 80 seconds), while production caps/lease and
+all money/token/rate/concurrency limits stay unchanged. Requires offline isolation,
+expiry/accounting tests and a fresh live execution decision; no bypass, fake clock
+or memory limiter was used. Proposal not implemented under the stop instruction.
+[Exact chain, eligibility evidence, proposed change and hosting review](docs/verification/M1-15.md#d141--offline-60-second-eligibility-review-execution-stopped).
+**M1-15 remains In progress**. No 60-second success or justification for production
+activation; hosting duration/idle/cancellation constraints remain to be reviewed
+against actual account/runtime settings. Only plan/report modified; no next task.
+
+### M1-15 corrected-serializer bounded attempt (D140)
+
+October 25, 2026 (UTC). Owner authorizes one approved React/CV question, empty
+history, maximum one Voyage/RPC/count/generation each, USD 0.02 additional hold,
+preserved USD 0.06 history and unchanged limits. Reused approved private tooling,
+verified PostgREST 16.5 bridge and D139 diagnostics; no dependency/infrastructure,
+production route/gate change, corpus mutation, retry, commit or deployment.
+
+D97 release/fingerprint, ready approved corpus/security and existing Redis
+**USD 0.06** passed preflight. Corrected request omits candidateCount: 8 retrieved /
+2 selected, **6,644 prepared / 5,689 canonical bytes**. Official Gemini count
+**1,417 <= 2,346**, identical counted generation verified. One generation attempt
+received **no HTTP response headers before the overall 20-second deadline**;
+18,009 ms generation wait, 20,031 ms total, parent deadline abort (lower-level
+`cancelled` code). No Google HTTP status/code/Retry-After/ID or completed usage
+available; no invented 503/504. No answer/final citations or retry.
+Voyage 14 tokens; Redis admission + settlement + two read-only audits reconciled
+USD 0.02 retained addition, total **USD 0.08**, old USD 0.06 preserved. Temporary
+credentials/bridge/binary cleaned up; corpus/security unchanged. [Full timed result,
+diagnostic limitation and accounting](docs/verification/M1-15.md#d140--one-corrected-serializer-real-attempt-deadline-reached).
+**M1-15 remains In progress**; real grounded-answer criterion not passed and
+successful generation within 20 seconds remains unverified. No configuration
+adjustment or next task. Only plan/report updated this turn.
+
+### M1-15 Gemini 3.8 compatibility correction (D139)
+
+October 25, 2026. Owner authorizes offline shared-serializer correction, safe
+HTTP diagnostics and focused tests/typecheck/lint/format/build. Existing approved
+Node/Vitest, Python fixture preparation, TypeScript/ESLint/Prettier/Next and public
+official-documentation tools suffice. No dependency, SDK, Interactions migration,
+provider/database/Redis request, live question, context-policy/budget/deadline
+change, ingress change, commit or deployment.
+
+Removed unsupported `candidateCount: 1`; documented default and parser still
+limit responses to one. Reviewed absent sampling/penalty/thinking-budget fields;
+LOW, includeThoughts false, output cap, model and REST endpoints unchanged.
+Same single serializer feeds count and generation; identity/body/expiry/single-use
+proof untouched. Only historical wire-byte expectation drops by 19; no context
+target or token estimate changes. Added an opt-in server-only safe HTTP observer:
+allowlisted code/status, validated Retry-After and UUID IDs, 4 KiB JSON bound,
+existing deadline, no messages/raw bodies/PII or public diagnostics. Disabled by
+default, no auto logging/retry, observer failure cannot alter request accounting.
+[Parameter review, exact file inventory, diagnostics limits and checks](docs/verification/M1-15.md#d139--gemini-38-request-compatibility-and-safe-http-diagnostics).
+478 focused tests pass (13 new diagnostic cases); typecheck/lint/format/production
+build and whitespace checks pass; Git status in report. One fresh bounded real attempt is now
+technically justified only with explicit authorization and unchanged preflight/
+caps. It was not executed; last-verified USD 0.06 ledger untouched. **M1-15 remains
+In progress**; no claim that this field caused D137's 503 or production readiness.
+
+### M1-15 provider review and conditional stop (D138)
+
+October 25, 2026. Owner authorizes official-documentation/configuration review
+before a conditional one-question retry and explicitly requires stopping if a
+permanent configuration/authorization issue is indicated. Reused approved local
+inspection and web tools; public Google documentation only, no account/provider,
+database or Redis access, new tooling, dependency or infrastructure.
+
+D137's recorded 503 is consistent with Google's transient-service guidance, but
+Google's model-specific Gemini 3.8 migration checklist explicitly marks
+`candidate_count` unsupported. Existing `lib/ai/gemini-request.ts:28` sends
+`candidateCount: 1`. Generic API reference/examples conflict with that restriction;
+model-specific compatibility must be resolved before another paid inference.
+No claim that this parameter caused the previous 503: upstream error body/status/
+headers/request ID were not retained. Stable model ID, endpoint and LOW thinking
+checked against official docs. [Sources, uncertainty and exact decision](docs/verification/M1-15.md#d138--provider-review-conditional-retry-withheld).
+
+**Conditional retry withheld under the owner's stop condition**. Zero new question,
+Voyage/RPC/count/generation/Redis operations or reservations. Existing last-verified
+USD 0.06 ledger left untouched; no new bridge/credentials or cleanup required.
+Only plan/report updated, no code/context/budget/model/timeout/security changes.
+Recommend a separately scoped offline candidate-count compatibility correction/
+verification, preserving default single-candidate behavior and same-payload proof,
+before any newly authorized live attempt. **M1-15 remains In progress**; no next
+milestone, support message, commit, push or deployment.
+
+### M1-15 final bounded React attempt (D137)
+
+October 25, 2026. Owner authorizes one exact React question, empty history, one
+Voyage/RPC/count each, at most one identical-request generation, USD 0.02 additional
+reservation and mandatory stop/no retries. Reused approved private harness and
+installed tools; restored PostgREST 16.5 official binary with pinned integrity
+checks. No dependency/infrastructure, corpus change, ingress bypass or deployment.
+
+D97 artifact/corpus/approvals/security and the existing **USD 0.04** ledger passed
+preflight without reset/namespace change. D136 policy selected **2 of 8** chunks:
+**6,644 prepared / 5,708 canonical bytes**. Official Gemini count HTTP 200:
+**1,420 <= 2,346 tokens**, 926-token headroom for this request. Generation body
+identical to counted body; one generation then returned **upstream HTTP 503** in
+978 ms. Total 2,130 ms, no timeout. Mandatory stop: no answer/final citations or
+retry. Voyage 14 tokens; generation usage unknown. Redis admission, settlement
+and two read-only checks reconciled USD 0.02 retained addition, total **USD 0.06**,
+preserving the previous USD 0.04. Credentials/bridge/binary cleaned up, corpus and
+security unchanged. [Exact results, accounting and acceptance](docs/verification/M1-15.md#d137--final-authorized-bounded-react-integration-attempt).
+**M1-15 remains In progress**: input sizing works but actual grounded-answer
+acceptance did not pass. No additional live call, milestone, commit, push or deploy.
+Only plan/report updated; prior D136 application verification remains historical.
+
+### M1-15 conservative offline context sizing (D136)
+
+October 25, 2026. Owner authorizes offline canonical prompt measurements, a simple
+conservative selection policy, focused tests/typecheck/lint/format/build. Reused
+existing approved Node/Vitest, offline Python preparation and installed build
+tooling; no new dependency/provider/tokenizer, database or Redis access, live
+question, reindexing, budget/timeout increase, commit or deployment.
+
+One four-chunk set uniquely matches both D135 recorded byte totals; its original
+ranking was not retained. Explicit offline order: canonical bodies **2,903 /
+6,202 / 9,492 / 12,297 bytes** for 1/2/3/4 complete chunks; fixed no-evidence body
+1,785 bytes for the short English question. No local Gemini token prediction.
+New planning target: **at most two complete ranked chunks, at most 7,000 canonical
+Gemini body bytes**, including instructions/history/citations/provider framing,
+plus the unchanged 16,384 prepared-byte guard. All 24 orders of the size-matched
+set select 1–2 chunks with maximum 6,202 wire / 7,414 prepared bytes. All current
+chunks fit individually for this short input; source excerpts not introduced.
+Byte margin is not a token bound; official final count remains authoritative at
+2,346, with immutable same-payload proof and no count/generation retry. Provenance,
+approval, discarded-citation rejection, spending and production gates unchanged.
+[Detailed measurements, uncertainties, regressions and checks](docs/verification/M1-15.md#d136--conservative-context-sizing-offline-only).
+327 focused tests pass (10 new cases); typecheck/lint/format/production build and
+whitespace checks pass. Final Git status in report. **M1-15 remains In progress**; separately authorized real
+counting is still needed to measure token headroom. No subsequent milestone.
+
+### M1-15 single bounded live React retry (D135)
+
+October 25, 2026. Owner authorizes one exact React question with empty history,
+one Voyage query, one restricted retrieval, one countTokens and at most one
+generation, USD 0.02 additional reservation, unchanged limits and mandatory stop.
+Reused the approved D133 private operator and installed tools with D134 correction;
+PostgREST 16.5 official release/archive/binary/native hashes reverified before the
+temporary restricted bridge. No new dependency/infrastructure, production gate
+bypass, corpus mutation, ledger reset/new namespace, commit or deployment.
+
+D97 artifact, retained ready corpus/approvals/security and existing Redis balance
+passed preflight. One submission: 8 retrieved / 4 selected chunks, **15,517 prepared
+bytes** (within 16,384), official countTokens HTTP 200 / **2,982 tokens** (above
+2,346). Mandatory stop before generation; **0 generation calls**, no validated
+answer/citations, no retry. 47 ms RPC, 242 ms count, 1,108 ms overall, no timeout.
+Voyage 1 / 14 tokens; RPC 1; count 1. Redis 1 admission + 1 settlement + 2 read-only
+audits; USD 0.02 additional reservation retained, existing ledger **USD 0.04**,
+reconciled with no reset. Credentials/bridge/binary cleaned up; corpus/security
+unchanged. [Exact evidence and pending acceptance](docs/verification/M1-15.md#d135--one-authorized-bounded-live-react-retry).
+**M1-15 remains In progress**; input byte fix works, independent token cap blocks
+this attempt. Any further correction is an offline follow-up, not authorization
+for another live call or the next milestone. Only plan/report updated this turn.
+
+### M1-15 offline prepared-input correction (D134)
+
+October 25, 2026. Owner authorizes offline diagnosis, minimal correction and
+focused tests/typecheck/lint/format/build only. Reused installed Node/Vitest,
+Python/Psycopg's offline corpus preparer, TypeScript/ESLint/Prettier and current
+Next build tooling; no new tool/dependency, external service/database access,
+ledger change or live question replay. Prior tooling/source/permission assessments
+remain valid for this unchanged local scope; no React/frontend Skill application
+is needed for this server preparation fix.
+
+Confirmed unbudgeted full evidence assembly before `createChatBoundary`'s existing
+prepared byte/schema guard. An eight-chunk offline reconstruction is 50,482 bytes
+against 16,384; D133's exact candidate IDs/byte count were not retained. Preparation
+now validates all candidates, then selects the largest complete ranked prefix
+passing unchanged byte/schema limits. Boundary passes its effective byte ceiling
+to trusted preparation; final exact Gemini counting/proof, spending, deadlines,
+citations and production gates unchanged. No retrieval ranking/RPC/database change.
+Representative approved-source React reconstruction: 2 chunks, 12,431 bytes,
+valid schema, one mocked counter. [Exact diagnosis, limitations, correction and
+verification](docs/verification/M1-15.md#d134--offline-prepared-input-diagnosis-and-correction).
+263 focused tests pass (9 new regressions), typecheck/lint/production build pass;
+final formatting/Git checks recorded in the report. **M1-15 remains In progress**.
+One bounded React retry is technically prepared but still needs explicit live
+authorization and fresh preflight; no next task, commit, push or deployment.
+
+### M1-15 bounded real local acceptance (D133)
+
+October 25, 2026. Owner explicitly authorizes three fixed questions, approved
+public evidence in Gemini, existing Voyage/PostgreSQL/Upstash, temporary restricted
+retrieval bridge and guarded fresh-ledger bootstrap if necessary. No production
+gate bypass, new infrastructure, corpus mutation, retries, deployment or commit.
+Caps: 3 submissions, 2 each Voyage/RPC/countTokens/generation, 6 admission/settlement
+and 3 additional Redis operations, USD 0.06 reservations, 65-second pacing and
+unchanged 20-second timeout. Stop on the first mandatory failure.
+
+| Tools / source / maintainer | Availability, scope and decision |
+| --- | --- |
+| Existing Node/Vitest, Python/Psycopg, Docker/PostgreSQL and project direct adapters | Approved installed local tooling suffices. Read-only ownership/corpus/security audits and a private test harness; provider/privacy/accounting scope explicitly approved in this request. No dependency or infrastructure installation. |
+| [PostgREST 16.5](https://github.com/PostgREST/postgrest/releases/tag/v16.5) / PostgREST contributors | Previously approved MIT executable reacquisition explicitly authorized if necessary. Official release asset/archive/binary and existing native-library integrity verified; temporary loopback-only JWT/TLS bridge, child-only CA trust, no anonymous/admin retrieval. Downloaded executable and bridge credentials removed afterward. |
+
+D97 release/fingerprint reconstructed offline; retained ready corpus and approvals
+matched D109. Empty existing Redis namespace initialized without resetting prior
+balances. Initial local URL-guard preparation defect corrected before any mutation
+or question/provider request, with cleanup; no external request replay. Case 1:
+one Voyage query (14 tokens), one restricted RPC (8 rows), then boundary
+`invalid_input` before Gemini, 1,380 ms. Mandatory stop: cases 2/3 not submitted,
+zero Gemini calls, USD 0.02 reservation retained; 2 admission/settlement + 3
+additional Redis operations, final accounting reconciled. Temporary credentials,
+gateway and TLS removed; security/corpus unchanged. Exact prepared-input subcheck
+requires offline diagnosis before a separately authorized continuation.
+[Full results, limits, cleanup and remaining acceptance](docs/verification/M1-15.md#d133--bounded-real-local-rag-acceptance-attempt).
+**M1-15 remains In progress**; no actual grounded answer/refusal acceptance or
+production readiness. Existing M1-15 source changes preserved; no next task.
+
+### M1-15 interactive local simulation (D132)
+
+October 24, 2026. Owner explicitly authorizes a visible, interactive local browser
+demo using the existing approved Playwright infrastructure, synthetic SSE and
+browser-only interception. No production backend correction, security bypass,
+provider/database/Redis request, dependency, commit or deployment. M1-15 remains
+**In progress**; this is manual UI preparation, not live grounded-answer acceptance.
+
+Checkpoint: reread applicable AGENTS/specification/plan/report sections and current
+browser helper/runner, fixture contracts and local dev setup. Prior official
+Playwright network/API/source/license/maintenance assessments reused; installed
+Playwright types verify context init scripts, request and WebSocket routing.
+Existing approved tools suffice. No new installation, connection or account scope.
+
+| Tool / publisher | Status / permissions / cost | Recommendation and owner decision |
+| --- | --- | --- |
+| Playwright Core 1.64.1 / Microsoft; Chromium 156.0.8078.4 (1248) / Chromium | Installed, project-local, existing Apache/Chromium licenses and pinned browser; same sandbox, isolated context and loopback control endpoint. No credential, paid service or download. | Strongly recommended: reuse. Owner explicitly approves visible GUI launch and browser-only interception in this task; environment process approval also obtained. |
+| Node, Vitest, TypeScript, ESLint, Prettier / existing project maintainers | Approved unchanged versions/permissions; local synthetic fixtures and tooling checks, no additional dependencies or service fees. | Reuse for M1-15. No new tool proposal or activation. |
+
+Added `--demo` (visible, persistent) and `--demo --check` (headless bounded smoke)
+to the existing browser runner, with optional `--locale` and `--mobile`. A dedicated
+tooling helper supplies localized explicitly simulated fixtures, statuses, public
+navigation destinations, safe failures, cancellation and manual resubmission.
+Real `/api/` and external-origin traffic blocked; only local Next HMR WebSocket
+traffic allowed. No normal-browser/demo server flag or production route changes.
+The shared browser launcher keeps its existing headless default; demo opts out.
+[Commands, scenario guide, verification and exact scope](docs/verification/M1-15.md#d132--interactive-local-demo).
+
+### M1-15 offline acceptance follow-up (D131)
+
+October 24, 2026. Owner authorizes localized 404 correction, approved-tool browser
+and accessibility review, and preparation (not execution) of two real endpoint
+scenarios. Existing uncommitted D130 work preserved; M1-15 remains **In progress**.
+Re-read AGENTS.md, applicable plan/specification and M1-15 report, public routes,
+UI/locales/theme/tests and actual server privacy/budget/ingress/corpus contracts.
+Existing approved tools suffice; no new setup, account or dependency. T14 applied.
+
+| Tools / source / maintainer | Availability, scope and considerations | Recommendation / decision |
+| --- | --- | --- |
+| Installed T14; bundled Next.js 16.4.2 proxy/config docs / Vercel; next-intl [error guidance](https://next-intl.dev/docs/environments/error-files) / next-intl | Approved project guidance/runtime; local/public documentation reads, MIT, no credentials/fees. Static error documents and manifest-derived proxy path metadata preserve finalized CSP and current architecture. | Strongly recommended; reuse for M1-15. |
+| Playwright Core 1.64.1 / Microsoft; Chromium 156.0.8078.4 (1248) / Chromium; existing Node/Vitest/TypeScript/ESLint/Prettier | Approved project tools, same existing license/maintenance/security assessments and loopback-only scope. Mocked chat, blocked external traffic; no credentials or service cost. Browser process execution requires environment approval, not installation. | Strongly recommended; preserve 15 groups and add 404/AX checks. |
+| [Lighthouse](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) / Google | No installed CLI/package found; headless Playwright/CDP is not a Lighthouse runner. No score claimed. | Optional later only if existing DevTools surface is available or owner separately approves tooling. No installation proposed. |
+| axe-core 4.14.0 / Deque | Present only as eslint-plugin-jsx-a11y transitive dependency; direct browser-audit activation is not approved; T18 remains deferred. Existing lint accessibility rules remain active. | Do not activate a new direct audit path or install packages. |
+
+Outcome: three static locale error pages and actual HTTP 404 rewrites, no unrelated
+CV/course body, no-store/noindex, correct HTML language/headings/recovery/theme.
+Use documented skipProxyUrlNormalize to preserve original loopback origin; no
+trusted host/header invention. CSP inventory extends to the three explicit static
+pages without dynamic fallback or policy relaxation. Browser run: **19 groups
+passed**, including all prior 15, 18 localized unknown-path checks, both palettes,
+keyboard recovery and polite/atomic AX status semantics. Final contract review
+also corrects raw chunk-marker display to source-list numbers without changing
+response/history/contracts; upgraded fixtures cover the real marker form. Lighthouse unavailable;
+human spoken screen-reader/visual acceptance pending. [Detailed outcomes, manual
+URLs/checklist, exact bounded live proposal and final Git/check evidence](docs/verification/M1-15.md#d131--finish-offline-ui-acceptance-and-prepare-live-validation).
+Live proposal: two fresh English POSTs, no history/retries, ordinary approved CV
+question and deterministic private-mobile refusal. Explicit consent for actual
+approved excerpts in Gemini countTokens/generation is required. Maximum one
+Voyage query, one retrieval RPC, two Gemini HTTP calls, four Redis EVALs and USD
+0.04 ledger reservations; unchanged caps/20-second deadline and D124/D128 gates.
+Final checks: 1,055 tests passed / 11 existing skips, 19 browser groups and
+171 HTTP/CSP checks passed; typecheck/lint/format/production build passed.
+Owned local test processes stopped; no staged changes or Git publication.
+No external service connection/configuration, private number, source/contract/model/
+budget/migration change, commit, push, deployment or next task.
+
+### M1-15 accessible public chat checkpoint (D130)
+
+October 24, 2026. Owner authorizes UI implementation and offline verification from
+`49a6c48d0b00a9db4dbb29281ab759bc42dad70a`; clean baseline confirmed. **In progress**.
+Read AGENTS.md, applicable specification/plan sections, M1-10/13/14 contracts and
+reports, current public components/localization/themes/tests and build gates.
+Inspected session Skill/plugin/MCP catalog and installed tools. Existing approved
+tools suffice; no setup approval or new dependency is needed. T14 guidance applied;
+Next.js 16.4.2 bundled lazy-loading/error docs and installed Zod CSP/JIT source
+consulted. Fresh official [Playwright network guidance](https://playwright.dev/docs/network)
+and [Web reader cancellation reference](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/cancel)
+checked. Prior provenance/license/maintenance/security assessments remain valid.
+
+| Tools / source / maintainer | Status, scope, permissions and considerations | Recommendation / task mapping |
+| --- | --- | --- |
+| T14 / Vercel; bundled Next.js docs / Vercel | Approved project Skill, pinned revision D02; installed Next.js 16.4.2. MIT, local reads, no credentials/fees/new external access. Small client boundary and conditional loading within current architecture. | Strongly recommended; reuse for M1-15. |
+| Playwright Core 1.64.1, Chromium 156.0.8078.4 / 1248 / Microsoft/Chromium | Installed, project-local, previously approved D46 setup. Apache-2.0/Chromium bundled notices; unchanged maintenance/compatibility scope. Headless loopback-only testing, external traffic blocked, synthetic chat, no credentials or service fees. Browser execution requires the environment's process approval. No installation. | Strongly recommended; M1-15 keyboard, AX, contrast, reflow and lifecycle checks. |
+| Node 22.23.3, Zod 4.6.7, Vitest 5.0.5, TypeScript 5.9.3, ESLint 9.39.5, Prettier 3.9.10 / existing maintainers | Installed approved project stack. Existing license/security/dependency assessments and D08 disposition unchanged. Offline fixtures, no account access or paid services. Browser-only interpreted Zod validation preserves CSP without changing schemas. | Strongly recommended; M1-15 contract/quality checks. |
+| Additional chat SDK, new browser/testing dependencies | Not installed/activated. Available catalog integrations do not improve this local task enough to justify new permissions or infrastructure. Existing native Fetch/Streams and approved browser tools suffice. | Not recommended for this task; no installation proposed. |
+
+[Implementation, actual commands/results, acceptance gaps and exact file inventory](docs/verification/M1-15.md).
+No live Gemini/Voyage/Upstash/database/corpus operation, timeout/budget/contract/
+migration change, commit, push, deployment or public activation is authorized.
+Final offline results: 1,012 tests passed / 11 existing skips, 15 grouped
+production-browser journeys passed, typecheck/lint/format/build/CSP/PDF gates
+passed. No runtime/hydration exceptions or CSP violations in those journeys.
+M1-11's 28.851-second response versus the unchanged 20-second timeout remains an
+M1-16 end-to-end evaluation risk; D124/D128 activation/privacy/hosting gates remain.
 
 ### M1-14 final owner acceptance and scoped commit (D129)
 
@@ -3727,7 +4118,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-15 — Expose an accessible chat and resilient public UI
 
-**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M0-09, M1-03, M1-14 · **Effort:** 4–7 h.
+**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** In progress · **Prerequisites:** M0-09, M1-03, M1-14 · **Effort:** 4–7 h.
 
 - **Objective/output:** Visitors ask questions, see progressive responses and verified source links, cancel requests, and continue using CV/course/PDF during outages.
 - **Files:** `components/chat/`, public entry controls, localized messages, `error.tsx`/`not-found.tsx`, critical browser flows.
@@ -3735,6 +4126,18 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** One grounded question leads to an actual course/CV anchor; unsupported question declines; provider failure leaves navigation and all three manifest downloads available.
 - **Verification/rationale:** Small Playwright journeys with paid network boundaries controlled catch user-visible orchestration and accessibility failures.
 - **Done/evidence:** Record browser results and manual keyboard review. **Assistance:** T08/T12.
+- **D130 implementation:** Localized lazy chat, exact M1-14 SSE consumer, contract-checked response/citation rendering, bounded ephemeral history, cancellation/late-response protection and localized page fallbacks. Offline verification and original acceptance mapping are in [M1-15 report](docs/verification/M1-15.md). D131 closes localized static 404 behavior and expands browser checks; see its manual checklist and exact live proposal in the report. Keep **In progress** pending real grounded/refusal and owner manual accessibility acceptance; Lighthouse unavailable, no live services or activation. Reused T08/T14/T15 and approved project-local Playwright/Chromium; no new tools.
+- **D133 authorized local attempt:** D97 artifact restored and ready corpus/security verified; first fixed question embedded/retrieved successfully but failed prepared-input validation before Gemini. Stopped without retries; remaining two questions unsubmitted. Real grounded/refusal/browser acceptance remains pending; see D133 evidence above and report. No production activation.
+- **D134 offline correction:** Budget-aware complete evidence-prefix preparation fixes the oversized-input defect without raising limits or changing ranking/citation/counting/security contracts. Focused regressions and typecheck/lint/build pass. No external service/database calls; a live React retry remains separately authorized. **In progress**.
+- **D135 single authorized React retry:** Prepared bytes pass (15,517); official Gemini count is 2,982 > 2,346, so generation is correctly blocked. Exactly one submission, no retry, ledger reconciliation and bridge cleanup pass. Actual grounded/refusal/citation/browser acceptance still pending. **In progress**; no production activation.
+- **D136 offline sizing:** Two complete chunks maximum and a 7,000-byte canonical-provider-body planning target leave byte headroom while accounting for all fixed/history/citation overhead. 327 focused tests and typecheck/lint/format/build pass; Git evidence in report. No external service or ledger operation. Official Gemini counting remains necessary; **In progress**.
+- **D137 final authorized React attempt:** Official count 1,420 passes; 2 chunks, 6,644 prepared bytes, identical counted generation. One generation returns upstream HTTP 503; no answer/citations, no retry, no timeout. Ledger USD 0.04 history preserved, USD 0.02 addition retained and reconciled; bridge cleanup passes. Grounded-answer criterion not passed; **In progress**.
+- **D138 provider review:** Prior 503 consistent with transient failure, but official Gemini 3.8 guidance flags the serializer's explicit `candidateCount: 1` as unsupported. Generic docs conflict; this is a compatibility concern, not a proven cause of 503. Conditional retry withheld under owner stop condition. Zero provider/database/Redis calls or reservations, USD 0.06 history untouched, no code changes; **In progress**.
+- **D139 compatibility fix:** Unsupported candidate count removed from shared count/generation serialization; LOW/output limits and single-use exact-payload proof retained. Opt-in bounded server-private diagnostics redact messages/details/unknown headers and never retry or expose metadata publicly. 478 focused tests and typecheck/lint/format/build pass. No live calls, context/spending/deadline/ingress or ledger changes; fresh bounded retry requires authorization. **In progress**.
+- **D140 one authorized corrected attempt:** Official count 1,417 and byte/compatibility/proof checks pass; generation receives no HTTP headers before the existing overall 20-second deadline. No answer/citations, no retry; HTTP diagnostics unavailable, lower-level cancellation traced to parent deadline. Ledger USD 0.06 preserved plus USD 0.02 retained/reconciled, total USD 0.08; bridge cleanup passes. Grounded criterion not passed; **In progress**.
+- **D141 offline 60-second review:** Existing transport/boundary/admission caps reject 60 seconds; fixed 40-second Redis lease cannot safely cover it. Synthetic check passes; conditional real test stopped before external calls/reservation. Minimal explicit test-only deadline plus matching lease/receipt change proposed, not implemented. Production remains 20 seconds, last-verified USD 0.08 untouched; **In progress**.
+- **D142 private 60/80-second policy:** Explicit opaque capability isolates the authorized local test; production remains 20/40. Offline verification passes; one real attempt returns Gemini 503 in 14.191 seconds, no timeout or validated answer. Count 1,419; ledger USD 0.08 preserved plus USD 0.02 retained/reconciled, total USD 0.10. Cleanup passes, no retries. **In progress**.
+- **D143 checkpoint:** Offline provider evidence, all 48 pending files, secrets/integrity and public/test isolation reviewed for the explicitly authorized scoped commit. No new live calls; HTTP 503 availability cause remains unconfirmed. Completed implementation is preserved separately from pending actual grounded-answer/refusal/human accessibility acceptance. **In progress**.
 
 #### M1-16 — Measure the initial multilingual RAG baseline
 

@@ -16,6 +16,7 @@ import {
 import { chatResponseSchema, type ChatResponse } from "./answer-schema";
 import {
   employmentQuestion,
+  answerContextBudget,
   noAnswer,
   privateContactQuestion,
   prompt,
@@ -26,7 +27,11 @@ import {
   type BoundaryResult,
   type ChatPayload,
   type PreparedRequest,
+  type PreparationLimits,
+  preparedRequestBytes,
 } from "../security/chat-boundary";
+import { llmRequestSchema } from "../ai/llm-provider";
+import { serializeGeminiRequest } from "../ai/gemini-request";
 import { createProductionChatBoundary } from "../security/production";
 import { BoundaryError } from "../security/rate-limit";
 
@@ -61,10 +66,11 @@ function policy(options: Options) {
       signal: AbortSignal,
       query: QueryEmbeddingProvider,
       requestId: string,
+      limits: PreparationLimits,
     ): Promise<PreparedRequest> {
       signal.throwIfAborted();
       const privateQuestion = privateContactQuestion(payload.message);
-      const evidence = privateQuestion
+      let evidence = privateQuestion
         ? []
         : await createRetriever(config, {
             embeddings: query,
@@ -88,7 +94,7 @@ function policy(options: Options) {
         authorized.citations.length !== evidence.length
       )
         throw new BoundaryError("provider_failure");
-      const refusal =
+      let refusal =
         !evidence.length ||
         (employmentQuestion(payload.message) &&
           !evidence.some(
@@ -97,27 +103,66 @@ function policy(options: Options) {
               (r.evidence_kind === "employment" ||
                 r.evidence_kind === "cv_section"),
           ));
-      const built = refusal
-        ? {
-            request: {
-              system: "No generation: safe refusal.",
-              messages: [{ role: "user" as const, text: payload.message }],
-            },
-            context: [],
+      const decline = () => ({
+        request: {
+          system: "No generation: safe refusal.",
+          messages: [{ role: "user" as const, text: payload.message }],
+        },
+        context: [],
+      });
+      let built: Pick<PreparedRequest, "request" | "context"> = decline();
+      if (!refusal) {
+        // Keep complete ranked chunks, with room for fixed instructions, history
+        // and citation metadata. This byte target is not a token estimate; count
+        // the single final request officially before any generation.
+        let fits = false;
+        for (
+          let count = Math.min(evidence.length, answerContextBudget.maxChunks);
+          count > 0;
+          count--
+        ) {
+          const selected = evidence.slice(0, count);
+          const prompted = prompt(
+            payload,
+            requestId,
+            config.releaseId,
+            selected,
+            authorized.citations.slice(0, count),
+          );
+          const candidate = {
+            request: prompted.request,
+            context: selected.map((r) => r.content),
+          };
+          if (
+            llmRequestSchema.safeParse(candidate.request).success &&
+            preparedRequestBytes(candidate) <= limits.maxRequestBytes &&
+            Buffer.byteLength(
+              serializeGeminiRequest(
+                candidate.request,
+                limits.maxOutputTokens,
+                limits.maxRequestBytes,
+              ),
+              "utf8",
+            ) <= answerContextBudget.maxSerializedRequestBytes
+          ) {
+            evidence = selected;
+            // An employment question still needs CV evidence after packing.
+            refusal =
+              employmentQuestion(payload.message) &&
+              !selected.some(
+                (r) =>
+                  r.source_type === "cv" &&
+                  (r.evidence_kind === "employment" ||
+                    r.evidence_kind === "cv_section"),
+              );
+            built = candidate;
+            fits = true;
+            break;
           }
-        : (() => {
-            const built = prompt(
-              payload,
-              requestId,
-              config.releaseId,
-              evidence,
-              authorized.citations,
-            );
-            return {
-              request: built.request,
-              context: evidence.map((r) => r.content),
-            };
-          })();
+        }
+        if (!fits) throw new BoundaryError("invalid_input");
+        if (refusal) built = decline();
+      }
       const prepared: PreparedRequest = {
         ...built,
         ...(refusal
@@ -239,12 +284,13 @@ export function createDevelopmentAnswerGenerator(
     createChatBoundary<ChatResponse>({
       ...options.boundary,
       validateResult: hooks.validateResult,
-      prepare: (payload, signal, observe, id) =>
+      prepare: (payload, signal, observe, id, limits) =>
         hooks.prepare(
           payload,
           signal,
           options.createQueryProvider(observe),
           id,
+          limits,
         ),
     }),
   );

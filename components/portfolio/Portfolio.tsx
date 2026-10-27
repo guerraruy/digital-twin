@@ -4,6 +4,8 @@ import Contacts from "../cv/Contacts";
 import Experience from "../cv/Experience";
 import Markdown from "../cv/Markdown";
 import { Education, Skills } from "../cv/Sections";
+import ChatEntry from "../chat/ChatEntry";
+import type { ChatLabels } from "../chat/ChatPanel";
 
 export type PageLabels = {
   home: string;
@@ -22,10 +24,12 @@ export default function Portfolio({
   cv,
   locale,
   labels,
+  chatLabels,
 }: {
   cv: CvContent;
   locale: Locale;
   labels: PageLabels;
+  chatLabels?: ChatLabels;
 }) {
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
   return (
@@ -47,6 +51,11 @@ export default function Portfolio({
             <Markdown text={section("summary").markdown.split(/\n\s*\n/)[0]} />
           </div>
           <div className="hero-actions flex flex-wrap gap-3">
+            {chatLabels ? (
+              <a className="button-secondary" href="#chat">
+                {chatLabels.open}
+              </a>
+            ) : null}
             <a className="button-primary" href={`/${locale}/cv`}>
               {labels.viewCv}
               <span aria-hidden="true"> ↗</span>
@@ -106,6 +115,7 @@ export default function Portfolio({
         </div>
         <Education cv={cv} />
       </section>
+      {chatLabels ? <ChatEntry locale={locale} labels={chatLabels} /> : null}
     </main>
   );
 }

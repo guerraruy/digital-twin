@@ -47,5 +47,39 @@
     "modules": "Navegação pelos módulos",
     "empty": "Nenhum curso aprovado está disponível.",
     "progressCount": "{completed} de {total} módulos concluídos"
+  },
+  "Chat": {
+    "title": "Pergunte ao assistente do portfólio",
+    "open": "Fazer uma pergunta",
+    "notice": "Sou um assistente de IA deste portfólio. Uso fontes profissionais e educacionais aprovadas. Evite compartilhar dados pessoais sensíveis. A pergunta e as interações recentes são enviadas ao serviço de IA configurado; esta página mantém a conversa apenas na memória.",
+    "noScript": "O chat requer JavaScript. O currículo, os cursos e os PDFs continuam disponíveis independentemente do serviço de IA.",
+    "guidance": "Pergunte sobre experiência profissional, conteúdo dos cursos ou progresso de aprendizagem registrado. Estudar um curso é diferente de ter experiência profissional. Confira as fontes vinculadas.",
+    "empty": "Por exemplo: O que o currículo publicado diz sobre a experiência profissional? Ou: Quais assuntos são abordados no curso de IA?",
+    "question": "Sua pergunta",
+    "answer": "Assistente de IA",
+    "conversation": "Perguntas e respostas recentes",
+    "sources": "Fontes",
+    "sourceLanguage": "Idioma original da fonte",
+    "help": "Até 800 caracteres. Enter envia; Shift+Enter insere uma quebra de linha.",
+    "send": "Enviar pergunta",
+    "cancel": "Cancelar solicitação",
+    "processing": "Processando sua pergunta. Uma resposta verificada pode levar algum tempo.",
+    "complete": "Resposta pronta. Confira as fontes listadas após a resposta, quando houver.",
+    "cancelled": "Solicitação cancelada. Você pode editar e enviar sua pergunta novamente.",
+    "error": "Não foi possível concluir a solicitação. O serviço pode estar indisponível ou a resposta pode ter demorado demais. Tente novamente mais tarde. Sua pergunta continua aqui; currículo, cursos e PDFs permanecem disponíveis.",
+    "invalid": "Digite uma pergunta de 1 a 800 caracteres.",
+    "noAnswer": "Nenhuma fonte de apoio foi retornada. Esta resposta não comprova experiência profissional ou progresso de aprendizagem.",
+    "citationUnavailable": "Não foi possível abrir a fonte ou a seção não está mais disponível. Use a navegação do currículo ou dos cursos para conferir o conteúdo publicado atualmente.",
+    "pt-BR": "Português (Brasil)",
+    "it-IT": "Italiano",
+    "en-US": "Inglês (Estados Unidos)"
+  },
+  "Fallback": {
+    "errorTitle": "Página indisponível",
+    "error": "Não foi possível carregar esta página. Você pode usar a navegação pública.",
+    "retry": "Tentar carregar novamente",
+    "notFoundTitle": "Página não encontrada",
+    "notFound": "Esta página ou fonte não está mais disponível.",
+    "home": "Voltar à visão geral"
   }
 }

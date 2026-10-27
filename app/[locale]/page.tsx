@@ -4,6 +4,8 @@ import { getPublicCv } from "../../lib/cv/public";
 import { getPageLabels } from "../../lib/cv/page-labels";
 import { cvMetadata } from "../../lib/cv/metadata";
 import Portfolio from "../../components/portfolio/Portfolio";
+import { getMessages } from "next-intl/server";
+import type { ChatLabels } from "../../components/chat/ChatPanel";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -14,9 +16,17 @@ export async function generateMetadata({ params }: Props) {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const [cv, labels] = await Promise.all([
+  const [cv, labels, messages] = await Promise.all([
     getPublicCv(locale),
     getPageLabels(locale),
+    getMessages({ locale }),
   ]);
-  return <Portfolio cv={cv} locale={locale} labels={labels} />;
+  return (
+    <Portfolio
+      cv={cv}
+      locale={locale}
+      labels={labels}
+      chatLabels={messages.Chat as ChatLabels}
+    />
+  );
 }

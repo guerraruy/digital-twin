@@ -3,6 +3,103 @@
 @source "../app";
 @source "../components";
 
+@layer components {
+  .chat-section {
+    max-width: var(--reading-width);
+    padding-bottom: var(--section-space);
+  }
+  .chat-notice,
+  .chat-guidance,
+  .chat-source-language {
+    color: var(--muted-foreground);
+    font-size: var(--font-size-metadata);
+    margin-block: 1rem;
+  }
+  .chat-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    padding: clamp(1rem, 4vw, 2rem);
+    margin-top: 1.5rem;
+  }
+  .chat-panel label {
+    display: block;
+    font-weight: 600;
+  }
+  .chat-panel textarea {
+    display: block;
+    width: 100%;
+    resize: vertical;
+    min-height: 7rem;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-control);
+    padding: 0.75rem;
+    font: inherit;
+  }
+  .chat-section button {
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .chat-section button:disabled {
+    cursor: wait;
+    background: var(--surface-raised);
+    color: var(--muted-foreground);
+    border-color: var(--control-border);
+  }
+  .chat-section :is(button, textarea):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
+  }
+  .chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 1rem;
+  }
+  .chat-turn {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .chat-turn h3,
+  .chat-turn h4 {
+    margin-block: 1rem 0.5rem;
+  }
+  .chat-text,
+  .chat-sources blockquote {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .chat-sources {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .chat-sources a {
+    color: var(--primary);
+    text-decoration: underline;
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 0.5rem;
+  }
+  .chat-sources blockquote {
+    border-left: 2px solid var(--border);
+    padding-left: 1rem;
+    font-size: var(--font-size-metadata);
+  }
+  .chat-error {
+    color: var(--danger);
+    margin-block: 1rem;
+  }
+}
+
+@media print {
+  .chat-section {
+    display: none;
+  }
+}
+
 @layer base {
   body {
     margin: 0;
@@ -40,7 +137,8 @@
   a:hover {
     color: var(--primary-hover);
   }
-  a:focus-visible {
+  a:focus-visible,
+  button:focus-visible {
     outline: 3px solid var(--focus-ring);
     outline-offset: 4px;
     border-radius: 2px;

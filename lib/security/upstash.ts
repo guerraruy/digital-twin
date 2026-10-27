@@ -8,6 +8,10 @@ import {
 import { acquireScript, bootstrapScript, finishScript } from "./redis-scripts";
 import { mvpPricing } from "./spending";
 import { completeUsageSchema } from "./usage";
+import {
+  localAcceptanceLimits,
+  type LocalAcceptancePolicy,
+} from "./local-acceptance";
 
 export type RedisEval = (
   script: string,
@@ -149,12 +153,15 @@ export function createUpstashLimiter(
     eval?: RedisEval;
     fetcher?: typeof fetch;
     now?: () => number;
+    executionPolicy?: LocalAcceptancePolicy;
   } = {},
 ) {
   const parsed = optionsSchema.safeParse(input);
   if (!parsed.success) throw new BoundaryError("invalid_configuration");
   const options = parsed.data,
     now = dependencies.now ?? Date.now;
+  const executionPolicy = dependencies.executionPolicy;
+  localAcceptanceLimits(executionPolicy);
   const evaluate =
     dependencies.eval ?? createRedisRestEval(options, dependencies.fetcher);
   // Keep a stable hash tag across all keys for colocated atomic operations.
@@ -182,7 +189,9 @@ export function createUpstashLimiter(
   }
   const limiter: UsageLimiter = {
     kind: "distributed",
+    executionPolicy,
     async acquire({ requestId, subject, identity, config: raw }, signal) {
+      const execution = localAcceptanceLimits(executionPolicy);
       const checked = boundaryConfigSchema.safeParse(raw);
       if (
         !checked.success ||
@@ -211,7 +220,7 @@ export function createUpstashLimiter(
         throw new BoundaryError("invalid_configuration");
       const time = now(),
         p = redisPeriods(time),
-        lease = 40000;
+        lease = execution?.leaseMs ?? 40000;
       if (
         identity.epochDay !== p.day / 86400000 ||
         time + lease >= mvpPricing.validUntil

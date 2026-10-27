@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import type { LLMUsage } from "../ai/llm-provider";
 import { completeUsageSchema } from "./usage";
+import type { LocalAcceptancePolicy } from "./local-acceptance";
 
 const positive = z.number().int().positive().max(Number.MAX_SAFE_INTEGER);
 export const boundaryConfigSchema = z
@@ -80,6 +81,7 @@ export class BoundaryError extends Error {
  */
 export interface UsageLimiter {
   readonly kind: "development-memory" | "distributed";
+  readonly executionPolicy?: LocalAcceptancePolicy;
   acquire(
     input: {
       requestId: string;

@@ -15,6 +15,8 @@ const routes = Object.keys(manifest.routes).filter((route) =>
 let cases = 0;
 const policies = {};
 for (const route of routes) {
+  const isError = route.endsWith("/404");
+  const status = isError ? 404 : 200;
   const file = await readFile(`.next/server/app${route}.html`, "utf8");
   policies[route] = finalizeHtml(file, true).policy;
   for (const variant of [
@@ -28,14 +30,17 @@ for (const route of routes) {
     const response = await fetch(origin + route, {
       headers: { cookie: "NEXT_LOCALE=" + route.split("/")[1], ...variant },
     });
-    assert.equal(response.status, 200);
+    assert.equal(response.status, status);
     assert.match(response.headers.get("content-type"), /text\/html/);
     assert.equal(
       await response.text(),
       file,
       `Alternate HTML rendering: ${route} ${JSON.stringify(variant)}`,
     );
-    assert.match(response.headers.get("cache-control"), /s-maxage=/);
+    assert.match(
+      response.headers.get("cache-control"),
+      isError ? /private, no-store/ : /s-maxage=/,
+    );
     cases++;
   }
   const query = await fetch(
@@ -54,7 +59,7 @@ for (const route of routes) {
         ...(prefetch ? { "next-router-prefetch": "1" } : {}),
       },
     });
-    assert.equal(response.status, 200);
+    assert.equal(response.status, status);
     assert.match(response.headers.get("content-type"), /text\/x-component/);
     const payload = await response.text();
     assert.equal(

@@ -17,6 +17,10 @@ import {
   type UsageSettlement,
 } from "./rate-limit";
 import { completeUsageSchema } from "./usage";
+import {
+  localAcceptanceLimits,
+  type LocalAcceptancePolicy,
+} from "./local-acceptance";
 
 const text = z
   .string()
@@ -40,6 +44,14 @@ export type PreparedRequest = {
   /** Trusted preparation may return a safe refusal without provider work. */
   answerWithoutGeneration?: string;
 };
+/** Shared byte measurement for trusted preparation and the unchanged final guard. */
+export function preparedRequestBytes(prepared: PreparedRequest) {
+  return Buffer.byteLength(JSON.stringify(prepared), "utf8");
+}
+export type PreparationLimits = Readonly<{
+  maxRequestBytes: number;
+  maxOutputTokens: number;
+}>;
 export type BoundaryResult = {
   requestId: string;
   text: string;
@@ -57,6 +69,7 @@ export type BoundaryResult = {
  */
 export function createChatBoundary<T = undefined>(options: {
   environment: "production" | "development" | "test";
+  executionPolicy?: LocalAcceptancePolicy;
   config: unknown;
   identitySecret: string;
   previousIdentitySecret?: string;
@@ -80,6 +93,7 @@ export function createChatBoundary<T = undefined>(options: {
     signal: AbortSignal,
     onEmbeddingUsage: (usage: { inputTokens: number }) => void,
     requestId: string,
+    limits: PreparationLimits,
   ) => Promise<PreparedRequest>;
   /** Runs inside the admitted deadline BEFORE settlement or public delivery. */
   validateResult?: (
@@ -90,9 +104,21 @@ export function createChatBoundary<T = undefined>(options: {
   log?: (event: ReturnType<typeof safeBoundaryLog>) => void;
 }) {
   const parsed = boundaryConfigSchema.safeParse(options.config);
+  const executionPolicy = options.executionPolicy;
+  const execution = localAcceptanceLimits(executionPolicy);
   if (
     !parsed.success ||
     !options.limiter ||
+    options.limiter?.executionPolicy !== options.executionPolicy ||
+    (execution &&
+      (options.environment !== "test" ||
+        options.limiter?.kind !== "distributed" ||
+        !options.countGenerationInput ||
+        !options.assertCostEnvelope ||
+        !options.settleCost ||
+        !options.validateResult ||
+        !options.maxEmbeddingTokens ||
+        options.countOnly)) ||
     (!options.countTokens && !options.countGenerationInput) ||
     (options.countOnly &&
       (options.environment === "production" ||
@@ -125,6 +151,7 @@ export function createChatBoundary<T = undefined>(options: {
     trustedIp: string | Headers,
     externalSignal?: AbortSignal,
   ) => {
+    localAcceptanceLimits(executionPolicy);
     const requestId = randomUUID(),
       started = Date.now();
     const controller = new AbortController();
@@ -133,7 +160,7 @@ export function createChatBoundary<T = undefined>(options: {
     if (externalSignal?.aborted) abort();
     const timer = setTimeout(
       () => controller.abort(new BoundaryError("timeout")),
-      config.timeoutMs,
+      execution?.deadlineMs ?? config.timeoutMs,
     );
     let acquired = false,
       finished = false,
@@ -227,6 +254,10 @@ export function createChatBoundary<T = undefined>(options: {
           controller.signal,
           reportEmbeddingUsage,
           requestId,
+          {
+            maxRequestBytes: config.maxRequestBytes,
+            maxOutputTokens: config.maxOutputTokens,
+          },
         ),
       );
       const request = llmRequestSchema.safeParse(prepared.request);
@@ -242,8 +273,7 @@ export function createChatBoundary<T = undefined>(options: {
         !Array.isArray(prepared.context) ||
         prepared.context.length > 8 ||
         prepared.context.some((s) => typeof s !== "string") ||
-        Buffer.byteLength(JSON.stringify(prepared), "utf8") >
-          config.maxRequestBytes
+        preparedRequestBytes(prepared) > config.maxRequestBytes
       )
         throw new BoundaryError("invalid_input");
       if (prepared.answerWithoutGeneration !== undefined) {

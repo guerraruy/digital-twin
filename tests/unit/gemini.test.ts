@@ -114,11 +114,25 @@ describe("Gemini LLM provider contract (offline)", () => {
         parts: [{ text: m.text }],
       })),
       generationConfig: {
-        candidateCount: 1,
         maxOutputTokens: 128,
         thinkingConfig: { thinkingLevel: "LOW", includeThoughts: false },
       },
     });
+    const config = JSON.parse(init!.body as string).generationConfig;
+    for (const name of [
+      "candidateCount",
+      "candidate_count",
+      "temperature",
+      "topP",
+      "top_p",
+      "topK",
+      "top_k",
+      "frequencyPenalty",
+      "presencePenalty",
+      "thinkingBudget",
+    ])
+      expect(config).not.toHaveProperty(name);
+    expect(config.thinkingConfig).not.toHaveProperty("thinkingBudget");
   });
   it.each([false, true])(
     "parses byte-split UTF-8 and SSE line endings (CRLF=%s)",

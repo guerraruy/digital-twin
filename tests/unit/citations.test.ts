@@ -25,6 +25,16 @@ import CvDocument from "../../components/cv/CvDocument";
 import { courseAnchorIds, cvAnchorIds } from "../../lib/content/anchors";
 import { getCourseLabels } from "../../lib/courses/labels";
 import { getPublicCv } from "../../lib/cv/public";
+import { createDevelopmentAnswerGenerator } from "../../lib/rag/answers";
+import { prompt } from "../../lib/rag/answer-policy";
+import { serializeGeminiRequest } from "../../lib/ai/gemini-request";
+import type { LLMRequest } from "../../lib/ai/llm-provider";
+import { preparedRequestBytes } from "../../lib/security/chat-boundary";
+import {
+  BoundaryError,
+  createDevelopmentLimiter,
+  mvpBoundaryConfig,
+} from "../../lib/security/rate-limit";
 import { getPageLabels } from "../../lib/cv/page-labels";
 import en from "../../messages/en-US.json";
 import itMessages from "../../messages/it-IT.json";
@@ -287,6 +297,129 @@ it("resolves synthetic CV employment, skill, education and course syllabus/progr
   }
   expect(evidence).toEqual(before);
 });
+it.each(["en-US", "it-IT", "pt-BR"] as const)(
+  "%s: D135 size-matched four-chunk context receives planning headroom before final counting",
+  async (locale) => {
+    // These four sections uniquely match D135's retained byte aggregates.
+    // Their original retrieval order was not retained; this is an offline order.
+    const sections = [
+      "skills-frontend",
+      "experience-chegg",
+      "experience-help-lightning",
+      "experience-rsp-technology-do-brasil",
+    ];
+    const evidence = sections.map((section, i) => ({
+      ...rows(actual).find((r) => r.section_id === section)!,
+      distance: i / 100,
+      rank: i + 1,
+    }));
+    const publicSources = await resolvePublicSources(process.cwd());
+    const resolved = await resolver(actual, async () => publicSources)(
+      {
+        locale,
+        citations: evidence.map((r) => ({
+          chunkVersionId: r.chunk_version_id,
+        })),
+      },
+      evidence,
+    );
+    expect(resolved.errors).toEqual([]);
+    const payload = {
+      message:
+        "What does Ruy's published CV say about his professional experience with React?",
+      locale,
+      conversation: [],
+    };
+    const previous = prompt(
+      payload,
+      "00000000-0000-4000-8000-000000000001",
+      actual.release.release_id,
+      evidence,
+      resolved.citations,
+    ).request;
+    if (locale === "en-US") {
+      expect(
+        preparedRequestBytes({
+          request: previous,
+          context: evidence.map((r) => r.content),
+        }),
+      ).toBe(15517);
+      // Historical D135 body was 12,297; removing candidateCount saves 19 bytes.
+      expect(
+        Buffer.byteLength(serializeGeminiRequest(previous, 1024, 16384)),
+      ).toBe(12278);
+    }
+    let selected: { citation: { chunkVersionId: string }; text: string }[] = [];
+    const count = vi.fn(async (request: LLMRequest) => {
+      selected = JSON.parse(
+        request.messages
+          .at(-1)!
+          .text.split("\nEVIDENCE_JSON\n")[1]
+          .split("\nEND_EVIDENCE_JSON")[0],
+      );
+      expect(
+        Buffer.byteLength(serializeGeminiRequest(request, 1024, 16384)),
+      ).toBeLessThanOrEqual(7000);
+      expect(
+        preparedRequestBytes({ request, context: selected.map((d) => d.text) }),
+      ).toBeLessThanOrEqual(16384);
+      // A deliberate offline stop, not a Gemini token measurement.
+      throw new BoundaryError("token_limit");
+    });
+    const stream = vi.fn(async function* () {
+      throw new Error("Offline generation must not run");
+    });
+    const run = createDevelopmentAnswerGenerator({
+      retrieval: {
+        releaseId: actual.release.release_id,
+        fingerprint: actual.release.manifest.embedding_fingerprint,
+      },
+      release: actual.release,
+      rpc: {
+        retrieveChunks: async () =>
+          evidence.map(({ rank, ...row }) => {
+            expect(rank).toBeGreaterThan(0);
+            return row;
+          }),
+      },
+      citations: {
+        loadSources: async () => publicSources,
+        loadCv: getPublicCv,
+      },
+      createQueryProvider: () => ({
+        fingerprint: actual.release.manifest.embedding_fingerprint,
+        embedQuery: async () => ({
+          embedding_fingerprint: actual.release.manifest.embedding_fingerprint,
+          vector: Array(1024).fill(0),
+        }),
+      }),
+      boundary: {
+        environment: "test",
+        config: mvpBoundaryConfig({
+          maxInputTokens: 2346,
+          maxContextTokens: 2346,
+        }),
+        identitySecret: "synthetic-offline-counting-secret-at-least-32",
+        limiter: createDevelopmentLimiter("test"),
+        provider: { model: "synthetic", stream },
+        providerMaxOutputTokens: 1024,
+        countGenerationInput: count,
+      },
+    });
+    await expect(run(payload, "192.0.2.1")).rejects.toMatchObject({
+      code: "token_limit",
+    });
+    expect(count).toHaveBeenCalledOnce();
+    expect(stream).not.toHaveBeenCalled();
+    expect(selected).toHaveLength(2);
+    expect(selected.map((d) => d.citation.chunkVersionId)).toEqual(
+      evidence.slice(0, 2).map((r) => r.chunk_version_id),
+    );
+    expect(selected.map((d) => d.text)).toEqual(
+      evidence.slice(0, 2).map((r) => r.content),
+    );
+  },
+);
 it("composes with the real TypeScript retriever and preserves all provenance/ranking metadata", async () => {
   const raw = rows()
     .slice(0, 8)

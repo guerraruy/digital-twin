@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { isLocale, languageCookie, routing } from "./i18n/routing";
 import { mapRegionalLanguages } from "./i18n/accept-language";
+import { isPublicPageSuffix } from "./i18n/public-route";
 
 const localize = createMiddleware(routing);
 
@@ -41,10 +42,28 @@ export function proxy(request: NextRequest) {
   if (!explicit || response.headers.has("set-cookie")) {
     response.headers.set("Cache-Control", "private, no-store");
   }
+  if (
+    explicit &&
+    !isPublicPageSuffix(
+      pathname.slice(prefix.length + 1),
+      JSON.parse(process.env.STATIC_PUBLIC_COURSE_SLUGS ?? "[]") as string[],
+    )
+  ) {
+    const destination = new URL(`/${prefix}/404`, request.url);
+    const missing = NextResponse.rewrite(destination, {
+      status: 404,
+      headers: response.headers,
+    });
+    missing.headers.delete("x-middleware-next");
+    missing.headers.set("Cache-Control", "private, no-store");
+    return missing;
+  }
   return response;
 }
 
 export const config = {
-  matcher:
+  matcher: [
     "/((?!api(?:/|$)|admin(?:/|$)|_next(?:/|$)|_vercel(?:/|$)|assets(?:/|$)|cv/.*\\.pdf$|.*\\..*).*)",
+    "/(en-US|it-IT|pt-BR)/:path*",
+  ],
 };

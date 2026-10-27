@@ -47,5 +47,39 @@
     "modules": "Module navigation",
     "empty": "No approved courses are available.",
     "progressCount": "{completed} of {total} modules completed"
+  },
+  "Chat": {
+    "title": "Ask the portfolio assistant",
+    "open": "Ask a question",
+    "notice": "I am an AI assistant for this portfolio. I use approved professional and course sources. Avoid sharing sensitive personal data. Your question and recent exchanges are sent to the configured AI service; this page keeps conversation only in memory.",
+    "noScript": "Chat requires JavaScript. The CV, courses and PDF downloads remain available independently of the AI service.",
+    "guidance": "Ask about professional experience, course topics or recorded learning progress. Course study is distinct from professional experience. Check the linked evidence.",
+    "empty": "For example: What does the published CV say about professional experience? Or: Which topics are covered by the AI course?",
+    "question": "Your question",
+    "answer": "AI assistant",
+    "conversation": "Recent questions and answers",
+    "sources": "Sources",
+    "sourceLanguage": "Original source language",
+    "help": "Up to 800 characters. Enter sends; Shift+Enter adds a line break.",
+    "send": "Send question",
+    "cancel": "Cancel request",
+    "processing": "Processing your question. A verified answer may take a little while.",
+    "complete": "Response ready. Check any sources listed below it.",
+    "cancelled": "Request cancelled. You can edit and send your question again.",
+    "error": "The request could not finish. The service may be unavailable or the response may have taken too long. Please try again later. Your question is still here; the CV, courses and PDFs remain available.",
+    "invalid": "Enter a question of 1–800 characters.",
+    "noAnswer": "No supporting sources were returned. This response does not establish a professional or learning claim.",
+    "citationUnavailable": "This source could not be opened or its section is no longer available. Please use the CV or courses navigation to check the current published content.",
+    "pt-BR": "Portuguese (Brazil)",
+    "it-IT": "Italian",
+    "en-US": "English (US)"
+  },
+  "Fallback": {
+    "errorTitle": "Page unavailable",
+    "error": "This page could not be loaded. You can still use the public navigation.",
+    "retry": "Try loading again",
+    "notFoundTitle": "Page not found",
+    "notFound": "This page or source is no longer available.",
+    "home": "Back to overview"
   }
 }

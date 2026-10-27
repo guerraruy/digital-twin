@@ -42,7 +42,7 @@ async function fixture() {
     "/_not-found",
     "/_global-error",
     ...["en-US", "it-IT", "pt-BR"].flatMap((locale) =>
-      ["", "/cv", "/cv/print", "/courses"].map(
+      ["", "/cv", "/cv/print", "/courses", "/404"].map(
         (suffix) => `/${locale}${suffix}`,
       ),
     ),
@@ -82,7 +82,7 @@ describe("static CSP print-route inventory boundary", () => {
   it("accepts all three print routes alongside the existing families and errors", async () => {
     const result = await (await fixture()).verify();
     expect(result.status, result.stderr).toBe(0);
-    expect(result.stdout).toContain("14 static HTML documents");
+    expect(result.stdout).toContain("17 static HTML documents");
   });
   it("requires each print document even when omitted from the manifest", async () => {
     const f = await fixture();

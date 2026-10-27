@@ -177,6 +177,25 @@ describe("request and usage boundary", () => {
       code: "token_limit",
     });
   });
+  it.each([
+    { request, context: ["x".repeat(16384)] },
+    { request: { ...request, system: "x".repeat(32769) }, context: [] },
+    { request, context: [123] },
+  ])(
+    "retains prepared byte/schema/type rejection before exact counting",
+    async (prepared) => {
+      const count = vi.fn(async () => 10);
+      const s = setup({
+        countGenerationInput: count,
+        prepare: async () => prepared as never,
+      });
+      await expect(s.run(input, ip)).rejects.toMatchObject({
+        code: "invalid_input",
+      });
+      expect(count).not.toHaveBeenCalled();
+      expect(s.stream).not.toHaveBeenCalled();
+    },
+  );
   it("shares the initial 10-per-10-minute quota across locales", async () => {
     const s = setup();
     for (let i = 0; i < 10; i++)

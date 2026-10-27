@@ -7,6 +7,10 @@ import {
   type LLMUsage,
 } from "./llm-provider";
 import { serializeGeminiRequest } from "./gemini-request";
+import {
+  observeGeminiHttpFailure,
+  type GeminiHttpFailureObserver,
+} from "./gemini-diagnostics";
 
 export const GEMINI_MODEL = "gemini-3.8-flash";
 const configSchema = z.strictObject({
@@ -85,9 +89,12 @@ const chunkSchema = z.object({
 
 /** One REST path; no SDK, retries, tools, caching, fallback or import-time I/O. */
 export function createGeminiProvider(
-  options: z.input<typeof configSchema> & { fetcher?: typeof fetch },
+  options: z.input<typeof configSchema> & {
+    fetcher?: typeof fetch;
+    onHttpFailure?: GeminiHttpFailureObserver;
+  },
 ): GeminiProvider {
-  const { fetcher = fetch, ...input } = options;
+  const { fetcher = fetch, onHttpFailure, ...input } = options;
   const parsed = configSchema.safeParse(input);
   if (!parsed.success) throw new LLMError("invalid_configuration");
   const config = parsed.data;
@@ -162,7 +169,15 @@ export function createGeminiProvider(
           }),
         );
         if (!response.ok) {
-          void response.body?.cancel().catch(() => {});
+          await bounded(() =>
+            observeGeminiHttpFailure(
+              response,
+              "countTokens",
+              controller.signal,
+              config.apiKey,
+              onHttpFailure,
+            ),
+          );
           throw new LLMError(
             response.status === 429
               ? "rate_limited"
@@ -301,7 +316,15 @@ export function createGeminiProvider(
           }),
         );
         if (!response.ok) {
-          void response.body?.cancel().catch(() => {});
+          await bounded(() =>
+            observeGeminiHttpFailure(
+              response,
+              "streamGenerateContent",
+              controller.signal,
+              config.apiKey,
+              onHttpFailure,
+            ),
+          );
           throw new LLMError(
             response.status === 401 || response.status === 403
               ? "authentication_failure"
@@ -459,6 +482,7 @@ export function createServerLLMProvider(
   env: Readonly<Record<string, string | undefined>> = process.env,
   fetcher?: typeof fetch,
   requireCountedInput = false,
+  onHttpFailure?: GeminiHttpFailureObserver,
 ): GeminiProvider {
   if ((env.LLM_PROVIDER ?? "gemini") !== "gemini")
     throw new LLMError("invalid_configuration");
@@ -476,5 +500,6 @@ export function createServerLLMProvider(
     maxInputBytes: number("LLM_MAX_INPUT_BYTES"),
     fetcher,
     requireCountedInput,
+    onHttpFailure,
   });
 }

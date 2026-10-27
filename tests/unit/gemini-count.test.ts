@@ -74,9 +74,8 @@ describe("Gemini countTokens exact-input binding", () => {
       "user",
     ]);
     expect(counted.contents[2].parts[0].text).toBe(request.messages[2].text);
-    expect(counted.generationConfig).toMatchObject({
+    expect(counted.generationConfig).toEqual({
       maxOutputTokens: 1024,
-      candidateCount: 1,
       thinkingConfig: { thinkingLevel: "LOW", includeThoughts: false },
     });
     for await (const event of provider.stream(request))

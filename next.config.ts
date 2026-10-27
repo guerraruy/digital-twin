@@ -2,10 +2,13 @@ import type { NextConfig } from "next";
 import { currentDownloadManifest, pdfHeaders } from "./lib/cv/pdf-download.ts";
 import createNextIntlPlugin from "next-intl/plugin";
 import { securityHeaders } from "./lib/security/headers.ts";
+import { resolvePublicSources } from "./lib/rag/manifest.ts";
 
 const nextConfig: NextConfig = {
   // Keep the repository's owner-maintained AGENTS.md unchanged.
   agentRules: false,
+  // Preserve the original origin for same-origin 404 rewrites on loopback too.
+  skipProxyUrlNormalize: true,
   distDir:
     process.env.DIGITAL_TWIN_BUILD_MODE === "pdf-preparation"
       ? ".next-pdf"
@@ -17,4 +20,17 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default createNextIntlPlugin("./i18n/request.ts")(nextConfig);
+export default async function configureNext() {
+  // Compile only approved public route metadata into the proxy. No request-time
+  // filesystem access, publication decision or external service lookup is added.
+  const sources = await resolvePublicSources(process.cwd());
+  const slugs = sources.flatMap((source) =>
+    source.entry.source_type === "course" && "modules" in source.document
+      ? [source.document.meta.slug]
+      : [],
+  );
+  return createNextIntlPlugin("./i18n/request.ts")({
+    ...nextConfig,
+    env: { STATIC_PUBLIC_COURSE_SLUGS: JSON.stringify(slugs) },
+  });
+}

@@ -25,7 +25,7 @@ export function serializeGeminiRequest(
       parts: [{ text: m.text }],
     })),
     generationConfig: {
-      candidateCount: 1,
+      // Gemini 3.8 rejects candidateCount; the API defaults to one candidate.
       maxOutputTokens,
       thinkingConfig: { thinkingLevel: "LOW", includeThoughts: false },
     },

@@ -3,6 +3,15 @@ import type { Citation } from "./citation-schema";
 import type { ChatPayload } from "../security/chat-boundary";
 import type { RetrievedEvidence } from "./types";
 
+/** Conservative planning target, NOT a tokenizer or a guaranteed token bound.
+ * Includes the canonical provider envelope, instructions, history and metadata.
+ * D135's 12,297-byte body counted 2,982 tokens; keep substantial byte headroom
+ * and at most two complete chunks. Official final counting remains mandatory. */
+export const answerContextBudget = Object.freeze({
+  maxChunks: 2,
+  maxSerializedRequestBytes: 7000,
+});
+
 export const noAnswer = {
   "en-US":
     "I am the portfolio AI assistant. I cannot support an answer from the approved published evidence. I do not provide private contact information.",

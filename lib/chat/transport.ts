@@ -6,6 +6,10 @@ import { BoundaryError } from "../security/rate-limit";
 import { publicBoundaryError } from "../security/privacy";
 import { chatResponseSchema, type ChatResponse } from "../rag/answer-schema";
 import { encodeChatEvent } from "./events";
+import {
+  localAcceptanceLimits,
+  type LocalAcceptancePolicy,
+} from "../security/local-acceptance";
 
 type AnswerService = {
   /** Only M1-13 validated results. No provider/event iterator is exposed here. */
@@ -25,11 +29,14 @@ const limitsSchema = z.strictObject({
 export function createChatPost(
   loadService: (signal: AbortSignal) => Promise<AnswerService>,
   limits: z.input<typeof limitsSchema> = {},
+  executionPolicy?: LocalAcceptancePolicy,
 ) {
   const parsed = limitsSchema.safeParse(limits);
   if (!parsed.success) throw new BoundaryError("invalid_configuration");
   const config = parsed.data;
+  localAcceptanceLimits(executionPolicy);
   return async (request: Request): Promise<Response> => {
+    const execution = localAcceptanceLimits(executionPolicy);
     const controller = new AbortController();
     const requestId = randomUUID(); // Safe fallback for errors before M1-12 admission.
     let locale: ChatPayload["locale"] = "en-US";
@@ -59,7 +66,7 @@ export function createChatPost(
     }
     const timer = setTimeout(
       () => controller.abort(new BoundaryError("timeout")),
-      config.timeoutMs,
+      execution?.deadlineMs ?? config.timeoutMs,
     );
     request.signal.addEventListener("abort", disconnected, { once: true });
     if (request.signal.aborted) disconnected();

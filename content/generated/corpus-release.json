@@ -1,0 +1,923 @@
+{
+  "manifest": {
+    "canonical_json_version": 1,
+    "counts": { "chunks": 33, "documents": 2, "groups": 25, "sources": 2 },
+    "documents": [
+      {
+        "chunks": [
+          {
+            "chunk_key": "canonical-cv/cv-section/education-bachelor-physics/part/0",
+            "citation": {
+              "anchor": "education-bachelor-physics",
+              "kind": "cv"
+            },
+            "content_hash": "ecad4cda77066d9c1c7037e3780bee380501c9cf0539b2e6ab4b8530ce586a3d",
+            "context_group_hash": "4174393c520de27dd7cadd800247c2bbbb33c48a8dbbf25f8ed9b920963194ef",
+            "descriptor_hash": "854beff78b5f4848da0c8ec6ea6e690e8c244bbd4046eb622e374bf951df82ac",
+            "embedding_input_hash": "e34bf019de391983bf650012cd282cf05f6516fa5b8612f92f4a38aa8d396c30",
+            "group_key": "canonical-cv/cv-section/education-bachelor-physics",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/16/markdown"]
+            },
+            "token_count": 48
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/education-master-physics/part/0",
+            "citation": { "anchor": "education-master-physics", "kind": "cv" },
+            "content_hash": "2629d051671eca940c3516aa511bc9916445a8f30ebff40118fbe2a3c52abb43",
+            "context_group_hash": "9afb0a2d8c218422a5d0f312fd883aac9c1a1936d6d240d2f942fb21c7c96d8c",
+            "descriptor_hash": "3a80181641c0f54cdbaa4eae54f1dbbd1076081f9e33b67a416348d6c6d31577",
+            "embedding_input_hash": "d07c6a23732178407719568332cf891cd6c45bce71bd65fd7a178ebb09db79c8",
+            "group_key": "canonical-cv/cv-section/education-master-physics",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/15/markdown"]
+            },
+            "token_count": 48
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/languages/part/0",
+            "citation": { "anchor": "languages", "kind": "cv" },
+            "content_hash": "16a251318a379ad8f2faa77f8db6293aedc75ceb1e32ba60e84d011385a50faa",
+            "context_group_hash": "8a3876f1e79704d817802b7c388f53eb0eb49c9449e8e201b1b0b97ce8c86f69",
+            "descriptor_hash": "2581fd500ce06eaa4197cf44f0a669a46b00141a36e16ca55060ba88fcea3608",
+            "embedding_input_hash": "98862ef71449d48452a92d09b63fb6220ee13c93bd10c63642763698fd98c0ed",
+            "group_key": "canonical-cv/cv-section/languages",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/13/markdown"]
+            },
+            "token_count": 49
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/skills-apis-data/part/0",
+            "citation": { "anchor": "skills-apis-data", "kind": "cv" },
+            "content_hash": "f5e47c8dc095e6802d642005f62202ca96643e82a8b0c8014fec43f44c0cec3d",
+            "context_group_hash": "15dd197f5d23043ade7e7c01419ae0f82ffea994426a294a395bfd7a377bf4c1",
+            "descriptor_hash": "7c794820a63224c0a4374ed180915e5e0cc7e5e583a2fa2e2188585009e1087c",
+            "embedding_input_hash": "c9729bffb40502cae30cf9c855ee20636e4737c737b3e6158e84aa836a18679b",
+            "group_key": "canonical-cv/cv-section/skills-apis-data",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/5/markdown"]
+            },
+            "token_count": 38
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/skills-frontend/part/0",
+            "citation": { "anchor": "skills-frontend", "kind": "cv" },
+            "content_hash": "141f2b859d2891499fc9733b0e5b57626a2a93833c331b5a7d6ca8553fa4fb35",
+            "context_group_hash": "fdb12fab3dc5ed2f7275ac719759c3b5e6159157b1b170f3fd4a12767d6fea66",
+            "descriptor_hash": "ead58bab2490aeab9e223f15ff866f970f14c8da2387800bbd0e41cef29f22f6",
+            "embedding_input_hash": "7d1aec124d5193985e572d633a020667e6ceba725b553b2a273a50e093425879",
+            "group_key": "canonical-cv/cv-section/skills-frontend",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/2/markdown"]
+            },
+            "token_count": 48
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/skills-languages/part/0",
+            "citation": { "anchor": "skills-languages", "kind": "cv" },
+            "content_hash": "4c1b31684e2ac4c67405ed29334c534b42a9ed888dd0396ee45edf139caf6907",
+            "context_group_hash": "d4804d063898f0e70b7bb4c72f45bc282b7c7985659bdd692aa93f8a388473eb",
+            "descriptor_hash": "d96df76e3f53fe81ebb16441b4c4bbc6634c883a08dd2eb09395301b7725093b",
+            "embedding_input_hash": "7889cb67bb2139e5bf1a1084e219706fde9636b7ebfff633ef2a5e49c5a153b7",
+            "group_key": "canonical-cv/cv-section/skills-languages",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/3/markdown"]
+            },
+            "token_count": 39
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/skills-testing-quality/part/0",
+            "citation": { "anchor": "skills-testing-quality", "kind": "cv" },
+            "content_hash": "1cf2e47e1e47db2a40f041b73b854d3b9013b7836dfaeb4bc042dcb5cf00b4c3",
+            "context_group_hash": "5af6db9e55070d972cebaa40c87c9d6a3ef68e1211ec3bb5af563adc5fb9204a",
+            "descriptor_hash": "79d1e502ba14b8885e2b55e16b4a119cdf9b77cb3ec9862d0d267442e411daeb",
+            "embedding_input_hash": "1f7bc98c02be0506a83b9ffc2d0599d947db445f645371484042fba2137cb3b2",
+            "group_key": "canonical-cv/cv-section/skills-testing-quality",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/6/markdown"]
+            },
+            "token_count": 43
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/skills-tools/part/0",
+            "citation": { "anchor": "skills-tools", "kind": "cv" },
+            "content_hash": "3b76ea50c971dd1332899c73fd5124a29cf0b8e89e8f264a299c718c1b88bccf",
+            "context_group_hash": "257dab84b8cc51fdd0191b8df93a52602b9775bf4b896f9f80442c6ac31beb51",
+            "descriptor_hash": "244b6132949628c2971accb168ebadf70ede174892194a0d3a0643c6c0b10513",
+            "embedding_input_hash": "304372b8d7d23810bace46451123d9aced7a8042e2c3fea11d48947d15752018",
+            "group_key": "canonical-cv/cv-section/skills-tools",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/7/markdown"]
+            },
+            "token_count": 43
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/skills-ui-styling/part/0",
+            "citation": { "anchor": "skills-ui-styling", "kind": "cv" },
+            "content_hash": "d4484109d02e92b99c2b5f80a76b98701f4d4d59c0fd305594176bdac6e25831",
+            "context_group_hash": "fa51f84893204c71190ccd185870209ce975e97f7025cf0a1132a03eb738d2ff",
+            "descriptor_hash": "1560b1674f2c9cd044388b402bfcb28efbe24ef3865821d50c75e2b569fddf50",
+            "embedding_input_hash": "f21dd0bfe06d59bb5c6bc239d4b4c9b6650e6b03bc7aa575ae99393414d189c6",
+            "group_key": "canonical-cv/cv-section/skills-ui-styling",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/4/markdown"]
+            },
+            "token_count": 48
+          },
+          {
+            "chunk_key": "canonical-cv/cv-section/summary/part/0",
+            "citation": { "anchor": "summary", "kind": "cv" },
+            "content_hash": "f65abb827510e8c71518e6da8fa43333d03ed3e42c8b9d86698740803a7c697c",
+            "context_group_hash": "11ea013a8ae497d971a697e95725c78a33b8cd2c9bec9f4ad4fb59928a1ce696",
+            "descriptor_hash": "c8a45794da56ba91926848b6d6248ffe12b1a727bcb9989ec4f4bb2bdbc20337",
+            "embedding_input_hash": "7762b89fa7c5d836ba9410309956ec89c2adc136be1101e50686da268cf4a059",
+            "group_key": "canonical-cv/cv-section/summary",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/0/markdown"]
+            },
+            "token_count": 163
+          },
+          {
+            "chunk_key": "canonical-cv/employment/experience-avatria/part/0",
+            "citation": { "anchor": "experience-avatria", "kind": "cv" },
+            "content_hash": "23c56a0d688b9e61b5f9921995f6b218127a9fbb511fb4284718d833ed14f9ab",
+            "context_group_hash": "5afca58c3127d2c9cc9d58c17df673e2509eb1bbac3e27f29455646b8d77199d",
+            "descriptor_hash": "e6822227cc3b67220cb24c168cfd78ddeb3e15f5d2a96ef501df28996e8abfd5",
+            "embedding_input_hash": "cc6b1099217ca2a3df92af18f8364626c53d94e155a01263597f33a40f243189",
+            "group_key": "canonical-cv/employment/experience-avatria",
+            "group_position": 0,
+            "provenance": { "normalized_refs": ["/document/experiences/2"] },
+            "token_count": 169
+          },
+          {
+            "chunk_key": "canonical-cv/employment/experience-chegg/part/0",
+            "citation": { "anchor": "experience-chegg", "kind": "cv" },
+            "content_hash": "b21b4dda3c310a973476be1cd33d21af29deacb9d1313fd885b01e36b2f5c4fe",
+            "context_group_hash": "796dbc2eb344438cc073855854327073c5abf4bb280b27a5192e564bdc099a26",
+            "descriptor_hash": "f9fd9f67601200010e3a27c03550b46b0fc853e3b4e0b8b3e382c8e0cb8d0620",
+            "embedding_input_hash": "7b93ed6687962bea42180d6110b4907e1c37f87ea8f90d07d6768fdb799c957c",
+            "group_key": "canonical-cv/employment/experience-chegg",
+            "group_position": 0,
+            "provenance": { "normalized_refs": ["/document/experiences/0"] },
+            "token_count": 217
+          },
+          {
+            "chunk_key": "canonical-cv/employment/experience-help-lightning/part/0",
+            "citation": { "anchor": "experience-help-lightning", "kind": "cv" },
+            "content_hash": "a797ecf62a9e339278df5afb237953423ef4c8c2efa4f66da2324838aa474720",
+            "context_group_hash": "6cbf414522224a54c674dd00297f87c7490d6b196333d670f267e80fa3bcc880",
+            "descriptor_hash": "1e2da4e10f6c000fbeeed950a9e2aad058c0ea6da061f88ec3d3aa0cf20c6d58",
+            "embedding_input_hash": "32eef64fefe6c12838eddc91f78406af5f1d5162dc867133a1e226eead8520a3",
+            "group_key": "canonical-cv/employment/experience-help-lightning",
+            "group_position": 0,
+            "provenance": { "normalized_refs": ["/document/experiences/1"] },
+            "token_count": 210
+          },
+          {
+            "chunk_key": "canonical-cv/employment/experience-rsp-technology-do-brasil/part/0",
+            "citation": {
+              "anchor": "experience-rsp-technology-do-brasil",
+              "kind": "cv"
+            },
+            "content_hash": "408c2bff2e89db7e173bc3ff3f9ae3cfde108590842f36ed6f34cb7e9fe0d2bc",
+            "context_group_hash": "2bf660e9cae919881a45b653977a8793d7684bbf056126107e690a8f4bac4a34",
+            "descriptor_hash": "883850b9173cf0456159f2d4504788e776e69081444d24c182d9dc3a5a55ae8e",
+            "embedding_input_hash": "0cfc69b3d8048b52d0554ff064c89e27efaeb857a1449efdee3c4835f9502da8",
+            "group_key": "canonical-cv/employment/experience-rsp-technology-do-brasil",
+            "group_position": 0,
+            "provenance": { "normalized_refs": ["/document/experiences/3"] },
+            "token_count": 172
+          }
+        ],
+        "groups": [
+          {
+            "context_group_hash": "4174393c520de27dd7cadd800247c2bbbb33c48a8dbbf25f8ed9b920963194ef",
+            "group_key": "canonical-cv/cv-section/education-bachelor-physics",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/cv-section/education-bachelor-physics/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/education-bachelor-physics"
+          },
+          {
+            "context_group_hash": "9afb0a2d8c218422a5d0f312fd883aac9c1a1936d6d240d2f942fb21c7c96d8c",
+            "group_key": "canonical-cv/cv-section/education-master-physics",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/cv-section/education-master-physics/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/education-master-physics"
+          },
+          {
+            "context_group_hash": "8a3876f1e79704d817802b7c388f53eb0eb49c9449e8e201b1b0b97ce8c86f69",
+            "group_key": "canonical-cv/cv-section/languages",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": ["canonical-cv/cv-section/languages/part/0"],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/languages"
+          },
+          {
+            "context_group_hash": "15dd197f5d23043ade7e7c01419ae0f82ffea994426a294a395bfd7a377bf4c1",
+            "group_key": "canonical-cv/cv-section/skills-apis-data",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/cv-section/skills-apis-data/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/skills-apis-data"
+          },
+          {
+            "context_group_hash": "fdb12fab3dc5ed2f7275ac719759c3b5e6159157b1b170f3fd4a12767d6fea66",
+            "group_key": "canonical-cv/cv-section/skills-frontend",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/cv-section/skills-frontend/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/skills-frontend"
+          },
+          {
+            "context_group_hash": "d4804d063898f0e70b7bb4c72f45bc282b7c7985659bdd692aa93f8a388473eb",
+            "group_key": "canonical-cv/cv-section/skills-languages",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/cv-section/skills-languages/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/skills-languages"
+          },
+          {
+            "context_group_hash": "5af6db9e55070d972cebaa40c87c9d6a3ef68e1211ec3bb5af563adc5fb9204a",
+            "group_key": "canonical-cv/cv-section/skills-testing-quality",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/cv-section/skills-testing-quality/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/skills-testing-quality"
+          },
+          {
+            "context_group_hash": "257dab84b8cc51fdd0191b8df93a52602b9775bf4b896f9f80442c6ac31beb51",
+            "group_key": "canonical-cv/cv-section/skills-tools",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/cv-section/skills-tools/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/skills-tools"
+          },
+          {
+            "context_group_hash": "fa51f84893204c71190ccd185870209ce975e97f7025cf0a1132a03eb738d2ff",
+            "group_key": "canonical-cv/cv-section/skills-ui-styling",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/cv-section/skills-ui-styling/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/skills-ui-styling"
+          },
+          {
+            "context_group_hash": "11ea013a8ae497d971a697e95725c78a33b8cd2c9bec9f4ad4fb59928a1ce696",
+            "group_key": "canonical-cv/cv-section/summary",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": ["canonical-cv/cv-section/summary/part/0"],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/cv-section/summary"
+          },
+          {
+            "context_group_hash": "5afca58c3127d2c9cc9d58c17df673e2509eb1bbac3e27f29455646b8d77199d",
+            "group_key": "canonical-cv/employment/experience-avatria",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/employment/experience-avatria/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/employment/experience-avatria"
+          },
+          {
+            "context_group_hash": "796dbc2eb344438cc073855854327073c5abf4bb280b27a5192e564bdc099a26",
+            "group_key": "canonical-cv/employment/experience-chegg",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/employment/experience-chegg/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/employment/experience-chegg"
+          },
+          {
+            "context_group_hash": "6cbf414522224a54c674dd00297f87c7490d6b196333d670f267e80fa3bcc880",
+            "group_key": "canonical-cv/employment/experience-help-lightning",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/employment/experience-help-lightning/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/employment/experience-help-lightning"
+          },
+          {
+            "context_group_hash": "2bf660e9cae919881a45b653977a8793d7684bbf056126107e690a8f4bac4a34",
+            "group_key": "canonical-cv/employment/experience-rsp-technology-do-brasil",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "canonical-cv/employment/experience-rsp-technology-do-brasil/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "canonical-cv",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "canonical-cv/employment/experience-rsp-technology-do-brasil"
+          }
+        ],
+        "revision": {
+          "document_content_hash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+          "document_revision": "6577d5ca4934667232731b094549493b05d79ec7ff3e1758168547851867bdef",
+          "parser_fingerprint": "d443b7882de86aeabaed3ab77efde2f0b16bcffb601793cc6af0518e7ce80d5a",
+          "raw_source_hash": "6facd7e5cd645a77a7bec91f5d87376e62d0b318bd6d946e6e9225d5f8d31742",
+          "source_id": "canonical-cv",
+          "source_locale": "en-US",
+          "source_path": "content/cv.md",
+          "source_type": "cv"
+        },
+        "source": {
+          "id": "canonical-cv",
+          "path": "content/cv.md",
+          "source_type": "cv",
+          "status": "approved",
+          "visibility": "public"
+        }
+      },
+      {
+        "chunks": [
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/course-overview/overview/part/0",
+            "citation": {
+              "anchor": "overview",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "549088ee8da1816ace4b620ee957c13f8b3bc969ad935ca6c126f21572b6b27b",
+            "context_group_hash": "98a3f0c29c5e3b7fc8dfcb5d8204a414c53dac3158414adc7e328b8e720883c7",
+            "descriptor_hash": "019bc74d95aa6de35d0073093d45235b29f36ab8f0e678b453c3434eb0ff5835",
+            "embedding_input_hash": "60f056b74d2a1bda0321f19c58dc131794df515b3fe91d0982129def88a9ae4e",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/section/overview",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/0/markdown"]
+            },
+            "token_count": 203
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/progress/part/0",
+            "citation": {
+              "anchor": "progress",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "908c9af1c82a499e411475b3195777674bea41c2971f2eb0d276908ae3e2df43",
+            "context_group_hash": "24c57887f3fe3850731934d94f350f4c99e916294981db0a70e976c292993579",
+            "descriptor_hash": "723418fd29b7f4b7160f04e78cb9cecde05bd9a3f5f8f8853c74358bbc293389",
+            "embedding_input_hash": "6a7161938c0b8057f0fe8637a7e8929950d0efa5e3d63ea1770bbc3764e12efc",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/section/progress",
+            "group_position": 0,
+            "provenance": { "normalized_refs": ["/document/meta"] },
+            "token_count": 248
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/week-1-models-applications/part/0",
+            "citation": {
+              "anchor": "week-1-models-applications",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "e3528fee08fe157c2ee54cd6c01225d67a2196c4189e016c189b95f5d3e6d5ff",
+            "context_group_hash": "65d3d20af9ff12e9ad543b48667c266c68ef3a998bd7219bd58f785ed724a0c5",
+            "descriptor_hash": "0fd90e70779ad9b8ebd4623bf444fe64ec8cef3b81964d0bb08b03057c692657",
+            "embedding_input_hash": "96fec4a2204bcb095635f174c7d3f1a405b3f1604863369197ace40d73f71487",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-1-models-applications",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": ["/document/modules/0/progress"]
+            },
+            "token_count": 270
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/week-2-apis-multimodal-chatbots/part/0",
+            "citation": {
+              "anchor": "week-2-apis-multimodal-chatbots",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "91bec73223dbd0e51b76959268d10d440918f183c4a25c336c2dedf2c1174137",
+            "context_group_hash": "591db653b51d3fd57d8750f9e5b258f0adfea271f8b15b976a26a6ff8ffde746",
+            "descriptor_hash": "98738d7ee68bc28579b1cb985a48ac1281826a5ed79ece07d9e998608438a550",
+            "embedding_input_hash": "032567682c6e31430206bf51ed8b24cd666d88ae84f5d7eac848945152d2b590",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-2-apis-multimodal-chatbots",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": ["/document/modules/1/progress"]
+            },
+            "token_count": 283
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/week-3-open-source-hugging-face/part/0",
+            "citation": {
+              "anchor": "week-3-open-source-hugging-face",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "99ee7fdca7bb540b7abf3bb31e04f476c24a6356f76e66a15ea5eff4b2080fdd",
+            "context_group_hash": "553360cb45e49b6671936402f4ebda8899d68c3c871e1843242049ca8bfe7eb8",
+            "descriptor_hash": "9090db22f0a7250f4a6e7945c215c263f3b0de5f99ad6ec19fd546b0d4dccc7e",
+            "embedding_input_hash": "5df70a18f818eb26556c1512525ba611d9f09ed9e3655670abc7854dbe483698",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-3-open-source-hugging-face",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": ["/document/modules/2/progress"]
+            },
+            "token_count": 279
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/week-4-model-selection-evaluation/part/0",
+            "citation": {
+              "anchor": "week-4-model-selection-evaluation",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "f79a64fd0fe375b12c590d0a64ea391472c27e0a83ec026bcf3a3c515674dd3e",
+            "context_group_hash": "15a66ceb91562220e0c11c7aa184d2220b809008db6279baba02548eba5b9b8a",
+            "descriptor_hash": "f470d435079b4c858af6a0eabea8ec00916505d3d2e8d8a9624e16b5982debe1",
+            "embedding_input_hash": "4518f8a3063c699f73ec4ada58ecd75ecc90bb3e1e3111e662c0d0804a305104",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-4-model-selection-evaluation",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": ["/document/modules/3/progress"]
+            },
+            "token_count": 270
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/week-5-retrieval-rag/part/0",
+            "citation": {
+              "anchor": "week-5-retrieval-rag",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "c42e65e4949a960e9be3a51300445f5db950e1b4f715badd05e36fc808608be5",
+            "context_group_hash": "6a6dc49607dc0df1771c56ff3274824b94657dcc431219269be992cc5ccf365d",
+            "descriptor_hash": "8affec8c2306a9ad4b3a8292fbe44b8cf311c68d978283594f0a7211130763ac",
+            "embedding_input_hash": "9b8de06de4df336d3f7b2444a144cc3b86cacc438072a6c8bd5beb5d11417817",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-5-retrieval-rag",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": ["/document/modules/4/progress"]
+            },
+            "token_count": 275
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/week-6-learning-frontier-fine-tuning/part/0",
+            "citation": {
+              "anchor": "week-6-learning-frontier-fine-tuning",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "812097eb6c88c13a787c5e59bfa160711c5f15081b148aea8df09476572580bf",
+            "context_group_hash": "0af459cdddfbd22032e354c9e4c351d422ad24bd80b97dc3c1a496dacdfe4b97",
+            "descriptor_hash": "e9ee3278f4e6df5da674807caee08730124e9f864986dc1145271399c18cab6d",
+            "embedding_input_hash": "2cee70e2b5dfc264a0a6e98bcc7d7480b206d3b0f025a3f8de38af47fb16b443",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-6-learning-frontier-fine-tuning",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": ["/document/modules/5/progress"]
+            },
+            "token_count": 285
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/week-7-open-source-qlora/part/0",
+            "citation": {
+              "anchor": "week-7-open-source-qlora",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "ec489fcfd5440c8984b426cb0aa3ed273b8a6d89d05c25d7f10a28b7dd8f9a05",
+            "context_group_hash": "2d048e012c146ef013134e0c35d2251f72bf501b47ce118efc4ea15df2b0e97c",
+            "descriptor_hash": "f7631df8ed79d50c543c015b4e768a9bfb313363ee68d8328a5d69f960821197",
+            "embedding_input_hash": "4e2a3848b6f01403fa6efd3f47a2fb6cd47f9821ebf3a0c02397444617c10bed",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-7-open-source-qlora",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": ["/document/modules/6/progress"]
+            },
+            "token_count": 283
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/learning-progress/week-8-agents-deployment/part/0",
+            "citation": {
+              "anchor": "week-8-agents-deployment",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "0569a701cc1f2b1cf48f9323cf1f9b78ba61dc3801d2b02b00197d2d49b25e99",
+            "context_group_hash": "8d3d65102949826b111f6e7f3b289c34b25f417209bff31e8a753c35478255bb",
+            "descriptor_hash": "f531e220326bc1f87313d77390ca03bc29d3dca00e02259be758386295d97283",
+            "embedding_input_hash": "7ce20a399e6555cd13d1e40cfd6b06fe68da4e35e22318a7134c09a667864165",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-8-agents-deployment",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": ["/document/modules/7/progress"]
+            },
+            "token_count": 268
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/syllabus/part/0",
+            "citation": {
+              "anchor": "syllabus",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "6a9bd1ed2222875edb871964fe978b55f4eec1e24817b832d7a015935a8d0dfd",
+            "context_group_hash": "af4ae313bfd91081382a5a736e3a17761d33c14ef6737e3505d491ac2d3106f5",
+            "descriptor_hash": "6d7ae38c128e6ecd1f5fe5ff1e07fde600c4d28cfdff32e4af9760a66ecf1430",
+            "embedding_input_hash": "cdc641b7e2a191ca122bbb0724b69070267dcf2b9abffc1581eef5580ff18ff6",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/section/syllabus",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/sections/1/markdown"]
+            },
+            "token_count": 198
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/week-1-models-applications/part/0",
+            "citation": {
+              "anchor": "week-1-models-applications",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "e9865b7c9721c239c7f264ee572d39578054ef1c0b672595802c1db0dc4bbd8d",
+            "context_group_hash": "65d3d20af9ff12e9ad543b48667c266c68ef3a998bd7219bd58f785ed724a0c5",
+            "descriptor_hash": "c1e298306ae18fd8f43b336106ee1d888e049075fbeb8cef83a43958d796fce5",
+            "embedding_input_hash": "ce80d587175e67a3ce81fab04052bb922cade2af8973b06b7ff74cd537cf4c58",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-1-models-applications",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/modules/0/markdown"]
+            },
+            "token_count": 187
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/week-2-apis-multimodal-chatbots/part/0",
+            "citation": {
+              "anchor": "week-2-apis-multimodal-chatbots",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "0d88fb7d5fb5bb8fcf8945880c2cf0c2a525a6def4f5f3fe33c6a195554602cf",
+            "context_group_hash": "591db653b51d3fd57d8750f9e5b258f0adfea271f8b15b976a26a6ff8ffde746",
+            "descriptor_hash": "4952b04ea919f00629c2b30fc2d80ba50c13fc28e9aa962e85513d1725df90c5",
+            "embedding_input_hash": "9f21d7653e8dda70bbc75adc4be6f54a2d317d05e1505dd9fc631895e04e408e",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-2-apis-multimodal-chatbots",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/modules/1/markdown"]
+            },
+            "token_count": 197
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/week-3-open-source-hugging-face/part/0",
+            "citation": {
+              "anchor": "week-3-open-source-hugging-face",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "897e657a4e3a471087b4d91559e67259afbc4b1ad10cd73cf42b8d1371c328e8",
+            "context_group_hash": "553360cb45e49b6671936402f4ebda8899d68c3c871e1843242049ca8bfe7eb8",
+            "descriptor_hash": "251813be349a8f7c2207327353d59ec054d03b905e23ed3b9341fa60510367fd",
+            "embedding_input_hash": "0479f01ffe3a3fa4717635cacb06ce1c5f5117428acecdbf8b796d6f0bf1a4cb",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-3-open-source-hugging-face",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/modules/2/markdown"]
+            },
+            "token_count": 194
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/week-4-model-selection-evaluation/part/0",
+            "citation": {
+              "anchor": "week-4-model-selection-evaluation",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "47a9e60b1c480e7f91cbd81792f41badf6376952064bde71f5da299dbdb1ab41",
+            "context_group_hash": "15a66ceb91562220e0c11c7aa184d2220b809008db6279baba02548eba5b9b8a",
+            "descriptor_hash": "c75e246f3cf8aa63aa9ec4a4027e32c7775690369805eb70e8b6fd96de5b67a0",
+            "embedding_input_hash": "8a2072b6506cdcda1b04492b91dc0b788dd85205c5c41abdf38513689c2fbf56",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-4-model-selection-evaluation",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/modules/3/markdown"]
+            },
+            "token_count": 190
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/week-5-retrieval-rag/part/0",
+            "citation": {
+              "anchor": "week-5-retrieval-rag",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "00848b8e1f62ae7c9c287122bb5a401f413886ecd56da8e51794a78b048d29a0",
+            "context_group_hash": "6a6dc49607dc0df1771c56ff3274824b94657dcc431219269be992cc5ccf365d",
+            "descriptor_hash": "7d071c21715145a94cac6289a444ed858c1a541762e66de7c96fb7c96dd07cff",
+            "embedding_input_hash": "ef85bd62e9a2e65a1f84804a35eb2bfd574deecee4236b6c6c60da51d52d9569",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-5-retrieval-rag",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/modules/4/markdown"]
+            },
+            "token_count": 191
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/week-6-learning-frontier-fine-tuning/part/0",
+            "citation": {
+              "anchor": "week-6-learning-frontier-fine-tuning",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "42c28fcd6b58a207c8e4000562942698826e254e2968943b9548cf3058e302ba",
+            "context_group_hash": "0af459cdddfbd22032e354c9e4c351d422ad24bd80b97dc3c1a496dacdfe4b97",
+            "descriptor_hash": "f553af0428a9abe76dd6d62a8e1b9ab60f752ea6e25ef98d288888e82cb85a40",
+            "embedding_input_hash": "7f92d65af956487ae7c96877d3e4132c121d3595581f3e1c6cf0405c389f532e",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-6-learning-frontier-fine-tuning",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/modules/5/markdown"]
+            },
+            "token_count": 199
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/week-7-open-source-qlora/part/0",
+            "citation": {
+              "anchor": "week-7-open-source-qlora",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "7560d6812d6338483336d6503bb2abd0dd69a95529e0bb2acaeaf936a0aeaaa4",
+            "context_group_hash": "2d048e012c146ef013134e0c35d2251f72bf501b47ce118efc4ea15df2b0e97c",
+            "descriptor_hash": "3d546b7a22c8534a590f4222be9c18ec6ab71eb4fe39f8c9d861cb5f34493c92",
+            "embedding_input_hash": "673b031c1b31aa2f05be2b08c5d15728f714f5d2e522fdd838611f1ce3cc7961",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-7-open-source-qlora",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/modules/6/markdown"]
+            },
+            "token_count": 201
+          },
+          {
+            "chunk_key": "course-ai-engineer-core-track-llm-engineering/syllabus/week-8-agents-deployment/part/0",
+            "citation": {
+              "anchor": "week-8-agents-deployment",
+              "course_slug": "ai-engineer-core-track-llm-engineering",
+              "kind": "course"
+            },
+            "content_hash": "f9e39eda24d9b51cddc0b2cacc2b384d2ea3c156c137a9d3b86e6fb96de2bdaf",
+            "context_group_hash": "8d3d65102949826b111f6e7f3b289c34b25f417209bff31e8a753c35478255bb",
+            "descriptor_hash": "6457cfd356b9134159b443585cbf6477708a126b0ad772f65eb007c753c828a7",
+            "embedding_input_hash": "8b8e848676476e7c0b434df201909bcb80738bdd8ccd3a834c4be7bc436f40c2",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-8-agents-deployment",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": ["/document/modules/7/markdown"]
+            },
+            "token_count": 188
+          }
+        ],
+        "groups": [
+          {
+            "context_group_hash": "65d3d20af9ff12e9ad543b48667c266c68ef3a998bd7219bd58f785ed724a0c5",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-1-models-applications",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/week-1-models-applications/part/0",
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/week-1-models-applications/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/module/week-1-models-applications"
+          },
+          {
+            "context_group_hash": "591db653b51d3fd57d8750f9e5b258f0adfea271f8b15b976a26a6ff8ffde746",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-2-apis-multimodal-chatbots",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/week-2-apis-multimodal-chatbots/part/0",
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/week-2-apis-multimodal-chatbots/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/module/week-2-apis-multimodal-chatbots"
+          },
+          {
+            "context_group_hash": "553360cb45e49b6671936402f4ebda8899d68c3c871e1843242049ca8bfe7eb8",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-3-open-source-hugging-face",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/week-3-open-source-hugging-face/part/0",
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/week-3-open-source-hugging-face/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/module/week-3-open-source-hugging-face"
+          },
+          {
+            "context_group_hash": "15a66ceb91562220e0c11c7aa184d2220b809008db6279baba02548eba5b9b8a",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-4-model-selection-evaluation",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/week-4-model-selection-evaluation/part/0",
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/week-4-model-selection-evaluation/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/module/week-4-model-selection-evaluation"
+          },
+          {
+            "context_group_hash": "6a6dc49607dc0df1771c56ff3274824b94657dcc431219269be992cc5ccf365d",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-5-retrieval-rag",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/week-5-retrieval-rag/part/0",
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/week-5-retrieval-rag/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/module/week-5-retrieval-rag"
+          },
+          {
+            "context_group_hash": "0af459cdddfbd22032e354c9e4c351d422ad24bd80b97dc3c1a496dacdfe4b97",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-6-learning-frontier-fine-tuning",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/week-6-learning-frontier-fine-tuning/part/0",
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/week-6-learning-frontier-fine-tuning/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/module/week-6-learning-frontier-fine-tuning"
+          },
+          {
+            "context_group_hash": "2d048e012c146ef013134e0c35d2251f72bf501b47ce118efc4ea15df2b0e97c",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-7-open-source-qlora",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/week-7-open-source-qlora/part/0",
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/week-7-open-source-qlora/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/module/week-7-open-source-qlora"
+          },
+          {
+            "context_group_hash": "8d3d65102949826b111f6e7f3b289c34b25f417209bff31e8a753c35478255bb",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/module/week-8-agents-deployment",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/week-8-agents-deployment/part/0",
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/week-8-agents-deployment/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/module/week-8-agents-deployment"
+          },
+          {
+            "context_group_hash": "98a3f0c29c5e3b7fc8dfcb5d8204a414c53dac3158414adc7e328b8e720883c7",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/section/overview",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/course-overview/overview/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/section/overview"
+          },
+          {
+            "context_group_hash": "24c57887f3fe3850731934d94f350f4c99e916294981db0a70e976c292993579",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/section/progress",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/learning-progress/progress/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/section/progress"
+          },
+          {
+            "context_group_hash": "af4ae313bfd91081382a5a736e3a17761d33c14ef6737e3505d491ac2d3106f5",
+            "group_key": "course-ai-engineer-core-track-llm-engineering/section/syllabus",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-engineer-core-track-llm-engineering/syllabus/syllabus/part/0"
+            ],
+            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+            "schema_version": 1,
+            "source_id": "course-ai-engineer-core-track-llm-engineering",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-engineer-core-track-llm-engineering/section/syllabus"
+          }
+        ],
+        "revision": {
+          "document_content_hash": "cbcc38704a8576c5b59fa3e1500e5203ba7861b4c71f559c02637ae9c16b39e9",
+          "document_revision": "afd5324cf86f61688d50673eb0e2ce7da75296ffb194d5319c93fc1bc7e5d1a8",
+          "parser_fingerprint": "d443b7882de86aeabaed3ab77efde2f0b16bcffb601793cc6af0518e7ce80d5a",
+          "raw_source_hash": "2744690b718f8d1cf1f064f6ef222ad0f9aa2ee507a0cb4f038b050ba66d4918",
+          "source_id": "course-ai-engineer-core-track-llm-engineering",
+          "source_locale": "en-US",
+          "source_path": "content/courses/ai-engineer-core-track-llm-engineering.md",
+          "source_type": "course"
+        },
+        "source": {
+          "id": "course-ai-engineer-core-track-llm-engineering",
+          "path": "content/courses/ai-engineer-core-track-llm-engineering.md",
+          "source_type": "course",
+          "status": "approved",
+          "visibility": "public"
+        }
+      }
+    ],
+    "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+    "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+    "publication_policy": "manifest-public-approved-snapshot-v1",
+    "schema_version": 1,
+    "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4"
+  },
+  "release_id": "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c"
+}

@@ -47,5 +47,39 @@
     "modules": "Navigazione tra i moduli",
     "empty": "Non sono disponibili corsi approvati.",
     "progressCount": "{completed} moduli completati su {total}"
+  },
+  "Chat": {
+    "title": "Chiedi all’assistente del portfolio",
+    "open": "Fai una domanda",
+    "notice": "Sono un assistente IA per questo portfolio. Uso fonti professionali e formative approvate. Evita di condividere dati personali sensibili. La domanda e gli scambi recenti vengono inviati al servizio IA configurato; questa pagina mantiene la conversazione solo in memoria.",
+    "noScript": "La chat richiede JavaScript. Il CV, i corsi e i PDF restano disponibili indipendentemente dal servizio IA.",
+    "guidance": "Chiedi informazioni sull’esperienza professionale, sui programmi dei corsi o sui progressi registrati. Lo studio di un corso è distinto dall’esperienza professionale. Verifica le fonti collegate.",
+    "empty": "Per esempio: Cosa dice il CV pubblicato sull’esperienza professionale? Oppure: Quali argomenti tratta il corso di IA?",
+    "question": "La tua domanda",
+    "answer": "Assistente IA",
+    "conversation": "Domande e risposte recenti",
+    "sources": "Fonti",
+    "sourceLanguage": "Lingua originale della fonte",
+    "help": "Fino a 800 caratteri. Invio per inviare; Maiusc+Invio per andare a capo.",
+    "send": "Invia domanda",
+    "cancel": "Annulla richiesta",
+    "processing": "Elaborazione della domanda. Una risposta verificata può richiedere un po’ di tempo.",
+    "complete": "Risposta pronta. Verifica le eventuali fonti elencate dopo la risposta.",
+    "cancelled": "Richiesta annullata. Puoi modificare e inviare di nuovo la domanda.",
+    "error": "Non è stato possibile completare la richiesta. Il servizio potrebbe non essere disponibile o la risposta potrebbe aver richiesto troppo tempo. Riprova più tardi. La domanda è ancora qui; CV, corsi e PDF restano disponibili.",
+    "invalid": "Inserisci una domanda di 1–800 caratteri.",
+    "noAnswer": "Non sono state restituite fonti a supporto. Questa risposta non dimostra un’esperienza professionale o un progresso formativo.",
+    "citationUnavailable": "Non è stato possibile aprire la fonte oppure la sezione non è più disponibile. Usa la navigazione del CV o dei corsi per verificare i contenuti attualmente pubblicati.",
+    "pt-BR": "Portoghese (Brasile)",
+    "it-IT": "Italiano",
+    "en-US": "Inglese (Stati Uniti)"
+  },
+  "Fallback": {
+    "errorTitle": "Pagina non disponibile",
+    "error": "Non è stato possibile caricare la pagina. Puoi usare la navigazione pubblica.",
+    "retry": "Riprova a caricare",
+    "notFoundTitle": "Pagina non trovata",
+    "notFound": "Questa pagina o fonte non è più disponibile.",
+    "home": "Torna alla panoramica"
   }
 }

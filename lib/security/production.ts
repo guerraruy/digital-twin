@@ -8,7 +8,11 @@ import {
 import { createVoyageProvider } from "../ai/voyage";
 import type { QueryEmbeddingProvider } from "../ai/embedding-provider";
 import { resolvePublicSources } from "../rag/manifest";
-import { createChatBoundary, type ChatPayload } from "./chat-boundary";
+import {
+  createChatBoundary,
+  type ChatPayload,
+  type PreparationLimits,
+} from "./chat-boundary";
 import { BoundaryError, mvpBoundaryConfig } from "./rate-limit";
 import {
   affordableInputTokens,
@@ -66,6 +70,7 @@ export async function createProductionChatBoundary<T = undefined>(
       signal: AbortSignal,
       query: QueryEmbeddingProvider,
       requestId: string,
+      limits: PreparationLimits,
     ) => Promise<Preparation>;
     validateResult?: Parameters<
       typeof createChatBoundary<T>
@@ -154,7 +159,7 @@ export async function createProductionChatBoundary<T = undefined>(
       providerMaxOutputTokens: output,
       limiter,
       validateResult: dependencies.validateResult,
-      prepare: async (payload, signal, observe, requestId) => {
+      prepare: async (payload, signal, observe, requestId, limits) => {
         const embeddings =
           dependencies.createQueryProvider?.(observe) ??
           createVoyageProvider({
@@ -175,7 +180,13 @@ export async function createProductionChatBoundary<T = undefined>(
           },
         };
         try {
-          return await dependencies.prepare(payload, signal, query, requestId);
+          return await dependencies.prepare(
+            payload,
+            signal,
+            query,
+            requestId,
+            limits,
+          );
         } finally {
           open = false;
         }

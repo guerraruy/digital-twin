@@ -41,7 +41,7 @@ const locales = ["en-US", "it-IT", "pt-BR"];
 for (const [route, raw] of Object.entries(manifest.routes)) {
   const entry = raw as Record<string, unknown>;
   if (
-    !/^\/(?:_not-found|_global-error|(?:en-US|it-IT|pt-BR)(?:\/cv(?:\/print)?|\/courses(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?)$/.test(
+    !/^\/(?:_not-found|_global-error|(?:en-US|it-IT|pt-BR)(?:\/404|\/cv(?:\/print)?|\/courses(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?)$/.test(
       route,
     )
   )
@@ -63,6 +63,7 @@ const required = new Set(
       "",
       "/cv",
       "/cv/print",
+      "/404",
       "/courses",
       ...courses.map((slug) => "/courses/" + slug),
     ].map((suffix) => locale + suffix + ".html"),
@@ -83,6 +84,7 @@ for (const [route, raw] of Object.entries(manifest.dynamicRoutes)) {
       "/[locale]",
       "/[locale]/cv",
       "/[locale]/cv/print",
+      "/[locale]/404",
       "/[locale]/courses",
       "/[locale]/courses/[slug]",
     ].includes(route) ||
