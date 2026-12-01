@@ -193,24 +193,14 @@ function policy(options: Options) {
       let raw: unknown;
       try {
         raw = JSON.parse(result.text);
-        // Require an unambiguous JSON document; ignore insignificant whitespace,
-        // but never accept duplicate keys hidden by JSON.parse's last-key rule.
-        let compact = "",
-          quoted = false,
-          escaped = false;
-        for (const c of result.text.trim()) {
-          if (quoted || !/\s/u.test(c)) compact += c;
-          if (escaped) {
-            escaped = false;
-            continue;
-          }
-          if (quoted && c === "\\") {
-            escaped = true;
-            continue;
-          }
-          if (c === '"') quoted = !quoted;
-        }
-        if (JSON.stringify(raw) !== compact) throw new Error();
+        // Normalize string escapes and whitespace without losing the original
+        // keys. The comparison still rejects duplicates that JSON.parse drops.
+        const normalized = result.text.replace(
+          /"(?:[^"\\]|\\.)*"|[ \t\r\n]+/g,
+          (token) =>
+            token.startsWith('"') ? JSON.stringify(JSON.parse(token)) : "",
+        );
+        if (JSON.stringify(raw) !== normalized) throw new Error();
       } catch {
         throw new BoundaryError("provider_failure");
       }

@@ -179,6 +179,7 @@ type SetupOptions = {
   evidence?: RetrievedRow[];
   change?: (draft: ChatResponse) => unknown;
   output?: string;
+  encodeDraft?: (draft: ChatResponse) => string;
   count?: number;
   loadSources?: () => Promise<PublicSource[]>;
   timeoutMs?: number;
@@ -265,6 +266,7 @@ function setup(options: SetupOptions = {}) {
     };
     const output =
       options.output ??
+      options.encodeDraft?.(draft) ??
       JSON.stringify(options.change ? options.change(draft) : draft);
     // Genuine provider SSE parser; provisional split JSON is never a public result.
     const part = (text: string, done = false) =>
@@ -862,13 +864,50 @@ describe("grounded answer integration with real retrieval, resolver, provider an
       expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
     },
   );
-  it.each([
-    "not json",
-    "```json\n{}\n```",
-    '{"answer":"one","answer":"two"}',
-    "{}",
-  ])("rejects malformed or ambiguous generated JSON", async (output) => {
-    const s = setup({ output });
+  it.each(["not json", "```json\n{}\n```", "{}"])(
+    "rejects malformed or ambiguous generated JSON",
+    async (output) => {
+      const s = setup({ output });
+      await expect(s.run(input(), ip)).rejects.toThrow("provider_failure");
+    },
+  );
+  it("accepts equivalent JSON string escapes in a grounded response", async () => {
+    const s = setup({
+      count: 1419,
+      reportedUsage: {
+        promptTokenCount: 1419,
+        candidatesTokenCount: 987,
+        thoughtsTokenCount: 0,
+        totalTokenCount: 2406,
+      },
+      encodeDraft: (draft) =>
+        JSON.stringify(draft, null, 2)
+          .replace('"answer"', '"\\u0061nswer"')
+          .replaceAll("ê", "\\u00ea")
+          .replaceAll("/", "\\/"),
+    });
+    const result = await s.run(input("pt-BR"), ip);
+    expect(result.answer).toContain("Evidência publicada");
+    expect(result.citations[0].href).toMatch(/^\/pt-BR\/cv#/);
+  });
+  it("rejects incomplete JSON even when Gemini reports STOP within the output limit", async () => {
+    const s = setup({
+      count: 1419,
+      reportedUsage: {
+        promptTokenCount: 1419,
+        candidatesTokenCount: 987,
+        thoughtsTokenCount: 0,
+        totalTokenCount: 2406,
+      },
+      encodeDraft: (draft) => JSON.stringify(draft).slice(0, -1),
+    });
+    await expect(s.run(input(), ip)).rejects.toThrow("provider_failure");
+  });
+  it("rejects a duplicate escaped key in an otherwise valid grounded response", async () => {
+    const s = setup({
+      encodeDraft: (draft) =>
+        '{"\\u0061nswer":"hidden",' + JSON.stringify(draft).slice(1),
+    });
     await expect(s.run(input(), ip)).rejects.toThrow("provider_failure");
   });
   it("rejects revoked evidence before generation", async () => {

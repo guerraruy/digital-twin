@@ -225,6 +225,30 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M1-15 grounded acceptance after the validation fix (D152)
+
+December 1, 2026. One owner-authorized React CV submission with Flash-Lite
+completed Gemini SSE with `STOP`, then failed at `json_syntax` in `JSON.parse`.
+No answer or citation was accepted. The request took 3,200 ms and used 1,429
+Gemini input, 760 output, zero thinking, and 14 Voyage tokens. Estimated cost
+was USD 0.002331 with application rounding. Reused the 160 passing D151 tests
+and existing approved tooling. Removed the private diagnostic and temporary
+bridge resources. No retry or follow-up investigation. M1-15 remains **In
+progress**. Next task is offline verification of a strict JSON generation
+contract using synthetic fixtures, preserving counted request identity and
+existing validation rules. [Attempt evidence](docs/verification/M1-15.md#d152--one-grounded-attempt-after-the-validation-fix)
+
+### M1-15 grounded response validation review (D151)
+
+December 1, 2026. The retained D150 receipt confirms Gemini reached `STOP`
+and completed adapter validation. The downstream rejection stage is unknown.
+Fixed rejection of valid escaped JSON while preserving duplicate-key and
+citation checks, and shortened the answer instructions. Reused the approved
+project-local T07/T08 Node, Zod, Vitest, ESLint and Prettier tooling within
+its existing scope. No new tool decision or setup was needed. Focused offline
+verification passed. See [findings and next-attempt diagnostic](docs/verification/M1-15.md#d151--offline-grounded-response-validation-review).
+M1-15 remains **In progress**. A real submission requires separate authorization.
+
 ### M1-15 final session attempt and handoff (D150)
 
 December 1, 2026. The owner accepted ledger and bridge preflight and authorized
@@ -4268,6 +4292,7 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** Real approved sources ground results; weak cases and limitations are explicit; API failures/incomplete runs remain reported as pending, not passes.
 - **Verification/rationale:** Keep the bounded provider-backed baseline separate from PR checks. Validate only the changed dataset or CLI behavior offline.
 - **Done/evidence:** Record release/fingerprint/model/prompt versions, measured report and disposition of MVP-blocking failures. **Assistance:** T07/T10.
+- **M1-15 evidence for the baseline:** The React CV case is pending a successful grounded result. D152 is a failed attempt at the JSON syntax stage, with measured latency and cost. [D152 evidence](docs/verification/M1-15.md#d152--one-grounded-attempt-after-the-validation-fix)
 
 #### M1-17 — Run reproducible CI validation without production secrets
 
