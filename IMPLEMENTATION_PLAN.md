@@ -225,6 +225,20 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M1-15 and M1-16 consolidated acceptance (D155)
+
+December 1, 2026. The owner approved five single submissions with a maximum
+USD 0.10 reservation, reuse of D154, local accessibility preparation and a
+local verification commit. Existing approved tooling sufficed.
+
+| Approved tool and source | Scope and disposition |
+| --- | --- |
+| [Node.js](https://nodejs.org/), [Vitest](https://vitest.dev/), [PostgREST](https://github.com/PostgREST/postgrest/releases/tag/v16.5), and the existing Python/Psycopg/Docker harness | **Strongly recommended, reused for M1-16.** Installed local tooling and the checksum-verified, previously approved temporary PostgREST binary. Retained existing license, maintenance and compatibility assessments. Loopback restricted corpus access and existing scoped Gemini/Voyage/Redis connections only. Provider usage and the ledger reservation are recorded in the report. |
+| [Next.js](https://nextjs.org/) and [Playwright Core](https://playwright.dev/) with the existing Chromium demo | **Strongly recommended, reused for M1-15.** Project-local locked tools, existing license and maintenance assessments, loopback only. The demo intercepts chat and blocks external traffic. No provider fee or new dependency. Lighthouse remains a single manual pre-release review in M1-19. |
+
+[M1-15 manual review and acceptance](docs/verification/M1-15.md#d155--consolidated-local-acceptance)
+and [M1-16 baseline](docs/verification/M1-16.md).
+
 ### M1-15 answer-level citations and grounded acceptance (D154)
 
 December 1, 2026. Reused the approved project-local Vitest and ESLint, the
@@ -4314,10 +4328,11 @@ The following checkpoint states are historical and superseded by D57.
 - **D153 structured outputs:** Focused checks passed. The single authorized React CV submission reached `paragraph_support` and produced no accepted response. Grounded answer, browser citation navigation, live refusal and manual accessibility acceptance remain open. **In progress**. [D153 verification](docs/verification/M1-15.md#d153--native-gemini-structured-outputs)
 
 - **D154 grounded acceptance:** The English React CV question returned a validated answer with two approved CV citations. Local Chromium followed the employment link and verified both anchors. Reuse it as the professional-experience case in M1-16 for the same configuration. Live refusal and manual accessibility acceptance remain open. **In progress**. [D154 verification](docs/verification/M1-15.md#d154--answer-level-citations-and-grounded-acceptance)
+- **D155 consolidated acceptance:** The English unsupported salary question returned a validated refusal with no citations. D154 covers grounded browser navigation, and D130/D131 cover outage resilience. The loopback demo and owner checklist are ready. **In progress** pending owner visual, keyboard and screen-reader sign-off. [D155 acceptance](docs/verification/M1-15.md#d155--consolidated-local-acceptance)
 
 #### M1-16 — Measure the initial multilingual RAG baseline
 
-**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M1-07, M1-13, M1-15 · **Effort:** 4–7 h plus authorized evaluation.
+**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** In progress · **Prerequisites:** M1-07, M1-13, M1-15 · **Effort:** 4–7 h plus authorized evaluation.
 
 - **Objective/output:** A compact MVP report from six representative questions within the approved 6–10 range across Brazilian Portuguese, Italian, and US English. Preserve the `rag:eval` Python CLI interface if automation is needed.
 - **Files:** Evaluation questions and report. Use the existing harness and add only the Python CLI support needed for a reproducible run.
@@ -4326,6 +4341,7 @@ The following checkpoint states are historical and superseded by D57.
 - **Verification/rationale:** Keep the bounded provider-backed baseline separate from PR checks. Validate only the changed dataset or CLI behavior offline.
 - **Done/evidence:** Record release/fingerprint/model/prompt versions, measured report and disposition of MVP-blocking failures. **Assistance:** T07/T10.
 - **M1-15 evidence for the baseline:** Count the successful D154 English React CV question as one of the six cases for the same release, embedding fingerprint, model and prompt. Reuse its grounding, citations, 3,688 ms latency and USD 0.002147 estimated provider cost. Keep D153 as historical evidence for the superseded prompt. [D154 evidence](docs/verification/M1-15.md#d154--answer-level-citations-and-grounded-acceptance)
+- **D155 baseline:** All six cases have recorded outcomes. The two course cases remain pending after a loopback relay rejection and a schema-inclusive input count above the existing token ceiling. Resume with only the affected course cases after targeted correction and separate live authorization. [Measured baseline](docs/verification/M1-16.md)
 
 #### M1-17 — Run reproducible CI validation without production secrets
 
@@ -4574,8 +4590,8 @@ verified. Full Inspector and OpenAI completion belong to V1 after the public MVP
 - [ ] **At least one real manifest-approved course with accurate progress and a reachable module link.** Tasks: M0-03, M0-04, M0-08, M1-19. Reuse editorial and browser evidence. **Pending:** verify the approved course and module link in the deployed artifact.
 - [ ] **Three current downloadable A4 PDFs with immutable URLs and matching manifest in the same deployment.** Tasks: M1-01, M1-02, M1-03, M1-18, M1-19. Reuse local PDF verification. **Pending:** matching prepared and deployed artifact with three download references.
 - [ ] **Real CV/course ingestion and semantic retrieval with consistent embedding fingerprint.** Tasks: M0-10, M1-04–M1-09, M1-18, M1-19. Reuse the accepted local release and isolated DB evidence. **Pending:** validate the hosted ready release and restricted retrieval path.
-- [ ] **Working Gemini chat with clickable, validated evidence links and truthful evidence categories.** Tasks: M1-10, M1-11, M1-13–M1-16. Reuse applicable provider, transport and citation checks. **Evidence:** D154 verified a live grounded answer and browser citation navigation. **Pending:** six-case baseline and deployed smoke.
-- [ ] **Unsupported/private-phone questions decline and AI outages leave CV/course/PDF useful.** Tasks: M1-13–M1-16, M1-19. Reuse deterministic policy and synthetic outage evidence. **Pending:** live refusal coverage and hosted smoke.
+- [ ] **Working Gemini chat with clickable, validated evidence links and truthful evidence categories.** Tasks: M1-10, M1-11, M1-13–M1-16. **Evidence:** D154 verified live React grounding and browser citation navigation. D155 added Portuguese CV education grounding. **Pending:** live course grounding and deployed smoke.
+- [ ] **Unsupported/private-phone questions decline and AI outages leave CV/course/PDF useful.** Tasks: M1-13–M1-16, M1-19. **Evidence:** D155 measured both local live-path refusals. D130/D131 verified synthetic outage recovery and all three PDFs. **Pending:** hosted smoke.
 - [ ] **No private telephone exposure; only approved professional contact channels.** Tasks: M0-02, M0-03, M0-04, M0-06, M0-08, M0-10, M1-03, M1-13, M1-14, M1-19. Verify: focused synthetic-data regression plus real source/bundle/page/PDF/RAG/metadata/log content review, including the pre-validation transport boundary. **Pending:** real content, artifacts and boundary checks required; never use the actual private number as a fixture.
 - [ ] **Minimum credentials, source authorization, distributed usage limits and spending/time/input controls are active.** Tasks: M1-06, M1-08, M1-11–M1-14, M1-19. Reuse accepted security checks. **Pending:** verify actual deployment configuration, ingress, privacy approval and persistent production accounting.
 - [ ] **A reachable coherent preview/deployment demonstrates the integrated MVP.** Tasks: M1-15, M1-16, M1-17, M1-18, M1-19. Verify: actual Actions/preview URL, prepared/deployed source/artifact identity, pinned ready release/fingerprint, matching PDF assets and concise deployed smoke. **Pending:** hosted Actions requires H7; preview publication/runtime requires H9 and applicable H4/H5/H6; no deployment performed and task completion alone cannot check this item.
