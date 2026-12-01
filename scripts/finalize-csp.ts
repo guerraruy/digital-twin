@@ -22,7 +22,7 @@ const themeInfo = JSON.parse(
   await readFile("node_modules/next-themes/package.json", "utf8"),
 );
 if (
-  packageInfo.version !== "16.4.2" ||
+  packageInfo.version !== "16.4.6" ||
   themeInfo.version !== "0.4.6" ||
   manifest.version !== 4
 )

@@ -22,7 +22,7 @@ async function fixture() {
   };
   await put(
     "node_modules/next/package.json",
-    JSON.stringify({ version: "16.4.2" }),
+    JSON.stringify({ version: "16.4.6" }),
   );
   await put(
     "node_modules/next-themes/package.json",

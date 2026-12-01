@@ -54,6 +54,13 @@ put personal telephone details in repository files, even ignored files.
 
 ## Verification results and scoped security acceptance
 
+The project pins Next.js 16.4.6, the latest stable patched 16.x release checked
+for M1-15. It includes the November advisory fixes released in 16.4.5.
+The framework's matching environment and SWC packages follow the runtime pin.
+The existing ESLint configuration and React versions remain compatible.
+See the [Next.js security release](https://github.com/vercel/next.js/releases/tag/v16.4.5)
+and [16.4.6 release](https://github.com/vercel/next.js/releases/tag/v16.4.6).
+
 A clean locked install with strict engine validation, type checking, linting,
 formatting, and the production build passed under Node 22.23.3/npm 10.9.9. Installed
 Chrome 155.0.8059.80 completed a headless browser smoke using an isolated temporary
@@ -715,11 +722,11 @@ text and narrowly decoded style attributes on framework error pages, plus the
 pinned provider's temporary transition style. No wildcard scripts, inline event
 handlers, `unsafe-inline`, `unsafe-eval`, nonces or dynamic rendering are permitted.
 
-The HTML scanner intentionally accepts a documented subset of Next 16.4.2 output:
+The HTML scanner intentionally accepts a documented subset of Next 16.4.6 output:
 complete UTF-8 documents, a reviewed element allowlist, quoted or boolean attributes, ordinary comments,
 script/style/title/textarea raw text, and the inert SVG/path global-error icon.
 Unsupported embedding/foreign/raw-text structures fail rather than being guessed.
-The current build emits 12 public documents and two framework error documents.
+The current build emits 18 public documents and two framework error documents.
 
 Useful checks against a freshly started production server on port 3109:
 
