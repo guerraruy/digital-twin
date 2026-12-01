@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import {
   createUpstashLimiter,
+  redisPeriods,
   type RedisEval,
 } from "../../lib/security/upstash";
 import { mvpBoundaryConfig } from "../../lib/security/rate-limit";
@@ -173,5 +174,41 @@ describe.skipIf(!server || !cli)("isolated real Redis Lua acceptance", () => {
     await expect(
       s.limiter.acquire(request(), new AbortController().signal),
     ).rejects.toThrow("unavailable");
+  });
+  it("advances a skipped month only with both reconciled counters", async () => {
+    const s = fresh();
+    const p = redisPeriods(Date.now());
+    const d = new Date(p.month);
+    const previous = (n: number) =>
+      Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - n, 1);
+    const health = `${s.prefix}:health`;
+    const historic = `${s.prefix}:budget:${previous(1)}`;
+    const current = `${s.prefix}:budget:${p.month}`;
+    const next = `${s.prefix}:budget:${p.end}`;
+    const signal = () => new AbortController().signal;
+    await command(
+      "HSET",
+      health,
+      "epoch",
+      "synthetic",
+      "month",
+      String(previous(2)),
+      "next",
+      String(previous(1)),
+    );
+    await command("SET", historic, "900");
+    const r = request();
+    await expect(s.limiter.acquire(r, signal())).rejects.toThrow("unavailable");
+    await command("SET", current, "1700", "PXAT", String(p.retain));
+    await expect(s.limiter.acquire(r, signal())).rejects.toThrow("unavailable");
+    expect(await command("HGET", health, "month")).toBe(String(previous(2)));
+    await command("SET", next, "800", "PXAT", String(p.nextRetain));
+    await s.limiter.acquire(r, signal());
+    expect(await command("HGET", health, "month")).toBe(String(p.month));
+    expect(await command("GET", current)).toBe("21700");
+    await s.limiter.finish(r.requestId, usage, settle);
+    expect(await command("GET", current)).toBe("1800");
+    expect(await command("GET", next)).toBe("800");
+    expect(await command("GET", historic)).toBe("900");
   });
 });

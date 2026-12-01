@@ -26,13 +26,23 @@ local day = tonumber(ARGV[6]); local dayEnd = tonumber(ARGV[7])
 if now < month or now >= monthEnd or now < day or now >= dayEnd then return 'unavailable' end
 if now + tonumber(ARGV[11]) >= tonumber(ARGV[19]) then return 'unavailable' end
 if redis.call('HGET', KEYS[1], 'epoch') ~= ARGV[1] or redis.call('HGET', KEYS[1], 'halt') then return 'unavailable' end
-local recorded = redis.call('HGET', KEYS[1], 'month')
-if recorded ~= ARGV[2] then
-  if redis.call('HGET', KEYS[1], 'next') ~= ARGV[2] or redis.call('EXISTS', KEYS[2]) == 0 then return 'unavailable' end
-  if redis.call('EXISTS', KEYS[3]) == 0 then redis.call('SET', KEYS[3], 0, 'PXAT', ARGV[5]) end
-  redis.call('HSET', KEYS[1], 'month', ARGV[2], 'next', ARGV[3])
+local recorded = tonumber(redis.call('HGET', KEYS[1], 'month'))
+local recordedNext = tonumber(redis.call('HGET', KEYS[1], 'next'))
+if not recorded or not recordedNext or recorded >= recordedNext or recorded > month then return 'unavailable' end
+if recorded == month and recordedNext ~= monthEnd then return 'unavailable' end
+if recorded < month and recordedNext > month then return 'unavailable' end
+local function budget(raw)
+  if raw == '0' then return 0 end
+  if raw and string.match(raw, '^[1-9]%d*$') then return tonumber(raw) end
 end
-if redis.call('EXISTS', KEYS[2]) == 0 or redis.call('EXISTS', KEYS[3]) == 0 then return 'unavailable' end
+local spent = budget(redis.call('GET', KEYS[2]))
+local rawNext = redis.call('GET', KEYS[3])
+local nextSpent = budget(rawNext)
+-- Only an ordinary adjacent rollover can create the new future counter.
+-- A skipped rollover requires both counters to have been explicitly recovered.
+local createNext = not rawNext and recordedNext == month
+if createNext then nextSpent = 0 end
+if not spent or not nextSpent then return 'unavailable' end
 if redis.call('EXISTS', KEYS[5]) == 1 then return 'unavailable' end
 redis.call('ZREMRANGEBYSCORE', KEYS[4], '-inf', now)
 local seen = {}; local minute = 0; local daily = 0; local window = 0; local concurrent = 0
@@ -55,10 +65,10 @@ if minute >= tonumber(ARGV[12]) or daily >= tonumber(ARGV[13]) or window >= tonu
 if concurrent >= tonumber(ARGV[16]) or redis.call('ZCARD', KEYS[4]) >= tonumber(ARGV[17]) then return 'concurrency_limit' end
 local reserve = tonumber(ARGV[9]); local ceiling = tonumber(ARGV[10]); local leaseEnd = now + tonumber(ARGV[11])
 local cross = leaseEnd >= monthEnd
-local spent = tonumber(redis.call('GET', KEYS[2])); local nextSpent = tonumber(redis.call('GET', KEYS[3]))
-if not spent or not nextSpent or spent < 0 or nextSpent < 0 or spent ~= math.floor(spent) or nextSpent ~= math.floor(nextSpent) then return 'unavailable' end
 if spent + reserve > ceiling then return 'spending_limit' end
 if cross and nextSpent + reserve > ceiling then return 'spending_limit' end
+if createNext then redis.call('SET', KEYS[3], 0, 'PXAT', ARGV[5]) end
+if recorded ~= month then redis.call('HSET', KEYS[1], 'month', ARGV[2], 'next', ARGV[3]) end
 redis.call('INCRBY', KEYS[2], reserve)
 if cross then redis.call('INCRBY', KEYS[3], reserve) end
 redis.call('ZADD', KEYS[6], now, ARGV[8])
