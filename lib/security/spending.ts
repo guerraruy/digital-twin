@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { GEMINI_MODEL } from "../ai/gemini";
 import type { LLMUsage } from "../ai/llm-provider";
 import {
   BoundaryError,
@@ -8,12 +9,12 @@ import {
 } from "./rate-limit";
 import { completeUsageSchema } from "./usage";
 
-// Published standard paid rates, no free-credit assumption. Review before expiry.
+// Published standard paid rates. Fail closed at the internal pricing review deadline.
 export const mvpPricing = Object.freeze({
-  version: "gemini-3.8-flash-voyage-context-4-2026-10-24",
-  validUntil: Date.UTC(2027, 0, 1),
-  inputMicrousdPerMillion: 750000,
-  outputMicrousdPerMillion: 3750000,
+  version: `${GEMINI_MODEL}-voyage-context-4-2026-12-01`,
+  validUntil: Date.UTC(2027, 2, 1),
+  inputMicrousdPerMillion: 300000,
+  outputMicrousdPerMillion: 2500000,
   embeddingMicrousdPerMillion: 120000,
 });
 const count = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);

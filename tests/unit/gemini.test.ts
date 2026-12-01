@@ -87,7 +87,7 @@ describe("Gemini LLM provider contract (offline)", () => {
       },
     ]);
   });
-  it("sends the exact model, low thinking, token cap, headers and role mapping once", async () => {
+  it("sends Flash-Lite, minimal thinking, token cap, headers and role mapping once", async () => {
     const { provider, fetcher } = setup(response(), { maxOutputTokens: 128 });
     const messages = [
       { role: "user" as const, text: "First" },
@@ -98,7 +98,7 @@ describe("Gemini LLM provider contract (offline)", () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
     const [url, init] = fetcher.mock.calls[0];
     expect(url).toBe(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
     );
     expect(url).not.toContain(key);
     expect(init).toMatchObject({
@@ -115,7 +115,7 @@ describe("Gemini LLM provider contract (offline)", () => {
       })),
       generationConfig: {
         maxOutputTokens: 128,
-        thinkingConfig: { thinkingLevel: "LOW", includeThoughts: false },
+        thinkingConfig: { thinkingLevel: "MINIMAL", includeThoughts: false },
       },
     });
     const config = JSON.parse(init!.body as string).generationConfig;
@@ -325,6 +325,7 @@ describe("Gemini LLM provider contract (offline)", () => {
         },
       ],
       [{ ...final(), modelVersion: "gemini-other" }],
+      [{ ...final(), modelVersion: "gemini-3.8-flash" }],
       [{ ...final(), usageMetadata: { ...usage, totalTokenCount: 1 } }],
       [{ ...final(), usageMetadata: { ...usage, promptTokenCount: -1 } }],
       [
@@ -505,6 +506,7 @@ describe("Gemini LLM provider contract (offline)", () => {
   });
   it.each([
     { LLM_PROVIDER: "openai" },
+    { LLM_CHAT_MODEL: "gemini-3.8-flash" },
     { LLM_CHAT_MODEL: "other" },
     { LLM_TIMEOUT_MS: "" },
     { LLM_MAX_INPUT_BYTES: "NaN" },

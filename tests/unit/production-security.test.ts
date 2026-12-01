@@ -289,7 +289,7 @@ describe("production query usage wiring", () => {
     ).toBe("OK");
     expect(embedded).toHaveBeenCalledOnce();
     expect(JSON.parse(d.fetcher.mock.calls[1][1]!.body as string).at(-2)).toBe(
-      "21",
+      "13",
     );
     await expect(saved!.embedQuery(input.message)).rejects.toThrow(
       "invalid_input",
@@ -301,7 +301,7 @@ describe("production query usage wiring", () => {
 describe("money proof and safe usage provenance", () => {
   it("covers full documented Voyage envelope and the entire output/thinking cap in USD 0.02", () => {
     expect(voyageQueryReservationTokens).toBe(120000);
-    expect(affordableInputTokens()).toBe(2346);
+    expect(affordableInputTokens()).toBe(10133);
     const config = mvpBoundaryConfig({
       maxInputTokens: 2346,
       maxContextTokens: 2346,
@@ -320,9 +320,12 @@ describe("money proof and safe usage provenance", () => {
         120000,
         now,
       ).costMicrousd,
-    ).toBe(20000);
+    ).toBe(17664);
     expect(() =>
-      assertCostEnvelope({ ...config, maxInputTokens: 2347 }, 120000, now),
+      assertCostEnvelope({ ...config, maxInputTokens: 10133 }, 120000, now),
+    ).not.toThrow();
+    expect(() =>
+      assertCostEnvelope({ ...config, maxInputTokens: 10134 }, 120000, now),
     ).toThrow("spending_limit");
     expect(() =>
       assertCostEnvelope(config, 120000, mvpPricing.validUntil - 10000),

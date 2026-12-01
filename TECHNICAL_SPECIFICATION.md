@@ -12,7 +12,7 @@
 
 **V1.10 owner-approved privacy rule:** The owner's personal mobile/telephone number must not appear in the public website, public CV, downloadable PDFs, RAG sources or answers, translated bundles, generated assets, HTML metadata/structured data, or public repository. Public contact is limited to explicitly approved professional channels (such as a dedicated email address and LinkedIn). No private CV/PDF export is required in V1; if added later, private contact details must be stored outside the repository, CI, public deployment, and RAG. See Sections 7, 13, 15, 16.1, 18, and 21.
 
-The V1.5 specification identifies `gemini-3.8-flash` as a stable official model ID and links to [Google's documentation](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash). This model ID remains the **requested baseline**, subject to confirmation of actual API availability, SDK compatibility, account access, region, quotas, and pricing before implementation/deployment. If the model is unavailable or the ID has changed, present a verified Gemini Flash alternative for approval rather than silently substituting another model. Voyage `voyage-context-4` at 1024 dimensions remains the candidate embedding model, subject to evaluation.
+The owner approved [`gemini-3.5-flash-lite`](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) with minimal thinking as the MVP model during M1-15. Verify the configured Developer API, account access, region, quotas, and pricing before public activation. Further model changes require owner approval. Voyage `voyage-context-4` at 1024 dimensions remains the candidate embedding model, subject to evaluation.
 
 ## 1. Vision, objectives, and deliverables
 
@@ -69,7 +69,7 @@ Do not translate official identifiers, proper nouns, URLs, API fields, or exact 
 | Source model | `NormalizedDocument`, `SourceAdapter`, metadata/provenance, typed citations | Real CV/course adapters; extensibility without empty stubs |
 | Embeddings | Voyage `voyage-context-4`, 1024D; contextual-group `EmbeddingProvider` | Group-based cache invalidation; benchmark before switching |
 | Database | Supabase PostgreSQL + pgvector with immutable corpus releases | Preserve release scope and approved sources |
-| Chat | TypeScript `/api/chat`; initial Gemini `gemini-3.8-flash`; working OpenAI provider | Configurable `LLMProvider`, no public model selector |
+| Chat | TypeScript `/api/chat`; MVP Gemini `gemini-3.5-flash-lite`; working OpenAI provider in full V1 | Configurable `LLMProvider`, no public model selector |
 | Online LangChain | Prefer LangChain JS when compatible with release semantics, security, citations; otherwise use scoped SQL/RPC | No forced framework or agents |
 | Streaming | Vercel AI SDK when useful; does not replace authorization/retrieval | Progressive responses, cancellation, and citations |
 | PDF | Playwright/Chromium **only in local scripts/CI**; three hash-versioned static PDFs under `public/cv/` and a generated manifest | No browser in production API functions; immutable URL per content/template version |
@@ -104,7 +104,7 @@ The indexing pipeline prepares/publishes versions; chat and the inspector only q
 
 - **Frontend:** Node.js LTS, Next.js App Router, strict TypeScript, React, Tailwind, `next-intl`, `next-themes`, Zod, `gray-matter` / Markdown AST, `next/font`.
 - **Ingestion/indexing/evaluation:** Python with version pinned through `uv`, Pydantic, pytest; **prefer LangChain** for document abstractions, loaders, splitting, and utilities when stable IDs/provenance are preserved; use narrow adapters when LangChain does not cover contextualized group embeddings or release versioning. CLI/CI only.
-- **LLM:** `gemini-3.8-flash` as the initial Gemini adapter configuration, with a fully operational OpenAI adapter, both implementing `LLMProvider`. LangChain model/prompt/parser abstractions may be reused; Vercel AI SDK can handle streaming where appropriate. Do not duplicate generation logic across libraries without a clear benefit.
+- **LLM:** `gemini-3.5-flash-lite` for the MVP and a working OpenAI adapter in full V1. Both implement `LLMProvider`. Reuse compatible LangChain abstractions or Vercel AI SDK streaming where they simplify the implementation.
 - **Embeddings:** Voyage contextualized API via a dedicated provider when standard LangChain wrappers do not support `embedDocumentGroups`; further providers through the same interface. Indexing and queries must share the embedding fingerprint.
 - **Data:** Supabase PostgreSQL/pgvector, versioned SQL migrations, restricted retrieval RPC, least-privilege credentials and RLS. Distributed rate limiting (prefer Upstash Redis in production); in-memory fallback only in development.
 - **PDF:** Playwright locally and in GitHub Actions, deterministic input fingerprints, static assets; no Chromium installation in Vercel functions.
@@ -521,7 +521,7 @@ The TypeScript `/api/chat` handler may use LangChain JS for compatible prompt/mo
 2. Resolve server-side `RAG_CORPUS_RELEASE_ID` and `EMBEDDING_FINGERPRINT`. Chat and the Inspector can only query `ready` releases and currently `public/approved` sources.
 3. Generate a query embedding using Voyage in the matching vector space. Retrieve release-scoped candidates via pgvector RPC, beginning with semantic search. Evaluate lexical/hybrid retrieval for exact technology names before adopting it. Initially select about 5–8 useful chunks, adjusted for corpus size.
 4. Preserve source types and attribution: employment claims require CV evidence; course syllabus describes what is offered; progress requires its own recorded status; completed exercises form a separate evidence category. Never infer professional skills from syllabus alone.
-5. When evidence is sufficient, build a delimited prompt with provenance and permitted IDs; generate via the configured Gemini `gemini-3.8-flash` `LLMProvider` by default. Provide an implemented/tested `OpenAIProvider`, selected via configuration, not a public model selector. When evidence is insufficient, decline unsupported assertions without guessing.
+5. When evidence is sufficient, build a delimited prompt with provenance and permitted IDs and generate via the configured `LLMProvider`. Use `gemini-3.5-flash-lite` for the MVP. Select the full-V1 `OpenAIProvider` through server configuration. When evidence is insufficient, decline unsupported assertions without guessing.
 6. Validate cited references against the actual retrieved chunks and allowed links. Resolve local CV anchors and verified `/{locale}/courses/{slug}#{moduleId}` anchors (or the approved course detail page when appropriate); show official public course URLs separately, never as invented module deep links. Future GitHub/project citations stay disabled in V1.
 7. Stream the response with cancellation, safe errors, and typed citations. Vercel AI SDK may handle transport/UI. Never display invalid links or uncited factual answers.
 
@@ -555,7 +555,7 @@ Only `cv|course` may occur among **published V1 sources**. Broader types are res
 
 ### 10.1. Initial LLM, alternative provider, and evaluation
 
-The requested initial model is **`gemini-3.8-flash`**, described in V1.5 as a stable [Google AI for Developers model ID](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash). Verify the precise API identifier, regional/account availability, current SDK support, pricing, and quotas when implementing. Use supported reasoning/thinking levels (e.g. `low` as an initial baseline when supported), streaming, and budget limits. The OpenAI alternative **must implement the same interface**, with contract tests and an optional real-provider smoke test when credentials are available. Never silently switch providers in a way that changes privacy, cost, or model behavior. Configure the actual OpenAI model through `OPENAI_CHAT_MODEL` / `LLM_CHAT_MODEL`, using an ID verified for the account.
+The MVP uses **`gemini-3.5-flash-lite`** with `MINIMAL` thinking on the Gemini Developer API. Verify account and regional availability, pricing, and quotas. Keep streaming and exact input counting on the same request contract and enforce the approved budget limits. The full-V1 OpenAI alternative **must implement the same interface**, with contract tests and an optional authorized smoke test. Model selection is server-side and requires owner approval for changes. Configure the actual OpenAI model through `OPENAI_CHAT_MODEL` / `LLM_CHAT_MODEL`, using an ID verified for the account.
 
 Maintain a compact evaluation set in Portuguese, Italian, and English covering employment, syllabus topics, completed and unstarted modules, genuine practical work, and unsupported questions. Assess grounding, refusal quality, citations, latency, and cost. A Gemini-vs-OpenAI benchmark is desirable before production, but need not block a functioning, reviewed, minimally safe Gemini MVP.
 
@@ -783,7 +783,7 @@ SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=        # protected CLI/CI and authorized server routes only, never the browser
 
 LLM_PROVIDER=gemini               # gemini | openai
-LLM_CHAT_MODEL=gemini-3.8-flash
+LLM_CHAT_MODEL=gemini-3.5-flash-lite
 OPENAI_CHAT_MODEL=               # actual verified model enabled on the account
 EMBEDDING_PROVIDER=voyage
 EMBEDDING_MODEL=voyage-context-4
@@ -914,7 +914,7 @@ Investigate the tools **actually available at planning time**, rather than inven
 4. CI generates all three A4 PDFs using Playwright **with fingerprinted immutable filenames**, writes and verifies a three-locale manifest, and ships the manifest and referenced static files in the **same tested deployment**; changing approved CV/translation/print input changes the appropriate URL; Vercel has neither Chromium at runtime nor a PDF-generation API.
 5. The Python pipeline uses LangChain when appropriate, Voyage contextualized embeddings, and a migrated Supabase schema; `npm run rag:index` is idempotent and never mutates published releases. Context-group changes invalidate all dependent vectors.
 6. A ready corpus release is pinned to each deployment; retrieval only returns currently approved public documents. Indexing failures neither publish partial data nor remove the preceding release.
-7. The requested Gemini `gemini-3.8-flash` configuration is validated for API availability before use, and a working OpenAI alternative implements the shared `LLMProvider`. The chat streams grounded responses, enforces usage limits, and validates CV/course citations against actual, public CV-section or course-module anchors rather than fabricating deep links.
+7. The approved Gemini `gemini-3.5-flash-lite` configuration is validated for API availability before use, and a working OpenAI alternative implements the shared `LLMProvider`. The chat streams grounded responses, enforces usage limits, and validates CV/course citations against actual, public CV-section or course-module anchors.
 8. Questions about course syllabus coverage, completed modules, actual exercises, and professional work produce **distinct substantiated claims**. Unsupported questions receive an appropriate refusal.
 9. `/admin/rag` and `/api/admin/rag/inspect` require owner login and server authorization, are read-only, and expose approved evidence only. The inspector displays chunks, scores, metadata, release ID, and embedding fingerprint.
 10. A proportionate **unit + integration + E2E** testing suite covers meaningful risks in authorization, source approval, course progress claims, citations, contextual embeddings, immutable releases, locale routing, and PDFs. Critical Supabase policies/migrations are tested against a real isolated test database; Playwright covers a small number of user-visible paths; the RAG quality benchmark stays distinct from deterministic tests. CI and release checks are reproducible without arbitrary coverage quotas or an excessive cross-product test matrix.
@@ -989,7 +989,7 @@ These checklists are **release summaries, not additional test suites**. Reuse ev
 - Begin with truthful CV/course contracts, a copyable non-indexed course template, a single approval manifest, and validated fixtures; do not invent course titles, completion states, completed modules, exercise evidence, or certificates. Exclude the owner's private mobile/telephone number at the source and from all generated public artifacts; use only approved professional contact channels.
 - Prioritize a useful, recruiter-friendly deliverable. CV/course pages, localized UI, and PDF should be usable before chat is required; make the MVP navigable early.
 - Prefer LangChain in suitable components, avoiding duplicate abstractions; use narrowly scoped direct adapters for features not supported by standard LangChain integrations (Voyage contextual groups, release management, and secure SQL filters).
-- Model baseline: configure `gemini-3.8-flash`, validate that precise ID/account access, and provide OpenAI through `LLMProvider`. Validate quotas, regions, and terms; never expose keys. Python indexing and TypeScript querying use matching embedding fingerprints.
+- Model baseline: configure `gemini-3.5-flash-lite` with minimal thinking, validate API/account access, and provide OpenAI through `LLMProvider` for full V1. Validate quotas, regions, and terms. Keep credentials server-side. Python indexing and TypeScript querying use matching embedding fingerprints.
 - PDFs: run `npm run pdf:generate` and `npm run pdf:verify` in GitHub Actions **before** the final controlled deploy build; use fingerprinted static filenames and a build-matched manifest. Vercel must not create PDFs at runtime. Block publication on inconsistent PDF/corpus artifacts.
 - Inspector: implement real owner authentication and server authorization; read-only; never rely on a hidden path or `NEXT_PUBLIC_` secrets.
 - Follow the risk-based policy in Section 18: meaningful unit/integration/E2E tests for behavior and failure boundaries; avoid blanket coverage targets, redundant mocks, snapshot churn, and unnecessary matrix combinations. Test authorization, public-source scoping, indexing/release consistency, and attribution more deeply than simple presentation. Every task produces verifiable behavior, not just empty scaffolding.

@@ -112,10 +112,9 @@ GitHub development tooling is distinct from deferred GitHub content ingestion.
 - Use Supabase PostgreSQL/pgvector, versioned migrations, RLS, restricted retrieval
   RPC, and least-privilege runtime credentials. Restrict service-role access to
   controlled indexing/administration.
-- The requested LLM baseline is `gemini-3.8-flash`, **not a claim of verified
-  availability**. Before implementation/use, verify the exact ID, current SDK,
-  account/region access, quotas, and pricing against official documentation. If
-  unavailable, propose a verified Gemini Flash alternative for owner approval.
+- The owner-approved MVP LLM is `gemini-3.5-flash-lite` with minimal thinking.
+  Verify the exact ID, API compatibility, account/region access, quotas, and
+  pricing before public activation. Obtain owner approval for further model changes.
 - Full V1 requires working Gemini and OpenAI adapters behind `LLMProvider`.
   Selection is server configuration, without a public model selector or silent
   provider substitution that changes privacy, cost, or behavior.

@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import {
   createServerLLMProvider,
+  GEMINI_MAX_COUNTED_INPUT_TOKENS,
   GEMINI_MODEL,
   type GeminiProvider,
 } from "../ai/gemini";
@@ -112,9 +113,10 @@ export async function createProductionChatBoundary<T = undefined>(
       throw new BoundaryError("invalid_configuration");
     const maxInput = integer(
       "CHAT_MAX_INPUT_TOKENS",
-      Math.min(2346, affordableInputTokens(output)),
+      Math.min(GEMINI_MAX_COUNTED_INPUT_TOKENS, affordableInputTokens(output)),
     );
-    if (maxInput > 2346) throw new BoundaryError("invalid_configuration");
+    if (maxInput > GEMINI_MAX_COUNTED_INPUT_TOKENS)
+      throw new BoundaryError("invalid_configuration");
     const config = mvpBoundaryConfig({
       maxInputTokens: maxInput,
       maxContextTokens: integer("CHAT_MAX_CONTEXT_TOKENS", maxInput),

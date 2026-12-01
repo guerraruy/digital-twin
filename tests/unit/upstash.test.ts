@@ -398,11 +398,11 @@ describe("trusted ingress, identity and pricing", () => {
   });
   it("uses exact integer rounding including thinking and embedding usage", () => {
     expect(estimatedCost(usage, 10, time)).toEqual({
-      costMicrousd: 21,
+      costMicrousd: 13,
       pricingVersion: mvpPricing.version,
     });
     expect(() => estimatedCost(usage, NaN, time)).toThrow();
-    expect(() => estimatedCost(usage, 10, Date.UTC(2027, 0, 1))).toThrow(
+    expect(() => estimatedCost(usage, 10, mvpPricing.validUntil)).toThrow(
       "invalid_configuration",
     );
     expect(() => assertCostEnvelope(config, 1000, time)).not.toThrow();
@@ -443,9 +443,9 @@ describe("trusted ingress, identity and pricing", () => {
     });
     await run({ message: "Hello", locale: "en-US" }, "192.0.2.1");
     expect(finish).toHaveBeenCalledWith(expect.any(String), usage, {
-      costMicrousd: 21,
+      costMicrousd: 13,
       pricingVersion: mvpPricing.version,
     });
-    expect(limiter.snapshot().reservedMicrousd).toBe(21);
+    expect(limiter.snapshot().reservedMicrousd).toBe(13);
   });
 });

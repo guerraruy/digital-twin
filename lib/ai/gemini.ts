@@ -12,7 +12,8 @@ import {
   type GeminiHttpFailureObserver,
 } from "./gemini-diagnostics";
 
-export const GEMINI_MODEL = "gemini-3.8-flash";
+export const GEMINI_MODEL = "gemini-3.5-flash-lite";
+export const GEMINI_MAX_COUNTED_INPUT_TOKENS = 2346;
 const configSchema = z.strictObject({
   model: z.literal(GEMINI_MODEL).default(GEMINI_MODEL),
   apiKey: z.string().regex(/^[\x21-\x7e]{1,4096}$/),
@@ -27,13 +28,21 @@ export interface GeminiProvider extends LLMProvider {
 }
 const countSchema = z
   .strictObject({
-    totalTokens: z.number().int().positive().max(2346),
+    totalTokens: z
+      .number()
+      .int()
+      .positive()
+      .max(GEMINI_MAX_COUNTED_INPUT_TOKENS),
     cachedContentTokenCount: z.literal(0).optional(),
     promptTokensDetails: z
       .array(
         z.strictObject({
           modality: z.literal("TEXT"),
-          tokenCount: z.number().int().positive().max(2346),
+          tokenCount: z
+            .number()
+            .int()
+            .positive()
+            .max(GEMINI_MAX_COUNTED_INPUT_TOKENS),
         }),
       )
       .length(1)
@@ -50,7 +59,11 @@ const chunkSchema = z.object({
   error: z.never().optional(),
   modelVersion: z
     .string()
-    .regex(/^gemini-3\.8-flash(?:-[a-zA-Z0-9.-]+)?$/)
+    .regex(
+      new RegExp(
+        `^${GEMINI_MODEL.replaceAll(".", "\\.")}(?:-[a-zA-Z0-9.-]+)?$`,
+      ),
+    )
     .optional(),
   promptFeedback: z.object({ blockReason: z.string().optional() }).optional(),
   candidates: z
