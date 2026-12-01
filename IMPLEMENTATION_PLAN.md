@@ -225,6 +225,23 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M1-15 answer-level citations and grounded acceptance (D154)
+
+December 1, 2026. Reused the approved project-local Vitest and ESLint, the
+existing restricted integration harness, and the locked Playwright/Chromium
+tooling. The owner authorized one React CV attempt after focused checks, followed
+by local browser verification and a local commit. Existing approvals covered
+tooling and service access. No new tool setup was needed.
+
+The validator now associates citations with the answer as a whole. It still
+checks source approval, retrieved membership, exact citation data, public
+destinations, evidence categories, quotations and safe text. All 26 focused
+tests passed. The one live request returned an approved and supported CV answer
+in 3,688 ms at an estimated provider cost of USD 0.002147. A local Chromium
+replay followed the employment citation and verified both CV anchors. M1-15 remains
+**In progress** pending live refusal and manual accessibility acceptance.
+[Verification and M1-16 reuse](docs/verification/M1-15.md#d154--answer-level-citations-and-grounded-acceptance)
+
 ### M1-15 native Gemini structured outputs (D153)
 
 December 1, 2026. Reused the approved Gemini REST adapter, project-local Zod
@@ -4296,6 +4313,8 @@ The following checkpoint states are historical and superseded by D57.
 - **D143 checkpoint:** Offline provider evidence, all 48 pending files, secrets/integrity and public/test isolation reviewed for the explicitly authorized scoped commit. No new live calls; HTTP 503 availability cause remains unconfirmed. Completed implementation is preserved separately from pending actual grounded-answer/refusal/human accessibility acceptance. **In progress**.
 - **D153 structured outputs:** Focused checks passed. The single authorized React CV submission reached `paragraph_support` and produced no accepted response. Grounded answer, browser citation navigation, live refusal and manual accessibility acceptance remain open. **In progress**. [D153 verification](docs/verification/M1-15.md#d153--native-gemini-structured-outputs)
 
+- **D154 grounded acceptance:** The English React CV question returned a validated answer with two approved CV citations. Local Chromium followed the employment link and verified both anchors. Reuse it as the professional-experience case in M1-16 for the same configuration. Live refusal and manual accessibility acceptance remain open. **In progress**. [D154 verification](docs/verification/M1-15.md#d154--answer-level-citations-and-grounded-acceptance)
+
 #### M1-16 — Measure the initial multilingual RAG baseline
 
 **Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Not started · **Prerequisites:** M1-07, M1-13, M1-15 · **Effort:** 4–7 h plus authorized evaluation.
@@ -4306,7 +4325,7 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** Real approved sources ground results; weak cases and limitations are explicit; API failures/incomplete runs remain reported as pending, not passes.
 - **Verification/rationale:** Keep the bounded provider-backed baseline separate from PR checks. Validate only the changed dataset or CLI behavior offline.
 - **Done/evidence:** Record release/fingerprint/model/prompt versions, measured report and disposition of MVP-blocking failures. **Assistance:** T07/T10.
-- **M1-15 evidence for the baseline:** The React CV case is pending a successful grounded result. D153 records a 3,338 ms attempt that reached `paragraph_support`, with USD 0.001599 estimated provider cost. Record it as a failed professional-experience case. [D153 evidence](docs/verification/M1-15.md#d153--native-gemini-structured-outputs)
+- **M1-15 evidence for the baseline:** Count the successful D154 English React CV question as one of the six cases for the same release, embedding fingerprint, model and prompt. Reuse its grounding, citations, 3,688 ms latency and USD 0.002147 estimated provider cost. Keep D153 as historical evidence for the superseded prompt. [D154 evidence](docs/verification/M1-15.md#d154--answer-level-citations-and-grounded-acceptance)
 
 #### M1-17 — Run reproducible CI validation without production secrets
 
@@ -4555,7 +4574,7 @@ verified. Full Inspector and OpenAI completion belong to V1 after the public MVP
 - [ ] **At least one real manifest-approved course with accurate progress and a reachable module link.** Tasks: M0-03, M0-04, M0-08, M1-19. Reuse editorial and browser evidence. **Pending:** verify the approved course and module link in the deployed artifact.
 - [ ] **Three current downloadable A4 PDFs with immutable URLs and matching manifest in the same deployment.** Tasks: M1-01, M1-02, M1-03, M1-18, M1-19. Reuse local PDF verification. **Pending:** matching prepared and deployed artifact with three download references.
 - [ ] **Real CV/course ingestion and semantic retrieval with consistent embedding fingerprint.** Tasks: M0-10, M1-04–M1-09, M1-18, M1-19. Reuse the accepted local release and isolated DB evidence. **Pending:** validate the hosted ready release and restricted retrieval path.
-- [ ] **Working Gemini chat with clickable, validated evidence links and truthful evidence categories.** Tasks: M1-10, M1-11, M1-13–M1-16. Reuse applicable provider, transport and citation checks. **Pending:** real grounded answer, browser citation journey, six-case baseline and deployed smoke.
+- [ ] **Working Gemini chat with clickable, validated evidence links and truthful evidence categories.** Tasks: M1-10, M1-11, M1-13–M1-16. Reuse applicable provider, transport and citation checks. **Evidence:** D154 verified a live grounded answer and browser citation navigation. **Pending:** six-case baseline and deployed smoke.
 - [ ] **Unsupported/private-phone questions decline and AI outages leave CV/course/PDF useful.** Tasks: M1-13–M1-16, M1-19. Reuse deterministic policy and synthetic outage evidence. **Pending:** live refusal coverage and hosted smoke.
 - [ ] **No private telephone exposure; only approved professional contact channels.** Tasks: M0-02, M0-03, M0-04, M0-06, M0-08, M0-10, M1-03, M1-13, M1-14, M1-19. Verify: focused synthetic-data regression plus real source/bundle/page/PDF/RAG/metadata/log content review, including the pre-validation transport boundary. **Pending:** real content, artifacts and boundary checks required; never use the actual private number as a fixture.
 - [ ] **Minimum credentials, source authorization, distributed usage limits and spending/time/input controls are active.** Tasks: M1-06, M1-08, M1-11–M1-14, M1-19. Reuse accepted security checks. **Pending:** verify actual deployment configuration, ingress, privacy approval and persistent production accounting.

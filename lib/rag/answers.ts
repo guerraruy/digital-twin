@@ -20,7 +20,7 @@ import {
   noAnswer,
   privateContactQuestion,
   prompt,
-  supportedParagraphs,
+  answerSupportFailure,
 } from "./answer-policy";
 import {
   createChatBoundary,
@@ -240,9 +240,10 @@ function policy(options: Options) {
       signal.throwIfAborted();
       if (
         resolved.errors.length ||
-        canonicalJson(resolved.citations) !== canonicalJson(draft.citations) ||
-        !supportedParagraphs(draft.answer, resolved.citations, evidence)
+        canonicalJson(resolved.citations) !== canonicalJson(draft.citations)
       )
+        throw new BoundaryError("provider_failure");
+      if (answerSupportFailure(draft.answer, resolved.citations, evidence))
         throw new BoundaryError("provider_failure");
       // Return server-resolved references only. Text is still subject to the
       // documented semantic-grounding limitation; no second paid verifier.

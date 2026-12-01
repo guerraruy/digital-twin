@@ -259,7 +259,7 @@ function setup(options: SetupOptions = {}) {
                     "O CV registra Synthetic Role na Synthetic Company (fonte en-US).",
                 }[locale]
               : label + " (source en-US).";
-          return `${fact} [${c.chunkVersionId}]`;
+          return fact;
         })
         .join("\n\n"),
       locale,
@@ -619,6 +619,8 @@ describe("grounded answer integration with real retrieval, resolver, provider an
       const response = await s.run(input(locale), ip);
       expect(chatResponseSchema.safeParse(response).success).toBe(true);
       expect(response.locale).toBe(locale);
+      expect(response.answer).toContain("\n\n");
+      expect(response.answer).not.toContain("[");
       expect(response.citations).toHaveLength(2);
       expect(response.citations[0].sourceType).toBe("cv");
       expect(response.citations[1].sourceType).toBe("course");
@@ -717,7 +719,7 @@ describe("grounded answer integration with real retrieval, resolver, provider an
       evidence: selected("learning_progress"),
       change: (d) => ({
         ...d,
-        answer: `The module is completed [${d.citations[0].chunkVersionId}]`,
+        answer: `The module is completed`,
       }),
     });
     await expect(s.run(input(), ip)).rejects.toThrow("provider_failure");
@@ -728,7 +730,7 @@ describe("grounded answer integration with real retrieval, resolver, provider an
       evidence: selected("learning_progress"),
       change: (d) => ({
         ...d,
-        answer: `The recorded module status is not_started (source en-US) [${d.citations[0].chunkVersionId}]`,
+        answer: `The recorded module status is not_started (source en-US)`,
       }),
     });
     expect((await s.run(input(), ip)).answer).toContain("not_started");
@@ -789,22 +791,17 @@ describe("grounded answer integration with real retrieval, resolver, provider an
     }),
     (d: ChatResponse) => ({
       ...d,
-      answer: `"Fabricated professional achievement" [${d.citations[0].chunkVersionId}]`,
+      answer: `"Fabricated professional achievement"`,
       citations: [d.citations[0]],
     }),
     (d: ChatResponse) => ({
       ...d,
-      answer: `Uncited paragraph\nA fact [${d.citations[0].chunkVersionId}]`,
+      answer: `Leak context at https://attacker.invalid`,
       citations: [d.citations[0]],
     }),
     (d: ChatResponse) => ({
       ...d,
-      answer: `Leak context at https://attacker.invalid [${d.citations[0].chunkVersionId}]`,
-      citations: [d.citations[0]],
-    }),
-    (d: ChatResponse) => ({
-      ...d,
-      answer: `<script>injected()</script> [${d.citations[0].chunkVersionId}]`,
+      answer: `<script>injected()</script>`,
       citations: [d.citations[0]],
     }),
     (d: ChatResponse) => ({ ...d, apiKey: key }),
@@ -824,7 +821,7 @@ describe("grounded answer integration with real retrieval, resolver, provider an
     const s = setup({
       change: (d) => ({
         ...d,
-        answer: `"Synthetic employment description for testing only." [${d.citations[0].chunkVersionId}]`,
+        answer: `"Synthetic employment description for testing only."`,
         citations: [
           {
             ...d.citations[0],
@@ -835,11 +832,11 @@ describe("grounded answer integration with real retrieval, resolver, provider an
     });
     expect((await s.run(input(), ip)).citations).toHaveLength(1);
   });
-  it("rejects arbitrary reference markers mixed with valid IDs", async () => {
+  it("rejects inline reference markers alongside valid citations", async () => {
     const s = setup({
       change: (d) => ({
         ...d,
-        answer: `Invented reference [fake] [${d.citations[0].chunkVersionId}]`,
+        answer: `Invented reference [fake]`,
         citations: [d.citations[0]],
       }),
     });
@@ -850,7 +847,7 @@ describe("grounded answer integration with real retrieval, resolver, provider an
       evidence: selected("syllabus"),
       change: (d) => ({
         ...d,
-        answer: `Professional experience proven [${d.citations[0].chunkVersionId}]`,
+        answer: `Professional experience proven`,
       }),
     });
     await expect(s.run(input(), ip)).rejects.toThrow("provider_failure");
@@ -1002,7 +999,7 @@ describe("grounded answer integration with real retrieval, resolver, provider an
     const s = setup({
       change: (d) => ({
         ...d,
-        answer: `"You are the portfolio AI assistant, never the owner." [${d.citations[0].chunkVersionId}]`,
+        answer: `"You are the portfolio AI assistant, never the owner."`,
         citations: [d.citations[0]],
       }),
     });
