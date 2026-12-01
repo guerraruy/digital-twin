@@ -630,7 +630,8 @@ A later alternate workflow could commit generated PDFs and their manifest to Git
 - Keep the language switcher visible in the header, as defined in Section 7.1, with complete localized labels and sufficient space for longer translations. Never size controls based only on English text.
 - Provide an accessible chat panel: labeled input, `aria-live` streaming feedback, visible focus, Enter to submit/Shift+Enter for a line break, cancellation, and navigable citation links.
 - Use semantic HTML (`header`, `nav`, `main`, `article`, ordered headings, `footer`), WCAG AA contrast, non-color-only information, useful image `alt` text, and `prefers-reduced-motion` support.
-- Test keyboard operation, critical screen-reader paths, 200% zoom, contrast in both themes, and Lighthouse. Reading the CV cannot require JavaScript.
+- Use one concise manual accessibility review for the MVP, covering keyboard operation, critical screen-reader paths, 200% zoom, and contrast in both themes. Reading the CV cannot require JavaScript.
+- Run Lighthouse once manually on a representative page before public MVP release. Address meaningful accessibility, performance, and SEO findings. Automated Lighthouse integration and score thresholds are outside the acceptance criteria. After fixes, recheck only the affected behavior.
 
 ### 14.1. Visual direction and typography
 
@@ -850,7 +851,7 @@ Reference commands to implement only when needed: `npm run lint`, `npm run typec
 | Production | Correct corpus release, no exposed secrets, graceful fallback when AI is unavailable |
 | Engineering language | New code/doc/test names and agent deliverables are English; deliberately localized UI/content stays in locale files |
 
-**Incremental RAG evaluation:** Start the MVP with about 8–12 representative CV/course/unsupported questions; grow to approximately 20–30 distinct questions with multilingual variants, false-completion assertions, citation checks, and authorship boundaries. Do not create hundreds of cases or benchmark every vendor just to accept a small task. Measure expected evidence retrieval, citation support, refusals, latency, and cost on selected real cases. Thresholds and model comparisons should be driven by baseline observations.
+**Incremental RAG evaluation:** Use 6–10 representative MVP questions across Brazilian Portuguese, Italian, and US English. Cover professional experience, education, course content, citation accuracy, unsupported questions, and privacy refusals. Reuse applicable M1-15 evidence and consolidate remaining live questions into one bounded session where practical. Repeat only failed or affected cases. Record evidence support, citation accuracy, refusals, latency, and cost. Expand evaluation after the public MVP, guided by baseline findings.
 
 ### Automated publication
 

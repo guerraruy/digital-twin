@@ -272,9 +272,6 @@ This is governance within existing tasks, not an extra implementation milestone.
   invalidation, and release consistency more deeply than trivial presentation.
   Test critical migrations/RLS/RPC against a real isolated database. Keep paid RAG
   quality evaluation separate from deterministic tests and ordinary PR checks.
-- Do not impose arbitrary coverage quotas, redundant tests, broad snapshots, or
-  excessive locale/theme/provider matrices. Documentation-only edits need content
-  and consistency review rather than an application test suite.
 - Inspect existing scripts before running commands. The specification's
   `npm run rag:index`, `rag:inspect`, `rag:eval`, `translate:cv`,
   `validate:translations`, `pdf:generate`, and `pdf:verify` are intended interfaces,
@@ -282,6 +279,25 @@ This is governance within existing tasks, not an extra implementation milestone.
   implemented; pin dependencies with lockfiles.
 - Report what changed, checks actually performed, and remaining limitations.
   Never invent passing tests, metrics, completed milestones, or deployment results.
+
+## Risk-based testing policy
+
+- Run only the checks needed for the behavior being implemented or modified.
+  Prefer focused regression tests and prioritize security, data integrity, and
+  essential user-facing functionality.
+- Reuse previously accepted evidence when the relevant implementation and
+  configuration remain unchanged. Reserve comprehensive regression testing for
+  meaningful integration or release boundaries. Small changes call for focused
+  checks, without routine full-suite reruns.
+- Use manual acceptance when it gives sufficient evidence. Documentation-only
+  edits need content and consistency review.
+- Keep implementation and verification proportional to project scope and risk.
+  Avoid redundant tests, excessive edge-case matrices, arbitrary coverage quotas,
+  broad snapshots, and unnecessary test infrastructure. Retain useful existing
+  tests even when focused verification omits them from a particular run.
+- Preserve mandatory security and correctness checks. When work changes a protected
+  boundary or a deployment changes the operating environment, verify the affected
+  behavior with the appropriate level of evidence.
 
 ## Test evidence retention policy
 
