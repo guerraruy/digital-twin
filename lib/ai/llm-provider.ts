@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 
 export const llmRequestSchema = z.strictObject({
+  responseFormat: z.literal("chat-response").optional(),
   system: z
     .string()
     .min(1)

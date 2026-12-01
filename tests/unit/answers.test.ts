@@ -25,7 +25,10 @@ import {
   prompt,
   answerContextBudget,
 } from "../../lib/rag/answer-policy";
-import { serializeGeminiRequest } from "../../lib/ai/gemini-request";
+import {
+  GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
+  serializeGeminiRequest,
+} from "../../lib/ai/gemini-request";
 import { createCitationResolver } from "../../lib/rag/citations";
 import { preparedRequestBytes } from "../../lib/security/chat-boundary";
 import { llmRequestSchema } from "../../lib/ai/llm-provider";
@@ -450,7 +453,11 @@ describe("prepared evidence byte budget regression", () => {
       expect(result.citations.length).toBeLessThanOrEqual(2);
       expect(
         Buffer.byteLength(JSON.stringify(s.sent.generation), "utf8"),
-      ).toBeLessThanOrEqual(7000);
+      ).toBeLessThanOrEqual(
+        answerContextBudget.maxSerializedRequestBytes +
+          GEMINI_CHAT_SCHEMA_TOKEN_RESERVE -
+          1,
+      );
       const { model, ...counted } = (
         s.sent.count as { generateContentRequest: { model: string } }
       ).generateContentRequest;

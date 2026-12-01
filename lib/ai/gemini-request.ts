@@ -1,9 +1,42 @@
 import "server-only";
+import { z } from "zod";
+import { chatResponseSchema } from "../rag/answer-schema";
 import { LLMError, llmRequestSchema, type LLMRequest } from "./llm-provider";
 
-/** The only input serializer for counting AND generation. No schemas/tools/cache,
- * files, labels, extra instructions or unknown fields can enter this wire shape.
- * Generation controls are not input text; output/thinking is reserved separately. */
+const responseJsonSchema = z.toJSONSchema(chatResponseSchema, {
+  override({ jsonSchema }) {
+    // Send only structural constraints supported by Gemini. The full Zod
+    // schema and evidence checks still validate the assembled response.
+    for (const key of Object.keys(jsonSchema)) {
+      if (
+        ![
+          "type",
+          "properties",
+          "required",
+          "additionalProperties",
+          "items",
+          "maxItems",
+        ].includes(key)
+      )
+        delete jsonSchema[key];
+    }
+  },
+});
+delete responseJsonSchema.$schema;
+const structuredOutput = {
+  responseMimeType: "application/json",
+  responseJsonSchema,
+};
+
+// countTokens can omit the schema. Reserve one token per serialized UTF-8 byte
+// of the structured-output configuration, including its keys and delimiters.
+export const GEMINI_CHAT_SCHEMA_TOKEN_RESERVE = Buffer.byteLength(
+  JSON.stringify(structuredOutput),
+  "utf8",
+);
+
+/** Serialize once in the same shape for counting and generation. Only a fixed
+ * server-owned response schema can enter generationConfig. */
 export function serializeGeminiRequest(
   request: LLMRequest,
   maxOutputTokens: number,
@@ -11,7 +44,7 @@ export function serializeGeminiRequest(
 ): string {
   const result = llmRequestSchema.safeParse(request);
   if (!result.success) throw new LLMError("invalid_input");
-  const { system, messages } = result.data;
+  const { system, messages, responseFormat } = result.data;
   if (
     messages.at(-1)?.role !== "user" ||
     Buffer.byteLength(system + messages.map((m) => m.text).join(""), "utf8") >
@@ -27,6 +60,7 @@ export function serializeGeminiRequest(
     generationConfig: {
       maxOutputTokens,
       thinkingConfig: { thinkingLevel: "MINIMAL", includeThoughts: false },
+      ...(responseFormat === "chat-response" ? structuredOutput : {}),
     },
   });
 }

@@ -225,6 +225,19 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M1-15 native Gemini structured outputs (D153)
+
+December 1, 2026. Reused the approved Gemini REST adapter, project-local Zod
+and Vitest, and the private integration harness with the existing PostgREST
+and Redis controls. The owner authorized one React CV submission after focused
+checks passed. Counting and streaming used the same schema-bearing request.
+A 899-token schema reserve brought the official 1,430-token count to 2,329
+against the existing 2,346-token ceiling. The single response passed JSON,
+contract, request metadata and citation resolution checks, then failed at
+`paragraph_support`. No response was accepted. No retry or follow-up
+investigation occurred. M1-15 remains **In progress**.
+[Verification and bounded live result](docs/verification/M1-15.md#d153--native-gemini-structured-outputs)
+
 ### M1-15 grounded acceptance after the validation fix (D152)
 
 December 1, 2026. One owner-authorized React CV submission with Flash-Lite
@@ -4281,6 +4294,7 @@ The following checkpoint states are historical and superseded by D57.
 - **D141 offline 60-second review:** Existing transport/boundary/admission caps reject 60 seconds; fixed 40-second Redis lease cannot safely cover it. Synthetic check passes; conditional real test stopped before external calls/reservation. Minimal explicit test-only deadline plus matching lease/receipt change proposed, not implemented. Production remains 20 seconds, last-verified USD 0.08 untouched; **In progress**.
 - **D142 private 60/80-second policy:** Explicit opaque capability isolates the authorized local test; production remains 20/40. Offline verification passes; one real attempt returns Gemini 503 in 14.191 seconds, no timeout or validated answer. Count 1,419; ledger USD 0.08 preserved plus USD 0.02 retained/reconciled, total USD 0.10. Cleanup passes, no retries. **In progress**.
 - **D143 checkpoint:** Offline provider evidence, all 48 pending files, secrets/integrity and public/test isolation reviewed for the explicitly authorized scoped commit. No new live calls; HTTP 503 availability cause remains unconfirmed. Completed implementation is preserved separately from pending actual grounded-answer/refusal/human accessibility acceptance. **In progress**.
+- **D153 structured outputs:** Focused checks passed. The single authorized React CV submission reached `paragraph_support` and produced no accepted response. Grounded answer, browser citation navigation, live refusal and manual accessibility acceptance remain open. **In progress**. [D153 verification](docs/verification/M1-15.md#d153--native-gemini-structured-outputs)
 
 #### M1-16 — Measure the initial multilingual RAG baseline
 
@@ -4292,7 +4306,7 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance:** Real approved sources ground results; weak cases and limitations are explicit; API failures/incomplete runs remain reported as pending, not passes.
 - **Verification/rationale:** Keep the bounded provider-backed baseline separate from PR checks. Validate only the changed dataset or CLI behavior offline.
 - **Done/evidence:** Record release/fingerprint/model/prompt versions, measured report and disposition of MVP-blocking failures. **Assistance:** T07/T10.
-- **M1-15 evidence for the baseline:** The React CV case is pending a successful grounded result. D152 is a failed attempt at the JSON syntax stage, with measured latency and cost. [D152 evidence](docs/verification/M1-15.md#d152--one-grounded-attempt-after-the-validation-fix)
+- **M1-15 evidence for the baseline:** The React CV case is pending a successful grounded result. D153 records a 3,338 ms attempt that reached `paragraph_support`, with USD 0.001599 estimated provider cost. Record it as a failed professional-experience case. [D153 evidence](docs/verification/M1-15.md#d153--native-gemini-structured-outputs)
 
 #### M1-17 — Run reproducible CI validation without production secrets
 

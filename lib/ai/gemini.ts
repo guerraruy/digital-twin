@@ -6,7 +6,10 @@ import {
   type LLMRequest,
   type LLMUsage,
 } from "./llm-provider";
-import { serializeGeminiRequest } from "./gemini-request";
+import {
+  GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
+  serializeGeminiRequest,
+} from "./gemini-request";
 import {
   observeGeminiHttpFailure,
   type GeminiHttpFailureObserver,
@@ -125,6 +128,10 @@ export function createGeminiProvider(
         config.maxOutputTokens,
         config.maxInputBytes,
       );
+      const schemaReserve =
+        request.responseFormat === "chat-response"
+          ? GEMINI_CHAT_SCHEMA_TOKEN_RESERVE
+          : 0;
       if (config.maxOutputTokens > 1024)
         throw new LLMError("invalid_configuration");
       const controller = new AbortController();
@@ -242,12 +249,15 @@ export function createGeminiProvider(
           ) !== body
         )
           throw new LLMError("invalid_input");
+        const tokens = counted.data.totalTokens + schemaReserve;
+        if (tokens > GEMINI_MAX_COUNTED_INPUT_TOKENS)
+          throw new LLMError("invalid_input");
         proofs.set(request, {
           body,
-          tokens: counted.data.totalTokens,
+          tokens,
           expires: Date.now() + config.timeoutMs,
         });
-        return counted.data.totalTokens;
+        return tokens;
       } catch (error) {
         if (controller.signal.aborted)
           throw new LLMError((controller.signal.reason as LLMError).code);

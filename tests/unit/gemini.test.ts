@@ -146,6 +146,27 @@ describe("Gemini LLM provider contract (offline)", () => {
       });
     },
   );
+  it("assembles structured JSON across SSE frames, text parts and UTF-8 byte splits", async () => {
+    const first = candidate('{"answer":"Olá 🧪', null);
+    first.candidates[0].content.parts.push({ text: " " }, { text: "\\" });
+    const { provider } = setup(
+      response(
+        [first, candidate('u00ea"}'), { usageMetadata: usage }],
+        1,
+        true,
+      ),
+    );
+    const events = await collect(provider, {
+      ...request,
+      responseFormat: "chat-response",
+    });
+    const text = events
+      .flatMap((event) => (event.type === "text" ? [event.text] : []))
+      .join("");
+    expect(text).toBe('{"answer":"Olá 🧪 \\u00ea"}');
+    expect(JSON.parse(text)).toEqual({ answer: "Olá 🧪 ê" });
+    expect(events.at(-1)?.type).toBe("done");
+  });
   it("reports cumulative usage once rather than summing chunks; suppresses thoughts", async () => {
     const { provider } = setup(
       response([

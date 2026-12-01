@@ -113,8 +113,8 @@ function policy(options: Options) {
       let built: Pick<PreparedRequest, "request" | "context"> = decline();
       if (!refusal) {
         // Keep complete ranked chunks, with room for fixed instructions, history
-        // and citation metadata. This byte target is not a token estimate; count
-        // the single final request officially before any generation.
+        // and citation metadata. The fixed response schema has its own token
+        // reserve when counting the final request before generation.
         let fits = false;
         for (
           let count = Math.min(evidence.length, answerContextBudget.maxChunks);
@@ -130,7 +130,10 @@ function policy(options: Options) {
             authorized.citations.slice(0, count),
           );
           const candidate = {
-            request: prompted.request,
+            request: {
+              ...prompted.request,
+              responseFormat: "chat-response" as const,
+            },
             context: selected.map((r) => r.content),
           };
           if (
@@ -138,7 +141,7 @@ function policy(options: Options) {
             preparedRequestBytes(candidate) <= limits.maxRequestBytes &&
             Buffer.byteLength(
               serializeGeminiRequest(
-                candidate.request,
+                prompted.request,
                 limits.maxOutputTokens,
                 limits.maxRequestBytes,
               ),
