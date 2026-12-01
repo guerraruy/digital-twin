@@ -225,6 +225,112 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M1-15 final session attempt and handoff (D150)
+
+December 1, 2026. The owner accepted ledger and bridge preflight and authorized
+one React CV question with the corrected private runner. Admission, Voyage,
+restricted retrieval, Gemini counting and Flash-Lite generation each reached
+HTTP 200. The application returned a safe `provider_failure` in 3,996 ms.
+No answer or citation was accepted. The December ledger retained the USD 0.02
+reservation. No retry or follow-up investigation was performed.
+
+M1-15 remains **In progress**. The next session should review response
+validation offline using the accepted answer contract and synthetic fixtures.
+Preserve the deadline, accounting and citation rules. Schedule the next
+grounded question only after a focused review and explicit authorization.
+Browser citation navigation, live refusal and the manual accessibility review
+remain pending. See [final session evidence](docs/verification/M1-15.md#d150--final-grounded-attempt-and-session-handoff).
+
+### M1-15 recovered ledger and restricted bridge (D149)
+
+December 1, 2026. The owner confirmed December and January opening balances
+of USD 0.00. The existing namespace and epoch were recovered and read back.
+The standalone Flash-Lite synthetic diagnostic remains recorded separately.
+The retained corpus and temporary restricted bridge passed preflight using
+the available pinned Python 3.14.5 and PostgREST 16.5. No dependencies or
+infrastructure were added.
+
+The one local submission returned `unavailable` before Redis admission
+because the private runner compared the configured endpoint with a
+normalized URL. The runner comparison was corrected offline. The bridge
+and credentials were cleaned up, the recovered ledger remained unchanged,
+and no second question was submitted. M1-15 remains **In progress**.
+See [verification](docs/verification/M1-15.md#d149--ledger-recovery-and-grounded-submission).
+
+### M1-15 monthly ledger recovery and rollover correction (D148)
+
+December 1, 2026. The owner approves in-place recovery in the existing Redis
+namespace and epoch, conditional on confirmed opening balances, plus one
+grounded question after preflight. Existing Node, Vitest and the approved
+Upstash REST adapter suffice. The admission script can now advance across a
+gap using both reconciled counters. Adjacent rollovers keep their existing
+behavior, and missing or invalid balances fail closed.
+
+The available records do not establish December spending or January
+reservations. No opening balance was set and no question was submitted.
+See [focused verification and recovery requirements](docs/verification/M1-15.md#d148--monthly-ledger-recovery-and-rollover).
+M1-15 remains **In progress**.
+
+### M1-15 restored Redis ledger preflight (D147)
+
+December 1, 2026. The owner restored the prior backup to the replacement
+Upstash database and authorized one grounded question conditional on preflight.
+Reused the approved local Node runtime and read-only ledger preflight. Redis
+returned HTTP 200 and the restored namespace and epoch matched. Redis confirmed
+December UTC while the ledger still recorded October with November as its next
+month. The December and January budgets were absent. The existing admission
+code cannot advance across that gap. The run stopped before opening the
+PostgreSQL bridge, submitting a question, or reserving funds. M1-15 remains
+**In progress**. See [verification](docs/verification/M1-15.md#d147--restored-redis-ledger-preflight).
+
+### M1-15 Next.js security patch and grounded preflight (D146)
+
+December 1, 2026. The owner accepts the Flash-Lite change and authorizes the
+Next.js patch and one bounded grounded attempt. Use the existing project npm
+and Vitest tools, Vercel's installed T14 guidance, and the 16.4.6 bundled T15
+route-handler/upgrade documentation. The previously approved PostgREST,
+Psycopg and Upstash path remains the grounded-test path. No new tool or
+infrastructure is needed for the completed framework work.
+
+Pin Next.js 16.4.6, the latest stable 16.x release checked in npm and Vercel's
+release listing. It includes the fixes documented in Vercel's 16.4.5 security
+release. The matching environment and SWC packages are the only transitive
+changes. Typecheck, focused route and CSP checks, the production build and the
+loopback CSP HTTP verification passed. The strict CSP version pin was updated
+after review of the actual framework output.
+
+The configured Upstash hostname returned `ENOTFOUND` within and outside the
+sandbox. Its ledger and month continuity could not be verified. The recorded
+private bridge and credential handoff were also unavailable. No question,
+provider or retrieval calls, reservation or ledger writes occurred. M1-15
+remains **In progress**. See [verification](docs/verification/M1-15.md#d146--nextjs-security-patch-and-grounded-preflight).
+
+### M1-15 Flash-Lite model switch (D145)
+
+December 1, 2026. The owner approves `gemini-3.5-flash-lite` and one bounded
+synthetic generation on the existing Gemini Developer API. The owner confirms
+the dedicated Digital Twin project has paid billing and credits. The scope
+preserves the existing infrastructure and accounting. M1-15 remains In progress.
+
+| Tool | Decision for M1-15 |
+| --- | --- |
+| Installed [Node](https://nodejs.org/) and [Vitest](https://vitest.dev/), OpenJS and Vitest maintainers | Reuse the pinned local runtime and test runner for scoped verification. Stubs require no credentials. The one live operator run uses the ignored Gemini key only for the existing Google REST endpoint. |
+| [Gemini REST](https://aistudio.google.com/api-reference/generate-content) and [token counting](https://aistudio.google.com/api-reference/tokens/count-tokens), Google | Reuse the installed project adapter. Google's [model and price reference](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) and [thinking guide](https://aistudio.google.com/docs/thinking#thinking-levels) document the stable ID, standard paid pricing and minimal thinking. |
+| [Google Gen AI SDK](https://github.com/googleapis/js-genai), Google, Apache-2.0 | Leave uninstalled. No SDK, new Skill, plugin, dependency, or account connection is needed for this REST configuration change. |
+
+Standard paid pricing is USD 0.30 per million input tokens and USD 2.50 per
+million output tokens including thinking. The existing 2,346 total counted-input
+and 1,024 output-plus-thinking caps fit the USD 0.02 request allowance with the
+full existing Voyage reserve. Keep the USD 5 monthly ceiling and 20-second
+production deadline. Revalidate the price table before March 1, 2027, the
+internal fail-closed review deadline.
+
+The single synthetic Flash-Lite generation passed within the production
+deadline. Typecheck and 208 focused tests passed. The production build
+compiled and generated pages, then stopped at the Next.js security advisory
+for 16.4.2. Upgrade to a verified patched version before release. See
+[verification and the next grounded acceptance step](docs/verification/M1-15.md#d145--flash-lite-synthetic-generation).
+
 ### MVP completion and verification decision (D144)
 
 December 1, 2026. The owner approves a focused path to the public MVP at
@@ -4074,7 +4180,7 @@ The following checkpoint states are historical and superseded by D57.
 
 - **Objective/output:** A working Gemini adapter implements a narrow shared `LLMProvider` streaming/cancellation/error/usage contract.
 - **Files:** `lib/ai/{llm-provider,gemini}.ts`, phase-aware server config, `.env.example`, provider contract tests.
-- **Steps/bounds:** Reverify exact `gemini-3.8-flash` ID, supported reasoning settings, SDK/account/region/quota/pricing; configure time/token limits and safe streaming. Evaluate compatible LangChain model integration; choose one implementation path. No OpenAI stub claimed as working, silent model replacement, or public selector.
+- **Steps/bounds:** Verify the approved model ID, reasoning settings, account/region access, quota and pricing. Configure time/token limits and safe streaming through one implementation path. D145 records the MVP switch to `gemini-3.5-flash-lite`; the original M1-11 evidence is retained below.
 - **Acceptance:** Deterministic stream/error/cancel contract passes; an authorized H4 minimal live smoke verifies actual model access. Missing OpenAI/auth keys do not block a Gemini-only runtime or static build.
 - **Verification/rationale:** Stubbed provider integration plus one bounded authorized API smoke, distinct from RAG evaluation.
 - **Done/evidence:** Record verified model/SDK/limits and smoke result; document phase-specific env requirements. **Assistance:** T02/T10.
