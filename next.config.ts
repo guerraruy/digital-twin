@@ -31,6 +31,13 @@ export default async function configureNext() {
   );
   return createNextIntlPlugin("./i18n/request.ts")({
     ...nextConfig,
+    outputFileTracingIncludes: {
+      // These manifest-driven file reads are invisible to the serverless tracer.
+      "/api/chat": [
+        "./content/sources.yaml",
+        ...sources.map(({ entry }) => `./${entry.path}`),
+      ],
+    },
     env: { STATIC_PUBLIC_COURSE_SLUGS: JSON.stringify(slugs) },
   });
 }

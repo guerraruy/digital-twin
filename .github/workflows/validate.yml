@@ -1,6 +1,7 @@
 name: MVP validation
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -10,6 +11,7 @@ permissions:
 
 jobs:
   validate:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
@@ -28,3 +30,108 @@ jobs:
           enable-cache: false
       - name: Validate clean checkout
         run: bash scripts/validate-ci.sh
+
+  prepare-release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    environment: mvp-release
+    concurrency:
+      group: mvp-release
+      cancel-in-progress: false
+    env:
+      SITE_URL: https://ruyguerra.dev
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      VERCEL_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Require owner-approved CLI use
+        env:
+          APPROVED: ${{ vars.MVP_VERCEL_CLI_APPROVED }}
+        run: test "$APPROVED" = "68.2.0"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.3"
+          enable-cache: false
+      - name: Validate locked release inputs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(npm --version)" = "10.9.9"
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+          uv python install "$(cat services/knowledge/.python-version)" --no-bin
+          UV_PYTHON_DOWNLOADS=never uv sync --locked --project services/knowledge
+          npm run validate:cv
+          npm run validate:courses
+          npm run validate:translations
+          services/knowledge/.venv/bin/python scripts/hosted_release.py inputs > /dev/null
+      - name: Verify the hosted ready release
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_RUNTIME_TOKEN: ${{ secrets.SUPABASE_RUNTIME_TOKEN }}
+        run: |
+          services/knowledge/.venv/bin/python scripts/hosted_release.py hosted \
+            --revision "$GITHUB_SHA" --receipt "$RUNNER_TEMP/hosted-corpus.json"
+      - name: Generate and verify all current PDFs
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/ms-playwright
+        run: |
+          ./node_modules/.bin/playwright-core install chromium --no-shell --no-progress
+          npm run pdf:generate
+          npm run pdf:verify
+      - name: Install approved Vercel CLI
+        run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund --save-exact vercel@68.2.0
+      - name: Build the Vercel prebuilt artifact
+        env:
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          test -n "$VERCEL_TOKEN"
+          mkdir .vercel
+          node --input-type=module <<'JS'
+          import { writeFileSync } from "node:fs";
+          const { VERCEL_ORG_ID: orgId, VERCEL_PROJECT_ID: projectId } = process.env;
+          if (!/^(team|user)_[A-Za-z0-9]+$/.test(orgId ?? "") || !/^prj_[A-Za-z0-9]+$/.test(projectId ?? ""))
+            throw new Error("Missing Vercel project or scope ID");
+          writeFileSync(".vercel/project.json", JSON.stringify({
+            orgId, projectId, settings: { framework: "nextjs", nodeVersion: "22.x" },
+          }), { flag: "wx" });
+          JS
+          token="$VERCEL_TOKEN"
+          unset VERCEL_TOKEN
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" build --prod --token "$token"
+          if grep -Fq -- "$token" .vercel/output/builds.json; then
+            echo "Vercel build metadata contains an unredacted credential." >&2
+            exit 1
+          fi
+      - name: Verify and package the matching release
+        run: |
+          npm run verify:pdf:build
+          DIGITAL_TWIN_BUILD_MODE=final npm run verify:csp
+          git diff --exit-code HEAD
+          mkdir "$RUNNER_TEMP/mvp"
+          services/knowledge/.venv/bin/python scripts/hosted_release.py artifact \
+            --revision "$GITHUB_SHA" --receipt "$RUNNER_TEMP/hosted-corpus.json" \
+            > "$RUNNER_TEMP/mvp/release.json"
+          tar -czf "$RUNNER_TEMP/mvp/mvp-prebuilt.tar.gz" \
+            .vercel/output/builds.json .vercel/output/config.json \
+            .vercel/output/static .vercel/output/functions
+          cd "$RUNNER_TEMP/mvp"
+          sha256sum mvp-prebuilt.tar.gz release.json > SHA256SUMS
+          cat SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain the verified release
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mvp-prebuilt-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mvp/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

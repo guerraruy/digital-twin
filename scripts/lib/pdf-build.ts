@@ -148,6 +148,13 @@ export async function verifyDeliveryOutput(
 }
 
 export async function verifyFinalBuild(root = process.cwd()) {
+  const validationOnly = await safePdfPath(root, ".next/validation-only");
+  if (
+    await lstat(validationOnly).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+    })
+  )
+    throw new Error("Validation-only output is not publishable");
   const path = await safePdfPath(root, ".next/pdf-delivery.json");
   if (!(await lstat(path)).isFile())
     throw new Error("Final build completion record required");

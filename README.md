@@ -52,6 +52,12 @@ validation-only and removes its PDF delivery receipt so the supported start and
 verification commands reject that output. Use a separate release preparation
 checkout for deployable artifacts.
 
+## Hosted MVP release preparation
+
+The protected Actions job binds the accepted hosted corpus, three verified PDFs,
+and the Vercel prebuilt artifact to one revision. See the [operator runbook](docs/hosted-mvp-release.md)
+for owner setup, credentials, and release evidence.
+
 ## Verification and production-mode preview
 
 ```sh

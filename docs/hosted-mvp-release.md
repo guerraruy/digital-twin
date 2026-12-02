@@ -1,0 +1,196 @@
+# Hosted MVP release preparation
+
+This runbook prepares the first Vercel artifact for `https://ruyguerra.dev`.
+GitHub Actions verifies the hosted copy of D97, generates three current CV PDFs,
+and builds a production-target Vercel artifact. The job ends at artifact
+retention. The first reachable staging URL and public domain assignment require
+separate authorization under M1-19.
+
+## Required owner setup for M1-18
+
+1. **Supabase.** In the dashboard select a dedicated project for this corpus.
+   Reuse a suitable existing project or approve a Free project in the intended
+   EU region. Open **Connect**, copy the direct or IPv4 **Session pooler**
+   parameters (port 5432), and download the project CA under the database SSL
+   settings. In **Project Settings → API Keys**, copy the `sb_publishable_` key.
+   Keep the Postgres password in an owner-controlled credential store.
+   [Supabase connections](https://supabase.com/docs/guides/database/connecting-to-postgres)
+2. **Vercel.** Reuse the intended project. Under **Settings → Git**, disconnect
+   any repository integration and remove any independent deployment hooks, after
+   checking whether another workflow depends on them. If no project exists,
+   authorize creating an empty one using `vercel project add` in the intended
+   scope. Under **Settings → General**, use the repository root, Next.js and
+   Node.js 22.x. Under **Settings → Environments → Production**, disable
+   **Auto-assign Custom Production Domains**. Record the Project ID under
+   **Settings → General** and the scope ID under **Team Settings → General**.
+   In **Account Settings → Tokens**, create the narrowest available scoped,
+   expiring token for the preparation run. Retain the existing domain/DNS
+   configuration.
+   [Project CLI](https://vercel.com/docs/cli/project) ·
+   [Git settings](https://vercel.com/docs/project-configuration/git-settings) ·
+   [Staged production builds](https://vercel.com/docs/deployments/promoting-a-deployment)
+3. **GitHub.** Under **Settings → Environments**, create `mvp-release`. Limit
+   deployment branches to `main`, protect the branch from unreviewed writes,
+   and require an owner reviewer where supported. Add the environment variables
+   `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `VERCEL_ORG_ID` and
+   `VERCEL_PROJECT_ID`, and the environment secrets `SUPABASE_RUNTIME_TOKEN`
+   and `VERCEL_TOKEN`. Set `MVP_VERCEL_CLI_APPROVED=68.2.0` only after
+   approving the CLI and official artifact-upload action for this job.
+   A private GitHub Free repository lacks environments. For an existing private
+   Pro/Team repository, use the protected `main` branch and owner-controlled
+   manual dispatch since environment reviewers are unavailable there. Confirm
+   runner/artifact allowance before dispatch. Preserve repository visibility.
+   [GitHub environment availability](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+
+### Initialize and transfer the D97 corpus
+
+Have the owner authorize this transfer and the four SQL migrations on the
+chosen project. Confirm the five application tables are absent before applying
+first-time migrations. Use the **SQL Editor** as the project database
+administrator. Bootstrap these PostgreSQL 16+ roles on a fresh project:
+
+```sql
+create extension if not exists vector with schema extensions;
+create role digital_twin_owner nologin noinherit;
+create role digital_twin_indexer nologin noinherit;
+create role digital_twin_publisher nologin noinherit;
+create role digital_twin_runtime nologin noinherit;
+
+grant digital_twin_owner, digital_twin_publisher, digital_twin_indexer
+  to postgres with inherit false, set true;
+grant usage, create on schema public to digital_twin_owner;
+grant usage on schema extensions to digital_twin_owner;
+```
+
+Apply the four [migration files](../supabase/migrations/) in filename order.
+Use the existing transactions in each file. If the hosted administrator
+cannot perform ownership assignment, stop and check its role and grants.
+For the Data API, confirm `public` is exposed. Remove any grants inherited
+from the managed project's default `service_role` grants on these application
+objects, give the gateway SET access to the runtime role, and reload the schema.
+
+```sql
+begin;
+set local role digital_twin_owner;
+revoke all on public.sources, public.documents, public.document_chunks,
+  public.corpus_releases, public.corpus_release_documents from service_role;
+reset role;
+set local role digital_twin_publisher;
+revoke all on function public.retrieve_chunks(extensions.vector, text, text, integer, jsonb)
+  from service_role;
+revoke all on function public.transition_corpus_release(text, text, jsonb, text)
+  from service_role;
+reset role;
+grant digital_twin_runtime to authenticator with inherit false, set true;
+notify pgrst, 'reload schema';
+commit;
+```
+
+In the SQL Editor, check that only the runtime role among `anon`,
+`authenticated`, `service_role`, `digital_twin_indexer` and
+`digital_twin_runtime` passes `has_function_privilege` for retrieval.
+Confirm all five tables have RLS and FORCE RLS, and that
+`digital_twin_runtime` has no table grants.
+
+On the authorized workstation, start the retained corpus using the accepted
+[D102 procedure](verification/M1-08-D102.md). Use private mode-0600 libpq
+service and password files, outside the repository:
+
+| Service section           | Connection fields                                                                                                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[digital_twin_retained]` | `host=127.0.0.1`, `port=55474`, `dbname=digital_twin_corpus`, the retained login authorized to SET `digital_twin_indexer`.                                                   |
+| `[digital_twin_hosted]`   | Direct or session pooler `host`, `port=5432`, `dbname=postgres`, database admin `user` from **Connect**, `sslmode=verify-full` and `sslrootcert` pointing to the project CA. |
+
+With `PGSERVICEFILE` and `PGPASSFILE` pointing to those files, and
+`SUPABASE_PROJECT_REF` set to the authorized project reference, run from the
+repository root:
+
+```sh
+services/knowledge/.venv/bin/python scripts/transfer-hosted-corpus.py
+```
+
+The source transaction is read-only. The target transaction inserts original
+UUIDs, rows and vectors as the indexer, then calls the existing publication
+function to move the release from `indexing` to `ready`. Its read-back compares
+all five tables and ordered binary vectors to the retained database. A mismatch
+aborts the transaction. An already identical copy is verified in place. If
+commit acknowledgement is lost, reconcile with a fresh authorized connection
+before retrying. Revoke temporary owner, publisher and indexer SET memberships
+from the migration operator after transfer, and stop the retained database using
+its accepted procedure. Preserve the retained volume and recovery backup.
+
+Use an expiring JWT with `role=digital_twin_runtime`, valid subject and the
+project's signing setup. In **Project Settings → JWT Keys**, use an existing
+approved signer or follow Supabase's documented imported ES256 signing-key
+procedure on the dedicated project. Set the token issuer, audience, timestamps
+and matching `kid` as documented. Approve any new signer or CLI setup separately
+before use. Keep the signing key with the operator and store only the scoped
+bearer token in GitHub and Vercel. Use the publishable key as the separate
+`apikey` header. Plan renewal before the token expires.
+[Supabase signing keys](https://supabase.com/docs/guides/auth/signing-keys#how-to-create-mint-jwts-if-access-to-the-private-key-or-shared-secret-is-not-possible)
+
+After the owner authorizes pushing the verified commit, dispatch **Actions →
+MVP validation → Run workflow → main**. Approve the protected job as applicable.
+The job checks current source/translation inputs and reads the full expected
+chunk set over the hosted RPC. It checks wrong pins, anonymous RPC denial and
+runtime table denial before PDF and build work. The artifact includes release
+and embedding identity, source SHA, PDF manifest and per-PDF hashes, and the
+Vercel tarball. The job summary records SHA-256 checksums. Artifacts expire after
+14 days. Retain the run URL and artifact digest in the verification report.
+Record the hosted transfer vector digest and restricted grants from this run.
+
+## Runtime settings before the separately authorized preview
+
+In **Vercel → Project → Settings → Environment Variables**, choose
+**Production** for the staged production candidate. Use **Secret** for tokens,
+keys and identity secrets. Verify runtime configuration against `release.json`
+before any traffic. Enable Vercel's system variables so the application sees
+`VERCEL=1`. The build sets the canonical URL separately in Actions. Provider
+credentials are used only by the Vercel runtime.
+[Vercel environment settings](https://vercel.com/docs/environment-variables/managing-environment-variables)
+
+| Group                | Settings                                                                                                                                                                                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canonical and corpus | `SITE_URL=https://ruyguerra.dev`, `RAG_CORPUS_RELEASE_ID` and `EMBEDDING_FINGERPRINT` from the receipt, and compact `EMBEDDING_SPACE_JSON` from its `embedding_space` object.                                                                              |
+| Retrieval            | Matching `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_RUNTIME_TOKEN` (Secret).                                                                                                                                                                    |
+| Voyage               | `EMBEDDING_PROVIDER=voyage`, `EMBEDDING_MODEL=voyage-context-4`, `EMBEDDING_DIMENSIONS=1024`, `VOYAGE_API_KEY` (Secret).                                                                                                                                   |
+| Gemini               | `LLM_PROVIDER=gemini`, `LLM_CHAT_MODEL=gemini-3.5-flash-lite`, `GEMINI_API_KEY` (Secret). Defaults preserve 20 seconds, 16,384 request bytes, 2,346 counted input tokens and 1,024 output plus thinking tokens.                                            |
+| Distributed budget   | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (Secret), stable production-only `CHAT_LIMITER_NAMESPACE` and `CHAT_LIMITER_EPOCH`, fresh `CHAT_IDENTITY_SECRET` (Secret, at least 32 characters). Leave previous-secret fields unset on first setup. |
+| Activation           | Keep `CHAT_PROXY_VERIFIED`, `CHAT_PRIVACY_REVIEWED` and `CHAT_DEPLOYMENT_APPROVED` false until their checks and approvals are recorded. Set `CHAT_TRUSTED_PROXY=vercel` only for direct Vercel ingress.                                                    |
+
+- Reuse the approved Upstash Redis instance if it is active and suitable. In
+  **Database → Configuration** confirm eviction and auto-upgrade are disabled.
+  Create only the production namespace in that instance. Before activation,
+  authorize one operator initialization using the existing
+  `createServerUpstashLimiter().initialize(currentMonthMicrousd, nextMonthMicrousd)`.
+  Review opening balances from actual usage and confirm the persistent
+  health/epoch and two UTC month keys. Preserve the namespace and epoch across
+  deploys and rotations. Never reset a lost ledger by rotating them. The
+  application keeps its existing quota, concurrency limits, $0.02 reservation
+  and $5 UTC monthly budget.
+  [M1-12 ledger contract](verification/M1-12.md) ·
+  [Upstash eviction](https://upstash.com/docs/redis/features/eviction)
+- Confirm the chosen providers' region, quota and data terms. Review the
+  localized visitor notice, approved contact, retention and lack of raw
+  prompt/IP logging. Use direct Vercel ingress and verify its trusted header
+  handling on the staged URL before granting public chat approval.
+  [Vercel request headers](https://vercel.com/docs/headers/request-headers)
+
+For the later smoke, use a staged **production-target** deployment of the
+verified tarball. Vercel can assign the public domain to that same deployment
+after acceptance. Promotion of a Preview-environment deployment rebuilds the
+application. Scope the future promotion to the recorded staged deployment ID.
+[Promotion rules](https://vercel.com/docs/deployments/promoting-a-deployment)
+
+## Free-tier fit and optional changes
+
+Official terms checked December 2, 2026. Confirm account-specific eligibility,
+remaining quota, region and terms before activation.
+
+| Service  | MVP choice and constraints                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supabase | Free 500 MB and 5 GB egress are ample for 33 vectors and light traffic. It can pause after a week of low activity and lacks automatic backups. Keep the retained recovery copy. Consider a paid plan only if downtime becomes unacceptable. [Pricing](https://supabase.com/pricing) · [Pausing](https://supabase.com/docs/guides/platform/free-project-pausing)                                                                                                                                                               |
+| Vercel   | Hobby capacity suits a small personal site, subject to its non-commercial rule. Confirm the use of this portfolio qualifies. If it promotes paid services or otherwise falls outside Hobby terms, Pro is $20/month before applicable tax and overage, and needs approval. [Fair use](https://vercel.com/docs/limits/fair-use-guidelines) · [Pricing](https://vercel.com/pricing)                                                                                                                                              |
+| Gemini   | Google requires Paid Services when API clients are available to users in the EEA, UK or Switzerland. For public chat with this audience, approve the billed mode on the existing project. Standard Flash-Lite text is $0.30 per million input tokens and $2.50 per million output tokens including thinking. The app budget stays $5/month. Verify Google quotas and billing controls separately. [Terms](https://ai.google.dev/gemini-api/terms) · [Pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) |
+| Voyage   | First 200M tokens for `voyage-context-4`, then $0.12 per million. Transfer uses zero embedding requests. Confirm the existing account balance and privacy decision. Voyage's documented zero-day retention opt-out requires an organization admin and a payment method on file. [Pricing](https://docs.voyageai.com/docs/pricing) · [Retention](https://docs.voyageai.com/docs/faq)                                                                                                                                           |
+| Upstash  | Free offers 500,000 commands per month and 250 MB, suitable for the rate-limited MVP. It archives inactive instances after at least 30 days. Monitor quota and archival notices. Restore and reconcile budgets before resuming after archival. [Pricing](https://upstash.com/pricing/redis) · [Inactivity](https://upstash.com/docs/redis/help/faq)                                                                                                                                                                           |
