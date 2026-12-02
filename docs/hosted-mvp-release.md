@@ -1,10 +1,17 @@
-# Hosted MVP release preparation
+# Hosted MVP release and operations
 
-This runbook prepares the first Vercel artifact for `https://ruyguerra.dev`.
-GitHub Actions verifies the hosted copy of D97, generates three current CV PDFs,
-and builds a production-target Vercel artifact. The job ends at artifact
-retention. The first reachable staging URL and public domain assignment require
-separate authorization under M1-19.
+The [public MVP](https://ruyguerra.dev) is live. The owner promoted
+`dpl_2wpiG2XkULhvPkjFjLtc2ijHHrA4`, staged from artifact `15640369923`,
+on December 2, 2026. Cloudflare serves DNS for the apex and Vercel serves
+HTTPS traffic directly. The generated deployment and project URLs require
+authentication. The corrected chat-disabled fallback
+`dpl_BwmDnZbSo9Zn4H2WZq3KZW1x7Tey` remains READY, protected and unaliased.
+See the [public verification record](verification/M1-19.md#public-release-verification-and-owner-acceptance)
+for the checks, known gaps and owner acceptance.
+
+The preparation and staging procedures below document the workflow used
+for this release. Future deployment, promotion and DNS changes require
+separate owner authorization.
 
 ## Required owner setup for M1-18
 
@@ -541,8 +548,8 @@ fi
   Production**. Verify that exact ID is current and the CV/course/PDFs
   serve. Project flags already remain false. If a valid previously public
   chat-disabled deployment is the eligible rollback target, Vercel's
-  **Instant Rollback** is also available for that target. The current first
-  launch has no previously promoted target. After the domain moves,
+  **Instant Rollback** is also available for that target. The first
+  launch had no previously promoted target. After the domain moves,
   remove the old chat-enabled deployment by exact ID if its protected
   generated URL must also stop serving. Verify the DNS/domain routes as
   described below. Neither setting the project flags false nor rolling
@@ -550,6 +557,11 @@ fi
   [Vercel rollback eligibility](https://vercel.com/docs/instant-rollback)
 
 ### Owner-operated public launch
+
+The following sequence records the first launch procedure. The owner completed
+the cutover and accepted the release. For routine read-only public checks, use
+step 5. The public privacy, contractual and provider audience findings remain
+open. See the [verification record](verification/M1-19.md#public-release-verification-and-owner-acceptance).
 
 Execute only after the private smoke is accepted and you separately
 authorize public chat, promotion and domain assignment. Confirm the
@@ -561,18 +573,17 @@ generated URLs. The definitive Production domain will serve publicly
 under Standard Protection. [Vercel staged promotion](https://vercel.com/docs/deployments/promoting-a-deployment)
 
 The [owner's December 2 smoke record](verification/M1-19.md#owner-executed-hosted-smoke-and-reconciliation)
-identifies the existing READY candidate as
+identifies the promoted deployment as
 `dpl_2wpiG2XkULhvPkjFjLtc2ijHHrA4`. Match this case-sensitive ID to the
 generated hostname and the successful Actions run before any promotion.
 The owner accepted the private smoke and reconciled ledger, including
-the evidence limits recorded in the report. Reuse this deployment for
-the launch after the owner separately authorizes public operation.
+the evidence limits recorded in the report.
 
 1. Record the accepted smoke ID and current Production target in Vercel.
    Record the previous domain/project mapping, and export or record the
    registrar's exact apex A/AAAA and relevant validation records before
-   changes. The inspected project starts with no current Production target
-   and no `ruyguerra.dev` attached. Keep the disabled corrected preview ID
+   changes. Before the first launch, the project had no current Production
+   target and no `ruyguerra.dev` attached. Keep the corrected chat-disabled ID
    as the first-launch fallback.
 2. In [Vercel Domains](https://vercel.com/guerraruys-projects/digital-twin/settings/domains),
    **Add Domain → `ruyguerra.dev` → Production**. Inspect the records Vercel
@@ -583,11 +594,14 @@ the launch after the owner separately authorizes public operation.
 3. At the authoritative DNS host, apply only the Vercel-provided owner TXT
    and apex record changes. Avoid a proxied DNS/CDN setting in front of
    Vercel because the application uses direct Vercel visitor headers.
+   The owner used a DNS-only apex CNAME in Cloudflare. Cloudflare flattens
+   apex CNAMEs, so public resolvers can return addresses for the apex.
    Wait for Vercel Domains to report **Valid Configuration** and a
    provisioned SSL certificate. Use the dashboard's exact DNS values,
    never a generic target copied from another project. Stop on incorrect
    routing, conflicting AAAA, or certificate errors.
-   [Vercel custom DNS and HTTPS](https://vercel.com/docs/domains/set-up-custom-domain)
+   [Vercel custom DNS and HTTPS](https://vercel.com/docs/domains/set-up-custom-domain) ·
+   [Cloudflare CNAME flattening](https://developers.cloudflare.com/dns/cname-flattening/)
 
    ```sh
    dig +short NS ruyguerra.dev
@@ -627,17 +641,20 @@ the launch after the owner separately authorizes public operation.
      curl -fsS "https://ruyguerra.dev/$locale" |
        grep -oE '<link[^>]*rel="canonical"[^>]*>'
    done
-   curl -fsS https://ruyguerra.dev/sitemap.xml |
-     grep -oE 'https://ruyguerra\.dev/(en-US|it-IT|pt-BR)' | sort -u
+   for route in sitemap.xml robots.txt; do
+     curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' "https://ruyguerra.dev/$route"
+   done
    ```
 
-   Expect a redirect for plain HTTP, successful HTTPS, a safe localized
-   effective URL, all three matching canonicals and sitemap locales, and
-   no public `noindex` header. Check page-source robots meta if relevant.
-   Confirm the generated smoke URL remains authentication-protected.
-   Report the ID, TLS/canonicals and direct ingress before marking public
-   release accepted. Do not spend another chat reservation as part of this
-   metadata check.
+   Expect a redirect for plain HTTP, successful HTTPS, a localized
+   effective URL, all three matching canonicals and no public
+   `noindex` directive. Check robots meta in the page source as well
+   as response headers. The current build returns 404 for both
+   crawler files. Once M4-01 provides them, verify sitemap locale
+   coverage and robots policy. Confirm that the generated deployment URL
+   and Vercel project alias still require authentication. Record the
+   Current ID, TLS/canonicals and direct ingress. These checks use GET
+   requests only.
 
 6. If launch verification fails, use the [deactivation procedure](#5-stop-revert-or-deactivate-chat) to serve the disabled fallback
    urgently, or undo the launch entirely. For a full reversal, restore the

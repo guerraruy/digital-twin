@@ -1,9 +1,11 @@
 # Digital Twin CV/Portfolio
 
-M0-01's minimal Next.js App Router page is now served at `/en-US`, `/it-IT`,
-and `/pt-BR` through M0-05 locale routing. The layout and page are React Server
-Components; Next.js prerenders each into HTML. They contain no résumé facts,
-contact details, or external integrations.
+The [public MVP](https://ruyguerra.dev) serves the professional portfolio, CV,
+approved course, downloadable CV PDFs, and evidence-linked Gemini chat in US
+English, Italian, and Brazilian Portuguese. The owner accepted the public
+release on December 2, 2026. See the [public verification record](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
+for the deployed artifact, indexability checks, and unresolved privacy and
+contractual findings.
 
 ## Local development
 
@@ -52,11 +54,12 @@ validation-only and removes its PDF delivery receipt so the supported start and
 verification commands reject that output. Use a separate release preparation
 checkout for deployable artifacts.
 
-## Hosted MVP release preparation
+## Hosted MVP operations
 
-The protected Actions job binds the accepted hosted corpus, three verified PDFs,
-and the Vercel prebuilt artifact to one revision. See the [operator runbook](docs/hosted-mvp-release.md)
-for owner setup, credentials, and release evidence.
+The protected Actions workflow binds the hosted corpus, three verified PDFs,
+and the Vercel prebuilt artifact to one revision. The [operator runbook](docs/hosted-mvp-release.md)
+records the live deployment, protected chat-disabled fallback, and release
+and rollback procedures.
 
 ## Verification and production-mode preview
 
@@ -83,51 +86,35 @@ pins the dependency graph for `npm ci`. Environment secrets, generated build out
 tool caches, and browser authentication state are excluded by `.gitignore`. Never
 put personal telephone details in repository files, even ignored files.
 
-## Verification results and scoped security acceptance
+## Historical bootstrap verification and scoped security acceptance
 
-The project pins Next.js 16.4.6, the latest stable patched 16.x release checked
-for M1-15. It includes the November advisory fixes released in 16.4.5.
-The framework's matching environment and SWC packages follow the runtime pin.
-The existing ESLint configuration and React versions remain compatible.
+M1-15 verified the Next.js 16.4.6 pin, which includes the November advisory
+fixes released in 16.4.5. The matching environment and SWC packages followed
+the runtime pin.
 See the [Next.js security release](https://github.com/vercel/next.js/releases/tag/v16.4.5)
 and [16.4.6 release](https://github.com/vercel/next.js/releases/tag/v16.4.6).
 
-A clean locked install with strict engine validation, type checking, linting,
-formatting, and the production build passed under Node 22.23.3/npm 10.9.9. Installed
-Chrome 155.0.8059.80 completed a headless browser smoke using an isolated temporary
-profile; the expected page was visible, with no blocking page error observed.
-The project runtime pin is updated; fnm's unrelated default remains 22.12.0.
+During bootstrap, a locked install with strict engine validation, type checking,
+linting, formatting, and the production build passed under Node 22.23.3/npm
+10.9.9. Chrome 155.0.8059.80 completed a headless browser smoke using an isolated
+temporary profile. The expected page was visible without a blocking page error.
+The project selected its runtime independently of the owner's fnm default.
 
-The full npm audit still reports five high-severity entries from one unresolved
-braces advisory propagated through the Next.js lint dependency chain. Instrumented
-current lint/build workflows did not call the affected glob/brace functionality;
-a positive-control lint configuration did, demonstrating potential reachability
-if glob configuration changes. This is a bounded assessment, not an exemption for
-development dependencies. The production-only audit reports zero vulnerabilities.
+The bootstrap npm audit reported five high-severity entries from one
+braces advisory propagated through the Next.js lint dependency chain. The
+instrumented bootstrap lint and build did not call the affected functionality.
+A positive-control lint configuration reached it, showing the effect of changing
+the glob configuration. The bootstrap production-only audit reported zero findings.
 
-No published compatible package fix was found. npm's suggested downgrade conflicts
-with the approved ESLint version; no forced audit fix or unapproved dependency
-change was applied. ESLint 9.39.5 also retains its upstream support notice.
-M0-01 is Done with the owner's explicit temporary acceptance of
+The owner completed M0-01 with temporary acceptance of
 `GHSA-vfj7-8cjw-p6xm` for the exact locked development-only chain and current
-configuration, limited to M0-01 local development/lint tooling. The full audit
-remains failing; this acceptance adds no suppression, override or CI bypass.
-Keep untrusted glob input out of the affected path and require clean production
-audits. Reassess by **November 19, 2026** or **M1-17**, whichever comes first, and
-sooner if exposure changes or a compatible fix appears. Remove the exception and
-adopt a verified compatible fix through dependency approval when available. Any
-future CI exception requires separate review. See the
-[verification and security report](docs/verification/M0-01.md#scoped-owner-security-exception)
-for the accepted versions/path, safeguards, evidence and remaining risk.
+configuration, limited to M0-01 local development/lint tooling. The
+[bootstrap security report](docs/verification/M0-01.md#scoped-owner-security-exception)
+preserves the original safeguards and decision. The later
+[M1-17 release validation](docs/verification/M1-17.md) recorded a full locked
+npm audit with zero findings for its verified checkout.
 
 ## Scope and agent guidance
-
-The website is the bootstrap page only. M0-02 adds the offline CV validator described
-below; M0-03 adds course/publication contracts. M0-04 registers the owner-approved
-CV and first course as public/approved sources. Localization and prefixed routing,
-portfolio design/Tailwind, themes, PDFs,
-chat, authentication, CI, and deployment belong to later tasks. No release or
-milestone acceptance is implied by a successful bootstrap build.
 
 Read [AGENTS.md](AGENTS.md), [TECHNICAL_SPECIFICATION.md](TECHNICAL_SPECIFICATION.md),
 and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) before changes. Apply the
@@ -470,7 +457,7 @@ production approval bypass flag. After explicit owner approval only, record the
 actual decision reference in each approved field's `review` and the bundle's
 `approval` object, without changing their approved text/source hashes; rerun the
 release gate and production build. No approval command silently marks drafts
-reviewed. CI/deployment coordination and page consumers remain separate tasks.
+reviewed.
 
 The lexical/Markdown/protected-data checks cannot prove translation quality or
 semantic equivalence. Owner linguistic review remains mandatory, especially for
@@ -513,10 +500,10 @@ then remeasure contrast and review both appearances, all locales, narrow screens
 and zoom/reflow. The screen uses locally hosted Inter for body text and Manrope
 for headings. Their upstream licenses are in `app/fonts`.
 
-Metadata defaults to the local preview origin `http://localhost:3000`.
-`SITE_URL`, if supplied for a future separately authorized hosting task, must be
-the approved public origin; no deployed domain is assumed. Sitemap, structured
-SEO, generated social images and release hosting remain separate roadmap work.
+Metadata defaults to `http://localhost:3000` for local preview. The public
+build uses `SITE_URL=https://ruyguerra.dev`. The current public deployment
+serves localized canonical URLs. Sitemap and robots routes remain open
+under M4-01.
 
 Stage A evidence and temporary screenshot links are in
 [the M0-07 report](docs/verification/M0-07-stage-a.md). **M0-07 is Done following explicit owner visual approval**; see the
@@ -536,15 +523,14 @@ Open the final local gallery at
 `browser-output/M0-07/index.html` from Finder or VS Code. It needs no server and
 provides labelled viewport/full-page desktop/mobile screenshots for every locale
 in light/dark appearance, plus ordinary-print-style captures. These browser
-artifacts are ignored by Git and temporary. Current actual production pages run
-at `http://localhost:3000/{locale}` and `/{locale}/cv`; use the normal build/start
+artifacts are ignored by Git and temporary. The production-mode local preview runs
+at `http://localhost:3000/{locale}` and `/{locale}/cv`. Use the normal build/start
 commands above if the local server stops.
 
 The [final report](docs/verification/M0-07.md) records the approval, 265 passing
 tests, fresh production/security verification, browser results and limitations.
 The [final mobile header gallery](browser-output/M0-07/mobile-language-switcher.html)
 is available in the same ignored local screenshot directory.
-No deployment/public release is performed.
 
 ### Historical M0-07 Checkpoint A: pending state resolved by Checkpoint B
 
@@ -723,8 +709,8 @@ System fonts can vary across operating systems; Stage B retains visual review.
 ## Persistent themes and production CSP (M0-09)
 
 M0-09 is **Done following explicit owner visual approval and final verification**.
-No deployment or full production security-hardening claim is implied. See the
-[final report](docs/verification/M0-09.md) and retained [Stage A evidence](docs/verification/M0-09-stage-a.md).
+See the [final report](docs/verification/M0-09.md) and
+[retained Stage A evidence](docs/verification/M0-09-stage-a.md).
 
 To rebrand, edit the public light tokens and private `--_dark-*` palette in
 `styles/theme.css`. Shared aliases apply the same dark colors to manual and
@@ -785,8 +771,8 @@ adapter ships these finalized HTML bytes without regenerating documents; stop if
 it cannot. A future HTTP-header CSP must replace/reconcile this mechanism explicitly
 rather than accidentally stacking independent policies. Meta CSP cannot provide
 `frame-ancestors`, CSP reporting/Report-Only, or all header-only protections, and
-cannot govern anything parsed before the meta. Full response-header security and
-coordinated deployment remain later authorized tasks.
+cannot govern anything parsed before the meta. See the
+[hosted release evidence](docs/verification/M1-19.md) for deployment checks.
 
 Open the local visual review directly on macOS:
 
