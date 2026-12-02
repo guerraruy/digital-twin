@@ -1,5 +1,4 @@
 import "server-only";
-import { canonicalJson } from "../cv/normalize";
 import type { QueryEmbeddingProvider } from "../ai/embedding-provider";
 import { embeddingFingerprint } from "../ai/embedding-provider";
 import { createRetrievalRpc } from "../supabase/server";
@@ -14,6 +13,7 @@ import {
   type RetrievedEvidence,
 } from "./types";
 import { chatResponseSchema, type ChatResponse } from "./answer-schema";
+import { answerDraftSchema } from "./answer-draft";
 import {
   employmentQuestion,
   answerContextBudget,
@@ -55,9 +55,9 @@ function policy(options: Options) {
   const states = new WeakMap<
     PreparedRequest,
     {
-      payload: ChatPayload;
+      locale: ChatPayload["locale"];
       evidence: RetrievedEvidence[];
-      refusal: boolean;
+      reduced?: PreparedRequest;
     }
   >();
   return {
@@ -65,25 +65,24 @@ function policy(options: Options) {
       payload: ChatPayload,
       signal: AbortSignal,
       query: QueryEmbeddingProvider,
-      requestId: string,
+      _requestId: string,
       limits: PreparationLimits,
     ): Promise<PreparedRequest> {
       signal.throwIfAborted();
-      const privateQuestion = privateContactQuestion(payload.message);
-      let evidence = privateQuestion
+      const evidence = privateContactQuestion(payload.message)
         ? []
         : await createRetriever(config, {
             embeddings: query,
             rpc: options.rpc,
           })({ question: payload.message }, signal);
       signal.throwIfAborted();
-      // Resolve ALL input evidence before sending any of it to Gemini. Never let
-      // revoked, stale or malformed retrieved rows influence generation.
+      // Verify every retrieved candidate before any of it reaches the provider.
       const authorized = await resolve(
         {
           locale: payload.locale,
-          citations: evidence.map((r) => ({
-            chunkVersionId: r.chunk_version_id,
+          citations: evidence.map((row) => ({
+            chunkVersionId: row.chunk_version_id,
+            excerpt: row.metadata.chunk.body,
           })),
         },
         evidence,
@@ -94,86 +93,75 @@ function policy(options: Options) {
         authorized.citations.length !== evidence.length
       )
         throw new BoundaryError("provider_failure");
-      let refusal =
-        !evidence.length ||
-        (employmentQuestion(payload.message) &&
-          !evidence.some(
-            (r) =>
-              r.source_type === "cv" &&
-              (r.evidence_kind === "employment" ||
-                r.evidence_kind === "cv_section"),
-          ));
-      const decline = () => ({
-        request: {
-          system: "No generation: safe refusal.",
-          messages: [{ role: "user" as const, text: payload.message }],
-        },
-        context: [],
-      });
-      let built: Pick<PreparedRequest, "request" | "context"> = decline();
-      if (!refusal) {
-        // Keep complete ranked chunks, with room for fixed instructions, history
-        // and citation metadata. The fixed response schema has its own token
-        // reserve when counting the final request before generation.
-        let fits = false;
-        for (
-          let count = Math.min(evidence.length, answerContextBudget.maxChunks);
-          count > 0;
-          count--
-        ) {
-          const selected = evidence.slice(0, count);
-          const prompted = prompt(
-            payload,
-            requestId,
-            config.releaseId,
-            selected,
-            authorized.citations.slice(0, count),
-          );
-          const candidate = {
-            request: {
-              ...prompted.request,
-              responseFormat: "chat-response" as const,
-            },
-            context: selected.map((r) => r.content),
-          };
-          if (
-            llmRequestSchema.safeParse(candidate.request).success &&
-            preparedRequestBytes(candidate) <= limits.maxRequestBytes &&
-            Buffer.byteLength(
-              serializeGeminiRequest(
-                prompted.request,
-                limits.maxOutputTokens,
-                limits.maxRequestBytes,
-              ),
-              "utf8",
-            ) <= answerContextBudget.maxSerializedRequestBytes
-          ) {
-            evidence = selected;
-            // An employment question still needs CV evidence after packing.
-            refusal =
-              employmentQuestion(payload.message) &&
-              !selected.some(
-                (r) =>
-                  r.source_type === "cv" &&
-                  (r.evidence_kind === "employment" ||
-                    r.evidence_kind === "cv_section"),
-              );
-            built = candidate;
-            fits = true;
-            break;
-          }
-        }
-        if (!fits) throw new BoundaryError("invalid_input");
-        if (refusal) built = decline();
+
+      const needsCv = employmentQuestion(payload.message);
+      const cvIndex = needsCv
+        ? evidence.findIndex(
+            (row) =>
+              row.evidence_kind === "employment" ||
+              row.evidence_kind === "cv_section",
+          )
+        : -1;
+      if (!evidence.length || (needsCv && cvIndex < 0)) {
+        const refusal: PreparedRequest = {
+          request: {
+            system: "No generation: safe refusal.",
+            messages: [{ role: "user", text: payload.message }],
+          },
+          context: [],
+          answerWithoutGeneration: noAnswer[payload.locale],
+        };
+        states.set(refusal, { locale: payload.locale, evidence: [] });
+        return refusal;
       }
-      const prepared: PreparedRequest = {
-        ...built,
-        ...(refusal
-          ? { answerWithoutGeneration: noAnswer[payload.locale] }
-          : {}),
+      // A CV question must retain its highest-ranked CV evidence even if it
+      // appeared below course chunks in the semantic results.
+      if (cvIndex > 0) evidence.unshift(...evidence.splice(cvIndex, 1));
+      const makeCandidate = (
+        selected: RetrievedEvidence[],
+        conversation: ChatPayload["conversation"],
+      ) => {
+        const request = prompt({ ...payload, conversation }, selected);
+        const prepared = {
+          request,
+          context: selected.map((row) => row.metadata.chunk.body),
+        };
+        if (
+          !llmRequestSchema.safeParse(request).success ||
+          preparedRequestBytes(prepared) > limits.maxRequestBytes ||
+          Buffer.byteLength(
+            serializeGeminiRequest(
+              request,
+              limits.maxOutputTokens,
+              limits.maxRequestBytes,
+            ),
+          ) > answerContextBudget.maxSerializedRequestBytes
+        )
+          return;
+        states.set(prepared, { locale: payload.locale, evidence: selected });
+        return prepared;
       };
-      states.set(prepared, { payload, evidence, refusal });
-      return prepared;
+      const primary = evidence.slice(0, 1);
+      const reduced = makeCandidate(primary, []);
+      const ranked = evidence.slice(0, answerContextBudget.maxChunks);
+      const rankedWithoutHistory =
+        ranked.length > 1 ? makeCandidate(ranked, []) : reduced;
+      // Try to retain both selected chunks and the visitor's context. If the
+      // byte guard rules out history, keep the same evidence without it first.
+      const initial =
+        (payload.conversation.length
+          ? makeCandidate(ranked, payload.conversation)
+          : undefined) ??
+        rankedWithoutHistory ??
+        reduced;
+      if (!initial) throw new BoundaryError("invalid_input");
+      if (initial !== reduced) states.get(initial)!.reduced = reduced;
+      return initial;
+    },
+    reduceContext(prepared: PreparedRequest) {
+      const state = states.get(prepared);
+      states.delete(prepared);
+      return state?.reduced;
     },
     async validateResult(
       result: BoundaryResult,
@@ -184,15 +172,19 @@ function policy(options: Options) {
       states.delete(prepared);
       if (!state) throw new BoundaryError("provider_failure");
       signal.throwIfAborted();
-      const { payload, evidence, refusal } = state;
-      if (refusal)
-        return chatResponseSchema.parse({
-          answer: noAnswer[payload.locale],
-          locale: payload.locale,
-          citations: [],
+      const { locale, evidence } = state;
+      const response = (
+        answer: string,
+        citations: ChatResponse["citations"] = [],
+      ) =>
+        chatResponseSchema.parse({
+          answer,
+          locale,
+          citations,
           corpusReleaseId: config.releaseId,
           requestId: result.requestId,
         });
+      if (prepared.answerWithoutGeneration) return response(noAnswer[locale]);
       let raw: unknown;
       try {
         raw = JSON.parse(result.text);
@@ -207,47 +199,36 @@ function policy(options: Options) {
       } catch {
         throw new BoundaryError("provider_failure");
       }
-      const parsed = chatResponseSchema.safeParse(raw);
+      const parsed = answerDraftSchema.safeParse(raw);
       if (!parsed.success) throw new BoundaryError("provider_failure");
-      const draft = parsed.data;
+      const { answer, evidenceIds } = parsed.data;
+      if (answer === "" && !evidenceIds.length)
+        return response(noAnswer[locale]);
       if (
-        draft.locale !== payload.locale ||
-        draft.corpusReleaseId !== config.releaseId ||
-        draft.requestId !== result.requestId
+        !evidenceIds.length ||
+        answer === noAnswer[locale] ||
+        new Set(evidenceIds).size !== evidenceIds.length
       )
         throw new BoundaryError("provider_failure");
-      if (!draft.citations.length) {
-        if (draft.answer !== noAnswer[payload.locale])
-          throw new BoundaryError("provider_failure");
-        return draft;
-      }
-      if (
-        draft.answer === noAnswer[payload.locale] ||
-        new Set(draft.citations.map((c) => c.chunkVersionId)).size !==
-          draft.citations.length
-      )
+      const cited = evidenceIds.map((id) => evidence[Number(id.slice(1)) - 1]);
+      if (cited.some((row) => !row))
         throw new BoundaryError("provider_failure");
       const resolved = await resolve(
         {
-          locale: payload.locale,
-          citations: draft.citations.map((c) => ({
-            chunkVersionId: c.chunkVersionId,
-            excerpt: c.excerpt,
+          locale,
+          citations: cited.map((row) => ({
+            chunkVersionId: row.chunk_version_id,
+            excerpt: row.metadata.chunk.body,
           })),
         },
         evidence,
       );
       signal.throwIfAborted();
-      if (
-        resolved.errors.length ||
-        canonicalJson(resolved.citations) !== canonicalJson(draft.citations)
-      )
+      if (resolved.errors.length || resolved.citations.length !== cited.length)
         throw new BoundaryError("provider_failure");
-      if (answerSupportFailure(draft.answer, resolved.citations, evidence))
+      if (answerSupportFailure(answer, resolved.citations, evidence))
         throw new BoundaryError("provider_failure");
-      // Return server-resolved references only. Text is still subject to the
-      // documented semantic-grounding limitation; no second paid verifier.
-      return { ...draft, citations: resolved.citations };
+      return response(answer, resolved.citations);
     },
   };
 }
@@ -264,7 +245,7 @@ export function createDevelopmentAnswerGenerator(
   options: Options & {
     boundary: Omit<
       Parameters<typeof createChatBoundary<ChatResponse>>[0],
-      "prepare" | "validateResult"
+      "prepare" | "reduceContext" | "validateResult"
     >;
     createQueryProvider: (
       observe: (usage: { inputTokens: number }) => void,
@@ -278,6 +259,7 @@ export function createDevelopmentAnswerGenerator(
     createChatBoundary<ChatResponse>({
       ...options.boundary,
       validateResult: hooks.validateResult,
+      reduceContext: hooks.reduceContext,
       prepare: (payload, signal, observe, id, limits) =>
         hooks.prepare(
           payload,

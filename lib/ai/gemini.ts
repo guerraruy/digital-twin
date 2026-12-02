@@ -31,21 +31,13 @@ export interface GeminiProvider extends LLMProvider {
 }
 const countSchema = z
   .strictObject({
-    totalTokens: z
-      .number()
-      .int()
-      .positive()
-      .max(GEMINI_MAX_COUNTED_INPUT_TOKENS),
+    totalTokens: z.number().int().positive(),
     cachedContentTokenCount: z.literal(0).optional(),
     promptTokensDetails: z
       .array(
         z.strictObject({
           modality: z.literal("TEXT"),
-          tokenCount: z
-            .number()
-            .int()
-            .positive()
-            .max(GEMINI_MAX_COUNTED_INPUT_TOKENS),
+          tokenCount: z.number().int().positive(),
         }),
       )
       .length(1)
@@ -129,7 +121,7 @@ export function createGeminiProvider(
         config.maxInputBytes,
       );
       const schemaReserve =
-        request.responseFormat === "chat-response"
+        request.responseFormat === "answer-draft"
           ? GEMINI_CHAT_SCHEMA_TOKEN_RESERVE
           : 0;
       if (config.maxOutputTokens > 1024)
@@ -251,7 +243,7 @@ export function createGeminiProvider(
           throw new LLMError("invalid_input");
         const tokens = counted.data.totalTokens + schemaReserve;
         if (tokens > GEMINI_MAX_COUNTED_INPUT_TOKENS)
-          throw new LLMError("invalid_input");
+          throw new LLMError("input_limit");
         proofs.set(request, {
           body,
           tokens,

@@ -26,7 +26,6 @@ import { courseAnchorIds, cvAnchorIds } from "../../lib/content/anchors";
 import { getCourseLabels } from "../../lib/courses/labels";
 import { getPublicCv } from "../../lib/cv/public";
 import { createDevelopmentAnswerGenerator } from "../../lib/rag/answers";
-import { prompt } from "../../lib/rag/answer-policy";
 import { serializeGeminiRequest } from "../../lib/ai/gemini-request";
 import type { LLMRequest } from "../../lib/ai/llm-provider";
 import { preparedRequestBytes } from "../../lib/security/chat-boundary";
@@ -330,26 +329,7 @@ it.each(["en-US", "it-IT", "pt-BR"] as const)(
       locale,
       conversation: [],
     };
-    const previous = prompt(
-      payload,
-      "00000000-0000-4000-8000-000000000001",
-      actual.release.release_id,
-      evidence,
-      resolved.citations,
-    ).request;
-    if (locale === "en-US") {
-      expect(
-        preparedRequestBytes({
-          request: previous,
-          context: evidence.map((r) => r.content),
-        }),
-      ).toBe(15517);
-      // Historical D135 body was 12,297; removing candidateCount saves 19 bytes.
-      expect(
-        Buffer.byteLength(serializeGeminiRequest(previous, 1024, 16384)),
-      ).toBe(12278);
-    }
-    let selected: { citation: { chunkVersionId: string }; text: string }[] = [];
+    let selected: { id: string; text: string }[] = [];
     const count = vi.fn(async (request: LLMRequest) => {
       selected = JSON.parse(
         request.messages
@@ -412,11 +392,9 @@ it.each(["en-US", "it-IT", "pt-BR"] as const)(
     expect(count).toHaveBeenCalledOnce();
     expect(stream).not.toHaveBeenCalled();
     expect(selected).toHaveLength(2);
-    expect(selected.map((d) => d.citation.chunkVersionId)).toEqual(
-      evidence.slice(0, 2).map((r) => r.chunk_version_id),
-    );
+    expect(selected.map((d) => d.id)).toEqual(["e1", "e2"]);
     expect(selected.map((d) => d.text)).toEqual(
-      evidence.slice(0, 2).map((r) => r.content),
+      evidence.slice(0, 2).map((r) => r.metadata.chunk.body),
     );
   },
 );

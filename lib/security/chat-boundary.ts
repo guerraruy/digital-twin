@@ -61,8 +61,8 @@ export type BoundaryResult = {
 
 /** Reusable offline boundary, not an HTTP route or grounded-answer implementation.
  * prepare is trusted server code and may perform ONE bounded query retrieval.
- * countTokens MUST be a verified upper bound/exact counter for the selected
- * model including message envelopes; no bytes/4 guess or paid counting call.
+ * The counter must bound the selected model's complete input, including
+ * message envelopes. A prepared request can have one smaller counted alternative.
  * requestCostMicrousd MUST cover capped embedding + prompt + output/thinking
  * and any provider overhead at approved current prices. Refund only complete,
  * validated successful Gemini and query-embedding usage.
@@ -95,6 +95,8 @@ export function createChatBoundary<T = undefined>(options: {
     requestId: string,
     limits: PreparationLimits,
   ) => Promise<PreparedRequest>;
+  /** Returns a smaller request using already retrieved evidence. No I/O. */
+  reduceContext?: (prepared: PreparedRequest) => PreparedRequest | undefined;
   /** Runs inside the admitted deadline BEFORE settlement or public delivery. */
   validateResult?: (
     result: BoundaryResult,
@@ -120,6 +122,7 @@ export function createChatBoundary<T = undefined>(options: {
         !options.maxEmbeddingTokens ||
         options.countOnly)) ||
     (!options.countTokens && !options.countGenerationInput) ||
+    (options.reduceContext && !options.countGenerationInput) ||
     (options.countOnly &&
       (options.environment === "production" ||
         !options.countGenerationInput)) ||
@@ -145,6 +148,19 @@ export function createChatBoundary<T = undefined>(options: {
     if (!Number.isSafeInteger(count) || count < 1)
       throw new BoundaryError("invalid_configuration");
     if (count > ceiling) throw new BoundaryError("token_limit");
+  }
+  function parsePrepared(prepared: PreparedRequest) {
+    const request = llmRequestSchema.safeParse(prepared.request);
+    if (
+      !request.success ||
+      request.data.messages.at(-1)?.role !== "user" ||
+      !Array.isArray(prepared.context) ||
+      prepared.context.length > 8 ||
+      prepared.context.some((s) => typeof s !== "string") ||
+      preparedRequestBytes(prepared) > config.maxRequestBytes
+    )
+      throw new BoundaryError("invalid_input");
+    return request.data;
   }
   return async (
     input: unknown,
@@ -248,7 +264,7 @@ export function createChatBoundary<T = undefined>(options: {
         if (error instanceof BoundaryError) throw error;
         throw new BoundaryError("unavailable");
       });
-      const prepared = await bounded(() =>
+      let prepared = await bounded(() =>
         options.prepare(
           payload.data,
           controller.signal,
@@ -260,22 +276,13 @@ export function createChatBoundary<T = undefined>(options: {
           },
         ),
       );
-      const request = llmRequestSchema.safeParse(prepared.request);
       if (
         embeddingTokens !== undefined &&
         options.maxEmbeddingTokens !== undefined &&
         embeddingTokens > options.maxEmbeddingTokens
       )
         throw new BoundaryError("token_limit");
-      if (
-        !request.success ||
-        request.data.messages.at(-1)?.role !== "user" ||
-        !Array.isArray(prepared.context) ||
-        prepared.context.length > 8 ||
-        prepared.context.some((s) => typeof s !== "string") ||
-        preparedRequestBytes(prepared) > config.maxRequestBytes
-      )
-        throw new BoundaryError("invalid_input");
+      let request = parsePrepared(prepared);
       if (prepared.answerWithoutGeneration !== undefined) {
         if (
           typeof prepared.answerWithoutGeneration !== "string" ||
@@ -296,23 +303,41 @@ export function createChatBoundary<T = undefined>(options: {
       }
       let countedInputTokens: number | undefined;
       if (options.countGenerationInput) {
-        try {
-          countedInputTokens = await bounded(() =>
-            options.countGenerationInput!(request.data, controller.signal),
-          );
-        } catch (error) {
-          if (error instanceof LLMError && error.code === "invalid_input")
+        const ceiling = Math.min(
+          config.maxInputTokens,
+          config.maxContextTokens,
+        );
+        const count = async (candidate: LLMRequest) => {
+          let total: number;
+          try {
+            total = await bounded(() =>
+              options.countGenerationInput!(candidate, controller.signal),
+            );
+          } catch (error) {
+            if (error instanceof LLMError && error.code === "input_limit")
+              return;
+            if (error instanceof LLMError && error.code === "invalid_input")
+              throw new BoundaryError("token_limit");
+            throw error;
+          }
+          if (!Number.isSafeInteger(total) || total < 1)
+            throw new BoundaryError("provider_failure");
+          // Both ceilings apply to the complete counted input.
+          return total <= ceiling ? total : undefined;
+        };
+        countedInputTokens = await count(request);
+        if (countedInputTokens === undefined) {
+          controller.signal.throwIfAborted();
+          const reduced = options.reduceContext?.(prepared);
+          if (!reduced || reduced.answerWithoutGeneration !== undefined)
             throw new BoundaryError("token_limit");
-          throw error;
+          request = parsePrepared(reduced);
+          if (preparedRequestBytes(reduced) >= preparedRequestBytes(prepared))
+            throw new BoundaryError("invalid_input");
+          prepared = reduced;
+          countedInputTokens = await count(request);
         }
-        if (!Number.isSafeInteger(countedInputTokens) || countedInputTokens < 1)
-          throw new BoundaryError("provider_failure");
-        // Context is a subset of this same final input, not separately tokenized
-        // text. Applying its ceiling to ALL input is deliberately more restrictive.
-        if (
-          countedInputTokens > config.maxInputTokens ||
-          countedInputTokens > config.maxContextTokens
-        )
+        if (countedInputTokens === undefined)
           throw new BoundaryError("token_limit");
       } else if (prepared.context.length)
         tokens(
@@ -322,8 +347,7 @@ export function createChatBoundary<T = undefined>(options: {
           },
           config.maxContextTokens,
         );
-      if (!options.countGenerationInput)
-        tokens(request.data, config.maxInputTokens);
+      if (!options.countGenerationInput) tokens(request, config.maxInputTokens);
       if (options.countOnly)
         return {
           requestId,
@@ -333,7 +357,7 @@ export function createChatBoundary<T = undefined>(options: {
           validated: undefined as T | undefined,
         };
       iterator = options.provider
-        .stream(request.data, controller.signal)
+        .stream(request, controller.signal)
         [Symbol.asyncIterator]();
       let answer = "",
         done = false;

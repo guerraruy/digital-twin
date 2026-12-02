@@ -107,6 +107,7 @@ const metadataSchema = z.strictObject({
         section_id: z.string(),
         evidence_kind: evidenceKindSchema,
         content: z.string(),
+        body: z.string(),
         citation: z.strictObject({
           kind: z.enum(["cv", "course"]),
           anchor: z.string().nullable(),

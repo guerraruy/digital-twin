@@ -76,6 +76,9 @@ export async function createProductionChatBoundary<T = undefined>(
     validateResult?: Parameters<
       typeof createChatBoundary<T>
     >[0]["validateResult"];
+    reduceContext?: Parameters<
+      typeof createChatBoundary<T>
+    >[0]["reduceContext"];
     provider?: GeminiProvider;
     createQueryProvider?: (
       observe: (usage: { inputTokens: number }) => void,
@@ -161,6 +164,7 @@ export async function createProductionChatBoundary<T = undefined>(
       providerMaxOutputTokens: output,
       limiter,
       validateResult: dependencies.validateResult,
+      reduceContext: dependencies.reduceContext,
       prepare: async (payload, signal, observe, requestId, limits) => {
         const embeddings =
           dependencies.createQueryProvider?.(observe) ??

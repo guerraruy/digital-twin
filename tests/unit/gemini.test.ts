@@ -158,7 +158,7 @@ describe("Gemini LLM provider contract (offline)", () => {
     );
     const events = await collect(provider, {
       ...request,
-      responseFormat: "chat-response",
+      responseFormat: "answer-draft",
     });
     const text = events
       .flatMap((event) => (event.type === "text" ? [event.text] : []))

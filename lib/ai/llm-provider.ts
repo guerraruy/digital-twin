@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 
 export const llmRequestSchema = z.strictObject({
-  responseFormat: z.literal("chat-response").optional(),
+  responseFormat: z.literal("answer-draft").optional(),
   system: z
     .string()
     .min(1)
@@ -41,6 +41,7 @@ export interface LLMProvider {
 export type LLMErrorCode =
   | "invalid_configuration"
   | "invalid_input"
+  | "input_limit"
   | "authentication_failure"
   | "rate_limited"
   | "model_unavailable"

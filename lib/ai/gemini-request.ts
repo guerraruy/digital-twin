@@ -1,9 +1,9 @@
 import "server-only";
 import { z } from "zod";
-import { chatResponseSchema } from "../rag/answer-schema";
+import { answerDraftSchema } from "../rag/answer-draft";
 import { LLMError, llmRequestSchema, type LLMRequest } from "./llm-provider";
 
-const responseJsonSchema = z.toJSONSchema(chatResponseSchema, {
+const responseJsonSchema = z.toJSONSchema(answerDraftSchema, {
   override({ jsonSchema }) {
     // Send only structural constraints supported by Gemini. The full Zod
     // schema and evidence checks still validate the assembled response.
@@ -60,7 +60,7 @@ export function serializeGeminiRequest(
     generationConfig: {
       maxOutputTokens,
       thinkingConfig: { thinkingLevel: "MINIMAL", includeThoughts: false },
-      ...(responseFormat === "chat-response" ? structuredOutput : {}),
+      ...(responseFormat === "answer-draft" ? structuredOutput : {}),
     },
   });
 }

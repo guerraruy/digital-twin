@@ -64,7 +64,7 @@ describe("Gemini countTokens exact-input binding", () => {
     });
     const request = {
       ...makeRequest(),
-      responseFormat: "chat-response" as const,
+      responseFormat: "answer-draft" as const,
     };
     expect(await provider.countInput(request)).toBe(
       30 + GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
@@ -92,32 +92,16 @@ describe("Gemini countTokens exact-input binding", () => {
     expect(responseJsonSchema).toMatchObject({
       type: "object",
       additionalProperties: false,
-      required: [
-        "answer",
-        "locale",
-        "citations",
-        "corpusReleaseId",
-        "requestId",
-      ],
+      required: ["answer", "evidenceIds"],
       properties: {
-        locale: { type: "string" },
-        citations: {
-          type: "array",
-          maxItems: 8,
-          items: {
-            type: "object",
-            additionalProperties: false,
-            properties: {
-              moduleId: { type: "string" },
-              href: { type: "string" },
-            },
-          },
-        },
+        answer: { type: "string" },
+        evidenceIds: { type: "array", maxItems: 8, items: { type: "string" } },
       },
     });
-    expect(
-      responseJsonSchema.properties.citations.items.required,
-    ).not.toContain("moduleId");
+    expect(Object.keys(responseJsonSchema.properties)).toEqual([
+      "answer",
+      "evidenceIds",
+    ]);
     const serializedConfig = JSON.stringify({
       responseMimeType,
       responseJsonSchema,
@@ -161,11 +145,11 @@ describe("Gemini countTokens exact-input binding", () => {
     });
     const request = {
       ...makeRequest(),
-      responseFormat: "chat-response" as const,
+      responseFormat: "answer-draft" as const,
     };
     expect(await provider.countInput(request)).toBe(2346);
     await expect(provider.countInput(request)).rejects.toMatchObject({
-      code: "invalid_input",
+      code: "input_limit",
     });
     await expect(
       provider.stream(request)[Symbol.asyncIterator]().next(),
