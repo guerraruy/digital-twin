@@ -56,7 +56,11 @@
   "Chat": {
     "title": "Ask the portfolio assistant",
     "open": "Ask a question",
-    "notice": "Avoid sharing sensitive data. Your question and recent messages go to the configured AI service. This conversation stays in this page’s memory.",
+    "notice": "Profile questions only. Please avoid personal, confidential, or sensitive information.",
+    "privacyLink": "Chat privacy",
+    "privacyProviders": "This assistant is for questions about Ruy Guerra’s professional experience, skills, and education. Voyage AI processes your question to find published sources and may retain it and use it to improve its models. Google Gemini processes the question, recent messages, and relevant sources to answer; it may keep them briefly for safety and security. Processing may take place outside the European Union.",
+    "privacyStorage": "The site does not store raw questions or full conversations in application logs or persistent storage. The conversation remains in this page’s memory. The site uses a short-lived identifier derived from your IP to enforce chat limits.",
+    "privacyContact": "For privacy questions or requests, contact Ruy Guerra at",
     "noScript": "Chat requires JavaScript. The CV, courses, and PDFs are always available.",
     "question": "Your question",
     "answer": "AI assistant",

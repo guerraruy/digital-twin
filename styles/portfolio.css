@@ -888,7 +888,14 @@
     line-height: 1.48;
     color: var(--muted-foreground);
   }
-  .chat-notice:target {
+  .chat-privacy-details:not(:target) {
+    display: none;
+  }
+  .chat-privacy-details a,
+  .chat-notice a {
+    text-decoration: underline;
+  }
+  .chat-privacy-details:target {
     outline: 2px solid var(--focus-ring);
     outline-offset: 0.3rem;
   }
@@ -1363,7 +1370,7 @@
 
   @supports (animation-timeline: view()) {
     .portfolio :is(.section-heading, .education-home h2, .competencies h2) {
-      animation: editorial-enter linear both;
+      animation: editorial-scroll-enter linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 22%;
     }
@@ -1372,6 +1379,11 @@
 @keyframes editorial-enter {
   from {
     opacity: 0.78;
+    transform: translateY(0.35rem);
+  }
+}
+@keyframes editorial-scroll-enter {
+  from {
     transform: translateY(0.35rem);
   }
 }

@@ -10,6 +10,7 @@ on:
         options:
           - prepare
           - stage-m1-18
+          - stage-m1-19
   pull_request:
   push:
     branches: [main]
@@ -40,10 +41,13 @@ jobs:
         run: bash scripts/validate-ci.sh
 
   prepare-release:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.operation == 'prepare'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.operation == 'prepare' || inputs.operation == 'stage-m1-19')
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     environment: mvp-release
+    permissions:
+      contents: read
+      actions: read
     concurrency:
       group: mvp-release
       cancel-in-progress: false
@@ -88,12 +92,19 @@ jobs:
           services/knowledge/.venv/bin/python scripts/hosted_release.py hosted \
             --revision "$GITHUB_SHA" --receipt "$RUNNER_TEMP/hosted-corpus.json"
       - name: Generate and verify all current PDFs
+        if: inputs.operation == 'prepare'
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/ms-playwright
         run: |
           ./node_modules/.bin/playwright-core install chromium --no-shell --no-progress
           npm run pdf:generate
           npm run pdf:verify
+      - name: Reuse the accepted PDF assets
+        if: inputs.operation == 'stage-m1-19'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/stage-mvp-release.py reuse-pdfs "$RUNNER_TEMP/accepted-m1-18"
       - name: Install approved Vercel CLI
         run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund --save-exact vercel@68.2.0
       - name: Build the Vercel prebuilt artifact
@@ -113,13 +124,12 @@ jobs:
             orgId, projectId, settings: { framework: "nextjs", nodeVersion: "22.x" },
           }), { flag: "wx" });
           JS
-          token="$VERCEL_TOKEN"
-          unset VERCEL_TOKEN
-          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" build --prod --standalone --token "$token"
-          if grep -Fq -- "$token" .vercel/output/builds.json; then
-            echo "Vercel build metadata contains an unredacted credential." >&2
-            exit 1
-          fi
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" build --prod --standalone
+          node --input-type=module <<'JS'
+          import { readFileSync } from "node:fs";
+          if (readFileSync(".vercel/output/builds.json", "utf8").includes(process.env.VERCEL_TOKEN))
+            throw new Error("Vercel build metadata contains an unredacted credential");
+          JS
       - name: Verify and package the matching release
         run: |
           npm run verify:pdf:build
@@ -143,6 +153,31 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+      - name: Verify the corrected staged release
+        if: inputs.operation == 'stage-m1-19'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_RUNTIME_TOKEN: ${{ secrets.SUPABASE_RUNTIME_TOKEN }}
+        run: python3 scripts/stage-mvp-release.py preflight-corrected "$RUNNER_TEMP/mvp"
+      - name: Deploy the corrected candidate with chat disabled
+        if: inputs.operation == 'stage-m1-19'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+        run: |
+          mkdir "$RUNNER_TEMP/mvp-stage"
+          tar -xzf "$RUNNER_TEMP/mvp/mvp-prebuilt.tar.gz" -C "$RUNNER_TEMP/mvp-stage"
+          cp .vercel/project.json "$RUNNER_TEMP/mvp-stage/.vercel/project.json"
+          cd "$RUNNER_TEMP/mvp-stage"
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes > deployment-url.txt
+      - name: Verify protection and absence of aliases
+        if: inputs.operation == 'stage-m1-19'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: python3 scripts/stage-mvp-release.py check "$RUNNER_TEMP/mvp-stage"
 
   stage-release:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.operation == 'stage-m1-18'

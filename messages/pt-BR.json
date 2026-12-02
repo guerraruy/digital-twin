@@ -56,7 +56,11 @@
   "Chat": {
     "title": "Pergunte ao assistente do portfólio",
     "open": "Fazer uma pergunta",
-    "notice": "Evite compartilhar dados sensíveis. Sua pergunta e mensagens recentes vão para o serviço de IA configurado. A conversa fica na memória desta página.",
+    "notice": "Apenas perguntas sobre o perfil. Evite informações pessoais, confidenciais ou sensíveis.",
+    "privacyLink": "Privacidade do chat",
+    "privacyProviders": "O assistente responde a perguntas sobre a experiência profissional, as competências e a formação de Ruy Guerra. A Voyage AI processa a pergunta para encontrar fontes publicadas e pode armazená-la e usá-la para melhorar seus modelos. O Google Gemini processa a pergunta, as mensagens recentes e as fontes relevantes para responder; pode armazená-las por tempo limitado para fins de segurança. O processamento pode ocorrer fora da União Europeia.",
+    "privacyStorage": "O site não armazena as perguntas originais nem as conversas completas em logs da aplicação ou em armazenamento persistente. A conversa fica na memória desta página. O site usa um identificador temporário derivado do endereço IP para aplicar os limites do chat.",
+    "privacyContact": "Para dúvidas ou solicitações sobre privacidade, entre em contato com Ruy Guerra pelo e-mail",
     "noScript": "O chat requer JavaScript. Currículo, cursos e PDFs estão sempre disponíveis.",
     "question": "Sua pergunta",
     "answer": "Assistente de IA",

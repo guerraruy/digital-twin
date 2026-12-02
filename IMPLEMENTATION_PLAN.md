@@ -288,8 +288,28 @@ uploaded the accepted artifact once. The post-deploy check flagged the API
 status field. A corrected read-only check verified that the protected READY
 deployment has no assigned aliases. Authenticated locale routes, two
 citation anchors, three receipt-matched PDFs and the disabled-chat fallback
-passed. M1-19 remains In progress for owner review, manual Lighthouse and
-chat activation requirements.
+passed. The owner accepted the protected preview and the Portuguese mobile
+Slow 4G Lighthouse run. Performance 98, Accessibility 96, Best Practices
+96, SEO 54, FCP 0.9 s, LCP 2.2 s, TBT 130 ms, CLS 0 and Speed Index 1.2 s.
+The [focused review](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review)
+confirmed one scroll-entry link below WCAG AA contrast, to be corrected
+before public launch. The favicon 404 and protected-host SEO score are
+nonblocking. M1-19 remains In progress for the contrast correction,
+provider/privacy approval, protected two-question chat smoke and final
+launch authorization. The current deployment and all three false gates
+were preserved.
+
+The owner confirmed Voyage Tier 0 at 3 RPM and 10,000 TPM for the
+`voyage-context-4` group, accepted the existing retention/model-improvement
+opt-in for the owner's approved public content and declined a payment
+method. The scoped correction updates the localized disclosure, scroll-entry
+contrast and favicon. The protected `stage-m1-19` operation reuses the
+accepted PDF bytes and corpus pins. The private chat authorization is
+conditional. The verified Vercel Hobby plan is outside the stated scope of
+the published Vercel processor DPA, so the chat gates remain false pending
+applicable processor coverage. Public chat also requires a documented basis
+and safeguards for any visitor personal data sent to opted-in Voyage.
+[Decision and evidence](docs/verification/M1-19.md#owner-privacy-decision-and-corrected-release)
 
 ### M1-18 hosted release preparation checkpoint (D168)
 
@@ -4764,15 +4784,15 @@ Derived from the specification and D144. Reuse accepted task evidence and
 leave each checkbox pending until its remaining integrated requirement is
 verified. Full Inspector and OpenAI completion belong to V1 after the public MVP.
 
-- [ ] **Localized usable portfolio/CV, themes, navigation and basic SEO.** Tasks: M0-05, M0-06, M0-07, M0-09, M1-15, M1-19. Reuse accepted M0 evidence and the D163 owner visual and manual accessibility acceptance. **Pending:** deployed smoke and one manual Lighthouse run with meaningful findings addressed.
-- [ ] **At least one real manifest-approved course with accurate progress and a reachable module link.** Tasks: M0-03, M0-04, M0-08, M1-19. Reuse editorial and browser evidence. **Pending:** verify the approved course and module link in the deployed artifact.
-- [ ] **Three current downloadable A4 PDFs with immutable URLs and matching manifest in the same deployment.** Tasks: M1-01, M1-02, M1-03, M1-18, M1-19. The matching M1-18 artifact, receipt and three PDFs are verified. **Pending:** verify the download references on the deployed preview.
+- [ ] **Localized usable portfolio/CV, themes, navigation and basic SEO.** Tasks: M0-05, M0-06, M0-07, M0-09, M1-15, M1-19. Reuse accepted M0 and D163 evidence. The owner accepted the protected preview and manual Lighthouse review. **Pending:** correct the observed scroll-entry link contrast and check canonical metadata/indexability on the definitive domain. [Focused review](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review)
+- [x] **At least one real manifest-approved course with accurate progress and a reachable module link.** Tasks: M0-03, M0-04, M0-08, M1-19. Editorial and browser evidence matched the deployed approved course and Week 5 link. [Hosted verification](docs/verification/M1-19.md#project-scoped-deployment-and-hosted-checks)
+- [x] **Three current downloadable A4 PDFs with immutable URLs and matching manifest in the same deployment.** Tasks: M1-01, M1-02, M1-03, M1-18, M1-19. The three authenticated hosted downloads matched their accepted M1-18 receipt hashes. [Hosted verification](docs/verification/M1-19.md#project-scoped-deployment-and-hosted-checks)
 - [ ] **Real CV/course ingestion and semantic retrieval with consistent embedding fingerprint.** Tasks: M0-10, M1-04–M1-09, M1-18, M1-19. The hosted ready release and restricted retrieval path were verified in M1-18. **Pending:** verify retrieval on the deployed preview.
 - [ ] **Working Gemini chat with clickable, validated evidence links and truthful evidence categories.** Tasks: M1-10, M1-11, M1-13–M1-16. **Evidence:** D154 verified live React grounding and browser citation navigation. D155 added Portuguese CV education grounding. D164 verified Italian syllabus grounding. D166 verified Portuguese learning progress with a valid module citation and an explicit lack of published exercise evidence. **Pending:** deployed smoke.
 - [ ] **Unsupported/private-phone questions decline and AI outages leave CV/course/PDF useful.** Tasks: M1-13–M1-16, M1-19. **Evidence:** D155 measured both local live-path refusals. D130/D131 verified synthetic outage recovery and all three PDFs. **Pending:** hosted smoke.
 - [ ] **No private telephone exposure; only approved professional contact channels.** Tasks: M0-02, M0-03, M0-04, M0-06, M0-08, M0-10, M1-03, M1-13, M1-14, M1-19. Verify: focused synthetic-data regression plus real source/bundle/page/PDF/RAG/metadata/log content review, including the pre-validation transport boundary. **Pending:** real content, artifacts and boundary checks required; never use the actual private number as a fixture.
 - [ ] **Minimum credentials, source authorization, distributed usage limits and spending/time/input controls are active.** Tasks: M1-06, M1-08, M1-11–M1-14, M1-19. Reuse accepted security checks. **Pending:** verify actual deployment configuration, ingress, privacy approval and persistent production accounting.
-- [ ] **A reachable coherent preview/deployment demonstrates the integrated MVP.** Tasks: M1-15, M1-16, M1-17, M1-18, M1-19. Verify: actual Actions/preview URL, prepared/deployed source/artifact identity, pinned ready release/fingerprint, matching PDF assets and concise deployed smoke. **Evidence:** M1-18 protected Actions produced the verified candidate. **Pending:** preview publication and runtime verification under H9 and applicable H4/H5/H6.
+- [ ] **A reachable coherent preview/deployment demonstrates the integrated MVP.** Tasks: M1-15, M1-16, M1-17, M1-18, M1-19. The protected deployment matches the accepted corpus, artifact and PDF receipt and has owner visual and Lighthouse acceptance. **Pending:** contrast correction and protected live-chat acceptance under H4/H5/H6. [M1-19 evidence](docs/verification/M1-19.md)
 
 ## 7. V1 Release Acceptance Checklist
 

@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -19,6 +20,7 @@ REVISION = "c6901f4dceba55037916abe76109c4a2fcd97cbf"
 PROJECT = "prj_fQqixBFkh6nmcVqE6K4hL97i9h82"
 TEAM = "team_0Zk8aFuitmkRxiNUyNimIltV"
 SITE = "https://ruyguerra.dev"
+ACCEPTED_PREVIEW = "dpl_FXsy4o7JudviDZpCSv5t59RdEpRh"
 DIGESTS = {
     "artifact.zip": "a86610b08677bbd15fc4a197c9b19a08749995c8a95c905ba0e18518884f9cd7",
     "mvp-prebuilt.tar.gz": "52c0ececf008bd2c86b669addccbf786d806b9d78ebbcddbe7aba0148e16bab3",
@@ -66,7 +68,7 @@ def verify_digest(path, recorded):
     require(digest.hexdigest() == recorded, f"Digest mismatch for {path.name}")
 
 
-def prepare(directory):
+def download_accepted(directory):
     require(os.environ["GITHUB_REPOSITORY"] == REPOSITORY, "Unexpected GitHub repository")
     with github(f"/actions/runs/{RUN}") as response:
         run = json.load(response)
@@ -103,6 +105,43 @@ def prepare(directory):
     receipt = json.loads((directory / "release.json").read_bytes())
     require((receipt["revision"], receipt["vercel_project_id"], receipt["vercel_org_id"],
              receipt["site_url"]) == (REVISION, PROJECT, TEAM, SITE), "Receipt identity mismatch")
+    return receipt
+
+
+def reuse_pdfs(directory):
+    receipt = download_accepted(directory)
+    manifest = {
+        "schemaVersion": 1,
+        "canonicalJsonVersion": 1,
+        "hashAlgorithm": "sha256",
+        "filenameHashLength": 16,
+        "locales": receipt["pdfs"],
+    }
+    manifest_path = Path("content/generated/pdf-manifest.json")
+    payload = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+    require(hashlib.sha256(payload).hexdigest() == receipt["pdf_manifest_sha256"],
+            "Reused PDF manifest digest does not match approval")
+    require(set(receipt["pdfs"]) == {"en-US", "it-IT", "pt-BR"}, "Missing approved locale PDF")
+    with tarfile.open(directory / "mvp-prebuilt.tar.gz", "r:gz") as archive:
+        for locale, pdf in receipt["pdfs"].items():
+            path = Path("public/cv") / pdf["filename"]
+            require(pdf["filename"] == path.name
+                    and re.fullmatch(rf"ruy-guerra-cv-{locale}-[a-f0-9]{{16}}\.pdf", path.name)
+                    and pdf["url"] == "/cv/" + path.name, "Unexpected PDF asset path")
+            member = archive.getmember(".vercel/output/static" + pdf["url"])
+            require(member.isfile() and member.size == pdf["byteLength"], "Unexpected PDF asset size")
+            with archive.extractfile(member) as source:
+                data = source.read()
+            require(hashlib.sha256(data).hexdigest() == pdf["artifactSha256"],
+                    "Reused PDF digest does not match approval")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+    manifest_path.write_bytes(payload)
+    print("Reused the three verified M1-18 PDF assets and their matching manifest")
+
+
+def prepare(directory):
+    receipt = download_accepted(directory)
     subprocess.run(["git", "diff", "--quiet", REVISION, "HEAD", "--", ".",
                     ":!.github/workflows/validate.yml", ":!scripts/stage-mvp-release.py",
                     ":!IMPLEMENTATION_PLAN.md", ":!docs"], check=True)
@@ -131,7 +170,7 @@ def vercel(path, **params):
         raise VerificationError(message) from None
 
 
-def preflight(directory):
+def preflight(directory, *, corrected=False):
     receipt = json.loads((directory / "release.json").read_bytes())
     base = f"/v9/projects/{PROJECT}"
     project = vercel(base)
@@ -149,8 +188,13 @@ def preflight(directory):
     domains = vercel(base + "/domains")["domains"]
     require(all(item["name"].endswith(".vercel.app") for item in domains),
             "An unexpected custom domain is attached")
-    require(vercel("/v6/deployments", projectId=PROJECT, limit=1)["deployments"] == [],
-            "A deployment already exists; reconcile the one-time authorization")
+    deployments = vercel("/v6/deployments", projectId=PROJECT, limit=2)["deployments"]
+    if corrected:
+        require(len(deployments) == 1 and deployments[0]["uid"] == ACCEPTED_PREVIEW
+                and receipt["revision"] == os.environ["GITHUB_SHA"],
+                "Expected only the accepted preview and a receipt for the corrected revision")
+    else:
+        require(not deployments, "A deployment already exists; reconcile the one-time authorization")
     settings = {
         "CHAT_PROXY_VERIFIED": "false", "CHAT_PRIVACY_REVIEWED": "false",
         "CHAT_DEPLOYMENT_APPROVED": "false", "SITE_URL": SITE,
@@ -216,7 +260,11 @@ def check_deployment(directory):
 
 if __name__ == "__main__":
     try:
-        modes = {"prepare": prepare, "preflight": preflight, "check": check_deployment}
+        modes = {
+            "prepare": prepare, "reuse-pdfs": reuse_pdfs, "preflight": preflight,
+            "preflight-corrected": lambda directory: preflight(directory, corrected=True),
+            "check": check_deployment,
+        }
         modes[sys.argv[1]](Path(sys.argv[2]))
     except VerificationError as error:
         raise SystemExit(str(error)) from None

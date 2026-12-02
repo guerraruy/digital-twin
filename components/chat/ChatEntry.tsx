@@ -57,9 +57,6 @@ export default function ChatEntry({
       <div className="chat-entry-body chat-network-view" hidden={open}>
         <div className="chat-idle-content">
           <TwinNetwork labels={labels} locale={locale} />
-          <p id={open ? undefined : "chat-privacy"} className="chat-notice">
-            {labels.notice}
-          </p>
           <ChatSuggestions
             labels={labels}
             onChoose={(value) => {
@@ -84,9 +81,6 @@ export default function ChatEntry({
       </div>
       {started && (
         <div className="chat-entry-body chat-conversation-view" hidden={!open}>
-          <p id={open ? "chat-privacy" : undefined} className="chat-notice">
-            {labels.notice}
-          </p>
           <ChatPanel
             key={locale}
             locale={locale}

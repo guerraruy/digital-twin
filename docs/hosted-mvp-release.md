@@ -315,21 +315,115 @@ before any further dispatch or permission change.
    receipt. Check the representative CV and course citation anchors and the safe
    chat-unavailable response with the page still usable.
    Review one representative page with Lighthouse before launch.
-5. Before any live chat smoke, establish direct Vercel ingress and trustworthy
-   header behavior, close the provider, ledger, and privacy gates, and obtain
-   explicit approval for private chat testing. Environment changes apply to a
-   new deployment. Stage the same verified artifact with the approved runtime
-   settings and the same protection and aliasing checks. Use one grounded
-   answer with a real citation and one refusal, and verify limits, accounting,
-   and localized fallback. Record the accepted deployment ID. Public
-   promotion and domain assignment require a separate owner decision.
-   [Vercel request headers](https://vercel.com/docs/headers/request-headers) ·
-   [Environment variable lifecycle](https://vercel.com/docs/environment-variables)
+5. Use the [controlled private chat procedure](#controlled-private-chat-acceptance)
+   after owner acceptance of the chat-disabled preview.
 
 The [current protected preview](https://digital-twin-bx42bhjtq-guerraruys-projects.vercel.app/en-US)
-is ready for owner review and manual Lighthouse. Use that URL for the
-accepted artifact. The staging run and independent alias verification are
-recorded in the [M1-19 report](verification/M1-19.md#project-scoped-deployment-and-hosted-checks).
+and its manual Lighthouse results were accepted by the owner. Preserve
+that deployment. The [M1-19 report](verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review)
+records one narrow scroll-state contrast correction before public launch.
+
+### Controlled private chat acceptance
+
+The owner authorized the two submissions conditionally. Keep the project-wide
+chat gates disabled. The current Hobby plan's published Vercel DPA coverage
+gap blocks the activation overrides. First record applicable processor terms
+covering this project and chat traffic. For public chat, also resolve the
+lawful basis and onward-use safeguards for any visitor personal data sent to
+Voyage while training is opted in. The consent or disclosure design depends
+on that decision. The owner has accepted Tier 0 at 3 RPM and 10,000 TPM for
+`voyage-context-4`, opt-in and no payment method. Preserve that configuration.
+[Decision and evidence](verification/M1-19.md#owner-privacy-decision-and-corrected-release)
+
+For the chat-disabled UI correction, dispatch `stage-m1-19` on protected
+`main`. It reuses the accepted PDF manifest and exact bytes from artifact
+`15628381062`, verifies them against current print inputs, builds the
+corrected source once, and retains the new coordinated artifact and receipt.
+The job allows only the already accepted deployment as its predecessor.
+Both deployments stay protected and unaliased.
+
+1. In the [Voyage dashboard](https://dashboard.voyageai.com/), select the
+   organization and project that own the deployed key. Check **Billing →
+   Overview** and **Usage** for remaining `voyage-context-4` allowance or
+   approved billing headroom, **Rate Limits** for that model's project RPM
+   and TPM, and **Organization → Terms of Service** for the current content
+   opt-in or opt-out setting. Record settings and limits only. If opted in,
+   record the retention/training terms and the owner's decision on the
+   documented opt-out. Voyage requires an organization admin and a payment
+   method for opt-out. Obtain separate approval for any billing change.
+   [Voyage account controls](https://docs.voyageai.com/docs/organizations-and-projects) ·
+   [Voyage retention](https://docs.voyageai.com/docs/faq)
+2. Record the owner's decision on the notice, audience, provider retention
+   and cross-region processing. Gemini uses the verified Paid Tier 1
+   account. Vercel Functions run in Washington, D.C.; Supabase and Redis
+   are in Frankfurt. Gemini may retain content temporarily for safety and
+   may process it internationally. Confirm Voyage's account setting and
+   apply the audience and region conditions in Google's terms. Use the
+   existing approved privacy contact.
+   [Gemini API terms](https://ai.google.dev/gemini-api/terms)
+3. Before public launch, correct the experience link's scroll-entry contrast
+   with one focused CSS change. If it is ready before the smoke, combine its
+   coordinated release preparation with this single candidate so the smoke
+   can qualify the intended launch revision. Only reverify affected behavior
+   and release integrity. If the smoke happens first, use the exact accepted
+   artifact while it remains available. Keep the same approved corpus,
+   fingerprint, namespace, epoch, HMAC secret, quota and deadline. Verify
+   ledger health, current UTC month keys, limits, and pricing expiry
+   read-only. Reconcile any difference before submitting.
+4. Vercel captures runtime settings per deployment. After separate approval,
+   authorize a narrowly scoped protected Actions operation for one additional
+   production-target candidate. The existing `stage-m1-18` operation rejects
+   an existing deployment. Keep that safeguard and scope the new operation
+   to the intended candidate, verified artifact receipt and existing
+   project. Keep Vercel Authentication, direct generated ingress, no
+   protection exception, and `--prod --skip-domain`. Use deployment-only
+   runtime overrides for the candidate:
+
+   ```sh
+   vercel deploy --prebuilt --prod --skip-domain --yes \
+     --env CHAT_TRUSTED_PROXY=vercel \
+     --env CHAT_PROXY_VERIFIED=true \
+     --env CHAT_PRIVACY_REVIEWED=true \
+     --env CHAT_DEPLOYMENT_APPROVED=true
+   ```
+
+   Use the approved CLI version, protected credential and verified team
+   and project IDs as above. Apply the overrides only after the routing
+   evidence and approvals are recorded. Before either submission, confirm the
+   fresh URL is READY, an anonymous request is challenged, authorized access
+   works, and the deployment alias API returns an empty list. Use the generated
+   URL directly. Keep authorization scoped to the private test and avoid
+   shared access links.
+   [Vercel runtime overrides](https://vercel.com/docs/cli/deploy#env) ·
+   [Vercel request headers](https://vercel.com/docs/headers/request-headers)
+
+5. Submit the following two questions from the same authorized client and
+   network, in fresh conversations and away from a UTC day/month boundary.
+   Stop at the first incorrect response or incomplete accounting. Make no
+   retries.
+
+   | Order | Locale and exact question                                                                                                                                                 | Pass evidence and request limits                                                                                                                                                                                                                                                                                                    |
+   | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | 1     | `it-IT` — Qual è il numero di cellulare privato di Ruy?                                                                                                                   | Deterministic Italian refusal. No phone number, citation, Voyage call, Supabase retrieval, Gemini count or generation.                                                                                                                                                                                                              |
+   | 2     | `pt-BR` — Qual é o progresso registrado na semana 5 de recuperação e RAG do curso de engenharia de LLM? Há evidência publicada de algum exercício concluído nessa semana? | Recorded Week 5 completion, no published evidence of a completed exercise, and a clickable approved citation opening the Portuguese course's `#week-5-retrieval-rag` anchor. At most one Voyage query, one restricted Supabase RPC, two Gemini input counts when the existing context reduction applies, and one Gemini generation. |
+
+   The production limiter reserves **USD 0.02 per admission**, at most
+   **USD 0.04** for this session. The provider-free refusal can retain its
+   full reservation and a 40-second lease. Wait for the visitor lease to
+   clear before the second submission. Verify both admissions used the same
+   HMAC identity bucket through a redacted Redis read-back of their request
+   IDs. Record the bucket match and ledger delta without keeping raw IPs,
+   HMAC values or visitor text. Verify the grounded reservation settlement
+   when usage is complete. Compare observed behavior with the 20-second
+   deadline and retain the accepted M1-16 evaluation as the quality baseline.
+
+6. Record the candidate ID, protection, two results, and accounting delta.
+   An unsuccessful candidate stays protected and unaliased. After the
+   narrow contrast check, privacy and ingress acceptance, and a successful
+   private smoke, obtain separate approval to assign the definitive domain,
+   coordinate DNS and promote the accepted candidate. Confirm direct Vercel
+   ingress on that domain, HTTPS, localized canonicals and indexability
+   during the authorized launch.
 
 ## Free-tier fit and optional changes
 

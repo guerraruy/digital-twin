@@ -198,6 +198,27 @@ export default function Portfolio({
           </div>
         )}
       </section>
+      <section
+        id="chat-privacy"
+        className="content-section chat-privacy-details"
+        aria-labelledby="chat-privacy-title"
+        tabIndex={-1}
+      >
+        <h2 id="chat-privacy-title">{chatLabels.privacyLink}</h2>
+        <p>{chatLabels.privacyProviders}</p>
+        <p>{chatLabels.privacyStorage}</p>
+        {cv.meta.email && (
+          <p>
+            {chatLabels.privacyContact}{" "}
+            <a href={`mailto:${cv.meta.email}`}>{cv.meta.email}</a>
+          </p>
+        )}
+        <p>
+          <a href="https://ai.google.dev/gemini-api/terms">Google Gemini</a>
+          {" · "}
+          <a href="https://www.voyageai.com/privacy">Voyage AI</a>
+        </p>
+      </section>
     </main>
   );
 }

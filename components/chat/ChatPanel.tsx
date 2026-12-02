@@ -307,7 +307,6 @@ export default function ChatPanel({
         onSubmit={submit}
         aria-label={labels.title}
         aria-busy={busy}
-        aria-describedby="chat-privacy"
         noValidate
       >
         <label className="sr-only" htmlFor="chat-question">
@@ -323,7 +322,7 @@ export default function ChatPanel({
             placeholder={labels.placeholder}
             readOnly={busy}
             aria-invalid={state === "invalid"}
-            aria-describedby={`chat-help${state === "invalid" ? " chat-status" : ""}`}
+            aria-describedby={`chat-notice chat-help${state === "invalid" ? " chat-status" : ""}`}
             onChange={(event) => setQuestion(event.target.value)}
             onKeyDown={(event) => {
               if (
@@ -355,6 +354,9 @@ export default function ChatPanel({
             {question.length} / 800
           </span>
         </div>
+        <p id="chat-notice" className="chat-notice">
+          {labels.notice} <a href="#chat-privacy">{labels.privacyLink}</a>
+        </p>
         {busy ? (
           <button
             ref={cancelButton}

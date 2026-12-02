@@ -27,7 +27,12 @@ describe("localized chat semantics and safe page fallback", () => {
       expect(html).toContain('for="chat-question"');
       expect(html).toContain('id="chat-question"');
       expect(html).toContain('maxLength="800"');
-      expect(html).toContain('aria-describedby="chat-help"');
+      expect(html).toContain('aria-describedby="chat-notice chat-help"');
+      expect(html).toContain('id="chat-notice"');
+      expect(html).toContain(labels.Chat.notice);
+      expect(html).toContain(
+        `href="#chat-privacy">${labels.Chat.privacyLink}</a>`,
+      );
       expect(html).toContain('aria-busy="false"');
       expect(html).toContain('aria-live="polite"');
       expect(html).toContain('type="submit"');
