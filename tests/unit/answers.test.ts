@@ -537,6 +537,40 @@ describe("prepared evidence byte budget regression", () => {
       spendingCeilingMicrousd: 5000000,
     });
   });
+  it("packs module progress and syllabus with complete citable text and compact attribution", async () => {
+    const evidence = ["learning_progress", "syllabus"].map((kind, i) => ({
+      ...rows.find(
+        (row) =>
+          row.section_id === "module-example" && row.evidence_kind === kind,
+      )!,
+      distance: i / 100,
+    }));
+    const s = setup({
+      evidence,
+      count: 2346 - GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
+    });
+    const response = await s.run(
+      input(
+        "pt-BR",
+        "Qual é o progresso registrado? Há evidência de exercícios?",
+      ),
+      ip,
+    );
+    const sent = countedEvidence(s);
+    expect(sent).toEqual(
+      evidence.map((row, i) => ({
+        citation: response.citations[i],
+        evidenceKind: row.evidence_kind,
+        attribution: { module_title: "Replace with a verified module title" },
+        text: row.content,
+      })),
+    );
+    expect(response.citations.map((citation) => citation.href)).toEqual([
+      "/pt-BR/courses/synthetic-course#module-example",
+      "/pt-BR/courses/synthetic-course#module-example",
+    ]);
+    expect(s.fetcher).toHaveBeenCalledTimes(2);
+  });
   it("respects a stricter byte configuration and never retries counting to pack tokens", async () => {
     const s = setup({ evidence: candidates(), maxRequestBytes: 8192 });
     await s.run(input(), ip);
