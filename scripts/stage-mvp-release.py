@@ -1,4 +1,4 @@
-"""Consume the single owner-approved M1-18 artifact for protected staging."""
+"""Consume pinned MVP artifacts for protected staging."""
 import hashlib
 import json
 import os
@@ -21,11 +21,20 @@ PROJECT = "prj_fQqixBFkh6nmcVqE6K4hL97i9h82"
 TEAM = "team_0Zk8aFuitmkRxiNUyNimIltV"
 SITE = "https://ruyguerra.dev"
 ACCEPTED_PREVIEW = "dpl_FXsy4o7JudviDZpCSv5t59RdEpRh"
+CORRECTED_PREVIEW = "dpl_BwmDnZbSo9Zn4H2WZq3KZW1x7Tey"
 DIGESTS = {
     "artifact.zip": "a86610b08677bbd15fc4a197c9b19a08749995c8a95c905ba0e18518884f9cd7",
     "mvp-prebuilt.tar.gz": "52c0ececf008bd2c86b669addccbf786d806b9d78ebbcddbe7aba0148e16bab3",
     "release.json": "a6e7817c5984292e1d5a718d7b57aede088fddd0909cf52ca06e7964c31e9935",
 }
+SMOKE_ARTIFACT = (
+    46944781408, 15640369923, "08b0a5c2e11680fcbd5233fc7c0dd32411a5f25f",
+    {
+        "artifact.zip": "322ff09cb2d269928ff7d8341503fd375f63edfd30c9dfb73d186e6995acad31",
+        "mvp-prebuilt.tar.gz": "9ad519bdb7f82af6fd019b9b41c09b830957859939ffa66873b2652b67805c7c",
+        "release.json": "9204f64bf08153edcf9c2f1aa04bb5a21ae161e2fdc8eb5dfb9834493369f761",
+    },
+)
 
 
 class VerificationError(Exception):
@@ -68,19 +77,20 @@ def verify_digest(path, recorded):
     require(digest.hexdigest() == recorded, f"Digest mismatch for {path.name}")
 
 
-def download_accepted(directory):
+def download_accepted(directory, artifact_ref=(RUN, ARTIFACT, REVISION, DIGESTS)):
+    run_id, artifact_id, revision, digests = artifact_ref
     require(os.environ["GITHUB_REPOSITORY"] == REPOSITORY, "Unexpected GitHub repository")
-    with github(f"/actions/runs/{RUN}") as response:
+    with github(f"/actions/runs/{run_id}") as response:
         run = json.load(response)
     require((run["conclusion"], run["run_attempt"], run["head_sha"], run["head_branch"])
-            == ("success", 1, REVISION, "main"), "Accepted run metadata changed")
-    with github(f"/actions/artifacts/{ARTIFACT}") as response:
+            == ("success", 1, revision, "main"), "Accepted run metadata changed")
+    with github(f"/actions/artifacts/{artifact_id}") as response:
         artifact = json.load(response)
-    require(not artifact["expired"] and artifact["workflow_run"]["id"] == RUN
-            and artifact["digest"] == "sha256:" + DIGESTS["artifact.zip"],
+    require(not artifact["expired"] and artifact["workflow_run"]["id"] == run_id
+            and artifact["digest"] == "sha256:" + digests["artifact.zip"],
             "Accepted artifact metadata changed")
     try:
-        with github(f"/actions/artifacts/{ARTIFACT}/zip"):
+        with github(f"/actions/artifacts/{artifact_id}/zip"):
             raise VerificationError("Expected a signed archive redirect")
     except HTTPError as error:
         require(error.code == 302, "GitHub did not issue the archive redirect")
@@ -90,21 +100,21 @@ def download_accepted(directory):
     directory.mkdir()
     with open_request(target.geturl()) as response, (directory / "artifact.zip").open("xb") as file:
         shutil.copyfileobj(response, file)
-    verify_digest(directory / "artifact.zip", DIGESTS["artifact.zip"])
+    verify_digest(directory / "artifact.zip", digests["artifact.zip"])
 
     with ZipFile(directory / "artifact.zip") as bundle:
         require(sorted(bundle.namelist()) == ["SHA256SUMS", "mvp-prebuilt.tar.gz", "release.json"],
                 "Unexpected archive members")
         sums = bundle.read("SHA256SUMS").decode().splitlines()
         for name in ("mvp-prebuilt.tar.gz", "release.json"):
-            require(f"{DIGESTS[name]}  {name}" in sums, "Internal checksum does not match approval")
+            require(f"{digests[name]}  {name}" in sums, "Internal checksum does not match approval")
             with bundle.open(name) as source, (directory / name).open("xb") as file:
                 shutil.copyfileobj(source, file)
-            verify_digest(directory / name, DIGESTS[name])
+            verify_digest(directory / name, digests[name])
 
     receipt = json.loads((directory / "release.json").read_bytes())
     require((receipt["revision"], receipt["vercel_project_id"], receipt["vercel_org_id"],
-             receipt["site_url"]) == (REVISION, PROJECT, TEAM, SITE), "Receipt identity mismatch")
+             receipt["site_url"]) == (revision, PROJECT, TEAM, SITE), "Receipt identity mismatch")
     return receipt
 
 
@@ -140,10 +150,12 @@ def reuse_pdfs(directory):
     print("Reused the three verified M1-18 PDF assets and their matching manifest")
 
 
-def prepare(directory):
-    receipt = download_accepted(directory)
-    subprocess.run(["git", "diff", "--quiet", REVISION, "HEAD", "--", ".",
+def prepare(directory, artifact_ref=(RUN, ARTIFACT, REVISION, DIGESTS)):
+    receipt = download_accepted(directory, artifact_ref)
+    run_id, artifact_id, revision, _ = artifact_ref
+    subprocess.run(["git", "diff", "--quiet", revision, "HEAD", "--", ".",
                     ":!.github/workflows/validate.yml", ":!scripts/stage-mvp-release.py",
+                    ":!scripts/check-mvp-ledger.mjs",
                     ":!IMPLEMENTATION_PLAN.md", ":!docs"], check=True)
     corpus = Path("content/generated/corpus-release.json")
     verify_digest(corpus, receipt["corpus_manifest_sha256"])
@@ -151,7 +163,7 @@ def prepare(directory):
     builds = json.loads((directory / ".vercel/output/builds.json").read_bytes())
     require(builds["target"] == "production", "Expected a prebuilt Production target")
     (directory / ".vercel/project.json").write_text(json.dumps({"projectId": PROJECT, "orgId": TEAM}))
-    print(f"Verified run {RUN}, artifact {ARTIFACT}, source {REVISION}, and the Production build receipt")
+    print(f"Verified run {run_id}, artifact {artifact_id}, source {revision}, and the Production build receipt")
 
 
 def vercel(path, **params):
@@ -170,7 +182,7 @@ def vercel(path, **params):
         raise VerificationError(message) from None
 
 
-def preflight(directory, *, corrected=False):
+def preflight(directory, *, corrected=False, owner_smoke=False):
     receipt = json.loads((directory / "release.json").read_bytes())
     base = f"/v9/projects/{PROJECT}"
     project = vercel(base)
@@ -188,8 +200,14 @@ def preflight(directory, *, corrected=False):
     domains = vercel(base + "/domains")["domains"]
     require(all(item["name"].endswith(".vercel.app") for item in domains),
             "An unexpected custom domain is attached")
-    deployments = vercel("/v6/deployments", projectId=PROJECT, limit=2)["deployments"]
-    if corrected:
+    deployments = vercel("/v6/deployments", projectId=PROJECT, limit=3)["deployments"]
+    if owner_smoke:
+        require(len(deployments) == 2
+                and {item["uid"] for item in deployments if item["state"] == "READY"
+                     and item["target"] == "production"} == {ACCEPTED_PREVIEW, CORRECTED_PREVIEW}
+                and receipt["revision"] == SMOKE_ARTIFACT[2],
+                "Expected only the two accepted previews and the corrected release receipt")
+    elif corrected:
         require(len(deployments) == 1 and deployments[0]["uid"] == ACCEPTED_PREVIEW
                 and receipt["revision"] == os.environ["GITHUB_SHA"],
                 "Expected only the accepted preview and a receipt for the corrected revision")
@@ -208,6 +226,34 @@ def preflight(directory, *, corrected=False):
         matches = [item for item in env if item["key"] == key]
         require(len(matches) == 1 and vercel(base + "/env/" + matches[0]["id"]).get("value") == value,
                 f"Production config verification failed for {key}")
+
+    if owner_smoke:
+        require(not project.get("alias"), "Expected no project aliases before the private smoke")
+        for deployment in deployments:
+            require(not vercel(f"/v2/deployments/{deployment['uid']}/aliases")["aliases"],
+                    "Expected the accepted previews to remain unaliased")
+        expected = {
+            "LLM_PROVIDER": "gemini", "LLM_CHAT_MODEL": "gemini-3.5-flash-lite",
+            "EMBEDDING_PROVIDER": "voyage", "EMBEDDING_MODEL": "voyage-context-4",
+            "EMBEDDING_DIMENSIONS": "1024", "EMBEDDING_SPACE_JSON": receipt["embedding_space"],
+        }
+        by_key = {item["key"]: item for item in env}
+        for key, expected_value in expected.items():
+            value = vercel(base + "/env/" + by_key[key]["id"])["value"]
+            require((json.loads(value) if key == "EMBEDDING_SPACE_JSON" else value) == expected_value,
+                    f"Production provider config verification failed for {key}")
+        for key in ("SUPABASE_PUBLISHABLE_KEY", "SUPABASE_RUNTIME_TOKEN", "VOYAGE_API_KEY",
+                    "GEMINI_API_KEY", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN",
+                    "CHAT_IDENTITY_SECRET"):
+            require(by_key.get(key, {}).get("type") == "sensitive",
+                    f"Production sensitive setting is absent or has changed type: {key}")
+        require(not any(key in by_key for key in (
+            "CHAT_TRUSTED_PROXY", "CHAT_PREVIOUS_IDENTITY_SECRET",
+            "CHAT_IDENTITY_ROTATION_DRAINED", "LLM_TIMEOUT_MS", "LLM_MAX_INPUT_BYTES",
+            "LLM_MAX_OUTPUT_TOKENS", "CHAT_MAX_INPUT_TOKENS", "CHAT_MAX_CONTEXT_TOKENS",
+        )), "Unexpected Production override or identity rotation")
+        print("Verified project protection, aliases, runtime settings and retained corpus identity")
+        return
 
     require(os.environ["SUPABASE_URL"] == receipt["supabase_url"], "Supabase receipt origin mismatch")
     headers = {
@@ -263,6 +309,8 @@ if __name__ == "__main__":
         modes = {
             "prepare": prepare, "reuse-pdfs": reuse_pdfs, "preflight": preflight,
             "preflight-corrected": lambda directory: preflight(directory, corrected=True),
+            "prepare-owner-smoke": lambda directory: prepare(directory, SMOKE_ARTIFACT),
+            "preflight-owner-smoke": lambda directory: preflight(directory, owner_smoke=True),
             "check": check_deployment,
         }
         modes[sys.argv[1]](Path(sys.argv[2]))

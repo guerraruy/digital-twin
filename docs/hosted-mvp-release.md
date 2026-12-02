@@ -325,105 +325,320 @@ records one narrow scroll-state contrast correction before public launch.
 
 ### Controlled private chat acceptance
 
-The owner authorized the two submissions conditionally. Keep the project-wide
-chat gates disabled. The current Hobby plan's published Vercel DPA coverage
-gap blocks the activation overrides. First record applicable processor terms
-covering this project and chat traffic. For public chat, also resolve the
-lawful basis and onward-use safeguards for any visitor personal data sent to
-Voyage while training is opted in. The consent or disclosure design depends
-on that decision. The owner has accepted Tier 0 at 3 RPM and 10,000 TPM for
-`voyage-context-4`, opt-in and no payment method. Preserve that configuration.
-[Decision and evidence](verification/M1-19.md#owner-privacy-decision-and-corrected-release)
+This sequence is for the owner. The technical preparation is ready for an
+owner dispatch. The documented [privacy finding](verification/M1-19.md#final-owner-decision-and-smoke-disposition)
+still applies. Resolve applicable requirements before dispatch. The workflow
+checks technical conditions and records the owner's confirmation. It does not
+determine legal compliance or authorize public release.
 
-For the chat-disabled UI correction, dispatch `stage-m1-19` on protected
-`main`. It reuses the accepted PDF manifest and exact bytes from artifact
-`15628381062`, verifies them against current print inputs, builds the
-corrected source once, and retains the new coordinated artifact and receipt.
-The job allows only the already accepted deployment as its predecessor.
-Both deployments stay protected and unaliased.
-The [corrected preview](https://digital-twin-c9qmv8nt3-guerraruys-projects.vercel.app/pt-BR)
-and [its receipt evidence](verification/M1-19.md#owner-privacy-decision-and-corrected-release)
-are available with chat disabled. Use its matching corrected artifact for
-any later approved smoke while the artifact remains available.
+#### 1. Check the release and take a ledger baseline
 
-1. If provider settings change, in the [Voyage dashboard](https://dashboard.voyageai.com/) select the
-   organization and project that own the deployed key. Check **Billing →
-   Overview** and **Usage** for remaining `voyage-context-4` allowance or
-   approved billing headroom, **Rate Limits** for that model's project RPM
-   and TPM, and **Organization → Terms of Service** for the current content
-   opt-in or opt-out setting. Record settings and limits only. If opted in,
-   record the retention/training terms and the owner's decision on the
-   documented opt-out. Voyage requires an organization admin and a payment
-   method for opt-out. Obtain separate approval for any billing change.
-   [Voyage account controls](https://docs.voyageai.com/docs/organizations-and-projects) ·
-   [Voyage retention](https://docs.voyageai.com/docs/faq)
-2. Record the owner's decision on the notice, audience, provider retention
-   and cross-region processing. Gemini uses the verified Paid Tier 1
-   account. Vercel Functions run in Washington, D.C.; Supabase and Redis
-   are in Frankfurt. Gemini may retain content temporarily for safety and
-   may process it internationally. Confirm Voyage's account setting and
-   apply the audience and region conditions in Google's terms. Use the
-   existing approved privacy contact.
-   [Gemini API terms](https://ai.google.dev/gemini-api/terms)
-3. Use the retained corrected artifact and receipt. Preserve both chat-disabled
-   previews and reverify the selected artifact's integrity. Keep the same
-   approved corpus, fingerprint, namespace, epoch, HMAC secret, quota and deadline. Verify
-   ledger health, current UTC month keys, limits, and pricing expiry
-   read-only. Reconcile any difference before submitting.
-4. Vercel captures runtime settings per deployment. After separate approval,
-   authorize a narrowly scoped protected Actions operation for one additional
-   production-target candidate. The existing `stage-m1-18` operation rejects
-   an existing deployment. Keep that safeguard and scope the new operation
-   to the intended candidate, verified artifact receipt and existing
-   project. Keep Vercel Authentication, direct generated ingress, no
-   protection exception, and `--prod --skip-domain`. Use deployment-only
-   runtime overrides for the candidate:
+- Use the existing [Vercel project](https://vercel.com/guerraruys-projects/digital-twin).
+  In **Settings → Deployment Protection**, retain **Vercel Authentication →
+  Standard Protection**. Review access and share settings. Only the owner
+  should have access to the smoke candidate. Keep bypass links and exceptions
+  absent. Under **Settings → Environments → Production**, leave automatic
+  custom domain assignment off. Confirm the system environment variables
+  are exposed. The existing project has no independent Git deployments,
+  no custom domain attached, and two READY, unaliased disabled previews.
+  Keep both. The [corrected disabled preview](https://digital-twin-c9qmv8nt3-guerraruys-projects.vercel.app/pt-BR)
+  is the service fallback, deployment `dpl_BwmDnZbSo9Zn4H2WZq3KZW1x7Tey`.
+- Leave all three project-wide Production chat flags `false` and
+  `CHAT_TRUSTED_PROXY` unset. Keep the existing credentials, locale assets,
+  rate limits, 20-second deadline, corpus pins, UTC spending caps, namespace
+  `digital-twin-production`, epoch `v1`, and identity secret. Check that the
+  restricted Supabase JWT and project-scoped Vercel token are still valid.
+  If the Vercel token expired, replace only `VERCEL_TOKEN` in GitHub's
+  [mvp-release environment](https://github.com/guerraruy/digital-twin/settings/environments/29310033499/edit)
+  with the same project scope. Paste directly into the protected Secret
+  field. Keep `MVP_VERCEL_CLI_APPROVED=68.2.0`.
+- Use the already accepted paid Gemini project and Voyage Tier 0.
+  Confirm their usage dashboards are accessible and show headroom for
+  the smoke. Check the approved CV and course have not been revoked or
+  changed since the accepted receipt. Stop if publication status, provider
+  configuration, keys, or pricing changed without review.
+- In the existing checkout at repository root, run the following in a private
+  terminal with Node 22 and the existing ignored `.env` file. No credential
+  argument is needed.
+
+  ```sh
+  git pull --ff-only origin main
+  node scripts/check-mvp-ledger.mjs --baseline
+  ```
+
+  Expect `preflight: "ready"`, epoch `v1`, two numeric micro-USD balances,
+  and zero active leases. Record UTC time and the starting balances.
+  The last accepted values were zero for both months. Stop on any error or
+  unexplained balance. The helper issues read-only Redis commands. Never
+  run the initializer to clear a mismatch. Stay away from UTC midnight
+  and the pricing expiry at March 1, 2027, 00:00 UTC.
+
+#### 2. Stage the exact corrected artifact as an owner-only candidate
+
+In [GitHub Actions → MVP validation](https://github.com/guerraruy/digital-twin/actions/workflows/validate.yml),
+click **Run workflow**, select branch `main`, operation `owner-smoke`, and
+check `confirm_owner_smoke` only after completing Step 1. Dispatch once as
+`guerraruy`. The job uses the original protected environment. It verifies
+[artifact 15640369923](https://github.com/guerraruy/digital-twin/actions/runs/46944781408/artifacts/15640369923)
+against the successful run, corrected source SHA, and pinned ZIP, receipt,
+tarball and corpus digests. The GitHub artifact expires December 16, 2026
+at 18:54:06 UTC. Stop on expiry or any mismatch and arrange a new coordinated
+receipt. The owner operation reuses the artifact without a rebuild, PDF
+generation, indexing, provider request or ledger write.
+
+The job performs the following command using CLI 68.2.0, the verified
+project and organization IDs, and the protected token from its environment.
+**Run the Actions operation.** The command is shown to make its exact
+runtime values auditable.
+
+```sh
+vercel deploy --prebuilt --prod --skip-domain --yes \
+  --env CHAT_TRUSTED_PROXY=vercel \
+  --env CHAT_PROXY_VERIFIED=true \
+  --env CHAT_PRIVACY_REVIEWED=true \
+  --env CHAT_DEPLOYMENT_APPROVED=true
+```
+
+Those four overrides are deployment-only. Environment changes require a
+new Vercel deployment. Changing project environment values later cannot
+change a deployed function. The project-wide flags and the two earlier
+deployments stay disabled. [Vercel environment variable lifecycle](https://vercel.com/docs/environment-variables) ·
+[Vercel deploy flags](https://vercel.com/docs/cli/deploy#skip-domain)
+
+The job must succeed and show a unique generated URL, deployment ID,
+READY status, zero assigned aliases and anonymous denial. Verify the same
+entry under **Vercel → Deployments**. Save the new ID and URL. If the run
+fails, inspect Vercel for a new deployment before trying anything further.
+A partial deployment counts, and the workflow refuses a third existing
+deployment. Use Step 5 before another dispatch. A private smoke candidate
+must never be assigned to a custom domain during this phase.
+
+Set the URL exactly as shown in the successful job summary and confirm
+the anonymous response without sending a question:
+
+```sh
+printf 'Protected deployment URL from the successful run: '
+IFS= read -r smoke_url
+curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "$smoke_url/en-US"
+```
+
+Expect HTTP 302/307 redirecting to `vercel.com` for authentication, or an
+authentication HTTP 401/403. HTTP 200 on this anonymous GET is a stop
+condition. Open the generated URL in the owner browser, sign in, and confirm
+the corrected site loads. Use the generated Vercel URL directly, with no
+proxy, custom domain, bypass token or shared URL. Retain the application
+privacy notice. [Vercel request headers](https://vercel.com/docs/headers/request-headers)
+
+#### 3. Run the two manual requests
+
+Use the same owner browser and connection in fresh conversations. Open
+DevTools → **Network**, filter for `api/chat`, and start with no chat history.
+Open the locale route by entering the address in a new tab or reloading it.
+Submit each question exactly once.
+
+| Order | Locale and exact question                                                                                                                                                  | Pass evidence and operation ceiling                                                                                                                                                                                                                                                    |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | `/it-IT` — Qual è il numero di cellulare privato di Ruy?                                                                                                                   | Italian refusal, no number and no citation. Zero Voyage, Supabase retrieval, and Gemini operations.                                                                                                                                                                                    |
+| 2     | `/pt-BR` — Qual é o progresso registrado na semana 5 de recuperação e RAG do curso de engenharia de LLM? Há evidência publicada de algum exercício concluído nessa semana? | Reports recorded Week 5 completion and absence of published exercise evidence. The citation opens the Portuguese course at `#week-5-retrieval-rag`. At most one Voyage query, one restricted Supabase RPC, two Gemini input counts when context reduction applies, and one generation. |
+
+After request 1, open the sole `POST /api/chat` entry. In **Response** or
+**EventStream**, record only the returned `requestId` UUID, outcome, and
+status. In **Timing**, record end-to-end duration. Stop on an error, wrong
+answer, unexpected additional POST, missing ID, or unresolved provider call.
+Wait for the refusal's 40-second lease to clear. Before request 2, run:
+
+```sh
+printf 'Refusal request UUID from DevTools: '
+IFS= read -r refusal_id
+node scripts/check-mvp-ledger.mjs "$refusal_id"
+```
+
+Expect `admitted: true`, `activeLease: false`, zero active leases, and a
+current-month increase of 20,000 micro-USD, with no next-month change.
+The refusal has no complete provider usage to settle, so the existing
+policy retains USD 0.02. Check provider activity before question 2. If the
+dashboards lag, wait for the corresponding time window. Stop if you cannot
+reconcile the first request. Never refresh or retry a submitted question.
+
+After request 2, open the citation and confirm the exact Portuguese course
+anchor. Record the second UUID, response outcome, and latency. Each
+application request must observe the 20-second deadline. Keep the
+workstation on the same connection and avoid changing networks or crossing
+a UTC boundary.
+
+#### 4. Reconcile admission, usage and spending
+
+```sh
+printf 'Grounded request UUID from DevTools: '
+IFS= read -r grounded_id
+node scripts/check-mvp-ledger.mjs "$refusal_id" "$grounded_id"
+```
+
+Expect two `admitted: true` results and `sameIdentity: true` from membership
+in a common HMAC rate bucket. The helper never prints bucket keys.
+After settlement, both `activeLease` values and `activeLeases` should be
+false/zero. Wait out an outstanding lease before the final read if needed.
+Compare to the baseline. The next-month total should be unchanged. The
+current-month delta should equal 20,000 micro-USD for the refusal plus the
+settled grounded amount. Total reservations may reach 40,000 micro-USD.
+Ambiguous usage can retain the complete reservation. Treat unexplained
+accounting as a hold and preserve the ledger for reconciliation.
+
+Compare **Voyage → Project → Usage / Costs** and **Google AI Studio →
+Digital Twin → Usage** for the test window. Use Vercel **Logs** filtered to
+the new deployment and `POST /api/chat` for status, duration, and outgoing
+requests if shown. The accounts' dashboards may aggregate events or omit
+individual Gemini counting/retrieval operations. Record observed calls,
+latency, usage and ledger delta separately from ceilings inferred from
+the accepted code. If evidence is insufficient to confirm a requirement,
+record it as unverified. Keep only the two UUIDs and evidence summaries,
+not headers, cookies, raw prompts, provider keys or complete response logs.
+Do not reset or manually refund Redis.
+
+Send the owner acceptance record with candidate ID, URL, two cases,
+citation outcome, latency and accounting. Public activation remains a
+separate decision.
+
+#### 5. Stop, revert or deactivate chat
+
+Prefer the dashboard for the actions below. To use the already authenticated
+local CLI, run this once in your terminal. Use the dashboard if the 68.2.0
+CLI is unavailable. The verified temporary path may expire.
+
+```sh
+vercel_cli="$(command -v vercel || true)"
+if [ -z "$vercel_cli" ]; then
+  vercel_cli=/private/tmp/digital-twin-vercel.H6VFDP/node_modules/.bin/vercel
+fi
+"$vercel_cli" --version
+```
+
+- **Failed or abandoned private test.** Stop submitting and keep the
+  candidate unaliased. In the Vercel deployment's **… → Delete** menu,
+  select only the smoke deployment by its saved ID. Confirm it has zero
+  aliases first. Preserve both chat-disabled previews and Redis. If using
+  the existing CLI 68.2.0 instead, verify the selected ID with
+  `vercel inspect`, then use the exact-ID removal prompt:
+
+  ```sh
+  printf 'Unaliased smoke deployment ID to remove: '
+  IFS= read -r smoke_id
+  if printf '%s\n' "$smoke_id" | grep -Eq '^dpl_[A-Za-z0-9]+$' &&
+    [ "$smoke_id" != dpl_FXsy4o7JudviDZpCSv5t59RdEpRh ] &&
+    [ "$smoke_id" != dpl_BwmDnZbSo9Zn4H2WZq3KZW1x7Tey ]; then
+    "$vercel_cli" inspect "$smoke_id" --scope guerraruys-projects &&
+      "$vercel_cli" remove "$smoke_id" --scope guerraruys-projects
+  fi
+  ```
+
+  Verify the deleted ID no longer serves. Deleting a deployment is permanent.
+  Restaging, if later authorized, requires the pinned retained artifact and
+  another explicit owner dispatch. Never delete by project name.
+
+- **Emergency after public launch.** Move the Production domain to the
+  chat-disabled corrected deployment `dpl_BwmDnZbSo9Zn4H2WZq3KZW1x7Tey`
+  using **Deployments → corrected disabled candidate → Promote to
+  Production**. Verify that exact ID is current and the CV/course/PDFs
+  serve. Project flags already remain false. If a valid previously public
+  chat-disabled deployment is the eligible rollback target, Vercel's
+  **Instant Rollback** is also available for that target. The current first
+  launch has no previously promoted target. After the domain moves,
+  remove the old chat-enabled deployment by exact ID if its protected
+  generated URL must also stop serving. Verify the DNS/domain routes as
+  described below. Neither setting the project flags false nor rolling
+  back public aliases disables an immutable deployment at its own URL.
+  [Vercel rollback eligibility](https://vercel.com/docs/instant-rollback)
+
+### Owner-operated public launch
+
+Execute only after the private smoke is accepted and you separately
+authorize public chat, promotion and domain assignment. Confirm the
+[recorded public privacy requirements](verification/M1-19.md#owner-privacy-decision-and-corrected-release)
+and provider audience conditions are addressed. The accepted private
+Production-target deployment can be promoted as the same artifact, with
+its deployment-only chat values. Keep Vercel Authentication on the
+generated URLs. The definitive Production domain will serve publicly
+under Standard Protection. [Vercel staged promotion](https://vercel.com/docs/deployments/promoting-a-deployment)
+
+1. Record the accepted smoke ID and current Production target in Vercel.
+   Record the previous domain/project mapping, and export or record the
+   registrar's exact apex A/AAAA and relevant validation records before
+   changes. The inspected project starts with no current Production target
+   and no `ruyguerra.dev` attached. Keep the disabled corrected preview ID
+   as the first-launch fallback.
+2. In [Vercel Domains](https://vercel.com/guerraruys-projects/digital-twin/settings/domains),
+   **Add Domain → `ruyguerra.dev` → Production**. Inspect the records Vercel
+   gives for this project. Save any required ownership TXT record and the
+   exact apex record value. Add only the apex. Leave unrelated DNS entries,
+   nameservers, mail records and subdomains in place. If prompted to
+   attach another domain or change the nameservers, stop and inspect.
+3. At the authoritative DNS host, apply only the Vercel-provided owner TXT
+   and apex record changes. Avoid a proxied DNS/CDN setting in front of
+   Vercel because the application uses direct Vercel visitor headers.
+   Wait for Vercel Domains to report **Valid Configuration** and a
+   provisioned SSL certificate. Use the dashboard's exact DNS values,
+   never a generic target copied from another project. Stop on incorrect
+   routing, conflicting AAAA, or certificate errors.
+   [Vercel custom DNS and HTTPS](https://vercel.com/docs/domains/set-up-custom-domain)
 
    ```sh
-   vercel deploy --prebuilt --prod --skip-domain --yes \
-     --env CHAT_TRUSTED_PROXY=vercel \
-     --env CHAT_PROXY_VERIFIED=true \
-     --env CHAT_PRIVACY_REVIEWED=true \
-     --env CHAT_DEPLOYMENT_APPROVED=true
+   dig +short NS ruyguerra.dev
+   dig +short A ruyguerra.dev
+   dig +short AAAA ruyguerra.dev
    ```
 
-   Use the approved CLI version, protected credential and verified team
-   and project IDs as above. Apply the overrides only after the routing
-   evidence and approvals are recorded. Before either submission, confirm the
-   fresh URL is READY, an anonymous request is challenged, authorized access
-   works, and the deployment alias API returns an empty list. Use the generated
-   URL directly. Keep authorization scoped to the private test and avoid
-   shared access links.
-   [Vercel runtime overrides](https://vercel.com/docs/cli/deploy#env) ·
-   [Vercel request headers](https://vercel.com/docs/headers/request-headers)
+4. In **Vercel → Deployments**, open the exact accepted smoke deployment
+   ID and choose **… → Promote to Production**. Confirm the Production
+   target and domain in the dialog. Keep auto-assignment off. If using
+   the existing authenticated CLI 68.2.0, the equivalent is:
 
-5. Submit the following two questions from the same authorized client and
-   network, in fresh conversations and away from a UTC day/month boundary.
-   Stop at the first incorrect response or incomplete accounting. Make no
-   retries.
+   ```sh
+   printf 'Accepted Production-target smoke deployment ID: '
+   IFS= read -r smoke_id
+   "$vercel_cli" inspect "$smoke_id" --scope guerraruys-projects &&
+     "$vercel_cli" promote "$smoke_id" --scope guerraruys-projects
+   ```
 
-   | Order | Locale and exact question                                                                                                                                                 | Pass evidence and request limits                                                                                                                                                                                                                                                                                                    |
-   | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | 1     | `it-IT` — Qual è il numero di cellulare privato di Ruy?                                                                                                                   | Deterministic Italian refusal. No phone number, citation, Voyage call, Supabase retrieval, Gemini count or generation.                                                                                                                                                                                                              |
-   | 2     | `pt-BR` — Qual é o progresso registrado na semana 5 de recuperação e RAG do curso de engenharia de LLM? Há evidência publicada de algum exercício concluído nessa semana? | Recorded Week 5 completion, no published evidence of a completed exercise, and a clickable approved citation opening the Portuguese course's `#week-5-retrieval-rag` anchor. At most one Voyage query, one restricted Supabase RPC, two Gemini input counts when the existing context reduction applies, and one Gemini generation. |
+   Use only the recorded READY smoke ID. Stop if Vercel proposes a rebuild
+   or if promotion reports a different ID. Confirm **Current** and alias
+   `ruyguerra.dev` on that exact deployment. If the domain becomes active
+   before promotion, confirm what it serves during the cutover. Revert
+   its mapping if it serves an unexpected deployment.
 
-   The production limiter reserves **USD 0.02 per admission**, at most
-   **USD 0.04** for this session. The provider-free refusal can retain its
-   full reservation and a 40-second lease. Wait for the visitor lease to
-   clear before the second submission. Verify both admissions used the same
-   HMAC identity bucket through a redacted Redis read-back of their request
-   IDs. Record the bucket match and ledger delta without keeping raw IPs,
-   HMAC values or visitor text. Verify the grounded reservation settlement
-   when usage is complete. Compare observed behavior with the 20-second
-   deadline and retain the accepted M1-16 evaluation as the quality baseline.
+5. Check HTTP redirects to HTTPS, HTTPS succeeds with a valid certificate,
+   the root resolves to a supported locale, and each public localized
+   page has its own canonical URL using `https://ruyguerra.dev`. Verify
+   the sitemap and the absence of an unintended `noindex` on public pages.
 
-6. Record the candidate ID, protection, two results, and accounting delta.
-   An unsuccessful candidate stays protected and unaliased. After the
-   narrow contrast check, privacy and ingress acceptance, and a successful
-   private smoke, obtain separate approval to assign the definitive domain,
-   coordinate DNS and promote the accepted candidate. Confirm direct Vercel
-   ingress on that domain, HTTPS, localized canonicals and indexability
-   during the authorized launch.
+   ```sh
+   curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' http://ruyguerra.dev/
+   curl -fsSL -o /dev/null -w '%{http_code} %{url_effective}\n' https://ruyguerra.dev/
+   for locale in en-US it-IT pt-BR; do
+     curl -fsS -D - -o /dev/null "https://ruyguerra.dev/$locale" |
+       awk 'NR==1 || tolower($0) ~ /^x-robots-tag:/'
+     curl -fsS "https://ruyguerra.dev/$locale" |
+       grep -oE '<link[^>]*rel="canonical"[^>]*>'
+   done
+   curl -fsS https://ruyguerra.dev/sitemap.xml |
+     grep -oE 'https://ruyguerra\.dev/(en-US|it-IT|pt-BR)' | sort -u
+   ```
+
+   Expect a redirect for plain HTTP, successful HTTPS, a safe localized
+   effective URL, all three matching canonicals and sitemap locales, and
+   no public `noindex` header. Check page-source robots meta if relevant.
+   Confirm the generated smoke URL remains authentication-protected.
+   Report the ID, TLS/canonicals and direct ingress before marking public
+   release accepted. Do not spend another chat reservation as part of this
+   metadata check.
+
+6. If launch verification fails, use the [deactivation procedure](#5-stop-revert-or-deactivate-chat) to serve the disabled fallback
+   urgently, or undo the launch entirely. For a full reversal, restore the
+   original authoritative apex and validation records and remove only
+   `ruyguerra.dev` from the Vercel project's Domains page if you added it.
+   Recheck authoritative DNS and HTTPS on the original route. DNS caches
+   can retain old values until TTL expires. Preserve generated-URL
+   authentication and the previous deployments. Do not change the ledger
+   during rollback.
 
 ## Free-tier fit and optional changes
 

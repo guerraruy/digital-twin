@@ -11,6 +11,11 @@ on:
           - prepare
           - stage-m1-18
           - stage-m1-19
+          - owner-smoke
+      confirm_owner_smoke:
+        description: I authorize staging the chat-enabled candidate for my protected smoke only
+        type: boolean
+        default: false
   pull_request:
   push:
     branches: [main]
@@ -180,7 +185,7 @@ jobs:
         run: python3 scripts/stage-mvp-release.py check "$RUNNER_TEMP/mvp-stage"
 
   stage-release:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.operation == 'stage-m1-18'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.operation == 'stage-m1-18' || inputs.operation == 'owner-smoke')
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     environment: mvp-release
@@ -194,6 +199,14 @@ jobs:
       CI: "true"
       VERCEL_TELEMETRY_DISABLED: "1"
     steps:
+      - name: Require explicit owner dispatch
+        if: inputs.operation == 'owner-smoke'
+        env:
+          CONFIRMED: ${{ inputs.confirm_owner_smoke }}
+        run: |
+          test "$CONFIRMED" = "true"
+          test "$GITHUB_ACTOR" = "guerraruy"
+          test "$GITHUB_TRIGGERING_ACTOR" = "guerraruy"
       - name: Require owner-approved CLI use
         env:
           APPROVED: ${{ vars.MVP_VERCEL_CLI_APPROVED }}
@@ -209,7 +222,11 @@ jobs:
       - name: Verify the accepted artifact and stage the prebuilt tree
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/stage-mvp-release.py prepare "$RUNNER_TEMP/mvp-stage"
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          mode=prepare
+          if [ "$OPERATION" = "owner-smoke" ]; then mode=prepare-owner-smoke; fi
+          python3 scripts/stage-mvp-release.py "$mode" "$RUNNER_TEMP/mvp-stage"
       - name: Install the approved Vercel CLI
         run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund --save-exact vercel@68.2.0
       - name: Verify project credential, protection, runtime gates and ready corpus
@@ -218,15 +235,29 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
           SUPABASE_RUNTIME_TOKEN: ${{ secrets.SUPABASE_RUNTIME_TOKEN }}
-        run: python3 scripts/stage-mvp-release.py preflight "$RUNNER_TEMP/mvp-stage"
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          mode=preflight
+          if [ "$OPERATION" = "owner-smoke" ]; then mode=preflight-owner-smoke; fi
+          python3 scripts/stage-mvp-release.py "$mode" "$RUNNER_TEMP/mvp-stage"
       - name: Upload the protected, unaliased Production candidate
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_0Zk8aFuitmkRxiNUyNimIltV
           VERCEL_PROJECT_ID: prj_fQqixBFkh6nmcVqE6K4hL97i9h82
+          OPERATION: ${{ inputs.operation }}
         run: |
           cd "$RUNNER_TEMP/mvp-stage"
-          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes > deployment-url.txt
+          runtime=()
+          if [ "$OPERATION" = "owner-smoke" ]; then
+            runtime=(
+              --env CHAT_TRUSTED_PROXY=vercel
+              --env CHAT_PROXY_VERIFIED=true
+              --env CHAT_PRIVACY_REVIEWED=true
+              --env CHAT_DEPLOYMENT_APPROVED=true
+            )
+          fi
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes "${runtime[@]}" > deployment-url.txt
       - name: Verify deployment identity, aliases and anonymous denial
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

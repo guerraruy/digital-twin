@@ -318,6 +318,20 @@ The private smoke was held before either submission. Redis confirmed
 unchanged balances and zero active leases. M1-19 remains In progress.
 [Decision and evidence](docs/verification/M1-19.md#owner-privacy-decision-and-corrected-release)
 
+The owner reaffirmed Vercel Hobby and Voyage Free Tier and accepted the
+documented residual risks, subject to mandatory requirements. The owner-only
+smoke remains held on evidence of binding GDPR Article 28(3) terms for the
+hosted function's rate-limit IP processing. This is separate from platform
+protection, vendor choice and discretionary safeguards. The deployment
+and disabled gates remain in place.
+[Final owner decision](docs/verification/M1-19.md#final-owner-decision-and-smoke-disposition)
+
+The [owner-operated handoff](docs/verification/M1-19.md#owner-operated-release-handoff)
+prepared protected artifact reuse, a read-only ledger check and sequential
+instructions for the two private questions, rollback and separately approved
+public launch. The owner will dispatch and perform the remaining operations.
+The deployment and public acceptance checklist remain pending.
+
 ### M1-18 hosted release preparation checkpoint (D168)
 
 December 2, 2026. Owner authorized local preparation and a commit from
