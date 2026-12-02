@@ -341,8 +341,12 @@ For the chat-disabled UI correction, dispatch `stage-m1-19` on protected
 corrected source once, and retains the new coordinated artifact and receipt.
 The job allows only the already accepted deployment as its predecessor.
 Both deployments stay protected and unaliased.
+The [corrected preview](https://digital-twin-c9qmv8nt3-guerraruys-projects.vercel.app/pt-BR)
+and [its receipt evidence](verification/M1-19.md#owner-privacy-decision-and-corrected-release)
+are available with chat disabled. Use its matching corrected artifact for
+any later approved smoke while the artifact remains available.
 
-1. In the [Voyage dashboard](https://dashboard.voyageai.com/), select the
+1. If provider settings change, in the [Voyage dashboard](https://dashboard.voyageai.com/) select the
    organization and project that own the deployed key. Check **Billing →
    Overview** and **Usage** for remaining `voyage-context-4` allowance or
    approved billing headroom, **Rate Limits** for that model's project RPM
@@ -361,13 +365,9 @@ Both deployments stay protected and unaliased.
    apply the audience and region conditions in Google's terms. Use the
    existing approved privacy contact.
    [Gemini API terms](https://ai.google.dev/gemini-api/terms)
-3. Before public launch, correct the experience link's scroll-entry contrast
-   with one focused CSS change. If it is ready before the smoke, combine its
-   coordinated release preparation with this single candidate so the smoke
-   can qualify the intended launch revision. Only reverify affected behavior
-   and release integrity. If the smoke happens first, use the exact accepted
-   artifact while it remains available. Keep the same approved corpus,
-   fingerprint, namespace, epoch, HMAC secret, quota and deadline. Verify
+3. Use the retained corrected artifact and receipt. Preserve both chat-disabled
+   previews and reverify the selected artifact's integrity. Keep the same
+   approved corpus, fingerprint, namespace, epoch, HMAC secret, quota and deadline. Verify
    ledger health, current UTC month keys, limits, and pricing expiry
    read-only. Reconcile any difference before submitting.
 4. Vercel captures runtime settings per deployment. After separate approval,

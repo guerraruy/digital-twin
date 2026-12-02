@@ -309,6 +309,13 @@ conditional. The verified Vercel Hobby plan is outside the stated scope of
 the published Vercel processor DPA, so the chat gates remain false pending
 applicable processor coverage. Public chat also requires a documented basis
 and safeguards for any visitor personal data sent to opted-in Voyage.
+[Run 46944781408](https://github.com/guerraruy/digital-twin/actions/runs/46944781408)
+successfully staged artifact `15640369923` at
+[the corrected protected preview](https://digital-twin-c9qmv8nt3-guerraruys-projects.vercel.app/pt-BR).
+The localized notice and link, transform-only contrast correction, favicon,
+receipt, authentication and absence of aliases passed focused checks.
+The private smoke was held before either submission. Redis confirmed
+unchanged balances and zero active leases. M1-19 remains In progress.
 [Decision and evidence](docs/verification/M1-19.md#owner-privacy-decision-and-corrected-release)
 
 ### M1-18 hosted release preparation checkpoint (D168)
