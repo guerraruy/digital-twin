@@ -560,6 +560,14 @@ its deployment-only chat values. Keep Vercel Authentication on the
 generated URLs. The definitive Production domain will serve publicly
 under Standard Protection. [Vercel staged promotion](https://vercel.com/docs/deployments/promoting-a-deployment)
 
+The [owner's December 2 smoke record](verification/M1-19.md#owner-executed-hosted-smoke-and-reconciliation)
+identifies the existing READY candidate as
+`dpl_2wpiG2XkULhvPkjFjLtc2ijHHrA4`. Match this case-sensitive ID to the
+generated hostname and the successful Actions run before any promotion.
+The owner accepted the private smoke and reconciled ledger, including
+the evidence limits recorded in the report. Reuse this deployment for
+the launch after the owner separately authorizes public operation.
+
 1. Record the accepted smoke ID and current Production target in Vercel.
    Record the previous domain/project mapping, and export or record the
    registrar's exact apex A/AAAA and relevant validation records before
