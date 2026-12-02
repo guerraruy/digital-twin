@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import get_args
 from urllib.error import HTTPError
@@ -141,6 +142,53 @@ def verify_rpc(release):
     return origin
 
 
+def report_chat_package(functions, paths, candidates):
+    """Report only allowlisted paths and counts when the package gate fails."""
+    trace = Path(".next/server/app/api/chat/route.js.nft.json")
+    try:
+        traced = {
+            (trace.parent / name).resolve()
+            for name in json.loads(trace.read_bytes())["files"]
+        }
+    except (OSError, ValueError, KeyError, TypeError):
+        traced = None
+
+    mapped = set()
+    configs = list(functions.rglob(".vc-config.json"))
+    unreadable = 0
+    for config in configs:
+        try:
+            file_map = json.loads(config.read_bytes()).get("filePathMap") or {}
+            mapped.update(file_map.keys())
+        except (OSError, ValueError, AttributeError):
+            unreadable += 1
+
+    chat = functions / "api/chat.func"
+    if chat.is_dir():
+        candidates = {*candidates, chat}
+    candidates = {root.resolve() for root in candidates}
+    print(
+        f"Chat package diagnostics: function configs={len(configs)}, unreadable={unreadable}, "
+        f"chat alias present={chat.is_dir()}, candidate roots={len(candidates)}, "
+        f"Next route trace readable={traced is not None}",
+        file=sys.stderr,
+    )
+    for path in paths:
+        name = path.as_posix()
+        copies = [root / path for root in candidates if (root / path).is_file()]
+        matching = sum(
+            sha(copy) == sha(path)
+            for copy in copies
+            if copy.resolve().is_relative_to(functions.resolve())
+        )
+        print(
+            f"  {name}: traced={traced is not None and path.resolve() in traced}, "
+            f"workspace mapped={any(key == name or key.endswith('/' + name) for key in mapped)}, "
+            f"packaged copies={len(copies)}, exact copies={matching}",
+            file=sys.stderr,
+        )
+
+
 def verify_artifact(release, space, receipt_path, revision):
     receipt = json.loads(receipt_path.read_bytes())
     require(
@@ -169,11 +217,20 @@ def verify_artifact(release, space, receipt_path, revision):
             html = (Path(".next/server/app") / locale / f"{route}.html").read_text()
             require(all(f'id="{chunk.citation.anchor}"' in html for chunk in item.chunks),
                     "A localized release citation anchor is missing")
-    for packaged in (output / "functions").rglob(RELEASE_PATH.name):
+    functions = output / "functions"
+    candidates = set()
+    for packaged in functions.rglob(RELEASE_PATH.name):
         root = packaged.parents[2]
-        if all((root / path).is_file() and sha(root / path) == sha(path) for path in paths):
+        candidates.add(root)
+        if all(
+            (root / path).is_file()
+            and (root / path).resolve().is_relative_to(functions.resolve())
+            and sha(root / path) == sha(path)
+            for path in paths
+        ):
             break
     else:
+        report_chat_package(functions, paths, candidates)
         raise VerificationError("Prebuilt chat function is missing verified corpus inputs")
     return {
         **receipt,

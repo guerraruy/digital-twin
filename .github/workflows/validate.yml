@@ -107,7 +107,7 @@ jobs:
           JS
           token="$VERCEL_TOKEN"
           unset VERCEL_TOKEN
-          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" build --prod --token "$token"
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" build --prod --standalone --token "$token"
           if grep -Fq -- "$token" .vercel/output/builds.json; then
             echo "Vercel build metadata contains an unredacted credential." >&2
             exit 1
