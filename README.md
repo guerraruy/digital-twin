@@ -27,6 +27,31 @@ native dependencies are supplied as ordinary optional npm packages. If a differe
 platform cannot load one, investigate that failure before enabling install scripts
 or downloading other tools.
 
+## MVP validation
+
+The [validation workflow](.github/workflows/validate.yml) runs one job for pull
+requests and pushes to `main`. To run the same checks locally, use a fresh,
+disposable Git checkout with history at the revision under test. Have Bash,
+Node from `.nvmrc`, its bundled npm, and uv 0.12.3 on `PATH`. Use a shell
+without application credentials and a checkout without environment files or
+generated output.
+
+```sh
+bash scripts/validate-ci.sh
+```
+
+The script installs from the npm and uv locks, audits npm, and provisions the
+pinned Python, tokenizer and Chromium. It validates the CV and source manifest,
+runs TypeScript, lint and offline tests, then generates and verifies the three
+PDFs through the normal production build. Dependency and tool preparation uses
+public registries. The build uses a loopback print server and local approved
+content. It does not prepare a corpus, use provider services or deploy.
+
+The workflow retains no build artifact. The script labels the local build as
+validation-only and removes its PDF delivery receipt so the supported start and
+verification commands reject that output. Use a separate release preparation
+checkout for deployable artifacts.
+
 ## Verification and production-mode preview
 
 ```sh
