@@ -302,9 +302,11 @@ before any further dispatch or permission change.
    ```
 
    `--skip-domain` suppresses promotion and domain aliasing. Record the
-   deployment ID and its unique URL. Confirm READY status, no production
-   alias assignment, and that an anonymous request is challenged by Vercel
-   Authentication before opening the URL as the owner.
+   deployment ID and its unique URL. Confirm READY status and an empty
+   deployment alias list through the alias API. Vercel can report
+   `aliasAssigned: true` with an empty list. Confirm that an anonymous
+   request is challenged by Vercel Authentication before opening the URL
+   as the owner.
    [Vercel CLI flags](https://vercel.com/docs/cli/deploy#skip-domain) ·
    [Deployment protection scope](https://vercel.com/docs/deployment-protection)
 
@@ -323,6 +325,11 @@ before any further dispatch or permission change.
    promotion and domain assignment require a separate owner decision.
    [Vercel request headers](https://vercel.com/docs/headers/request-headers) ·
    [Environment variable lifecycle](https://vercel.com/docs/environment-variables)
+
+The [current protected preview](https://digital-twin-bx42bhjtq-guerraruys-projects.vercel.app/en-US)
+is ready for owner review and manual Lighthouse. Use that URL for the
+accepted artifact. The staging run and independent alias verification are
+recorded in the [M1-19 report](verification/M1-19.md#project-scoped-deployment-and-hosted-checks).
 
 ## Free-tier fit and optional changes
 

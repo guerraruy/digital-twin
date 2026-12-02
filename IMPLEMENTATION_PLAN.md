@@ -282,8 +282,14 @@ balances. [Run 46927728945](https://github.com/guerraruy/digital-twin/actions/ru
 passed artifact and safety preflight. Vercel CLI rejected the protected
 credential's user lookup before creating a deployment. The verified
 Gemini Tier 1 quotas and Frankfurt Redis configuration are recorded in the
-[M1-19 report](docs/verification/M1-19.md), along with credential recovery
-and remaining hosted acceptance.
+[M1-19 report](docs/verification/M1-19.md). The owner supplied a project-scoped
+replacement and authorized one dispatch. [Run 46932158235](https://github.com/guerraruy/digital-twin/actions/runs/46932158235)
+uploaded the accepted artifact once. The post-deploy check flagged the API
+status field. A corrected read-only check verified that the protected READY
+deployment has no assigned aliases. Authenticated locale routes, two
+citation anchors, three receipt-matched PDFs and the disabled-chat fallback
+passed. M1-19 remains In progress for owner review, manual Lighthouse and
+chat activation requirements.
 
 ### M1-18 hosted release preparation checkpoint (D168)
 

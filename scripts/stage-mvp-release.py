@@ -196,9 +196,9 @@ def check_deployment(directory):
     require(deployment["projectId"] == PROJECT and deployment["url"] == hostname
             and deployment["readyState"] == "READY" and deployment["target"] == "production",
             "Unexpected staged deployment metadata")
-    require(not deployment.get("aliasAssigned")
-            and all(alias == hostname for alias in (deployment.get("alias") or [])),
-            "A Production alias was assigned")
+    aliases = vercel(f"/v2/deployments/{deployment['id']}/aliases")["aliases"]
+    require(not aliases and deployment.get("alias") == [],
+            "The staged deployment has assigned aliases")
     try:
         with open_request(url + "/en-US"):
             raise VerificationError("Anonymous request reached the deployment")
