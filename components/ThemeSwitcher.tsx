@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { normalizeTheme, themePreferences } from "../lib/theme/bootstrap";
+import HeaderDisclosure from "./HeaderDisclosure";
+import Icon from "./Icon";
 import styles from "./ThemeSwitcher.module.css";
 
 const subscribe = () => () => {};
@@ -15,31 +17,62 @@ export type ThemeLabels = {
   dark: string;
 };
 
-export default function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
+const icons = { system: "system", light: "sun", dark: "moon" } as const;
+
+export default function ThemeSwitcher({
+  labels,
+  mobile = false,
+}: {
+  labels: ThemeLabels;
+  mobile?: boolean;
+}) {
   const mounted = useSyncExternalStore(
     subscribe,
     clientSnapshot,
     serverSnapshot,
   );
   const { theme, setTheme } = useTheme();
-  return (
-    <div className={styles.switcher}>
-      <label htmlFor="theme-choice">{labels.label}</label>
-      <select
-        id="theme-choice"
-        value={mounted ? normalizeTheme(theme) : ""}
-        disabled={!mounted}
-        onChange={(event) => setTheme(normalizeTheme(event.target.value))}
-      >
-        <option value="" disabled hidden>
-          …
-        </option>
-        {themePreferences.map((preference) => (
-          <option key={preference} value={preference}>
-            {labels[preference]}
-          </option>
-        ))}
-      </select>
-    </div>
+  const preference = normalizeTheme(theme);
+  const options = (
+    <fieldset
+      id={mobile ? "theme-choice-mobile" : "theme-choice"}
+      className={mobile ? styles.mobile : styles.switcher}
+      disabled={!mounted}
+      aria-label={labels.label}
+    >
+      {themePreferences.map((option) => (
+        <label key={option} title={labels[option]}>
+          <input
+            className="sr-only"
+            type="radio"
+            name={mobile ? "mobile-theme" : "theme"}
+            value={option}
+            aria-label={labels[option]}
+            checked={mounted && preference === option}
+            onChange={() => setTheme(option)}
+          />
+          <span>
+            <Icon name={icons[option]} />
+            {mobile && labels[option]}
+            {mobile && mounted && preference === option && (
+              <span className={styles.current}>
+                <Icon name="check" />
+              </span>
+            )}
+          </span>
+        </label>
+      ))}
+    </fieldset>
+  );
+  return mobile ? (
+    <HeaderDisclosure
+      label={`${labels.label}: ${labels[preference]}`}
+      trigger={<Icon name={icons[preference]} />}
+      indicator
+    >
+      {options}
+    </HeaderDisclosure>
+  ) : (
+    options
   );
 }

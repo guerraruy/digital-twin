@@ -7,6 +7,7 @@ import {
 } from "../lib/cv/pdf-download.ts";
 import { artifactDigest } from "../lib/cv/pdf-files.ts";
 import { pdfLocales } from "../lib/cv/pdf.ts";
+import { assertDownloadHtml } from "./lib/pdf-build.ts";
 import { launchPdfBrowser } from "./lib/pdf-browser.ts";
 
 const origin = process.env.PDF_TEST_ORIGIN ?? "http://127.0.0.1:3115";
@@ -28,19 +29,23 @@ let http = 0,
   browserCases = 0;
 for (const locale of pdfLocales) {
   const entry = manifest.locales[locale];
-  const response = await fetch(origin + `/${locale}/cv`, {
-    headers: { cookie: `NEXT_LOCALE=${locale}` },
-    redirect: "manual",
-  });
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.equal((html.match(/ download=/g) ?? []).length, 1);
-  assert.ok(
-    html.includes(`href="${entry.url}"`) &&
-      html.includes(`download="${entry.filename}"`),
+  const messages = JSON.parse(
+    await readFile(`messages/${locale}.json`, "utf8"),
   );
-  assert.ok(!response.headers.get("cache-control")?.includes("immutable"));
-  http++;
+  for (const suffix of ["", "/cv"]) {
+    const response = await fetch(origin + `/${locale}${suffix}`, {
+      headers: { cookie: `NEXT_LOCALE=${locale}` },
+      redirect: "manual",
+    });
+    assert.equal(response.status, 200);
+    assertDownloadHtml(
+      await response.text(),
+      entry,
+      messages.Portfolio.downloadPdf,
+    );
+    assert.ok(!response.headers.get("cache-control")?.includes("immutable"));
+    http++;
+  }
   const pdf = await fetch(origin + entry.url, {
     headers: { cookie: "NEXT_LOCALE=pt-BR", "accept-language": "it-IT" },
     redirect: "manual",
@@ -54,13 +59,11 @@ for (const locale of pdfLocales) {
   assert.equal(bytes.length, entry.byteLength);
   assert.equal(artifactDigest(bytes), entry.artifactSha256);
   http++;
-  for (const suffix of ["/cv/print", ""]) {
-    const r = await fetch(origin + `/${locale}${suffix}`);
-    assert.equal(r.status, 200);
-    assert.ok(!(await r.text()).includes(" download="));
-    assert.ok(!r.headers.get("cache-control")?.includes("immutable"));
-    http++;
-  }
+  const print = await fetch(origin + `/${locale}/cv/print`);
+  assert.equal(print.status, 200);
+  assert.ok(!(await print.text()).includes(" download="));
+  assert.ok(!print.headers.get("cache-control")?.includes("immutable"));
+  http++;
 }
 for (const path of [
   "/cv/current.pdf",

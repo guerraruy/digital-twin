@@ -225,6 +225,69 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M1-15 wider network and locale navigation (D162)
+
+December 2, 2026. Reused T14, the installed Next.js build and approved
+Playwright/Chromium workflow. Verified the wider panel and locale position
+restoration in the local preview. Existing tools sufficed.
+[Verification and screenshot locations](docs/verification/M1-15.md#d162--wider-network-and-locale-navigation).
+
+### M1-15 network node label fit (D161)
+
+December 2, 2026. Reused T14, the installed Next.js build and approved
+Playwright/Chromium workflow. Verified all three locales at desktop and mobile
+widths and at native 200% page zoom. Existing tooling sufficed.
+[Focused verification](docs/verification/M1-15.md#d161--network-node-label-fit).
+
+### M1-15 network navigation and chat switching (D160)
+
+December 2, 2026. Reused the approved T14, Next.js and Playwright/Chromium
+workflow from D159. Native links serve the three Knowledge destinations.
+Intelligence buttons retain their explanations. The chat stays mounted while
+the network is visible. No new tool or service setup.
+[Focused verification](docs/verification/M1-15.md#d160--network-navigation-and-chat-switching).
+
+### M1-15 interactive visual signature (D159)
+
+December 2, 2026. The owner approved the overall visual direction and requested
+the interactive Digital Twin network for the MVP. Reused T14, the installed
+Next.js 16.4.6 build tools, and Playwright Core 1.64.1 with the approved
+Chromium 156.0.8078.4. Native buttons and authored SVG/CSS suffice within
+existing project permissions. No new dependency, account, external asset or
+service. [Interaction evidence and owner preview](docs/verification/M1-15.md#d159--interactive-visual-signature).
+
+### M1-15 final visual polish (D158)
+
+December 2, 2026. The owner requested final visual refinement and approved the
+conceptual Digital Twin graphic. Reused the installed T14 guidance, Next.js
+16.4.6 local font assets, and the approved Chromium/Playwright loopback demo.
+Native markup and authored CSS/SVG suffice. No new tool, asset host, account,
+permissions, or service. [Measurements and final preview](docs/verification/M1-15.md#d158--final-visual-polish).
+
+### M1-15 editorial portfolio review (D157)
+
+December 2, 2026. The owner requested a second presentation-only round from the
+uncommitted D156 redesign. Reused T14, the bundled Next.js 16.4.6 font guidance
+and Playwright Core 1.64.1 with the approved Chromium 156.0.8078.4. The
+[HTML disclosure model](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element)
+guided the mobile controls. Local fonts, locked tools and the isolated demo
+sufficed within their existing permissions. No new setup, account or service.
+
+[Editorial review and evidence](docs/verification/M1-15.md#d157--editorial-portfolio-review).
+
+### M1-15 portfolio visual refinement (D156)
+
+December 2, 2026. The owner requested a presentation-only redesign and kept
+visual approval open. Existing project tooling sufficed, with no tool setup,
+account connection or dependency installation.
+
+| Approved tool and source | Scope and disposition |
+| --- | --- |
+| T14 Vercel React guidance and T15 bundled Next.js 16.4.6 [font documentation](https://nextjs.org/docs/app/getting-started/fonts) | **Strongly recommended, reused.** Project-local server rendering, lazy chat, and `next/font/local`. Manrope and Inter are checked-in SIL OFL assets with their licenses. Font retrieval used public upstream files, and page loads use the same origin. No account or font subscription. |
+| [Playwright Core](https://playwright.dev/) 1.64.1 and approved Chromium 156.0.8078.4 | **Strongly recommended, reused.** Project-local screenshot and keyboard inspection, with loopback navigation and mocked chat. Reused the browser license and maintenance assessment and the guarded demo. No new credentials, external account, or provider charge. |
+
+[Visual review and focused evidence](docs/verification/M1-15.md#d156--portfolio-visual-refinement).
+
 ### M1-15 and M1-16 consolidated acceptance (D155)
 
 December 1, 2026. The owner approved five single submissions with a maximum
@@ -4305,7 +4368,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M1-15 — Expose an accessible chat and resilient public UI
 
-**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** In progress · **Prerequisites:** M0-09, M1-03, M1-14 · **Effort:** 4–7 h.
+**Epic:** E5 · **Milestone:** M1 · **Priority:** P0 · **Status:** Completed · **Prerequisites:** M0-09, M1-03, M1-14 · **Effort:** 4–7 h.
 
 - **Objective/output:** Visitors ask questions, see progressive responses and verified source links, cancel requests, and continue using CV/course/PDF during outages.
 - **Files:** `components/chat/`, public entry controls, localized messages, `error.tsx`/`not-found.tsx`, critical browser flows.
@@ -4329,6 +4392,13 @@ The following checkpoint states are historical and superseded by D57.
 
 - **D154 grounded acceptance:** The English React CV question returned a validated answer with two approved CV citations. Local Chromium followed the employment link and verified both anchors. Reuse it as the professional-experience case in M1-16 for the same configuration. Live refusal and manual accessibility acceptance remain open. **In progress**. [D154 verification](docs/verification/M1-15.md#d154--answer-level-citations-and-grounded-acceptance)
 - **D155 consolidated acceptance:** The English unsupported salary question returned a validated refusal with no citations. D154 covers grounded browser navigation, and D130/D131 cover outage resilience. The loopback demo and owner checklist are ready. **In progress** pending owner visual, keyboard and screen-reader sign-off. [D155 acceptance](docs/verification/M1-15.md#d155--consolidated-local-acceptance)
+- **D156 visual refinement:** Refined the public homepage, CV, courses, preferences and simulated chat for owner review. **In progress** pending approval of the redesigned interface and human accessibility review. [D156 evidence and preview](docs/verification/M1-15.md#d156--portfolio-visual-refinement)
+- **D157 editorial review:** Added the single-row mobile header, editorial experience and course timelines, source disclosures, and compact chat composer. **In progress** pending owner visual and human accessibility approval. [D157 preview and evidence](docs/verification/M1-15.md#d157--editorial-portfolio-review)
+- **D158 final visual polish:** Added the localized Digital Twin network, anchored the professional intro with a bounded desktop transcript, and refined typography, source excerpts, and navigation feedback. **In progress** pending owner visual and human accessibility approval. [D158 preview and evidence](docs/verification/M1-15.md#d158--final-visual-polish)
+- **D159 interactive visual signature:** Enlarged the six-node diagram, added localized interactive explanations and explicit navigation, and sourced readable citation labels from approved page headings. **In progress** pending owner visual and human accessibility approval. [D159 preview and evidence](docs/verification/M1-15.md#d159--interactive-visual-signature)
+- **D160 network refinement:** Knowledge links navigate on first activation. Intelligence buttons still explain their topics. Switching views preserves the draft, transcript and any active request. **In progress** pending owner acceptance. [D160 preview and evidence](docs/verification/M1-15.md#d160--network-navigation-and-chat-switching)
+- **D161–D162 final refinements:** All six network labels fit in the three locales. The wider desktop panel preserves the mobile stack. Language switching preserves the reading position, localized route, citation fragment and keyboard focus. [D161 label fit](docs/verification/M1-15.md#d161--network-node-label-fit), [D162 layout and navigation](docs/verification/M1-15.md#d162--wider-network-and-locale-navigation)
+- **D163 owner acceptance:** The owner approved the complete redesign and concise manual accessibility review on December 2, 2026. D154 grounded citation navigation, D155 unsupported refusal, and D130/D131 outage resilience meet the remaining acceptance criteria. **Completed**. The single manual pre-release Lighthouse check remains in M1-19. [Final acceptance](docs/verification/M1-15.md#d163--final-owner-acceptance)
 
 #### M1-16 — Measure the initial multilingual RAG baseline
 
@@ -4586,7 +4656,7 @@ Derived from the specification and D144. Reuse accepted task evidence and
 leave each checkbox pending until its remaining integrated requirement is
 verified. Full Inspector and OpenAI completion belong to V1 after the public MVP.
 
-- [ ] **Localized usable portfolio/CV, themes, navigation and basic SEO.** Tasks: M0-05, M0-06, M0-07, M0-09, M1-15, M1-19. Reuse accepted M0 evidence. **Pending:** concise manual accessibility review, deployed smoke, and one manual Lighthouse run with meaningful findings addressed.
+- [ ] **Localized usable portfolio/CV, themes, navigation and basic SEO.** Tasks: M0-05, M0-06, M0-07, M0-09, M1-15, M1-19. Reuse accepted M0 evidence and the D163 owner visual and manual accessibility acceptance. **Pending:** deployed smoke and one manual Lighthouse run with meaningful findings addressed.
 - [ ] **At least one real manifest-approved course with accurate progress and a reachable module link.** Tasks: M0-03, M0-04, M0-08, M1-19. Reuse editorial and browser evidence. **Pending:** verify the approved course and module link in the deployed artifact.
 - [ ] **Three current downloadable A4 PDFs with immutable URLs and matching manifest in the same deployment.** Tasks: M1-01, M1-02, M1-03, M1-18, M1-19. Reuse local PDF verification. **Pending:** matching prepared and deployed artifact with three download references.
 - [ ] **Real CV/course ingestion and semantic retrieval with consistent embedding fingerprint.** Tasks: M0-10, M1-04–M1-09, M1-18, M1-19. Reuse the accepted local release and isolated DB evidence. **Pending:** validate the hosted ready release and restricted retrieval path.

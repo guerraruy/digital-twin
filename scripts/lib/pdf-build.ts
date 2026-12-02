@@ -83,7 +83,7 @@ export function assertDownloadHtml(
     pdfLinks.length !== 1 ||
     downloads[0] !== pdfLinks[0]
   )
-    throw new Error("Final CV must contain exactly one PDF download");
+    throw new Error("Public page must contain exactly one PDF download");
   const link = downloads[0];
   if (
     !link.includes(`href="${entry.url}"`) ||
@@ -91,7 +91,7 @@ export function assertDownloadHtml(
     !link.includes('type="application/pdf"') ||
     !link.endsWith(`>${label}</a>`)
   )
-    throw new Error("Final CV download does not match current manifest");
+    throw new Error("Public page download does not match current manifest");
 }
 
 export async function verifyDeliveryOutput(
@@ -105,22 +105,22 @@ export async function verifyDeliveryOutput(
     const messages = JSON.parse(
       await readFile(resolve(root, `messages/${locale}.json`), "utf8"),
     );
-    assertDownloadHtml(
-      await readFile(
-        await safePdfPath(root, `.next/server/app/${locale}/cv.html`),
-        "utf8",
-      ),
-      manifest.locales[locale],
-      messages.Portfolio.downloadPdf,
-    );
-    for (const suffix of ["/cv/print", ""]) {
-      const html = await readFile(
-        await safePdfPath(root, `.next/server/app/${locale}${suffix}.html`),
-        "utf8",
+    for (const suffix of ["", "/cv"]) {
+      assertDownloadHtml(
+        await readFile(
+          await safePdfPath(root, `.next/server/app/${locale}${suffix}.html`),
+          "utf8",
+        ),
+        manifest.locales[locale],
+        messages.Portfolio.downloadPdf,
       );
-      if (/\sdownload(?:=|\s|>)/.test(html))
-        throw new Error("Unexpected homepage or print download");
     }
+    const printHtml = await readFile(
+      await safePdfPath(root, `.next/server/app/${locale}/cv/print.html`),
+      "utf8",
+    );
+    if (/\sdownload(?:=|\s|>)/.test(printHtml))
+      throw new Error("Unexpected print download");
   }
   const routes = JSON.parse(
     await readFile(

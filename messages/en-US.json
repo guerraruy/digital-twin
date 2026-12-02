@@ -9,7 +9,9 @@
     "theme": "Theme",
     "themeSystem": "System",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "footerNavigation": "Footer navigation",
+    "privacy": "Chat privacy"
   },
   "Portfolio": {
     "home": "Overview",
@@ -46,15 +48,16 @@
     "back": "All courses",
     "modules": "Module navigation",
     "empty": "No approved courses are available.",
-    "progressCount": "{completed} of {total} modules completed"
+    "progressCount": "{completed} of {total} modules completed",
+    "duration": "Duration",
+    "moduleCount": "Modules",
+    "syllabusNav": "Explore the syllabus"
   },
   "Chat": {
     "title": "Ask the portfolio assistant",
     "open": "Ask a question",
-    "notice": "I am an AI assistant for this portfolio. I use approved professional and course sources. Avoid sharing sensitive personal data. Your question and recent exchanges are sent to the configured AI service; this page keeps conversation only in memory.",
-    "noScript": "Chat requires JavaScript. The CV, courses and PDF downloads remain available independently of the AI service.",
-    "guidance": "Ask about professional experience, course topics or recorded learning progress. Course study is distinct from professional experience. Check the linked evidence.",
-    "empty": "For example: What does the published CV say about professional experience? Or: Which topics are covered by the AI course?",
+    "notice": "Avoid sharing sensitive data. Your question and recent messages go to the configured AI service. This conversation stays in this page’s memory.",
+    "noScript": "Chat requires JavaScript. The CV, courses, and PDFs are always available.",
     "question": "Your question",
     "answer": "AI assistant",
     "conversation": "Recent questions and answers",
@@ -64,7 +67,7 @@
     "send": "Send question",
     "cancel": "Cancel request",
     "processing": "Processing your question. A verified answer may take a little while.",
-    "complete": "Response ready. Check any sources listed below it.",
+    "complete": "Response ready.",
     "cancelled": "Request cancelled. You can edit and send your question again.",
     "error": "The request could not finish. The service may be unavailable or the response may have taken too long. Please try again later. Your question is still here; the CV, courses and PDFs remain available.",
     "invalid": "Enter a question of 1–800 characters.",
@@ -72,7 +75,29 @@
     "citationUnavailable": "This source could not be opened or its section is no longer available. Please use the CV or courses navigation to check the current published content.",
     "pt-BR": "Portuguese (Brazil)",
     "it-IT": "Italian",
-    "en-US": "English (US)"
+    "en-US": "English (US)",
+    "assistantTitle": "Digital Twin",
+    "suggested": "Suggested questions",
+    "suggestionReact": "What is Ruy’s experience with React?",
+    "suggestionCourse": "What did Ruy study about retrieval and RAG?",
+    "suggestionEducation": "Where did Ruy study Physics?",
+    "placeholder": "Ask about experience, skills or courses…",
+    "sourceExcerpt": "Source excerpt",
+    "networkCv": "CV",
+    "networkSkills": "Skills",
+    "networkCourses": "Courses",
+    "networkRetrieval": "Retrieval",
+    "networkLlm": "LLM",
+    "networkSources": "Sources",
+    "networkDescription": "Open the CV, core skills, or courses. Select an intelligence node to learn how the assistant uses published evidence.",
+    "networkKnowledge": "Knowledge",
+    "networkIntelligence": "Intelligence",
+    "networkIntroTitle": "Explore the Digital Twin",
+    "networkRetrievalDetail": "Semantic retrieval finds relevant passages in approved CV and course documents by matching the meaning of your question.",
+    "networkLlmDetail": "Gemini uses the retrieved passages to draft a grounded answer. The assistant can decline when the published evidence is insufficient.",
+    "networkSourcesDetail": "Verified citations take you to the published CV or course section and include an excerpt so you can check the evidence.",
+    "backToNetwork": "Back to network",
+    "resumeChat": "Resume chat"
   },
   "Fallback": {
     "errorTitle": "Page unavailable",
@@ -81,5 +106,17 @@
     "notFoundTitle": "Page not found",
     "notFound": "This page or source is no longer available.",
     "home": "Back to overview"
+  },
+  "Home": {
+    "intro": "I build scalable web applications with React, Next.js and TypeScript. My experience includes remote work for US-based employers, and I’m continuing my studies in AI and LLM engineering.",
+    "experienceHighlight": "Years in web development",
+    "educationHighlight": "Master’s in Physics",
+    "learning": "Continuing education",
+    "specialization": "Frontend engineering · React & Next.js",
+    "experienceAction": "Explore experience",
+    "internationalHighlight": "International experience",
+    "internationalDetail": "Remote work for US-based employers",
+    "email": "Email",
+    "cvPage": "Online CV"
   }
 }

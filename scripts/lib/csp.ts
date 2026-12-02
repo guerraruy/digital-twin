@@ -30,7 +30,7 @@ function decodeAttribute(value: string) {
 }
 
 const supportedTags = new Set(
-  "a address article aside blockquote body br button code dd div dl dt em footer form h1 h2 h3 h4 h5 h6 head header hr html label li link main meta nav ol option p path pre script section select small span strong style svg table tbody td textarea th thead time title tr ul".split(
+  "a address article aside blockquote body br button code dd details div dl dt em fieldset footer form h1 h2 h3 h4 h5 h6 head header hr html input label li link main meta nav ol option p path pre progress script section select small span strong style summary svg table tbody td textarea th thead time title tr ul".split(
     " ",
   ),
 );
@@ -109,7 +109,7 @@ export function finalizeHtml(input: string, verifyOnly = false) {
     const tag = openingTag(input, start);
     i = tag.end;
     if (!supportedTags.has(tag.name)) fail(`unsupported ${tag.name} element`);
-    // Next's generated global error icon is an inert svg/path pair. No foreign
+    // Site icons and Next's generated error icon use inert svg/path pairs. No foreign
     // content, URLs or executable raw text is accepted inside this SVG subset.
     if (tag.name === "svg") {
       if (inSvg) fail("nested SVG");

@@ -9,7 +9,9 @@
     "theme": "Tema",
     "themeSystem": "Sistema",
     "themeLight": "Claro",
-    "themeDark": "Escuro"
+    "themeDark": "Escuro",
+    "footerNavigation": "Navegação do rodapé",
+    "privacy": "Privacidade do chat"
   },
   "Portfolio": {
     "home": "Visão geral",
@@ -46,15 +48,16 @@
     "back": "Todos os cursos",
     "modules": "Navegação pelos módulos",
     "empty": "Nenhum curso aprovado está disponível.",
-    "progressCount": "{completed} de {total} módulos concluídos"
+    "progressCount": "{completed} de {total} módulos concluídos",
+    "duration": "Duração",
+    "moduleCount": "Módulos",
+    "syllabusNav": "Explore o conteúdo do curso"
   },
   "Chat": {
     "title": "Pergunte ao assistente do portfólio",
     "open": "Fazer uma pergunta",
-    "notice": "Sou um assistente de IA deste portfólio. Uso fontes profissionais e educacionais aprovadas. Evite compartilhar dados pessoais sensíveis. A pergunta e as interações recentes são enviadas ao serviço de IA configurado; esta página mantém a conversa apenas na memória.",
-    "noScript": "O chat requer JavaScript. O currículo, os cursos e os PDFs continuam disponíveis independentemente do serviço de IA.",
-    "guidance": "Pergunte sobre experiência profissional, conteúdo dos cursos ou progresso de aprendizagem registrado. Estudar um curso é diferente de ter experiência profissional. Confira as fontes vinculadas.",
-    "empty": "Por exemplo: O que o currículo publicado diz sobre a experiência profissional? Ou: Quais assuntos são abordados no curso de IA?",
+    "notice": "Evite compartilhar dados sensíveis. Sua pergunta e mensagens recentes vão para o serviço de IA configurado. A conversa fica na memória desta página.",
+    "noScript": "O chat requer JavaScript. Currículo, cursos e PDFs estão sempre disponíveis.",
     "question": "Sua pergunta",
     "answer": "Assistente de IA",
     "conversation": "Perguntas e respostas recentes",
@@ -64,7 +67,7 @@
     "send": "Enviar pergunta",
     "cancel": "Cancelar solicitação",
     "processing": "Processando sua pergunta. Uma resposta verificada pode levar algum tempo.",
-    "complete": "Resposta pronta. Confira as fontes listadas após a resposta, quando houver.",
+    "complete": "Resposta pronta.",
     "cancelled": "Solicitação cancelada. Você pode editar e enviar sua pergunta novamente.",
     "error": "Não foi possível concluir a solicitação. O serviço pode estar indisponível ou a resposta pode ter demorado demais. Tente novamente mais tarde. Sua pergunta continua aqui; currículo, cursos e PDFs permanecem disponíveis.",
     "invalid": "Digite uma pergunta de 1 a 800 caracteres.",
@@ -72,7 +75,29 @@
     "citationUnavailable": "Não foi possível abrir a fonte ou a seção não está mais disponível. Use a navegação do currículo ou dos cursos para conferir o conteúdo publicado atualmente.",
     "pt-BR": "Português (Brasil)",
     "it-IT": "Italiano",
-    "en-US": "Inglês (Estados Unidos)"
+    "en-US": "Inglês (Estados Unidos)",
+    "assistantTitle": "Digital Twin",
+    "suggested": "Perguntas sugeridas",
+    "suggestionReact": "Qual é a experiência do Ruy com React?",
+    "suggestionCourse": "O que Ruy estudou sobre recuperação de informações e RAG?",
+    "suggestionEducation": "Onde Ruy estudou Física?",
+    "placeholder": "Pergunte sobre experiência, habilidades ou cursos…",
+    "sourceExcerpt": "Trecho da fonte",
+    "networkCv": "Currículo",
+    "networkSkills": "Habilidades",
+    "networkCourses": "Cursos",
+    "networkRetrieval": "Recuperação",
+    "networkLlm": "LLM",
+    "networkSources": "Fontes",
+    "networkDescription": "Abra o currículo, as habilidades ou os cursos. Selecione um nó de inteligência para ver como o assistente usa as fontes publicadas.",
+    "networkKnowledge": "Conhecimento",
+    "networkIntelligence": "Inteligência",
+    "networkIntroTitle": "Explore o Digital Twin",
+    "networkRetrievalDetail": "A busca semântica encontra trechos relevantes no currículo e nos cursos aprovados com base no significado da sua pergunta.",
+    "networkLlmDetail": "O Gemini usa os trechos recuperados para elaborar uma resposta baseada nas fontes. O assistente pode recusar quando faltam evidências publicadas.",
+    "networkSourcesDetail": "As citações verificadas levam à seção publicada do currículo ou do curso e mostram um trecho para conferir a evidência.",
+    "backToNetwork": "Voltar à rede",
+    "resumeChat": "Retomar o chat"
   },
   "Fallback": {
     "errorTitle": "Página indisponível",
@@ -81,5 +106,17 @@
     "notFoundTitle": "Página não encontrada",
     "notFound": "Esta página ou fonte não está mais disponível.",
     "home": "Voltar à visão geral"
+  },
+  "Home": {
+    "intro": "Desenvolvo aplicações web escaláveis com React, Next.js e TypeScript. Minha experiência inclui trabalho remoto para empresas dos Estados Unidos, e continuo estudando IA e engenharia de LLMs.",
+    "experienceHighlight": "Anos em desenvolvimento web",
+    "educationHighlight": "Mestrado em Física",
+    "learning": "Formação contínua",
+    "specialization": "Engenharia frontend · React e Next.js",
+    "experienceAction": "Explorar experiência",
+    "internationalHighlight": "Experiência internacional",
+    "internationalDetail": "Trabalho remoto para empresas dos Estados Unidos",
+    "email": "E-mail",
+    "cvPage": "CV online"
   }
 }

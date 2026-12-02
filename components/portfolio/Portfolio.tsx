@@ -1,11 +1,15 @@
 import type { CvContent } from "../../lib/cv/schema";
+import type { CourseDocument } from "../../lib/courses/schema";
+import { residenceLabel } from "../../i18n/presentation-location";
 import type { Locale } from "../../i18n/routing";
+import type en from "../../messages/en-US.json";
 import Contacts from "../cv/Contacts";
 import Experience from "../cv/Experience";
-import Markdown from "../cv/Markdown";
+import PdfDownload from "../cv/PdfDownload";
 import { Education, Skills } from "../cv/Sections";
 import ChatEntry from "../chat/ChatEntry";
-import type { ChatLabels } from "../chat/ChatPanel";
+import type { ChatLabels, CitationTitles } from "../chat/ChatPanel";
+import Icon from "../Icon";
 
 export type PageLabels = {
   home: string;
@@ -19,103 +23,181 @@ export type PageLabels = {
   newTab: string;
   downloadPdf: string;
 };
+export type HomeLabels = typeof en.Home;
 
 export default function Portfolio({
   cv,
   locale,
   labels,
+  home,
   chatLabels,
+  download,
+  courses,
 }: {
   cv: CvContent;
   locale: Locale;
   labels: PageLabels;
-  chatLabels?: ChatLabels;
+  home: HomeLabels;
+  chatLabels: ChatLabels;
+  download?: { url: string; filename: string };
+  courses: CourseDocument[];
 }) {
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
+  const citationTitles: CitationTitles = Object.fromEntries([
+    ...cv.sections.map(({ id, title }) => [
+      `/${locale}/cv#${id}`,
+      { title, lang: locale },
+    ]),
+    ...courses.flatMap(({ meta, sections, modules }) =>
+      [...sections, ...modules].map(({ id, title }) => [
+        `/${locale}/courses/${meta.slug}#${id}`,
+        { title, lang: meta.sourceLocale },
+      ]),
+    ),
+  ]);
   return (
-    <main id="main" tabIndex={-1} className="site-container">
-      <section
-        id="summary"
-        className="hero grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20"
-        aria-labelledby="hero-name"
-      >
-        <div>
-          <p className="eyebrow">{cv.meta.headline}</p>
+    <main id="main" tabIndex={-1} className="site-container portfolio">
+      <div className="portfolio-top">
+        <section id="summary" className="hero" aria-labelledby="hero-name">
+          <p className="eyebrow">
+            <span aria-hidden="true" />
+            {home.specialization}
+          </p>
           <h1 id="hero-name">
             {cv.meta.name}
             <span className="name-period" aria-hidden="true">
               .
             </span>
           </h1>
+          <p className="hero-role">{cv.meta.headline}</p>
           <div className="hero-summary">
-            <Markdown text={section("summary").markdown.split(/\n\s*\n/)[0]} />
+            <p>{home.intro}</p>
           </div>
-          <div className="hero-actions flex flex-wrap gap-3">
-            {chatLabels ? (
-              <a className="button-secondary" href="#chat">
-                {chatLabels.open}
-              </a>
-            ) : null}
-            <a className="button-primary" href={`/${locale}/cv`}>
-              {labels.viewCv}
-              <span aria-hidden="true"> ↗</span>
+          <div className="hero-actions">
+            <a className="button-primary" href="#experience">
+              {home.experienceAction}
+              <Icon name="arrow" />
             </a>
-            <a className="button-secondary" href="#experience">
-              {section("experience").title}
-              <span aria-hidden="true"> ↓</span>
+            <a className="assistant-link" href="#chat">
+              <Icon name="spark" />
+              {chatLabels.open}
             </a>
           </div>
-          <Contacts
-            meta={cv.meta}
-            label={labels.contact}
-            newTabLabel={labels.newTab}
-          />
-        </div>
-        <aside
-          id="skills"
-          className="competencies"
-          aria-labelledby="competencies-title"
-        >
-          <p className="section-index" aria-hidden="true">
-            01 /
-          </p>
-          <h2 id="competencies-title">{section("skills").title}</h2>
-          <Skills cv={cv} />
-        </aside>
-      </section>
+          {download && (
+            <p className="hero-download">
+              <PdfDownload download={download} label={labels.downloadPdf} />
+            </p>
+          )}
+          <div className="hero-contacts">
+            <a
+              className="hero-cv-link"
+              href={`/${locale}/cv`}
+              aria-label={labels.viewCv}
+            >
+              {home.cvPage}
+            </a>
+            {cv.meta.location && (
+              <p className="hero-location">
+                <Icon name="pin" />
+                {residenceLabel(cv.meta.location, locale)}
+              </p>
+            )}
+            <Contacts
+              meta={cv.meta}
+              locale={locale}
+              label={labels.contact}
+              newTabLabel={labels.newTab}
+              emailLabel={home.email}
+              showLocation={false}
+            />
+          </div>
+        </section>
+        <ChatEntry
+          locale={locale}
+          labels={chatLabels}
+          citationTitles={citationTitles}
+        />
+      </div>
+      <ul className="portfolio-highlights">
+        <li>
+          <span className="highlight-icon">
+            <Icon name="code" />
+          </span>
+          <div>
+            <strong>10+</strong>
+            <span>{home.experienceHighlight}</span>
+          </div>
+        </li>
+        <li>
+          <span className="highlight-icon">
+            <Icon name="globe" />
+          </span>
+          <div>
+            <strong>{home.internationalHighlight}</strong>
+            <span>{home.internationalDetail}</span>
+          </div>
+        </li>
+        <li>
+          <span className="highlight-icon">
+            <Icon name="cap" />
+          </span>
+          <div>
+            <strong>{home.educationHighlight}</strong>
+            <span>UNICAMP</span>
+          </div>
+        </li>
+      </ul>
       <section
         id="experience"
         className="content-section"
         aria-labelledby="experience-title"
       >
         <div className="section-heading">
-          <div>
-            <p className="section-index" aria-hidden="true">
-              02 /
-            </p>
-            <h2 id="experience-title">{labels.selectedExperience}</h2>
-          </div>
+          <h2 id="experience-title">{labels.selectedExperience}</h2>
           <a className="text-link" href={`/${locale}/cv#experience`}>
             {labels.viewCv}
-            <span aria-hidden="true"> ↗</span>
+            <Icon name="arrow" />
           </a>
         </div>
         <Experience cv={cv} locale={locale} present={labels.present} compact />
       </section>
       <section
+        id="skills"
+        className="content-section competencies"
+        aria-labelledby="competencies-title"
+      >
+        <h2 id="competencies-title">{section("skills").title}</h2>
+        <Skills cv={cv} />
+      </section>
+      <section
         id="education"
-        className="content-section education-home grid gap-8 md:grid-cols-[1fr_2fr]"
+        className="content-section education-home"
         aria-labelledby="education-title"
       >
         <div>
-          <p className="section-index" aria-hidden="true">
-            03 /
-          </p>
           <h2 id="education-title">{section("education").title}</h2>
+          <Education cv={cv} />
         </div>
-        <Education cv={cv} />
+        {courses.length > 0 && (
+          <div>
+            <h2>{home.learning}</h2>
+            <ul className="home-courses">
+              {courses.map(({ meta }) => (
+                <li key={meta.id}>
+                  <a
+                    href={`/${locale}/courses/${meta.slug}`}
+                    lang={meta.sourceLocale}
+                  >
+                    {meta.title}
+                    <Icon name="arrow" />
+                  </a>
+                  <p>{meta.provider}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
-      {chatLabels ? <ChatEntry locale={locale} labels={chatLabels} /> : null}
     </main>
   );
 }

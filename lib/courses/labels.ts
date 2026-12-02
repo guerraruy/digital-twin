@@ -35,6 +35,9 @@ export async function getCourseLabels(locale: Locale): Promise<CourseLabels> {
     "back",
     "modules",
     "empty",
+    "duration",
+    "moduleCount",
+    "syllabusNav",
   ] as const;
   return {
     ...(Object.fromEntries(keys.map((key) => [key, t(key)])) as Omit<

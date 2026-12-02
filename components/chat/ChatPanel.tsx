@@ -4,6 +4,8 @@ import {
   useEffect,
   useRef,
   useState,
+  type Dispatch,
+  type SetStateAction,
   type FormEvent,
   type MouseEvent,
 } from "react";
@@ -13,9 +15,14 @@ import {
   consumeChatStream,
   formatAnswerCitations,
 } from "../../lib/chat/client";
+import Icon from "../Icon";
+import ChatSuggestions from "./ChatSuggestions";
 import type en from "../../messages/en-US.json";
 
 export type ChatLabels = typeof en.Chat;
+export type CitationTitles = Readonly<
+  Record<string, { title: string; lang: Locale }>
+>;
 type Turn = { question: string; response: ChatResponse };
 type State =
   "idle" | "processing" | "complete" | "cancelled" | "error" | "invalid";
@@ -23,23 +30,44 @@ type State =
 export default function ChatPanel({
   locale,
   labels,
+  question,
+  setQuestion,
+  visible,
+  citationTitles,
 }: {
   locale: Locale;
   labels: ChatLabels;
+  question: string;
+  setQuestion: Dispatch<SetStateAction<string>>;
+  visible: boolean;
+  citationTitles?: CitationTitles;
 }) {
-  const [question, setQuestion] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [state, setState] = useState<State>("idle");
   const [pending, setPending] = useState("");
   const [citationError, setCitationError] = useState(false);
   const input = useRef<HTMLTextAreaElement>(null);
+  const transcript = useRef<HTMLDivElement>(null);
   const cancelButton = useRef<HTMLButtonElement>(null);
   const active = useRef<AbortController | null>(null);
   const navigation = useRef<AbortController | null>(null);
   const busy = state === "processing";
+  const hasHistory = turns.length > 0 || pending !== "";
   useEffect(() => {
-    // Opening is an explicit visitor action. Later completion never moves focus.
-    input.current?.focus();
+    const history = transcript.current;
+    const latest = history?.lastElementChild;
+    if (
+      visible &&
+      history &&
+      latest instanceof HTMLElement &&
+      !history.contains(document.activeElement)
+    )
+      history.scrollTop = latest.offsetTop;
+  }, [turns, pending, visible]);
+  useEffect(() => {
+    if (visible) input.current?.focus();
+  }, [visible]);
+  useEffect(() => {
     return () => {
       active.current?.abort();
       active.current = null;
@@ -106,7 +134,7 @@ export default function ChatPanel({
         ...previous.slice(-5),
         { question: message, response },
       ]);
-      setQuestion("");
+      setQuestion((draft) => (draft === question ? "" : draft));
       setState("complete");
     } catch {
       if (active.current !== controller || controller.signal.aborted) return;
@@ -175,102 +203,171 @@ export default function ChatPanel({
         : labels[state];
   return (
     <div className="chat-panel">
-      <p className="chat-guidance">{labels.guidance}</p>
-      {turns.length === 0 ? <p className="chat-empty">{labels.empty}</p> : null}
-      <div className="chat-transcript" aria-label={labels.conversation}>
-        {turns.map((turn, index) => (
+      {!turns.length && !busy && !question && (
+        <ChatSuggestions
+          labels={labels}
+          onChoose={(value) => {
+            setQuestion(value);
+            setState("idle");
+            input.current?.focus();
+          }}
+        />
+      )}
+      <div
+        ref={transcript}
+        className="chat-transcript"
+        role={hasHistory ? "region" : undefined}
+        aria-label={hasHistory ? labels.conversation : undefined}
+        tabIndex={hasHistory ? 0 : undefined}
+        onKeyDown={(event) => {
+          const history = event.currentTarget;
+          if (
+            event.target !== history ||
+            history.scrollHeight <= history.clientHeight ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            (event.key !== "Home" && event.key !== "End")
+          )
+            return;
+          event.preventDefault();
+          history.scrollTop = event.key === "Home" ? 0 : history.scrollHeight;
+        }}
+      >
+        {turns.map((turn) => (
           <article className="chat-turn" key={turn.response.requestId}>
-            <h3>
-              {labels.question} {index + 1}
-            </h3>
-            <p className="chat-text">{turn.question}</p>
-            <h3>{labels.answer}</h3>
-            <p className="chat-text">{formatAnswerCitations(turn.response)}</p>
-            {turn.response.citations.length ? (
-              <>
-                <h4>{labels.sources}</h4>
-                <ol className="chat-sources">
-                  {turn.response.citations.map((citation, i) => (
-                    <li key={i}>
-                      <a href={citation.href} onClick={followCitation}>
-                        {citation.title} —{" "}
-                        {citation.moduleId ?? citation.sectionId}
-                      </a>
-                      <p className="chat-source-language">
-                        {labels.sourceLanguage}: {labels[citation.sourceLocale]}
-                      </p>
-                      <blockquote lang={citation.sourceLocale}>
-                        {citation.excerpt}
-                      </blockquote>
-                    </li>
-                  ))}
-                </ol>
-              </>
-            ) : (
-              <p className="chat-guidance">{labels.noAnswer}</p>
-            )}
+            <div className="chat-question-bubble">
+              <h3 className="sr-only">{labels.question}</h3>
+              <p className="chat-text">{turn.question}</p>
+            </div>
+            <div className="chat-answer-bubble">
+              <h3 className="sr-only">{labels.answer}</h3>
+              <p className="chat-text">
+                {formatAnswerCitations(turn.response)}
+              </p>
+              {turn.response.citations.length ? (
+                <>
+                  <h4>{labels.sources}</h4>
+                  <ol className="chat-sources">
+                    {turn.response.citations.map((citation, i) => {
+                      const section = citationTitles?.[citation.href];
+                      return (
+                        <li key={i}>
+                          <a href={citation.href} onClick={followCitation}>
+                            <span className="chat-source-title">
+                              {citation.title}
+                            </span>
+                            {section && (
+                              <span
+                                className="chat-source-section"
+                                lang={section.lang}
+                              >
+                                {section.title}
+                              </span>
+                            )}
+                          </a>
+                          <details className="chat-excerpt">
+                            <summary>
+                              {labels.sourceExcerpt}
+                              <Icon name="chevron" />
+                            </summary>
+                            <p className="chat-source-language">
+                              {labels.sourceLanguage}:{" "}
+                              {labels[citation.sourceLocale]}
+                            </p>
+                            <blockquote lang={citation.sourceLocale}>
+                              {citation.excerpt}
+                            </blockquote>
+                          </details>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </>
+              ) : (
+                <p className="chat-guidance">{labels.noAnswer}</p>
+              )}
+            </div>
           </article>
         ))}
+        {pending ? (
+          <p className="chat-question-bubble chat-text">
+            <span className="sr-only">{labels.question}: </span>
+            {pending}
+          </p>
+        ) : null}
       </div>
       {citationError ? (
         <p role="status" className="chat-error">
           {labels.citationUnavailable}
         </p>
       ) : null}
-      {pending ? (
-        <p className="chat-text">
-          {labels.question}: {pending}
-        </p>
-      ) : null}
       <form
         onSubmit={submit}
         aria-label={labels.title}
         aria-busy={busy}
+        aria-describedby="chat-privacy"
         noValidate
       >
-        <label htmlFor="chat-question">{labels.question}</label>
-        <p id="chat-help" className="chat-guidance">
-          {labels.help}
-        </p>
-        <textarea
-          id="chat-question"
-          ref={input}
-          value={question}
-          maxLength={800}
-          rows={4}
-          readOnly={busy}
-          aria-invalid={state === "invalid"}
-          aria-describedby={`chat-help${state === "invalid" ? " chat-status" : ""}`}
-          onChange={(event) => setQuestion(event.target.value)}
-          onKeyDown={(event) => {
-            if (
-              event.key === "Enter" &&
-              !event.shiftKey &&
-              !event.nativeEvent.isComposing &&
-              event.keyCode !== 229
-            ) {
-              event.preventDefault();
-              if (!active.current) event.currentTarget.form?.requestSubmit();
-            }
-          }}
-        />
-        <div className="chat-actions">
-          <button type="submit" className="button-primary" disabled={busy}>
-            {labels.send}
+        <label className="sr-only" htmlFor="chat-question">
+          {labels.question}
+        </label>
+        <div className="chat-composer">
+          <textarea
+            id="chat-question"
+            ref={input}
+            value={question}
+            maxLength={800}
+            rows={2}
+            placeholder={labels.placeholder}
+            readOnly={busy}
+            aria-invalid={state === "invalid"}
+            aria-describedby={`chat-help${state === "invalid" ? " chat-status" : ""}`}
+            onChange={(event) => setQuestion(event.target.value)}
+            onKeyDown={(event) => {
+              if (
+                event.key === "Enter" &&
+                !event.shiftKey &&
+                !event.nativeEvent.isComposing &&
+                event.keyCode !== 229
+              ) {
+                event.preventDefault();
+                if (!active.current) event.currentTarget.form?.requestSubmit();
+              }
+            }}
+          />
+          <button
+            type="submit"
+            className="button-primary chat-send"
+            disabled={busy}
+            aria-label={labels.send}
+            title={labels.send}
+          >
+            <Icon name="send" />
           </button>
-          {busy ? (
-            <button
-              ref={cancelButton}
-              type="button"
-              className="button-secondary"
-              onClick={cancel}
-            >
-              {labels.cancel}
-            </button>
-          ) : null}
         </div>
+        <div className="chat-composer-meta">
+          <p id="chat-help" className="chat-help">
+            {labels.help}
+          </p>
+          <span aria-hidden="true" className="chat-counter">
+            {question.length} / 800
+          </span>
+        </div>
+        {busy ? (
+          <button
+            ref={cancelButton}
+            type="button"
+            className="button-secondary chat-cancel"
+            onClick={cancel}
+          >
+            {labels.cancel}
+          </button>
+        ) : null}
       </form>
       <p
+        data-processing={busy ? "true" : undefined}
         id="chat-status"
         role="status"
         aria-live="polite"
@@ -278,7 +375,9 @@ export default function ChatPanel({
         className={
           state === "error" || state === "invalid"
             ? "chat-error"
-            : "chat-guidance"
+            : state === "complete"
+              ? "sr-only"
+              : "chat-guidance"
         }
       >
         {status}

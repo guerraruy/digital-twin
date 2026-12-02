@@ -119,9 +119,10 @@ describe("theme first-paint boundaries", () => {
         },
       }),
     );
-    expect(html).toContain('<label for="theme-choice">Theme</label>');
+    expect(html).toContain('aria-label="Theme"');
     expect(html).toContain('disabled=""');
-    expect(html).toContain('value="" disabled="" hidden="" selected=""');
+    expect(html).not.toContain('checked=""');
+    expect(html.match(/type="radio"/g)).toHaveLength(3);
     for (const v of ["system", "light", "dark"])
       expect(html).toContain(`value="${v}"`);
   });

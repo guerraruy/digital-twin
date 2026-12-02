@@ -469,16 +469,18 @@ fnm exec --using=22.23.3 npm run start -- --port 3000
 Open `http://localhost:3000/en-US` or `/en-US/cv`, and use the existing language
 links to review the Italian and Portuguese pages. `npm run dev` is also available
 for editing; use the production commands above for final review. The localized
-header theme selector offers System, Light and Dark. System follows OS changes;
-explicit overrides persist under `digital-twin-theme`. Browser Print on the CV uses
-ordinary A4 print styles; downloadable generated PDFs remain a later task.
+header theme control offers icon buttons for System, Light and Dark with
+localized accessible names. System follows OS changes. Explicit overrides
+persist under `digital-twin-theme`. The homepage and CV provide a localized
+manifest-backed CV PDF. The separate print route uses A4 styles.
 
 `styles/theme.css` owns palette pairs, font, spacing and print aliases. Tailwind
 4's semantic utility mappings refer to those tokens; `styles/globals.css` owns
-shared editorial layouts and `components/cv/CvPrint.module.css` owns CV pagination
-rules. Adjust token values to rebrand, then remeasure contrast and review both
-appearances, all locales, narrow screens and zoom/reflow. The system font stack
-requires no font download or external request.
+shared layouts, `styles/portfolio.css` owns the screen composition and
+`styles/CvPrint.module.css` owns CV pagination. Adjust token values to rebrand,
+then remeasure contrast and review both appearances, all locales, narrow screens,
+and zoom/reflow. The screen uses locally hosted Inter for body text and Manrope
+for headings. Their upstream licenses are in `app/fonts`.
 
 Metadata defaults to the local preview origin `http://localhost:3000`.
 `SITE_URL`, if supplied for a future separately authorized hosting task, must be

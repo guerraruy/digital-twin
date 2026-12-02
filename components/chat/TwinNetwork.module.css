@@ -1,0 +1,341 @@
+.network {
+  margin-block: 0.65rem 0.35rem;
+}
+.diagram {
+  container: twin-diagram / inline-size;
+  padding: 0.65rem 0.65rem 0.35rem;
+  border: 1px solid var(--technical-rule);
+  border-radius: 0.65rem;
+  background:
+    radial-gradient(
+      ellipse at 50% 49%,
+      var(--technical-glow) 0%,
+      transparent 64%
+    ),
+    linear-gradient(var(--technical-grid) 1px, transparent 1px) center / 22px
+      22px,
+    linear-gradient(90deg, var(--technical-grid) 1px, transparent 1px) center /
+      22px 22px,
+    var(--surface-tint);
+}
+.groups,
+.canvas {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+.groups {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 0.2rem;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+.canvas {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 540 / 240;
+}
+.traces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.traces svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.traces svg + svg {
+  display: none;
+}
+.traces path {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.57;
+}
+.traces path:nth-child(n + 4) {
+  stroke: var(--editorial-accent);
+}
+.canvas:has([data-node="cv"]:is(:hover, :focus-visible, [aria-pressed="true"]))
+  .traces
+  path:nth-child(1),
+.canvas:has(
+    [data-node="skills"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(2),
+.canvas:has(
+    [data-node="courses"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(3),
+.canvas:has(
+    [data-node="retrieval"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(4),
+.canvas:has([data-node="llm"]:is(:hover, :focus-visible, [aria-pressed="true"]))
+  .traces
+  path:nth-child(5),
+.canvas:has(
+    [data-node="sources"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(6) {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.knowledge,
+.intelligence {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  width: 29.7%;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  --node-accent: var(--primary);
+}
+.knowledge {
+  inset-inline-start: 0;
+}
+.intelligence {
+  inset-inline-end: 0;
+  --node-accent: var(--editorial-accent);
+}
+.canvas li {
+  min-width: 0;
+}
+.canvas :is(a, button) {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--node-accent) 32%, var(--border));
+  border-radius: 0.45rem;
+  padding: 0.25rem 0.4rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: clamp(0.83rem, 1.1vw, 0.98rem);
+  font-weight: 650;
+  line-height: 1.21;
+  text-align: start;
+  cursor: pointer;
+}
+.label {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.canvas :is(a, button):is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: var(--node-accent);
+  background: color-mix(in srgb, var(--node-accent) 12%, var(--surface));
+}
+.canvas button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--node-accent);
+  font-weight: 760;
+}
+.canvas :is(a, button):focus-visible {
+  outline-offset: 2px;
+}
+.canvas :is(a, button) svg {
+  width: 1.08rem;
+  height: 1.08rem;
+  color: var(--node-accent);
+}
+.core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--foreground);
+}
+.identity {
+  display: grid;
+  place-items: center;
+  width: clamp(3.35rem, 6.1vw, 5.3rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--technical-rule);
+  border-radius: 50%;
+  outline: 1px solid var(--technical-rule);
+  outline-offset: 0.32rem;
+  background: radial-gradient(
+    circle at 35% 29%,
+    var(--surface),
+    var(--surface-raised)
+  );
+  box-shadow: 0 0 30px var(--technical-glow);
+  font-family: var(--manrope), var(--font-body);
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.024em;
+}
+.core > span {
+  position: absolute;
+  inset-block-start: calc(100% + 0.57rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.69rem;
+  letter-spacing: 0.045em;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-height: 4.7rem;
+  padding: 0.62rem 0.12rem 0.2rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.infoTitle {
+  margin-bottom: 0.22rem;
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.indicator {
+  margin-inline-start: auto;
+  display: inline-flex;
+  flex: none;
+}
+.canvas .indicator svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+@container twin-diagram (max-width: 31rem) {
+  .canvas :is(a, button) {
+    position: relative;
+    padding-block: 0.68rem 0.13rem;
+  }
+  .canvas .indicator {
+    position: absolute;
+    inset-block-start: 0.22rem;
+    inset-inline-end: 0.23rem;
+  }
+  .canvas .indicator svg {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+}
+@container twin-diagram (max-width: 26rem) {
+  .canvas {
+    aspect-ratio: 320 / 210;
+  }
+  .traces svg {
+    display: none;
+  }
+  .traces svg + svg {
+    display: block;
+  }
+  .knowledge,
+  .intelligence {
+    width: 32.5%;
+  }
+  .canvas :is(a, button) {
+    justify-content: center;
+    font-size: 0.83rem;
+    padding-inline: 0.2rem;
+    text-align: center;
+  }
+  .canvas :is(a, button) > :first-child {
+    position: absolute;
+    inset-block-start: 0.22rem;
+    inset-inline-start: 0.23rem;
+  }
+  .canvas :is(a, button) svg {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+  .info {
+    min-height: 5.7rem;
+  }
+}
+@container twin-diagram (max-width: 17rem) {
+  .canvas {
+    margin-inline: -0.35rem;
+  }
+  .knowledge,
+  .intelligence {
+    width: 39.5%;
+  }
+  .identity {
+    width: 2.5rem;
+    outline-offset: 0.18rem;
+  }
+  .core > span {
+    font-size: 0.62rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .identity {
+    animation: identity-enter 620ms ease-out both;
+  }
+  .traces path {
+    animation: trace-enter 840ms ease-out both;
+    transition:
+      opacity var(--motion-fast),
+      stroke-width var(--motion-fast);
+  }
+  .canvas li {
+    animation: node-enter 430ms ease-out both;
+  }
+  .traces path:nth-child(3n + 2),
+  .canvas li:nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .traces path:nth-child(3n),
+  .canvas li:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .canvas :is(a, button) {
+    transition:
+      background-color var(--motion-fast),
+      border-color var(--motion-fast);
+  }
+  .explanation {
+    animation: explanation-enter 200ms ease-out both;
+  }
+}
+@keyframes identity-enter {
+  from {
+    opacity: 0.78;
+    scale: 0.91;
+  }
+  60% {
+    scale: 1.055;
+  }
+}
+@keyframes trace-enter {
+  from {
+    stroke-dasharray: 6 130;
+    stroke-dashoffset: 135;
+    opacity: 0.32;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  to {
+    stroke-dasharray: 155 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes node-enter {
+  from {
+    opacity: 0.68;
+    transform: translateY(3px);
+  }
+}
+@keyframes explanation-enter {
+  from {
+    opacity: 0.75;
+    transform: translateY(2px);
+  }
+}

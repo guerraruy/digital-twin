@@ -9,7 +9,9 @@
     "theme": "Tema",
     "themeSystem": "Sistema",
     "themeLight": "Chiaro",
-    "themeDark": "Scuro"
+    "themeDark": "Scuro",
+    "footerNavigation": "Navigazione a piè di pagina",
+    "privacy": "Privacy della chat"
   },
   "Portfolio": {
     "home": "Panoramica",
@@ -46,15 +48,16 @@
     "back": "Tutti i corsi",
     "modules": "Navigazione tra i moduli",
     "empty": "Non sono disponibili corsi approvati.",
-    "progressCount": "{completed} moduli completati su {total}"
+    "progressCount": "{completed} moduli completati su {total}",
+    "duration": "Durata",
+    "moduleCount": "Moduli",
+    "syllabusNav": "Esplora il programma"
   },
   "Chat": {
     "title": "Chiedi all’assistente del portfolio",
     "open": "Fai una domanda",
-    "notice": "Sono un assistente IA per questo portfolio. Uso fonti professionali e formative approvate. Evita di condividere dati personali sensibili. La domanda e gli scambi recenti vengono inviati al servizio IA configurato; questa pagina mantiene la conversazione solo in memoria.",
-    "noScript": "La chat richiede JavaScript. Il CV, i corsi e i PDF restano disponibili indipendentemente dal servizio IA.",
-    "guidance": "Chiedi informazioni sull’esperienza professionale, sui programmi dei corsi o sui progressi registrati. Lo studio di un corso è distinto dall’esperienza professionale. Verifica le fonti collegate.",
-    "empty": "Per esempio: Cosa dice il CV pubblicato sull’esperienza professionale? Oppure: Quali argomenti tratta il corso di IA?",
+    "notice": "Evita i dati sensibili. La domanda e i messaggi recenti vengono inviati al servizio IA configurato. La conversazione resta nella memoria della pagina.",
+    "noScript": "La chat richiede JavaScript. CV, corsi e PDF sono sempre disponibili.",
     "question": "La tua domanda",
     "answer": "Assistente IA",
     "conversation": "Domande e risposte recenti",
@@ -64,7 +67,7 @@
     "send": "Invia domanda",
     "cancel": "Annulla richiesta",
     "processing": "Elaborazione della domanda. Una risposta verificata può richiedere un po’ di tempo.",
-    "complete": "Risposta pronta. Verifica le eventuali fonti elencate dopo la risposta.",
+    "complete": "Risposta pronta.",
     "cancelled": "Richiesta annullata. Puoi modificare e inviare di nuovo la domanda.",
     "error": "Non è stato possibile completare la richiesta. Il servizio potrebbe non essere disponibile o la risposta potrebbe aver richiesto troppo tempo. Riprova più tardi. La domanda è ancora qui; CV, corsi e PDF restano disponibili.",
     "invalid": "Inserisci una domanda di 1–800 caratteri.",
@@ -72,7 +75,29 @@
     "citationUnavailable": "Non è stato possibile aprire la fonte oppure la sezione non è più disponibile. Usa la navigazione del CV o dei corsi per verificare i contenuti attualmente pubblicati.",
     "pt-BR": "Portoghese (Brasile)",
     "it-IT": "Italiano",
-    "en-US": "Inglese (Stati Uniti)"
+    "en-US": "Inglese (Stati Uniti)",
+    "assistantTitle": "Digital Twin",
+    "suggested": "Domande suggerite",
+    "suggestionReact": "Qual è l’esperienza di Ruy con React?",
+    "suggestionCourse": "Che cosa ha studiato Ruy sul recupero delle informazioni e sulla RAG?",
+    "suggestionEducation": "Dove ha studiato Fisica Ruy?",
+    "placeholder": "Chiedi di esperienze, competenze o corsi…",
+    "sourceExcerpt": "Estratto della fonte",
+    "networkCv": "CV",
+    "networkSkills": "Competenze",
+    "networkCourses": "Corsi",
+    "networkRetrieval": "Recupero",
+    "networkLlm": "LLM",
+    "networkSources": "Fonti",
+    "networkDescription": "Apri il CV, le competenze o i corsi. Seleziona un nodo di intelligenza per scoprire come l’assistente usa le fonti pubblicate.",
+    "networkKnowledge": "Conoscenze",
+    "networkIntelligence": "Intelligenza",
+    "networkIntroTitle": "Esplora il Digital Twin",
+    "networkRetrievalDetail": "La ricerca semantica trova i passaggi pertinenti nei CV e nei corsi approvati in base al significato della domanda.",
+    "networkLlmDetail": "Gemini usa i passaggi recuperati per formulare una risposta basata sulle fonti. L’assistente può astenersi se le evidenze pubblicate sono insufficienti.",
+    "networkSourcesDetail": "Le citazioni verificate aprono la sezione pubblicata del CV o del corso e mostrano un estratto per controllare la fonte.",
+    "backToNetwork": "Torna alla rete",
+    "resumeChat": "Riprendi la chat"
   },
   "Fallback": {
     "errorTitle": "Pagina non disponibile",
@@ -81,5 +106,17 @@
     "notFoundTitle": "Pagina non trovata",
     "notFound": "Questa pagina o fonte non è più disponibile.",
     "home": "Torna alla panoramica"
+  },
+  "Home": {
+    "intro": "Sviluppo applicazioni web scalabili con React, Next.js e TypeScript. Ho lavorato da remoto per aziende statunitensi e continuo a studiare l’IA e l’ingegneria degli LLM.",
+    "experienceHighlight": "Anni nello sviluppo web",
+    "educationHighlight": "Laurea magistrale in Fisica",
+    "learning": "Formazione continua",
+    "specialization": "Ingegneria frontend · React e Next.js",
+    "experienceAction": "Esplora le esperienze",
+    "internationalHighlight": "Esperienza internazionale",
+    "internationalDetail": "Lavoro da remoto per aziende statunitensi",
+    "email": "Email",
+    "cvPage": "CV online"
   }
 }

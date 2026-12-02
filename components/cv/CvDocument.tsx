@@ -2,6 +2,8 @@ import type { CvContent } from "../../lib/cv/schema";
 import { printTemplateVersion } from "../../lib/cv/print-template";
 import type { Locale } from "../../i18n/routing";
 import type { PageLabels } from "../portfolio/Portfolio";
+import PdfDownload from "./PdfDownload";
+import CvSectionNav from "./CvSectionNav";
 import Contacts from "./Contacts";
 import Experience from "./Experience";
 import Markdown from "./Markdown";
@@ -31,7 +33,7 @@ export default function CvDocument({
       data-print-template-version={
         variant === "print" ? printTemplateVersion : undefined
       }
-      className={`site-container ${printStyles.document}${variant === "print" ? ` ${printStyles.printView}` : ""}`}
+      className={`site-container ${printStyles.document} ${variant === "print" ? printStyles.printView : "cv-screen"}`}
     >
       <div className="cv-intro">
         <p className="eyebrow">{labels.cv}</p>
@@ -42,33 +44,25 @@ export default function CvDocument({
           label={labels.contact}
           newTabLabel={labels.newTab}
           showUrls={variant === "print"}
+          locale={variant === "screen" ? locale : undefined}
         />
         {variant === "screen" && download && (
           <p className="cv-download">
-            <a
-              className="button-secondary"
-              href={download.url}
-              download={download.filename}
-              type="application/pdf"
-            >
-              {labels.downloadPdf}
-            </a>
+            <PdfDownload
+              download={download}
+              label={labels.downloadPdf}
+              primary
+            />
           </p>
         )}
       </div>
       <div className="cv-grid grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-20">
         {variant === "screen" && (
           <aside className="cv-sidebar">
-            <nav aria-label={labels.onThisPage}>
-              <p className="eyebrow">{labels.onThisPage}</p>
-              <ul>
-                {groups.map((id) => (
-                  <li key={id}>
-                    <a href={`#${id}`}>{section(id).title}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <CvSectionNav
+              label={labels.onThisPage}
+              sections={groups.map((id) => ({ id, title: section(id).title }))}
+            />
             <a className="text-link" href={`/${locale}`}>
               ← {labels.backHome}
             </a>
@@ -81,7 +75,12 @@ export default function CvDocument({
           </section>
           <section id="experience" className="content-section">
             <h2>{section("experience").title}</h2>
-            <Experience cv={cv} locale={locale} present={labels.present} />
+            <Experience
+              cv={cv}
+              locale={locale}
+              present={labels.present}
+              print={variant === "print"}
+            />
           </section>
           <section id="skills" className="content-section">
             <h2>{section("skills").title}</h2>

@@ -2,7 +2,41 @@ import { courseAnchorIds } from "../../lib/content/anchors";
 import type { Locale } from "../../i18n/routing";
 import type { CourseDocument } from "../../lib/courses/schema";
 import type { CourseLabels } from "../../lib/courses/labels";
+import Icon from "../Icon";
 import Markdown from "../cv/Markdown";
+
+function CourseGraphic() {
+  return (
+    <div className="course-art" aria-hidden="true">
+      <svg width="320" height="230" viewBox="0 0 320 230" fill="none">
+        <path d="M66 74 160 25l94 49-94 49L66 74ZM66 107l94 49 94-49M66 140l94 49 94-49M66 173l94 49 94-49" />
+        <path d="M160 53v45m-46-21h92M66 74H33V34m221 106h33v47M160 25V5" />
+        <path d="M153 75a7 7 0 1 1 14 0 7 7 0 1 1-14 0ZM29 29h8v8h-8zM283 183h8v8h-8z" />
+      </svg>
+    </div>
+  );
+}
+
+function CourseProgress({
+  course,
+  labels,
+}: {
+  course: CourseDocument;
+  labels: CourseLabels;
+}) {
+  const total = course.modules.length;
+  const completed = course.modules.filter(
+    (module) => module.progress.status === "completed",
+  ).length;
+  if (!total) return null;
+  const summary = labels.progressSummary(completed, total);
+  return (
+    <div className="course-progress">
+      <p>{summary}</p>
+      <progress value={completed} max={total} aria-label={summary} />
+    </div>
+  );
+}
 
 function CourseFacts({
   course,
@@ -13,6 +47,13 @@ function CourseFacts({
   locale: Locale;
   labels: CourseLabels;
 }) {
+  // The approved English certificate evidence currently supplies the hours.
+  const certificateHours =
+    course.meta.sourceLocale === "en-US"
+      ? course.meta.completionEvidence?.match(
+          /\bshowing (\d+(?:\.\d+)?) hours\b/u,
+        )?.[1]
+      : undefined;
   return (
     <>
       <p className="course-status">{labels[course.meta.learningStatus]}</p>
@@ -24,6 +65,22 @@ function CourseFacts({
         <div>
           <dt>{labels.instructor}</dt>
           <dd>{course.meta.instructor}</dd>
+        </div>
+        {certificateHours && (
+          <div>
+            <dt>{labels.duration}</dt>
+            <dd>
+              {new Intl.NumberFormat(locale, {
+                style: "unit",
+                unit: "hour",
+                unitDisplay: "short",
+              }).format(Number(certificateHours))}
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>{labels.moduleCount}</dt>
+          <dd>{course.modules.length}</dd>
         </div>
         {course.meta.completedAt && (
           <div>
@@ -46,18 +103,23 @@ function External({
   href,
   children,
   labels,
+  certificate = false,
 }: {
   href: string;
   children: string;
   labels: CourseLabels;
+  certificate?: boolean;
 }) {
   return (
     <a
-      className="text-link"
+      className={
+        certificate ? "button-secondary course-certificate" : "text-link"
+      }
       href={href}
       target="_blank"
       rel="noopener noreferrer"
     >
+      {certificate && <Icon name="certificate" />}
       {children}
       <span aria-hidden="true"> ↗</span>
       <span className="sr-only"> ({labels.newTab})</span>
@@ -76,56 +138,57 @@ export function CourseListing({
   return (
     <main id="main" tabIndex={-1} className="site-container course-page">
       <header className="course-intro">
-        <p className="eyebrow">{labels.title}</p>
         <h1>{labels.title}</h1>
         <p className="course-lead">{labels.intro}</p>
       </header>
       {courses.length ? (
-        courses.map((course) => (
-          <article
-            key={course.meta.id}
-            className="course-listing content-section"
-          >
-            <div>
-              <CourseFacts course={course} locale={locale} labels={labels} />
-            </div>
-            <div>
-              <h2 lang={course.meta.sourceLocale}>
-                <a href={`/${locale}/courses/${course.meta.slug}`}>
-                  {course.meta.title}
-                </a>
-              </h2>
-              <p className="course-language">{labels.original}</p>
-              <div lang={course.meta.sourceLocale}>
-                <Markdown
-                  text={
-                    course.sections
-                      .find((s) => s.id === "overview")!
-                      .markdown.split(/\n\s*\n/)[0]
-                  }
-                />
-              </div>
-              <ul className="course-topics" lang={course.meta.sourceLocale}>
-                {course.modules.map((module) => (
-                  <li key={module.id}>
-                    <a
-                      href={`/${locale}/courses/${course.meta.slug}#${module.id}`}
+        <div className="course-listings">
+          {courses.map((course) => (
+            <article
+              key={course.meta.id}
+              className="course-listing content-section"
+            >
+              <CourseGraphic />
+              <div className="course-listing-content">
+                <h2 lang={course.meta.sourceLocale}>
+                  <a href={`/${locale}/courses/${course.meta.slug}`}>
+                    {course.meta.title}
+                  </a>
+                </h2>
+                <CourseFacts course={course} locale={locale} labels={labels} />
+                <p className="course-language">{labels.original}</p>
+                <div lang={course.meta.sourceLocale}>
+                  <Markdown
+                    text={
+                      course.sections
+                        .find((s) => s.id === "overview")!
+                        .markdown.split(/\n\s*\n/)[0]
+                    }
+                  />
+                </div>
+                <CourseProgress course={course} labels={labels} />
+                <div className="course-links">
+                  <a
+                    className="button-primary"
+                    href={`/${locale}/courses/${course.meta.slug}`}
+                  >
+                    {labels.details}
+                    <Icon name="arrow" />
+                  </a>
+                  {course.meta.certificateUrl && (
+                    <External
+                      href={course.meta.certificateUrl}
+                      labels={labels}
+                      certificate
                     >
-                      {module.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <a
-                className="text-link"
-                href={`/${locale}/courses/${course.meta.slug}`}
-              >
-                {labels.details}
-                <span aria-hidden="true"> →</span>
-              </a>
-            </div>
-          </article>
-        ))
+                      {labels.certificate}
+                    </External>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       ) : (
         <p>{labels.empty}</p>
       )}
@@ -143,9 +206,6 @@ export function CourseDetail({
 }) {
   const section = (id: string) =>
     course.sections.find((item) => item.id === id)!;
-  const completed = course.modules.filter(
-    (item) => item.progress.status === "completed",
-  ).length;
   const hasExercises = course.exercises.length > 0;
   const ids = courseAnchorIds(course);
   const body = (id: string) => (
@@ -159,7 +219,7 @@ export function CourseDetail({
   );
   return (
     <main id="main" tabIndex={-1} className="site-container course-page">
-      <header className="course-intro">
+      <header className="course-intro course-detail-intro">
         <a className="text-link" href={`/${locale}/courses`}>
           ← {labels.back}
         </a>
@@ -170,12 +230,17 @@ export function CourseDetail({
           {course.meta.title}
         </h1>
         <CourseFacts course={course} locale={locale} labels={labels} />
+        <CourseProgress course={course} labels={labels} />
         <div className="course-links">
           <External href={course.meta.url} labels={labels}>
             {labels.official}
           </External>
           {course.meta.certificateUrl && (
-            <External href={course.meta.certificateUrl} labels={labels}>
+            <External
+              href={course.meta.certificateUrl}
+              labels={labels}
+              certificate
+            >
               {labels.certificate}
             </External>
           )}
@@ -185,7 +250,7 @@ export function CourseDetail({
       <div className="course-detail-grid">
         <aside className="course-nav">
           <nav aria-label={labels.modules}>
-            <p className="eyebrow">{labels.syllabus}</p>
+            <p className="eyebrow">{labels.syllabusNav}</p>
             <ol>
               {course.modules.map((module) => (
                 <li key={module.id}>
@@ -205,27 +270,42 @@ export function CourseDetail({
           <section id="syllabus" className="content-section">
             <h2>{labels.syllabus}</h2>
             {body("syllabus")}
-            {course.modules.map((module) => (
-              <section key={module.id} className="course-module">
-                <h3 id={module.id} lang={course.meta.sourceLocale}>
-                  {module.title}
-                </h3>
-                <p className="course-status">
-                  {labels[module.progress.status]}
-                </p>
-                <div lang={course.meta.sourceLocale}>
-                  <Markdown
-                    text={module.markdown}
-                    anchorIds={ids}
-                    newTabLabel={labels.newTab}
-                  />
-                </div>
-              </section>
-            ))}
+            <ol className="course-timeline">
+              {course.modules.map((module, index) => {
+                const complete = module.progress.status === "completed";
+                return (
+                  <li
+                    key={module.id}
+                    className="course-module"
+                    data-complete={complete}
+                  >
+                    <span className="module-step" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                      {complete && <Icon name="check" />}
+                    </span>
+                    <div className="module-content">
+                      <h3 id={module.id} lang={course.meta.sourceLocale}>
+                        {module.title}
+                      </h3>
+                      <p className={complete ? "sr-only" : "module-status"}>
+                        {labels[module.progress.status]}
+                      </p>
+                      <div lang={course.meta.sourceLocale}>
+                        <Markdown
+                          text={module.markdown}
+                          anchorIds={ids}
+                          newTabLabel={labels.newTab}
+                        />
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           </section>
           <section id="progress" className="content-section">
             <h2>{labels.progress}</h2>
-            <p>{labels.progressSummary(completed, course.modules.length)}</p>
+            <CourseProgress course={course} labels={labels} />
             <p className="course-lead">{labels.progressNote}</p>
           </section>
           {hasExercises && (

@@ -1,0 +1,59 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { Locale } from "../i18n/routing";
+import HeaderDisclosure from "./HeaderDisclosure";
+import Icon from "./Icon";
+
+export type NavigationLabels = {
+  home: string;
+  cv: string;
+  courses: string;
+  navigation: string;
+};
+
+export default function SiteNavigation({
+  locale,
+  labels,
+  mobile = false,
+}: {
+  locale: Locale;
+  labels: NavigationLabels;
+  mobile?: boolean;
+}) {
+  const pathname = usePathname();
+  const links = (["", "/cv", "/courses"] as const).map((suffix) => {
+    const href = `/${locale}${suffix}`;
+    const current =
+      pathname === href
+        ? "page"
+        : suffix && pathname?.startsWith(href + "/")
+          ? "location"
+          : undefined;
+    return (
+      <Link key={href} href={href} aria-current={current || undefined}>
+        {suffix === "/cv"
+          ? labels.cv
+          : suffix === "/courses"
+            ? labels.courses
+            : labels.home}
+      </Link>
+    );
+  });
+  const nav = (
+    <nav
+      aria-label={labels.navigation}
+      className={mobile ? "mobile-navigation" : "primary-nav"}
+    >
+      {links}
+    </nav>
+  );
+  return mobile ? (
+    <HeaderDisclosure label={labels.navigation} trigger={<Icon name="menu" />}>
+      {nav}
+    </HeaderDisclosure>
+  ) : (
+    nav
+  );
+}

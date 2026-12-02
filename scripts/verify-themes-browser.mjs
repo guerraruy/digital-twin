@@ -111,10 +111,10 @@ async function tab(setup = "", os = "light") {
   };
   const choose = async (preference) => {
     await read(
-      `(()=>{const s=document.querySelector('#theme-choice');s.value=${JSON.stringify(preference)};s.dispatchEvent(new Event('change',{bubbles:true}))})()`,
+      `[...document.querySelectorAll('#theme-choice input')].find(input=>input.value===${JSON.stringify(preference)}).click()`,
     );
     await until(
-      `document.querySelector('#theme-choice').value===${JSON.stringify(preference)}`,
+      `document.querySelector('#theme-choice input:checked')?.value===${JSON.stringify(preference)}`,
     );
   };
   const shot = async (name) => {
@@ -173,12 +173,12 @@ async function layout(t) {
   );
   assert.ok(
     await t.read(
-      `(()=>{const s=document.querySelector('#theme-choice').getBoundingClientRect();return s.height>=44&&s.width>=44&&s.left>=0&&s.right<=innerWidth})()`,
+      `(()=>{const controls=[...document.querySelectorAll('#theme-choice label > span, .mobile-preferences summary')].filter(el=>el.getClientRects().length);return controls.length===3&&controls.every(el=>{const r=el.getBoundingClientRect();return r.height>=44&&r.width>=44&&r.left>=0&&r.right<=innerWidth})})()`,
     ),
   );
   assert.ok(
     await t.read(
-      "[...document.querySelectorAll('header nav a')].every(a=>{const r=a.getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=innerWidth})",
+      "[...document.querySelectorAll('header nav a')].filter(a=>a.getClientRects().length).every(a=>{const r=a.getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=innerWidth})",
     ),
   );
 }
@@ -188,7 +188,8 @@ async function measureContrast(t, locale, mode) {
     const luminance=s=>rgb(s).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
     const ratio=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
     const bg=el=>{for(let n=el;n;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c}return getComputedStyle(document.body).backgroundColor};
-    return [['body text',document.querySelector('.hero-summary p'),4.5],['accent eyebrow',document.querySelector('main .eyebrow'),4.5],['muted label',document.querySelector('label[for="theme-choice"]'),4.5],['large heading',document.querySelector('h1'),3],['control border',document.querySelector('#theme-choice'),3],...(document.activeElement.id==='theme-choice'?[['focus ring',document.activeElement,3]]:[])].map(([name,el,min])=>{const s=getComputedStyle(el),foreground=name==='control border'?s.borderTopColor:name==='focus ring'?s.outlineColor:s.color,background=bg(name==='focus ring'?el.parentElement:el);return {name,foreground,background,ratio:ratio(foreground,background),min}})
+    const active=document.activeElement.matches('#theme-choice input')?document.activeElement.nextElementSibling:null;
+    return [['body text',document.querySelector('.hero-summary p'),4.5],['large heading',document.querySelector('h1'),3],['theme icon',document.querySelector('#theme-choice label > span'),4.5],...(active?[['focus ring',active,3]]:[])].map(([name,el,min])=>{const s=getComputedStyle(el),foreground=name==='focus ring'?s.outlineColor:s.color,background=bg(name==='focus ring'?el.parentElement:el);return {name,foreground,background,ratio:ratio(foreground,background),min}})
   })()`);
   for (const m of measurements) assert.ok(m.ratio >= m.min, JSON.stringify(m));
   contrast.push({ locale, mode, measurements });
@@ -199,7 +200,9 @@ try {
     `if(!sessionStorage.getItem('theme-test-seeded')){localStorage.clear();sessionStorage.setItem('theme-test-seeded','yes')}`,
   );
   await t.go("/en-US");
-  await t.until("document.querySelector('#theme-choice').value==='system'");
+  await t.until(
+    "document.querySelector('#theme-choice input:checked')?.value==='system'",
+  );
   assert.equal(await t.read("document.documentElement.dataset.theme"), "light");
   await t.media("dark");
   await t.until("document.documentElement.dataset.theme==='dark'");
@@ -218,7 +221,7 @@ try {
     );
     await t.send("Page.reload");
     await t.until(
-      `document.readyState==='complete'&&!!document.querySelector('#theme-choice')&&!document.querySelector('#theme-choice').disabled&&document.querySelector('#theme-choice').value==='${choice}'`,
+      `document.readyState==='complete'&&!!document.querySelector('#theme-choice')&&!document.querySelector('#theme-choice').disabled&&document.querySelector('#theme-choice input:checked')?.value==='${choice}'`,
     );
     assert.equal(
       await t.read("document.documentElement.dataset.theme"),
@@ -245,7 +248,9 @@ try {
     navigation,
   );
   assert.equal(
-    await t.read("document.querySelector('#theme-choice').value"),
+    await t.read(
+      "document.querySelector('#theme-choice input:checked')?.value",
+    ),
     "dark",
   );
   await t.read(
@@ -268,7 +273,9 @@ try {
     "!!document.querySelector('#theme-choice')&&!document.querySelector('#theme-choice').disabled",
   );
   assert.equal(
-    await t.read("document.querySelector('#theme-choice').value"),
+    await t.read(
+      "document.querySelector('#theme-choice input:checked')?.value",
+    ),
     "dark",
   );
   assert.ok((await t.read("document.cookie")).includes("NEXT_LOCALE=it-IT"));
@@ -280,23 +287,29 @@ try {
   await second.go("/en-US");
   await t.choose("light");
   await second.until(
-    "document.querySelector('#theme-choice').value==='light'&&document.documentElement.dataset.theme==='light'",
+    "document.querySelector('#theme-choice input:checked')?.value==='light'&&document.documentElement.dataset.theme==='light'",
   );
   await second.read(
     "localStorage.setItem('digital-twin-theme','<script>untrusted()</script>')",
   );
-  await t.until("document.querySelector('#theme-choice').value==='system'");
+  await t.until(
+    "document.querySelector('#theme-choice input:checked')?.value==='system'",
+  );
   await second.until(
-    "document.querySelector('#theme-choice').value==='system'",
+    "document.querySelector('#theme-choice input:checked')?.value==='system'",
   );
   assert.equal(
     await t.read("localStorage.getItem('digital-twin-theme')"),
     "system",
   );
   await t.choose("dark");
-  await second.until("document.querySelector('#theme-choice').value==='dark'");
+  await second.until(
+    "document.querySelector('#theme-choice input:checked')?.value==='dark'",
+  );
   await second.read("localStorage.clear()");
-  await t.until("document.querySelector('#theme-choice').value==='system'");
+  await t.until(
+    "document.querySelector('#theme-choice input:checked')?.value==='system'",
+  );
   record(
     "Cross-tab changes, invalid storage events and clear events normalize safely",
   );
@@ -316,7 +329,9 @@ try {
   );
   await denied.until("location.pathname==='/en-US/cv'");
   assert.equal(
-    await denied.read("document.querySelector('#theme-choice').value"),
+    await denied.read(
+      "document.querySelector('#theme-choice input:checked')?.value",
+    ),
     "light",
   );
   await checkCsp(denied);
@@ -351,7 +366,9 @@ try {
   );
   await invalid.go("/en-US");
   assert.equal(
-    await invalid.read("document.querySelector('#theme-choice').value"),
+    await invalid.read(
+      "document.querySelector('#theme-choice input:checked')?.value",
+    ),
     "system",
   );
   assert.equal(
@@ -392,7 +409,7 @@ try {
     const sample = await first.read("window.__themeProbe");
     assert.ok(sample.paints.every((p) => p.theme === preference));
     const expectedBackground =
-      preference === "dark" ? "rgb(11, 18, 32)" : "rgb(248, 250, 252)";
+      preference === "dark" ? "rgb(12, 20, 36)" : "rgb(245, 247, 251)";
     assert.ok(sample.paints.every((p) => p.background === expectedBackground));
     assert.ok(sample.mutations.every((p) => p.theme === preference));
     assert.equal(
@@ -445,41 +462,41 @@ try {
   let reached = false;
   for (let n = 0; n < 20; n++) {
     await t.key("Tab", "Tab", 9);
-    if (await t.read("document.activeElement.id==='theme-choice'")) {
+    if (await t.read("document.activeElement.matches('#theme-choice input')")) {
       reached = true;
       break;
     }
   }
   assert.ok(reached);
   assert.equal(
-    await t.read("getComputedStyle(document.activeElement).outlineWidth"),
+    await t.read(
+      "getComputedStyle(document.activeElement.nextElementSibling).outlineWidth",
+    ),
     "3px",
   );
   await t.send("Page.bringToFront");
-  await t.key("l", "KeyL", 76);
-  await t.key("Enter", "Enter", 13);
-  await t.until("document.querySelector('#theme-choice').value==='light'");
+  await t.key("ArrowRight", "ArrowRight", 39);
+  await t.until(
+    "document.querySelector('#theme-choice input:checked')?.value==='light'",
+  );
   const ax = await t.send("Accessibility.getFullAXTree");
   assert.ok(
     ax.nodes.some(
-      (n) =>
-        n.role?.value === "combobox" &&
-        n.name?.value === labels["en-US"] &&
-        n.value?.value === "Light",
+      (n) => n.role?.value === "group" && n.name?.value === labels["en-US"],
     ),
   );
   assert.ok(
     ax.nodes.some(
       (n) =>
-        n.role?.value === "option" &&
+        n.role?.value === "radio" &&
         n.name?.value === "Light" &&
         n.properties?.some(
-          (p) => p.name === "selected" && p.value.value === true,
+          (p) => p.name === "checked" && p.value.value === "true",
         ),
     ),
   );
   record(
-    "Keyboard Tab/typeahead/Enter, 3px focus, native accessible name/value/selected state",
+    "Keyboard Tab and arrows, 3px focus, native accessible names and checked state",
   );
   const controlPosition = await t.read(
     "(()=>{const r=document.querySelector('#theme-choice').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()",
@@ -527,7 +544,7 @@ try {
     );
     assert.equal(
       await t.read("getComputedStyle(document.body).backgroundColor"),
-      "rgb(11, 18, 32)",
+      "rgb(12, 20, 36)",
     );
     assert.ok(await t.read("document.querySelector('#theme-choice').disabled"));
   }

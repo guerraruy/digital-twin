@@ -60,6 +60,17 @@ for (const locale of locales)
     );
     expect(list).toContain(course.meta.title);
     expect(list).toContain(`href="/${locale}/courses/${slug}"`);
+    expect(list).toContain(course.meta.certificateUrl);
+    expect(list).toContain(
+      new Intl.NumberFormat(locale, {
+        style: "unit",
+        unit: "hour",
+        unitDisplay: "short",
+      }).format(33.5),
+    );
+    expect(list).toContain(
+      (await getCourseLabels(locale)).progressSummary(8, 8),
+    );
     expect(detail.match(/<h1[ >]/g)).toHaveLength(1);
     expect(detail).toContain('dateTime="2026-10-08"');
     const labels = { "en-US": en, "it-IT": itMessages, "pt-BR": pt }[locale];
@@ -88,6 +99,7 @@ for (const locale of locales)
       previous = pos;
       expect(detail).toContain(`href="#${item.id}"`);
       expect(detail).toContain(item.markdown.replace(/^[- ]+/, "").trim());
+      expect(list).not.toContain(`#${item.id}`);
     }
     for (const html of [detail, list]) {
       const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);

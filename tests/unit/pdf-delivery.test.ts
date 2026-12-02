@@ -83,7 +83,10 @@ async function outputs(preparation = false) {
       preparation ? "<main>CV</main>" : anchor(locale),
     );
     await put(`.next/server/app/${locale}/cv/print.html`, "<main>Print</main>");
-    await put(`.next/server/app/${locale}.html`, "<main>Home</main>");
+    await put(
+      `.next/server/app/${locale}.html`,
+      preparation ? "<main>Home</main>" : anchor(locale),
+    );
   }
   await put(
     ".next/routes-manifest.json",
@@ -203,7 +206,9 @@ describe("final output and start gate", () => {
     "wrong build ID",
     "missing download",
     "wrong locale HTML",
+    "wrong homepage locale HTML",
     "extra download",
+    "print download",
     "wrong cache rules",
     "unversioned cache",
   ])("rejects %s", async (kind) => {
@@ -222,8 +227,12 @@ describe("final output and start gate", () => {
       await put(".next/server/app/en-US/cv.html", "<main>Preparation</main>");
     if (kind === "wrong locale HTML")
       await put(".next/server/app/en-US/cv.html", anchor("it-IT"));
+    if (kind === "wrong homepage locale HTML")
+      await put(".next/server/app/en-US.html", anchor("it-IT"));
     if (kind === "extra download")
       await put(".next/server/app/en-US/cv.html", anchor() + anchor());
+    if (kind === "print download")
+      await put(".next/server/app/en-US/cv/print.html", anchor());
     if (kind === "wrong cache rules")
       await put(".next/routes-manifest.json", JSON.stringify({ headers: [] }));
     if (kind === "unversioned cache")

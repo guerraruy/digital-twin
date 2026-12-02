@@ -99,7 +99,10 @@ describe("approved localized portfolio routes", () => {
       const cv = await getPublicCv(locale);
       const home = renderToStaticMarkup(await HomePage(props));
       const full = renderToStaticMarkup(await CvPage(props));
-      expect(home).not.toMatch(/download=|href="[^" ]*\.pdf/);
+      expect(home.match(/download=/g)).toHaveLength(1);
+      expect(home.match(/href="[^" ]*\.pdf"/g)).toEqual(
+        full.match(/href="[^" ]*\.pdf"/g),
+      );
       expect(full.match(/download=/g)).toHaveLength(1);
       expect(full).toContain('type="application/pdf"');
       expect(full).toContain(

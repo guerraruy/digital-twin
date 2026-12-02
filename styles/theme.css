@@ -1,28 +1,37 @@
 :root {
-  --_dark-background: #0b1220;
-  --_dark-surface: #111c30;
-  --_dark-surface-raised: #1e293b;
+  --_dark-background: #0c1424;
+  --_dark-surface: #142138;
+  --_dark-surface-raised: #1c2d48;
   --_dark-foreground: #f1f5f9;
-  --_dark-muted-foreground: #b8c5d6;
-  --_dark-border: #334155;
+  --_dark-muted-foreground: #bbc8da;
+  --_dark-border: #31435f;
   --_dark-control-border: #8293ab;
-  --_dark-primary: #93c5fd;
+  --_dark-primary: #a9ccff;
   --_dark-primary-hover: #bfdbfe;
-  --_dark-primary-foreground: #0b1220;
+  --_dark-primary-foreground: #0c1424;
   --_dark-accent: #5eead4;
-  --_dark-focus-ring: #93c5fd;
-  --background: #f8fafc;
+  --_dark-danger: #ffb1b1;
+  --_dark-focus-ring: #a9ccff;
+  --background: #f5f7fb;
   --surface: #ffffff;
-  --surface-raised: #eef3f8;
-  --foreground: #0f172a;
-  --muted-foreground: #475569;
-  --border: #cbd5e1;
+  --surface-raised: #eaf0f9;
+  --foreground: #14213a;
+  --muted-foreground: #4a5870;
+  --border: #d7e0ed;
   --control-border: #64748b;
-  --primary: #1d4ed8;
+  --primary: #204cbe;
   --primary-hover: #1e40af;
   --primary-foreground: #ffffff;
   --accent: #0f766e;
-  --focus-ring: #1d4ed8;
+  --focus-ring: #204cbe;
+  --danger: #a52b35;
+  --surface-tint: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  --surface-shadow: 0 16px 36px -28px
+    color-mix(in srgb, var(--foreground) 34%, transparent);
+  --radius-card: 1.15rem;
+  --radius-panel: 1.6rem;
+  --motion-fast: 170ms;
   --print-background: #ffffff;
   --print-foreground: #000000;
   --print-heading: #1f4e79;
@@ -55,6 +64,7 @@
   --primary-foreground: var(--_dark-primary-foreground);
   --accent: var(--_dark-accent);
   --focus-ring: var(--_dark-focus-ring);
+  --danger: var(--_dark-danger);
   color-scheme: dark;
 }
 @media screen and (prefers-color-scheme: dark) {
@@ -73,6 +83,7 @@
     --primary-foreground: var(--_dark-primary-foreground);
     --accent: var(--_dark-accent);
     --focus-ring: var(--_dark-focus-ring);
+    --danger: var(--_dark-danger);
     color-scheme: dark;
   }
 }
@@ -103,5 +114,23 @@
     --primary: var(--print-foreground);
     --accent: var(--print-foreground);
     --border: var(--print-foreground);
+  }
+}
+
+/* Screen rhythm and technical accents. Print uses its existing tokens. */
+@media screen {
+  :root {
+    --editorial-section: clamp(3rem, 6.6vw, 5.75rem);
+    --editorial-inset: clamp(1.05rem, 2.4vw, 2rem);
+    --editorial-vspace: clamp(1.1rem, 2.5vw, 2rem);
+    --editorial-reading: 64ch;
+    --technical-rule: color-mix(in srgb, var(--primary) 27%, var(--border));
+    --technical-grid: color-mix(in srgb, var(--primary) 12%, transparent);
+    --technical-glow: color-mix(in srgb, var(--primary) 9%, transparent);
+    --editorial-accent: color-mix(
+      in srgb,
+      var(--accent) 84%,
+      var(--foreground)
+    );
   }
 }

@@ -168,7 +168,7 @@ try {
     const messages = JSON.parse(
       await readFile(resolve(`messages/${locale}.json`), "utf8"),
     );
-    await page.locator("#chat button").click();
+    await page.locator(".chat-open").click();
     await page.locator("#chat-question").waitFor();
     assert.equal(
       await page
@@ -240,7 +240,9 @@ try {
     );
     await cdp.detach();
     for (const theme of ["light", "dark"]) {
-      await page.locator("#theme-choice").selectOption(theme);
+      await page
+        .locator(`#theme-choice input[value="${theme}"]`)
+        .evaluate((input: HTMLInputElement) => input.click());
       for (const width of [1440, 390, 320, 720]) {
         await page.setViewportSize({ width, height: 900 });
         assert.ok(
@@ -461,7 +463,7 @@ try {
   labels = await open();
   await mode("delayed");
   await ask("Old delayed request");
-  await page.locator('#chat button[type="button"]').click();
+  await page.locator(".chat-cancel").click();
   await waitStatus(labels.cancelled);
   await mode("success");
   await ask("Newer request");
@@ -501,7 +503,7 @@ try {
   labels = await open();
   await mode("timeout");
   await ask();
-  await page.locator('#chat button[type="button"]').focus();
+  await page.locator(".chat-cancel").focus();
   await page.evaluate(() =>
     (
       window as unknown as { __chatMock: { release: () => void } }
@@ -585,7 +587,9 @@ try {
       );
     }
     for (const theme of ["light", "dark"]) {
-      await page.locator("#theme-choice").selectOption(theme);
+      await page
+        .locator(`#theme-choice input[value="${theme}"]`)
+        .evaluate((input: HTMLInputElement) => input.click());
       for (const width of [1440, 390, 320, 720]) {
         await page.setViewportSize({ width, height: 900 });
         assert.ok(
@@ -637,7 +641,7 @@ try {
       await page.locator("#chat-question").getAttribute("readonly"),
       "",
     );
-    await page.locator('#chat button[type="button"]').click();
+    await page.locator(".chat-cancel").click();
     await waitStatus(labels.cancelled);
     assert.equal(await page.locator("form[aria-busy=false]").count(), 1);
     await mode("network");

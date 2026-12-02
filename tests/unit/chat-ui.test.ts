@@ -16,7 +16,13 @@ describe("localized chat semantics and safe page fallback", () => {
     const labels = { "en-US": en, "it-IT": itMessages, "pt-BR": pt }[locale];
     it(`${locale}: renders labeled form, bounded multiline input and polite status without an initial API call`, () => {
       const html = renderToStaticMarkup(
-        createElement(ChatPanel, { locale, labels: labels.Chat }),
+        createElement(ChatPanel, {
+          locale,
+          labels: labels.Chat,
+          question: "",
+          setQuestion: () => {},
+          visible: true,
+        }),
       );
       expect(html).toContain('for="chat-question"');
       expect(html).toContain('id="chat-question"');
@@ -25,7 +31,8 @@ describe("localized chat semantics and safe page fallback", () => {
       expect(html).toContain('aria-busy="false"');
       expect(html).toContain('aria-live="polite"');
       expect(html).toContain('type="submit"');
-      expect(html).toContain(labels.Chat.empty);
+      expect(html).toContain(labels.Chat.suggested);
+      expect(html).toContain(labels.Chat.suggestionReact);
       expect(html).not.toContain('role="log"');
       expect(html).not.toContain("apiKey");
     });

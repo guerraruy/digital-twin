@@ -308,7 +308,7 @@ export async function openChatDemo(options: {
     const page = await context.newPage();
     await page.goto(`${origin}/${options.locale}#chat`);
     await page.locator("#chat-demo-notice").waitFor();
-    await page.locator("#chat button").click();
+    await page.locator(".chat-open").click();
     return { page, context, close, closed };
   } catch (error) {
     await close();
@@ -349,7 +349,7 @@ export async function runChatDemo() {
         await demo.page.goto(
           `${demoOrigin(process.env.CHAT_TEST_ORIGIN ?? "http://127.0.0.1:3000")}/${locale}#chat`,
         );
-        await demo.page.locator("#chat button").click();
+        await demo.page.locator(".chat-open").click();
         await demo.page
           .locator("#chat-question")
           .fill("Synthetic demo question");
@@ -365,7 +365,9 @@ export async function runChatDemo() {
           `/${locale}/cv#experience`,
         );
         for (const theme of ["light", "dark"]) {
-          await demo.page.locator("#theme-choice").selectOption(theme);
+          await demo.page
+            .locator(`#theme-choice input[value="${theme}"]`)
+            .evaluate((input: HTMLInputElement) => input.click());
           await demo.page.waitForFunction(
             (theme) => document.documentElement.dataset.theme === theme,
             theme,
