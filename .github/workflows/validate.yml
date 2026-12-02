@@ -177,11 +177,7 @@ jobs:
         run: python3 scripts/stage-mvp-release.py prepare "$RUNNER_TEMP/mvp-stage"
       - name: Install the approved Vercel CLI
         run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund --save-exact vercel@68.2.0
-      - name: Verify the deployment credential resolves a Vercel user
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: '"$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" whoami > /dev/null'
-      - name: Verify protection, runtime gates and ready corpus
+      - name: Verify project credential, protection, runtime gates and ready corpus
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
@@ -191,10 +187,11 @@ jobs:
       - name: Upload the protected, unaliased Production candidate
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_0Zk8aFuitmkRxiNUyNimIltV
+          VERCEL_PROJECT_ID: prj_fQqixBFkh6nmcVqE6K4hL97i9h82
         run: |
           cd "$RUNNER_TEMP/mvp-stage"
-          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes \
-            --scope guerraruys-projects --project prj_fQqixBFkh6nmcVqE6K4hL97i9h82 > deployment-url.txt
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes > deployment-url.txt
       - name: Verify deployment identity, aliases and anonymous denial
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

@@ -116,15 +116,29 @@ def prepare(directory):
 
 
 def vercel(path, **params):
-    return json_request("https://api.vercel.com" + path + "?" + urlencode({"teamId": TEAM, **params}),
-                        {"Authorization": "Bearer " + os.environ["VERCEL_TOKEN"]})
+    token = os.environ.get("VERCEL_TOKEN")
+    require(token, "Vercel project credential is missing")
+    try:
+        return json_request("https://api.vercel.com" + path + "?" + urlencode({"teamId": TEAM, **params}),
+                            {"Authorization": "Bearer " + token})
+    except HTTPError as error:
+        if error.code == 401:
+            message = "Vercel did not accept the project credential (HTTP 401)"
+        elif error.code in {403, 404}:
+            message = f"Vercel project-scoped endpoint unavailable or denied (HTTP {error.code}): {path}"
+        else:
+            message = f"Vercel project-scoped request failed (HTTP {error.code}): {path}"
+        raise VerificationError(message) from None
 
 
 def preflight(directory):
     receipt = json.loads((directory / "release.json").read_bytes())
     base = f"/v9/projects/{PROJECT}"
     project = vercel(base)
-    require(project["id"] == PROJECT and project["accountId"] == TEAM and not project.get("link")
+    require(project["id"] == PROJECT and project["accountId"] == TEAM,
+            "Vercel project credential resolved an unexpected project")
+    print("Vercel accepted the credential for the intended team and project", flush=True)
+    require(not project.get("link")
             and project["autoExposeSystemEnvs"] is True and project["autoAssignCustomDomains"] is False,
             "Project or domain safety settings changed")
     protection = (project.get("ssoProtection") or {}).get("deploymentType")

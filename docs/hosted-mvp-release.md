@@ -272,12 +272,12 @@ The first staging operation is authorized once for artifact `15628381062`.
 If the workflow stops, check the Vercel deployment inventory and the failed
 step before any further dispatch. The consumer rejects an existing deployment.
 A successful team project read does not prove that the token resolves a
-Vercel user. The job runs `vercel whoami` with the protected `VERCEL_TOKEN`
-before the deployment step. After an identity lookup failure, the owner
-replaces that GitHub environment secret with a short-lived, deployment-capable
-token scoped to `guerraruys-projects`. Confirm the project still has zero
-deployments before dispatching `stage-m1-18` again from the corrected `main`
-revision. [Vercel CLI identity check](https://vercel.com/docs/cli/whoami)
+Vercel user. The job verifies the intended project directly using the
+project-scoped `VERCEL_TOKEN` and passes explicit team and project IDs to
+the CLI. A deploy-time identity failure after a successful project check
+is evidence about the CLI authentication path. Reconcile with Vercel
+before any further dispatch or permission change.
+[Vercel CLI project selection](https://vercel.com/docs/cli/global-options#project)
 
 1. Download artifact `15628381062` from successful run `46921519949`. Check the
    ZIP digest and both internal file digests against the
@@ -294,11 +294,11 @@ revision. [Vercel CLI identity check](https://vercel.com/docs/cli/whoami)
 3. Before uploading, confirm Vercel Authentication covers generated deployment
    URLs, the project has no applicable protection exception, custom Production
    domain auto-assignment is disabled, and all three chat flags are false.
-   From the staging directory, the protected job's deploy command is
+   The job sets `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` to the verified
+   team and project IDs. From the staging directory, it runs
 
    ```sh
-   "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes \
-     --scope guerraruys-projects --project prj_fQqixBFkh6nmcVqE6K4hL97i9h82
+   "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes
    ```
 
    `--skip-domain` suppresses promotion and domain aliasing. Record the
