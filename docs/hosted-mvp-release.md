@@ -259,6 +259,64 @@ after acceptance. Promotion of a Preview-environment deployment rebuilds the
 application. Scope the future promotion to the recorded staged deployment ID.
 [Promotion rules](https://vercel.com/docs/deployments/promoting-a-deployment)
 
+### Stage the accepted production build
+
+The [M1-19 report](verification/M1-19.md) records the current gates.
+After owner approval, manually dispatch **MVP validation** on `main` with
+`operation=stage-m1-18`. This selects the artifact consumer in the existing
+`mvp-release` environment. The `prepare` operation remains available for a
+separately approved release preparation. The staging job uses Actions read
+access and the existing Vercel token through its step environment.
+
+The first staging operation is authorized once for artifact `15628381062`.
+If the workflow stops, check the Vercel deployment inventory and the failed
+step before any further dispatch. The consumer rejects an existing deployment.
+
+1. Download artifact `15628381062` from successful run `46921519949`. Check the
+   ZIP digest and both internal file digests against the
+   [accepted M1-18 record](verification/M1-18.md#accepted-standalone-release).
+   Verify the receipt against source SHA
+   `c6901f4dceba55037916abe76109c4a2fcd97cbf` and the current approvals and
+   ready corpus. Stop if the release inputs, approval set, or digests differ.
+2. Use a fresh job staging directory and extract the verified tarball there.
+   Keep its `.vercel/output` tree intact. Confirm `builds.json` targets
+   `production` and matches the receipt. Create `.vercel/project.json` in
+   that directory from the verified receipt's `vercel_project_id` and
+   `vercel_org_id` as `projectId` and `orgId`. Use the approved Vercel CLI
+   68.2.0 from the existing managed tool location for the job.
+3. Before uploading, confirm Vercel Authentication covers generated deployment
+   URLs, the project has no applicable protection exception, custom Production
+   domain auto-assignment is disabled, and all three chat flags are false.
+   From the staging directory, the protected job's deploy command is
+
+   ```sh
+   "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes \
+     --scope guerraruys-projects --project prj_fQqixBFkh6nmcVqE6K4hL97i9h82
+   ```
+
+   `--skip-domain` suppresses promotion and domain aliasing. Record the
+   deployment ID and its unique URL. Confirm READY status, no production
+   alias assignment, and that an anonymous request is challenged by Vercel
+   Authentication before opening the URL as the owner.
+   [Vercel CLI flags](https://vercel.com/docs/cli/deploy#skip-domain) ·
+   [Deployment protection scope](https://vercel.com/docs/deployment-protection)
+
+4. On the authenticated URL, smoke the three localized CV routes, the
+   approved course and a module anchor, and the three linked PDFs against the
+   receipt. Check canonical metadata, keyboard navigation, public contact
+   output, and the safe chat-unavailable response with the page still usable.
+   Review one representative page with Lighthouse before launch.
+5. Before any live chat smoke, establish direct Vercel ingress and trustworthy
+   header behavior, close the provider, ledger, and privacy gates, and obtain
+   explicit approval for private chat testing. Environment changes apply to a
+   new deployment. Stage the same verified artifact with the approved runtime
+   settings and the same protection and aliasing checks. Use one grounded
+   answer with a real citation and one refusal, and verify limits, accounting,
+   and localized fallback. Record the accepted deployment ID. Public
+   promotion and domain assignment require a separate owner decision.
+   [Vercel request headers](https://vercel.com/docs/headers/request-headers) ·
+   [Environment variable lifecycle](https://vercel.com/docs/environment-variables)
+
 ## Free-tier fit and optional changes
 
 Official terms checked December 2, 2026. Confirm account-specific eligibility,

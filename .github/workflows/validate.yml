@@ -2,6 +2,14 @@ name: MVP validation
 
 on:
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Release operation
+        type: choice
+        default: prepare
+        options:
+          - prepare
+          - stage-m1-18
   pull_request:
   push:
     branches: [main]
@@ -32,7 +40,7 @@ jobs:
         run: bash scripts/validate-ci.sh
 
   prepare-release:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.operation == 'prepare'
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     environment: mvp-release
@@ -135,3 +143,55 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+
+  stage-release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.operation == 'stage-m1-18'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    environment: mvp-release
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: mvp-release
+      cancel-in-progress: false
+    env:
+      CI: "true"
+      VERCEL_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Require owner-approved CLI use
+        env:
+          APPROVED: ${{ vars.MVP_VERCEL_CLI_APPROVED }}
+        run: test "$APPROVED" = "68.2.0"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Verify the accepted artifact and stage the prebuilt tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/stage-mvp-release.py prepare "$RUNNER_TEMP/mvp-stage"
+      - name: Install the approved Vercel CLI
+        run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund --save-exact vercel@68.2.0
+      - name: Verify protection, runtime gates and ready corpus
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_RUNTIME_TOKEN: ${{ secrets.SUPABASE_RUNTIME_TOKEN }}
+        run: python3 scripts/stage-mvp-release.py preflight "$RUNNER_TEMP/mvp-stage"
+      - name: Upload the protected, unaliased Production candidate
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/mvp-stage"
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes \
+            --scope guerraruys-projects --project prj_fQqixBFkh6nmcVqE6K4hL97i9h82 > deployment-url.txt
+      - name: Verify deployment identity, aliases and anonymous denial
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: python3 scripts/stage-mvp-release.py check "$RUNNER_TEMP/mvp-stage"
