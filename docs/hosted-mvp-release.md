@@ -129,6 +129,83 @@ bearer token in GitHub and Vercel. Use the publishable key as the separate
 `apikey` header. Plan renewal before the token expires.
 [Supabase signing keys](https://supabase.com/docs/guides/auth/signing-keys#how-to-create-mint-jwts-if-access-to-the-private-key-or-shared-secret-is-not-possible)
 
+### Issue and renew the restricted runtime JWT
+
+Use an existing project-trusted signer whose key the owner controls. If the
+project still trusts its legacy HS256 signer, the owner can issue a token with
+the installed Node.js runtime and leave the dashboard signing configuration
+as it is:
+
+1. In `digital-twin-production`, open **Project Settings → API Keys →
+   Publishable and secret API keys**. Put the `sb_publishable_` value in
+   `SUPABASE_PUBLISHABLE_KEY` in the ignored `.env.supabase-runtime.local`.
+2. Open **Project Settings → JWT Keys → Legacy JWT Secret**. If the existing
+   secret is available and still trusted by the Data API, reveal it for the
+   local signing prompt below. It is a project-wide signing credential.
+   The local runtime file and the deployment receive only the scoped bearer
+   JWT and the separate publishable key.
+
+Run this in a private local zsh or Bash terminal from the repository root.
+It writes the bearer JWT directly to the existing mode-0600 file and prints
+only its expiration time.
+
+```sh
+(
+  set +x
+  printf 'Existing Supabase JWT signing secret (hidden): ' >/dev/tty
+  IFS= read -rs signing_secret </dev/tty || exit 1
+  printf '\n' >/dev/tty
+  printf '%s' "$signing_secret" | node --input-type=module -e '
+    import { createHmac, randomUUID } from "node:crypto";
+    import { lstatSync, readFileSync, writeFileSync } from "node:fs";
+    const path = ".env.supabase-runtime.local";
+    const file = lstatSync(path);
+    if (!file.isFile() || (file.mode & 0o777) !== 0o600 || file.uid !== process.getuid())
+      throw new Error("Expected an owner-only runtime file");
+    const current = readFileSync(path, "utf8");
+    const url = "https://xggvevrstmswhfihfiis.supabase.co";
+    const tokenLine = /^SUPABASE_RUNTIME_TOKEN=.*$/m;
+    if (!current.split(/\r?\n/).includes("SUPABASE_URL=" + url) || !tokenLine.test(current))
+      throw new Error("Expected the dedicated Supabase runtime template");
+    const secret = readFileSync(0);
+    if (secret.length < 32) throw new Error("Expected the existing JWT signing secret");
+    const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
+    const iat = Math.floor(Date.now() / 1000);
+    const exp = iat + 90 * 24 * 60 * 60;
+    const claims = { iss: url + "/auth/v1", aud: "authenticated", sub: randomUUID(),
+      role: "digital_twin_runtime", iat, exp };
+    const message = encode({ alg: "HS256", typ: "JWT" }) + "." + encode(claims);
+    const signature = createHmac("sha256", secret).update(message).digest("base64url");
+    writeFileSync(path, current.replace(tokenLine, "SUPABASE_RUNTIME_TOKEN=" + message + "." + signature));
+    console.log("Runtime JWT expires at " + new Date(exp * 1000).toISOString());
+  '
+)
+```
+
+If the project has no usable owner-held key, seek explicit approval to create
+and activate an owner-generated P-256 key. Node.js can generate the ES256
+private JWK for **Project Settings → JWT Keys → Create standby key → Import**
+and sign locally using its matching `kid`. Supabase documents activation via
+**Rotate key** after import. A standby import alone does not establish that the
+gateway accepts tokens under that key.
+[Custom signing keys and activation](https://supabase.com/docs/guides/auth/signing-keys#how-to-create-mint-jwts-if-access-to-the-private-key-or-shared-secret-is-not-possible)
+
+The 90-day lifetime reduces how often the owner must replace the bearer token.
+It preserves the same restricted RPC grants and gives anyone who obtains the
+token a longer window to use those grants. Supabase prefers shorter lifetimes.
+Treat 90 days as the MVP operating choice, subject to a successful hosted Data
+API check. Record the printed UTC `exp` and set an owner reminder 14 days before
+expiration. The application uses one configured bearer token and has no
+automatic refresh. Mint a replacement
+with the same trusted signer and role, then verify the hosted RPC with the new
+token while the previous token is still valid. Update the protected GitHub
+secret and the Vercel Production secret. Vercel secret changes take effect
+on a new deployment, so run the coordinated release path and confirm the new
+deployment before the old token expires. A rollback must also use a deployment
+with a valid bearer token.
+[Supabase custom JWT expiry](https://supabase.com/docs/guides/auth/signing-keys#how-to-create-mint-jwts-if-access-to-the-private-key-or-shared-secret-is-not-possible) ·
+[Vercel environment variable lifecycle](https://vercel.com/docs/environment-variables)
+
 After the owner authorizes pushing the verified commit, dispatch **Actions →
 MVP validation → Run workflow → main**. Approve the protected job as applicable.
 The job checks current source/translation inputs and reads the full expected
