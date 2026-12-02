@@ -177,6 +177,10 @@ jobs:
         run: python3 scripts/stage-mvp-release.py prepare "$RUNNER_TEMP/mvp-stage"
       - name: Install the approved Vercel CLI
         run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund --save-exact vercel@68.2.0
+      - name: Verify the deployment credential resolves a Vercel user
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: '"$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" whoami > /dev/null'
       - name: Verify protection, runtime gates and ready corpus
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

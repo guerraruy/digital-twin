@@ -277,8 +277,13 @@ Recorded 22 Production settings and the three false chat gates. Initialized
 the owner-confirmed Production ledger and verified both zero UTC balances
 and historical accounting. Added the protected workflow stage operation. Reverified
 artifact `15628381062` and documented the protected production-target staging
-procedure. See the [M1-19 report](docs/verification/M1-19.md) for proof and open
-gates.
+procedure. The owner authorized one deploy and confirmed the two opening
+balances. [Run 46927728945](https://github.com/guerraruy/digital-twin/actions/runs/46927728945)
+passed artifact and safety preflight. Vercel CLI rejected the protected
+credential's user lookup before creating a deployment. The verified
+Gemini Tier 1 quotas and Frankfurt Redis configuration are recorded in the
+[M1-19 report](docs/verification/M1-19.md), along with credential recovery
+and remaining hosted acceptance.
 
 ### M1-18 hosted release preparation checkpoint (D168)
 

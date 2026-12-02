@@ -271,6 +271,13 @@ access and the existing Vercel token through its step environment.
 The first staging operation is authorized once for artifact `15628381062`.
 If the workflow stops, check the Vercel deployment inventory and the failed
 step before any further dispatch. The consumer rejects an existing deployment.
+A successful team project read does not prove that the token resolves a
+Vercel user. The job runs `vercel whoami` with the protected `VERCEL_TOKEN`
+before the deployment step. After an identity lookup failure, the owner
+replaces that GitHub environment secret with a short-lived, deployment-capable
+token scoped to `guerraruys-projects`. Confirm the project still has zero
+deployments before dispatching `stage-m1-18` again from the corrected `main`
+revision. [Vercel CLI identity check](https://vercel.com/docs/cli/whoami)
 
 1. Download artifact `15628381062` from successful run `46921519949`. Check the
    ZIP digest and both internal file digests against the
@@ -303,8 +310,8 @@ step before any further dispatch. The consumer rejects an existing deployment.
 
 4. On the authenticated URL, smoke the three localized CV routes, the
    approved course and a module anchor, and the three linked PDFs against the
-   receipt. Check canonical metadata, keyboard navigation, public contact
-   output, and the safe chat-unavailable response with the page still usable.
+   receipt. Check the representative CV and course citation anchors and the safe
+   chat-unavailable response with the page still usable.
    Review one representative page with Lighthouse before launch.
 5. Before any live chat smoke, establish direct Vercel ingress and trustworthy
    header behavior, close the provider, ledger, and privacy gates, and obtain
