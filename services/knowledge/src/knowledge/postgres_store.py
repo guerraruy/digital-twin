@@ -76,6 +76,8 @@ DOCUMENT_READ = '''select d.id, d.source_id, d.revision_key, d.content_hash, d.r
 CHUNK_READ = '''select id, document_id, embedding_fingerprint, metadata, embedding::text as vector
  from public.document_chunks where document_id=%s and embedding_fingerprint=%s order by chunk_key'''
 RELEASE_READ = 'select id, status, embedding_fingerprint, manifest from public.corpus_releases where id=%s'
+LATEST_READY_READ = """select id, status, embedding_fingerprint, manifest from public.corpus_releases
+ where status='ready' order by created_at desc, id desc limit 1"""
 MEMBER_READ = 'select corpus_release_id, document_id, source_id from public.corpus_release_documents where corpus_release_id=%s'
 DOCUMENT_INSERT = '''insert into public.documents
  (source_id,revision_key,content_hash,raw_source_hash,parser_fingerprint,source_locale,source_path,schema_version,metadata)
@@ -208,6 +210,14 @@ class PostgresCorpusStore:
         return rows[0] if rows else None
 
     @safe
+    def find_latest_ready_release(self):
+        return next(iter(self._rows(LATEST_READY_READ)), None)
+
+    @safe
+    def find_members(self, release_id):
+        return [{**m, 'document_id': str(m['document_id'])} for m in self._rows(MEMBER_READ, (release_id,))]
+
+    @safe
     def begin_release(self, release):
         if self.active:
             raise PersistenceError()
@@ -288,8 +298,7 @@ class PostgresCorpusStore:
         if not stored:
             raise PersistenceError()
         snapshot.corpus_releases = {release.release_id: stored}
-        members = self._rows(MEMBER_READ, (release.release_id,))
-        snapshot.corpus_release_documents = [{**m, 'document_id': str(m['document_id'])} for m in members]
+        snapshot.corpus_release_documents = self.find_members(release.release_id)
         for expected in release.manifest.documents:
             document = self.find_document(expected.source.id, expected.revision.document_revision)
             if not document:

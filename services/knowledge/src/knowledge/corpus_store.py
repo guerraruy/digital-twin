@@ -20,6 +20,8 @@ class CorpusStore(Protocol):
     def find_document(self, source_id: str, revision: str) -> dict | None: ...
     def find_chunks(self, document_id: str, fingerprint: str) -> list[dict]: ...
     def find_release(self, release_id: str) -> dict | None: ...
+    def find_latest_ready_release(self) -> dict | None: ...
+    def find_members(self, release_id: str) -> list[dict]: ...
     def begin_release(self, release: ReleaseManifest) -> None: ...
     def preparation(self) -> ContextManager[None]: ...
     def persist_document(self, revision: dict) -> str: ...
@@ -62,6 +64,12 @@ class MemoryCorpusStore:
 
     def find_release(self, release_id):
         return deepcopy(self.corpus_releases.get(release_id))
+
+    def find_latest_ready_release(self):
+        return next((deepcopy(r) for r in reversed(self.corpus_releases.values()) if r['status'] == 'ready'), None)
+
+    def find_members(self, release_id):
+        return deepcopy([m for m in self.corpus_release_documents if m['corpus_release_id'] == release_id])
 
     def begin_release(self, release):
         if release.release_id in self.corpus_releases:
@@ -139,7 +147,7 @@ class MemoryCorpusStore:
         if (not stored or stored['manifest'] != release.manifest.model_dump(exclude_unset=True)
                 or stored['embedding_fingerprint'] != fingerprint or stored['status'] not in ('indexing', 'ready')):
             raise IndexingError()
-        members = [m for m in self.corpus_release_documents if m['corpus_release_id'] == release.release_id]
+        members = self.find_members(release.release_id)
         if sorted(m['source_id'] for m in members) != [d.source.id for d in release.manifest.documents]:
             raise IndexingError()
         documents, chunks, sources = [], [], []

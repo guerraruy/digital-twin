@@ -3,8 +3,9 @@ import argparse
 from pathlib import Path
 import sys
 
-from .corpus_preparation import prepare_corpus
+from .corpus_preparation import plan_embeddings, prepare_corpus
 from .corpus_store import MemoryCorpusStore
+from .embeddings import VoyageEmbeddingProvider
 from .fake_embeddings import FakeEmbeddingProvider
 from .indexer import rehearse_index
 from .normalize import canonical_json
@@ -27,7 +28,8 @@ def main(argv=None):
         if args.mode == 'prepare':
             prepared = prepare_corpus(args.root)
             result = dict(mode='offline-preparation', published=False,
-                          release=prepared.release.model_dump(exclude_unset=True))
+                          release=prepared.release.model_dump(exclude_unset=True),
+                          workload=plan_embeddings(prepared, VoyageEmbeddingProvider()).summary)
         elif args.mode == 'rehearse':
             result = rehearse_index(args.root, MemoryCorpusStore(), FakeEmbeddingProvider())
         elif args.mode == 'dry-run':

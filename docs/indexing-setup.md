@@ -1,5 +1,40 @@
 # Indexing setup — M1-07
 
+## Incremental embedding workload (M2-01)
+
+`--mode prepare` adds a `workload` to the release envelope. `--mode dry-run`
+includes the same plan under `embedding`, alongside its existing cost estimate.
+Both CLI modes run without credentials or a database connection and estimate
+embedding all groups. An authorized Python caller can use
+`knowledge.real_publication.review(root, store, baseline_release_id=release_id)`
+for a read-only incremental dry-run against a named ready release. With a
+supplied store and no explicit ID, the default baseline is the most recently
+created ready release, ordered by release ID for ties. An exact ready target
+is validated first and reports zero requests.
+
+The summary identifies the target release and embedding fingerprint, baseline
+release, reusable groups and vector count, recomputed groups with reasons and
+vector count, and removed groups and sources. `input_tokens` and `requests` are
+estimates for the groups requiring embeddings. `request_sha256` binds the exact
+planned request bodies. The indexing result reports actual request count and
+`provider_usage` separately. Usage is `null` when no request was sent.
+
+Reuse requires matching group descriptors, ordered member inputs and positions,
+and the full embedding fingerprint. The indexer checks candidate vectors against
+the ready release's membership and chunk descriptors. It writes reused values
+with the target revision's chunk descriptors and citation IDs. Unchanged
+document revisions can retain their existing IDs. Removed evidence leaves the
+new membership and retained releases keep their existing rows.
+
+The guarded publication workflow checks the existing offline authorization
+envelope before connecting and binds the transport to the incremental request
+hashes before transmission. The standalone CLI full-corpus estimate remains the
+conservative authorization envelope. The latest ready row is a comparison
+baseline. Use a named release for a review against a specific deployment pin.
+See the [isolated verification](verification/M2-01.md).
+
+## M1-07 acceptance and history
+
 **Final acceptance (D98): M1-07 Completed.** The owner accepted the first real
 publication; [the plan's final review](../IMPLEMENTATION_PLAN.md#m1-07-final-owner-acceptance-and-completion-d98)
 maps the original criteria to D94–D97 evidence, with no unsatisfied M1-07 criterion.

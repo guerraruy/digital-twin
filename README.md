@@ -1090,3 +1090,11 @@ The universal lock retains `httpx2-jsfetch==1.0` only under
 on this macOS host. Its conditional-lock approval is not a full source-code audit.
 See [Stage A verification](docs/verification/M1-04-stage-a.md) for dependency,
 artifact, security, execution and regression evidence.
+
+## Incremental corpus preparation
+
+`npm run rag:index -- --mode prepare` and `npm run rag:index -- --mode dry-run`
+include a credential-free, full-corpus embedding estimate. An authorized caller
+can also use the read-only Python review to compare the candidate against a
+ready release and see reused, recomputed and removed groups before transmitting
+any input. [Indexing runbook](docs/indexing-setup.md#incremental-embedding-workload-m2-01)

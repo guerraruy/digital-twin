@@ -71,7 +71,7 @@ class VoyageEmbeddingProvider:
             batches.append(current)
         return batches
 
-    def _request(self, batch, mode):
+    def _request_body(self, batch, mode):
         payload = {'inputs': [texts for _, texts in batch], 'model': self.config.model,
                    'input_type': mode, 'output_dimension': self.config.dimensions,
                    'output_dtype': 'float', 'enable_auto_chunking': False}
@@ -79,6 +79,18 @@ class VoyageEmbeddingProvider:
         # Worker stdin has a strict 1 MiB ceiling; reject before spawning/transmission.
         if len(body) > 524288:
             raise EmbeddingError('invalid_input')
+        return body
+
+    def _document_batches(self, groups):
+        batches = self._plan([(g.group_key, [c.content for c in g.chunks]) for g in groups])
+        # Preserve the conservative preflight across all requests before sending any.
+        for batch in batches:
+            if len(canonical_json({'inputs': [texts for _, texts in batch]}).encode()) > 520000:
+                raise EmbeddingError('invalid_input')
+        return batches
+
+    def _request(self, batch, mode):
+        body = self._request_body(batch, mode)
         try:
             response = self.transport.post(body, timeout=self.config.timeout_seconds,
                                            max_bytes=self.config.max_response_bytes)
@@ -165,12 +177,7 @@ class VoyageEmbeddingProvider:
                     keys.add(chunk.chunk_key)
         except (ValidationError, ValueError, TypeError, AttributeError):
             raise EmbeddingError('invalid_input') from None
-        planned = self._plan([(g.group_key, [c.content for c in g.chunks]) for g in groups])
-        # Preflight every encoded request too; a later oversized payload must not
-        # cause an earlier batch to be sent. Count the full UTF-8 framing budget.
-        for batch in planned:
-            if len(canonical_json({'inputs': [texts for _, texts in batch]}).encode()) > 520000:
-                raise EmbeddingError('invalid_input')
+        planned = self._document_batches(groups)
         by_group = {g.group_key: g for g in groups}
         output, used = [], 0
         for batch in planned:

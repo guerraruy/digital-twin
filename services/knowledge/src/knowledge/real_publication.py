@@ -10,11 +10,10 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from . import database_harness as db, database_ownership as own, persistent_database as persistent
-from .corpus_preparation import prepare_corpus
+from .corpus_preparation import plan_embeddings, prepare_corpus
 from .embedding_http import StandardHttpsTransport
 from .embeddings import VoyageEmbeddingProvider
 from .indexer import RunBudget, index_corpus
-from .normalize import canonical_json
 from .postgres_store import CommitOutcomeUnknown, PostgresCorpusStore, vector_text
 from .releases import IndexingError
 from .validation import StrictModel
@@ -31,26 +30,10 @@ def code_hashes():
     return {n: hashlib.sha256((db.ROOT/n).read_bytes()).hexdigest() for n in names}
 
 
-def workload(prepared, provider):
-    chunks = {c['chunk_key']: c for c in prepared.artifact['chunks']}
-    groups = [(g['group_key'], [chunks[k]['content'] for k in g['ordered_chunk_keys']])
-              for g in prepared.artifact['groups']]
-    batches = provider._plan(groups)
-    hashes = []
-    for batch in batches:
-        body = canonical_json(dict(inputs=[texts for _, texts in batch], model=provider.config.model,
-            input_type='document', output_dimension=1024, output_dtype='float', enable_auto_chunking=False)).encode()
-        if len(body) > 524288:
-            raise IndexingError()
-        hashes.append(hashlib.sha256(body).hexdigest())
-    return dict(input_tokens=sum(c['token_count'] for c in chunks.values()), requests=len(batches),
-                request_sha256=hashes, maximum_billable_tokens=len(batches)*provider.config.max_request_tokens)
-
-
-def review(root):
+def review(root, store=None, *, baseline_release_id=None):
     prepared = prepare_corpus(root)
-    provider = VoyageEmbeddingProvider()  # Default transport remains disabled; _plan never connects.
-    planned = workload(prepared, provider)
+    provider = VoyageEmbeddingProvider()  # Default transport remains disabled.
+    planned = plan_embeddings(prepared, provider, store, baseline_release_id=baseline_release_id).summary
     persistent.migration_hashes()
     usd = lambda tokens: format(Decimal(tokens*NANODOLLARS_PER_TOKEN)/Decimal(10**9), 'f')
     return prepared, dict(mode='publication-dry-run', published=False,
@@ -164,6 +147,8 @@ def publish(root, approval_file):
                  target_receipt_sha256=receipt_hash, status='intent', automatic_retry=False)
     write_attempt(attempt, state, create=True)
     store = None
+    approved_plan = {}
+
     def guard():
         # Deliberately do NOT block source-revocation synchronization on snapshot
         # changes. The provider and existing preparation/readiness checks handle it.
@@ -171,12 +156,23 @@ def publish(root, approval_file):
                 or persistent.read_receipt(receipt_file)[1] != receipt_hash
                 or (store is not None and store.release is not None and store.release.release_id != approval.release_id)):
             raise IndexingError()
+
+    def check_workload(plan):
+        guard()
+        prepared.check_current()
+        if (plan['release_id'] != approval.release_id
+                or plan['embedding_fingerprint'] != approval.embedding_fingerprint
+                or plan['maximum_billable_tokens']*NANODOLLARS_PER_TOKEN > approval.max_cost_nanodollars):
+            raise IndexingError()
+        approved_plan.update(plan)
+
     try:
         with persistent.connect(receipt, directory, guard) as connection:
             store = PostgresCorpusStore(connection, authorization_check=guard)
-            provider = VoyageEmbeddingProvider(transport=ApprovedTransport(directory, prepared, dry['embedding'], guard))
+            provider = VoyageEmbeddingProvider(transport=ApprovedTransport(directory, prepared, approved_plan, guard))
             result = index_corpus(root, store, provider, RunBudget(max_input_tokens=approval.max_input_tokens,
-                                                                 max_requests=approval.max_requests))
+                                                                 max_requests=approval.max_requests),
+                                  check_workload=check_workload)
             if result['release_id'] != approval.release_id:
                 raise IndexingError()
             # Reuse the validated bounded read-only lookup; no query-provider call

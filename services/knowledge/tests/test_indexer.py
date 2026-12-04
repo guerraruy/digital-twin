@@ -11,7 +11,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from knowledge.chunker import chunk_sources
-from knowledge.corpus_preparation import prepare_corpus, validate_citations
+from knowledge.corpus_preparation import plan_embeddings, prepare_corpus, validate_citations
 from knowledge.corpus_store import MemoryCorpusStore
 from knowledge.embedding_http import HttpResponse, StandardHttpsTransport
 from knowledge.embeddings import VoyageEmbeddingProvider
@@ -371,9 +371,46 @@ def test_revision_coexistence_keeps_published_vectors_and_citation_ids(fixture_r
                 member['embedding'] = [0.999] * 1024
         return HttpResponse(200, json.dumps(raw).encode())
     provider.transport.post = different_vectors
-    run(fixture_root, store, provider)
+    result = run(fixture_root, store, provider)
+    assert result['workload']['recompute_groups'] == {'canonical-cv/cv-section/summary': 'ordered-context-changed'}
     assert len([d for d in store.documents.values() if d['revision']['source_id'] == 'canonical-cv']) == 2
     assert all(store.document_chunks[k] == v for k, v in old_chunks.items())
+    old_by_key = {row['chunk']['chunk_key']: row for row in old_chunks.values()}
+    inserted = [row for key, row in store.document_chunks.items() if key not in old_chunks]
+    for row in inserted:
+        old = old_by_key[row['chunk']['chunk_key']]
+        assert row['document_id'] != old['document_id']
+        assert row['chunk']['document_revision'] != old['chunk']['document_revision']
+        if row['chunk']['group_key'] in result['workload']['recompute_groups']:
+            assert row['vector'] == [0.999] * 1024
+        else:
+            assert row['vector'] == old['vector']
+
+
+def test_changed_group_member_recomputes_unchanged_member_vector(fixture_root):
+    store = MemoryCorpusStore()
+    run(fixture_root, store)
+    course = fixture_root / 'content/courses/synthetic-course.md'
+    course.write_text(course.read_text().replace('short factual syllabus topics', 'synthetic replacement topics'))
+    provider = FakeEmbeddingProvider()
+    plan = plan_embeddings(prepare_corpus(fixture_root), provider, store)
+    assert provider.transport.request_count == 0
+    assert plan.summary['recompute_groups'] == {'course-synthetic/module/module-example': 'ordered-context-changed'}
+    new_group, = plan.groups_to_embed
+    assert [c.evidence_kind for c in new_group.chunks] == ['syllabus', 'learning_progress']
+    unchanged = new_group.chunks[1]
+    old = next(row for row in store.document_chunks.values() if row['chunk']['chunk_key'] == unchanged.chunk_key)
+    assert old['chunk']['content_hash'] == unchanged.content_hash
+    assert old['chunk']['embedding_input_hash'] != unchanged.embedding_input_hash
+    result = run(fixture_root, store, provider)
+    assert result['workload'] == plan.summary
+    assert result['requests'] == provider.transport.request_count == 1
+    assert result['provider_usage']['total_tokens'] == 1
+    assert result['provider_usage']['local_input_tokens'] == plan.summary['input_tokens']
+    revision = store.find_document(unchanged.source_id, unchanged.document_revision)
+    rows = store.find_chunks(revision['id'], provider.fingerprint)
+    new = next(row for row in rows if row['chunk']['chunk_key'] == unchanged.chunk_key)
+    assert new['vector'] != old['vector']
 
 
 def test_sql_uuid_allocation_is_not_release_identity(fixture_root):

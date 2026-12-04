@@ -254,6 +254,18 @@ Existing local tooling covers the preview, semantic validation and production
 boundary checks. No new installation, connection, credential or service
 decision was needed. [Verification](docs/verification/M2-08.md)
 
+### M2-01 incremental embedding tooling checkpoint
+
+December 4, 2026. Reused T20 Git and T21 verification tooling, the accepted
+M1-17 Python 3.14.5 environment with locked pytest/Psycopg/tokenizers, and the
+cached M1-07/D94 Docker PostgreSQL 17/pgvector profile. The checkout venv
+symlink had moved to 3.14.10, so a temporary copy of the M1-17 venv selected the
+current checkout's Python source. Reviewed the available Skills, plugins and MCP
+tools and refreshed the official Voyage, pgvector and Astral references.
+The owner's M2-01 request authorizes synthetic isolated verification. No new
+installation, connection or credential decision was needed.
+[Verification](docs/verification/M2-01.md)
+
 ### M1-16 targeted Week 5 acceptance (D164)
 
 December 2, 2026. The owner authorized the two recorded Week 5 questions once
@@ -4820,12 +4832,14 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M2-01 — Reuse embeddings with complete context fingerprints
 
-**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-05, M1-07, M1-08 · **Effort:** 8–12 h.
+**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Completed · **Prerequisites:** M1-05, M1-07, M1-08 · **Effort:** 8–12 h.
 
-- **Objective and reuse** — Extend Python corpus preparation, existing release manifests, contextual grouping, store and provider adapters. An identical ready release already returns with no embedding requests. A changed release currently plans all groups.
+- **Objective and reuse** — Extend Python corpus preparation, existing release manifests, contextual grouping, store and provider adapters. Preserve the zero-request path for an identical ready release. Before M2-01, a changed release planned embeddings for every group.
 - **Scope** — Classify sources and groups against the current ready release, including changes to inputs, paths, policy or vector space. Report reused/recomputed/removed groups and bounded request/token workload before any provider transmission. Reuse vectors from compatible stored groups in PostgreSQL. Reuse is allowed only where ordered effective input, mapping and the embedding fingerprint match. Keep immutable source/document/chunk identity, provenance and release membership. Recompute every dependent vector in a changed ordered group. Excludes provider changes, reranking, a new indexer, extra cache services, workers or schedulers.
 - **Acceptance** — Identical input uses zero embedding requests. Partial edits reuse compatible vectors and embed only affected groups. Reordering/replacing a group member, or a changed fingerprint, invalidates the applicable reuse. Removed sources do not enter the new release.
 - **Verification and done** — Use deterministic provider requests and persisted release comparisons in isolated PostgreSQL/pgvector. Document the workload summary and incompatibility reasons. Any later live embedding has a separate bound and authorization. **Assistance:** T21.
+- **Implementation evidence** — The existing Python preparation, store and provider now compare complete ordered groups against a ready baseline. The guarded path uses the resulting request plan, and a new release persists reused values under the current metadata and membership. See the [tooling checkpoint](#m2-01-incremental-embedding-tooling-checkpoint) and [verification](docs/verification/M2-01.md). Hosted writer authorization in Section 3.3 and M2-02 admission remain separate.
+- **Owner acceptance** — On December 4, 2026, the owner accepted contextual-group reuse, full fingerprint compatibility, candidate metadata handling and the isolated PostgreSQL results. The owner accepted the single-ready-baseline strategy and the distinction between credential-free full-corpus estimates and store-backed incremental plans. M2-01 satisfies the prerequisite for M2-02, which remains not started.
 
 #### M2-02 — Prepare and admit immutable releases safely
 
@@ -5017,7 +5031,7 @@ task-level evidence and check only affected risks.
 - [ ] **AC-02 — Actual CV/course review and exact revision approval.** M0-06, M0-08, M2-04, M2-08, M2-12. Verify rendered previews, exact review binding, stale input rejection and public draft exclusion. Existing localized pages and course anchors are accepted.
 - [ ] **AC-03 — Changed usability and basic crawlability.** M0-05, M0-07–M0-09, M3-06, M4-01, M4-02. Reuse the accepted [Lighthouse evidence](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review). Pending crawler files and focused checks of changed project and editorial journeys.
 - [ ] **AC-04 — Candidate PDFs and verified artifact reuse.** M1-01–M1-03, M1-18, M2-09, M2-10, M2-12. The three public and three private candidate PDFs are verified, and the owner accepted the private candidate review workflow and visuals. The exact final release-artifact receipt and integrated release acceptance remain pending.
-- [ ] **AC-05 — Incremental contextual indexing.** M1-04–M1-08, M2-01, M3-07. Existing Python/Voyage pipeline and immutable releases are verified. Pending changed-group and compatible reuse evidence in isolated PostgreSQL/pgvector.
+- [ ] **AC-05 — Incremental contextual indexing.** M1-04–M1-08, M2-01, M3-07. Existing Python/Voyage pipeline and immutable releases are verified. The owner accepted the [M2-01 isolated database evidence](docs/verification/M2-01.md) for changed groups and compatible reuse for CV and courses. The M3-07 project path remains pending.
 - [ ] **AC-06 — Coherent protected publication and safe recovery.** M1-18, M1-19, M2-02, M2-03, M2-10, M2-12. Reuse the [accepted production path](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance). Pending routine exact-artifact preparation, promotion/rollback rehearsal and revocation enforcement against older retrieval and static surfaces.
 - [ ] **AC-07 — Gemini, limits and grounded citations.** M1-10–M1-16, M3-07, M4-03. Reuse verified Gemini, budget/streaming and CV/course citation evidence. Pending project citation and maintenance checks. Public terms and audience findings remain open. OpenAI is optional.
 - [ ] **AC-08 — Supported work, learning and project attribution.** M0-03, M1-13, M1-16, M2-12, M3-07. Reuse [six accepted MVP cases](docs/verification/M1-16.md#live-result-and-final-acceptance). Pending changed case and negative project attribution evidence.

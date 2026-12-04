@@ -90,6 +90,8 @@ class Cursor:
             rows = [d for d in c.chunks.values() if (d['document_id'], d['embedding_fingerprint']) == p]
         elif sql == pg.RELEASE_READ:
             rows = [c.releases[p[0]]] if p[0] in c.releases else []
+        elif sql == pg.LATEST_READY_READ:
+            rows = [r for r in reversed(c.releases.values()) if r['status'] == 'ready'][:1]
         elif sql == pg.MEMBER_READ:
             rows = [m for m in c.members if m['corpus_release_id'] == p[0]]
         elif sql.startswith('insert into public.sources'):
@@ -377,6 +379,8 @@ def test_provider_failure_cannot_restore_revoked_source(fixture_root):
     first = index_corpus(fixture_root, store, FakeEmbeddingProvider())
     manifest = fixture_root / 'content/sources.yaml'
     manifest.write_text(manifest.read_text().replace('status: approved', 'status: revoked', 1))
+    course = fixture_root / 'content/courses/synthetic-course.md'
+    course.write_text(course.read_text() + '\nChanged synthetic notes.\n')
     provider = FakeEmbeddingProvider()
     def fail(*args):
         raise RuntimeError('PRIVATE-SENTINEL')

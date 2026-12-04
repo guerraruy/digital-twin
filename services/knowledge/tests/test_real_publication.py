@@ -15,6 +15,7 @@ from knowledge import real_publication as real, persistent_database as persisten
 from knowledge import database_ownership as own, local_profile as local
 from knowledge.database_target import IsolationError
 from knowledge.index_cli import main
+from knowledge.normalize import canonical_json
 from knowledge.releases import IndexingError
 from test_postgres_store import Connection
 
@@ -152,6 +153,39 @@ def test_live_wiring_uses_same_indexer_and_rejects_replay(fixture_root,tmp_path,
     with pytest.raises(IndexingError): real.publish(fixture_root,path)
 
 
+def test_guarded_transport_uses_exact_incremental_workload(fixture_root, tmp_path, monkeypatch):
+    from knowledge.fake_embeddings import FakeEmbeddingProvider, FakeTransport
+
+    connection = Connection()
+    store = real.PostgresCorpusStore(connection)
+    first = real.index_corpus(fixture_root, store, FakeEmbeddingProvider())
+    cv = fixture_root / 'content/cv.md'
+    cv.write_text(cv.read_text().replace('Café.', 'Synthetic revision. Café.'))
+    _, incremental = real.review(fixture_root, store, baseline_release_id=first['release_id'])
+    path, _, _, offline = setup_approval(fixture_root, tmp_path, monkeypatch)
+    assert incremental['embedding']['recompute_vectors'] == 1
+    assert incremental['embedding']['input_tokens'] < offline['embedding']['input_tokens']
+    private(path.parent/'voyage.key', 'synthetic-token\n')
+    fake = FakeTransport()
+    sent = []
+
+    @contextmanager
+    def connect(*args):
+        yield connection
+
+    def post(self, body, **limits):
+        sent.append(hashlib.sha256(body).hexdigest())
+        return fake.post(body, **limits)
+
+    monkeypatch.setattr(persistent, 'connect', connect)
+    monkeypatch.setattr(real.StandardHttpsTransport, 'post', post)
+    result = real.publish(fixture_root, path)
+    assert result['workload']['baseline_release_id'] == first['release_id']
+    assert result['requests'] == fake.request_count == 1
+    assert sent == incremental['embedding']['request_sha256']
+    assert sent != offline['embedding']['request_sha256']
+
+
 def test_failed_connection_preserves_durable_intent_and_does_not_delete_resources(fixture_root,tmp_path,monkeypatch):
     path, _, _, _=setup_approval(fixture_root,tmp_path,monkeypatch)
     @contextmanager
@@ -214,7 +248,7 @@ def test_ambiguous_commit_remains_unresolved_and_is_not_retried(fixture_root,tmp
     def connect(*a):yield Connection()
     monkeypatch.setattr(persistent,'connect',connect)
     calls=[]
-    def uncertain(*a):
+    def uncertain(*a, **kwargs):
         calls.append('index')
         raise real.CommitOutcomeUnknown(approval['release_id'])
     monkeypatch.setattr(real,'index_corpus',uncertain)
@@ -234,7 +268,7 @@ def test_approved_transport_checks_payload_and_never_retries(fixture_root,tmp_pa
     chunks={c['chunk_key']:c for c in prepared.artifact['chunks']}
     payload=dict(inputs=[[chunks[k]['content'] for k in g['ordered_chunk_keys']] for g in prepared.artifact['groups']],
                  model='voyage-context-4',input_type='document',output_dimension=1024,output_dtype='float',enable_auto_chunking=False)
-    body=real.canonical_json(payload).encode()
+    body=canonical_json(payload).encode()
     def post(self,raw,**limits):
         assert 'synthetic-token' not in repr(self)
         sent.append(raw)
