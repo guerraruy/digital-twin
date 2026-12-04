@@ -44,7 +44,11 @@ const receiptSchema = z.strictObject({
   }),
 });
 
-async function readReviewPdfs(workspace: string, candidate: Candidate) {
+type PdfCandidate = Pick<Candidate, "id"> & {
+  locales: Pick<Candidate["locales"][number], "locale" | "pdfInput">[];
+};
+
+async function readReviewPdfs(workspace: string, candidate: PdfCandidate) {
   const receipt = receiptSchema.parse(
     await readPrivateJson(workspace, receiptPath),
   );
@@ -65,7 +69,7 @@ async function readReviewPdfs(workspace: string, candidate: Candidate) {
 
 export async function verifyReviewPdfs(
   workspace: string,
-  candidate: Candidate,
+  candidate: PdfCandidate,
 ) {
   const pdfs = await readReviewPdfs(workspace, candidate);
   for (const { locale } of candidate.locales) {

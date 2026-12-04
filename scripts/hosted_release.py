@@ -1,11 +1,12 @@
-"""Verify the accepted MVP corpus against source and the hosted runtime RPC."""
-import argparse
+"""Verify exact corpus inputs, restricted hosted retrieval and prebuilt contents."""
 import base64
 import hashlib
 import json
 import os
 import re
 import sys
+from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import get_args
 from urllib.error import HTTPError
@@ -19,8 +20,6 @@ from knowledge.publication_contract import transition_arguments
 from knowledge.releases import ReleaseManifest
 
 RELEASE_PATH = Path("content/generated/corpus-release.json")
-RELEASE_ID = "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c"
-FINGERPRINT = "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c"
 SITE_URL = "https://ruyguerra.dev"
 
 
@@ -45,12 +44,11 @@ def release_inputs():
         preprocessing_fingerprint=manifest.preprocessing_fingerprint,
     )
     require(
-        release.release_id == RELEASE_ID
-        and manifest.embedding_fingerprint == space_fingerprint(space) == FINGERPRINT,
-        "Expected the accepted D97 release and embedding fingerprint",
+        manifest.embedding_fingerprint == space_fingerprint(space),
+        "Corpus embedding fingerprint does not match the embedding space",
     )
     sources = {item["source"]["id"]: item for item in normalize_sources(Path.cwd())}
-    require(len(sources) == manifest.counts.sources, "Approved source set changed")
+    require(set(sources) == {doc.source.id for doc in manifest.documents}, "Approved source set changed")
     for item in manifest.documents:
         source = sources[item.source.id]
         require(
@@ -68,19 +66,21 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def verify_rpc(release):
+def verify_rpc(release, expected_origin):
     origin = os.environ["SUPABASE_URL"].rstrip("/")
     key = os.environ["SUPABASE_PUBLISHABLE_KEY"]
     token = os.environ["SUPABASE_RUNTIME_TOKEN"]
-    require(re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", origin), "Invalid Supabase origin")
+    require(origin == expected_origin and re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", origin),
+            "Supabase origin does not match the ready handoff")
     require(key.startswith("sb_publishable_"), "Expected the publishable gateway key")
     require(re.fullmatch(r"[\w-]+\.[\w-]+\.[\w-]+", token, re.ASCII), "Invalid runtime token")
-    claims = token.split(".")[1]
-    require(
-        json.loads(base64.urlsafe_b64decode(claims + "=" * (-len(claims) % 4)))["role"]
-        == "digital_twin_runtime",
-        "Expected the restricted retrieval role",
-    )
+    encoded = token.split(".")[1]
+    claims = json.loads(base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)))
+    now = datetime.now(timezone.utc).timestamp()
+    require(claims["role"] == "digital_twin_runtime" and claims["iss"] == origin + "/auth/v1"
+            and claims["aud"] == "authenticated" and type(claims["exp"]) is int
+            and claims["exp"] > now + 900 and claims.get("nbf", 0) <= now,
+            "Expected a current project-bound restricted runtime JWT")
     opener = build_opener(NoRedirect())
     prefix = "/rest/v1/"
     rpc = prefix + "rpc/retrieve_chunks"
@@ -110,25 +110,36 @@ def verify_rpc(release):
             return response.status, json.loads(raw)
 
     rows = []
-    for kind in get_args(Chunk.model_fields["evidence_kind"].annotation):
-        status, result = request(rpc, {**payload, "filters": {"evidence_kind": kind}})
-        require(status == 200 and isinstance(result, list), "Restricted RPC failed")
-        for row in result:
-            chunk = row["metadata"]["chunk"]
-            require(
-                row["release_id"] == RELEASE_ID
-                and row["fingerprint"] == FINGERPRINT
-                and row["evidence_kind"] == kind
-                and all(row[name] == chunk[name] for name in (
-                    "source_id", "source_type", "source_path", "source_locale",
-                    "chunk_key", "document_revision", "section_id", "content", "evidence_kind",
-                )),
-                "Hosted retrieval returned inconsistent evidence",
-            )
-            rows.append(row)
+    kinds = get_args(Chunk.model_fields["evidence_kind"].annotation)
+    for document in release.manifest.documents:
+        source_id = document.source.id
+        # The public RPC caps results at 20. Read the entire source where it
+        # fits, otherwise partition by its existing closed evidence filters.
+        filters = {"source_id": source_id}
+        partitions = [filters] if len(document.chunks) <= 20 else [
+            {**filters, "evidence_kind": kind} for kind in kinds
+        ]
+        for selection in partitions:
+            status, result = request(rpc, {**payload, "filters": selection})
+            require(status == 200 and isinstance(result, list), "Restricted RPC failed")
+            for row in result:
+                chunk = row["metadata"]["chunk"]
+                require(
+                    row["release_id"] == release.release_id
+                    and row["fingerprint"] == release.manifest.embedding_fingerprint
+                    and all(row[name] == value for name, value in selection.items())
+                    and all(row[name] == chunk[name] for name in (
+                        "source_id", "source_type", "source_path", "source_locale",
+                        "chunk_key", "document_revision", "section_id", "content", "evidence_kind",
+                    )),
+                    "Hosted retrieval returned inconsistent evidence",
+                )
+                rows.append(row)
     require(
-        len({row["chunk_version_id"] for row in rows}) == release.manifest.counts.chunks,
-        "Expected the full accepted evidence set",
+        len({row["chunk_version_id"] for row in rows}) == len(rows) == release.manifest.counts.chunks
+        and Counter(row["source_id"] for row in rows) ==
+        {doc.source.id: len(doc.chunks) for doc in release.manifest.documents},
+        "Restricted RPC could not verify the complete eligible evidence set",
     )
     transition_arguments(release, [row["metadata"]["chunk"] for row in rows])
 
@@ -139,7 +150,7 @@ def verify_rpc(release):
     require(status in (401, 403) and result.get("code") == "42501", "Anonymous RPC denial unverified")
     status, result = request(prefix + "document_chunks?select=id&limit=1")
     require(status in (401, 403) and result.get("code") == "42501", "Runtime table denial unverified")
-    return origin
+    return claims["exp"]
 
 
 def report_chat_package(functions, paths, candidates):
@@ -189,17 +200,8 @@ def report_chat_package(functions, paths, candidates):
         )
 
 
-def verify_artifact(release, space, receipt_path, revision):
-    receipt = json.loads(receipt_path.read_bytes())
-    require(
-        receipt["revision"] == revision
-        and receipt["release_id"] == release.release_id
-        and receipt["embedding_fingerprint"] == space_fingerprint(space)
-        and receipt["corpus_manifest_sha256"] == sha(RELEASE_PATH),
-        "Hosted verification does not match this build",
-    )
+def verify_artifact(release, pdf_fingerprints):
     output = Path(".vercel/output")
-    project = json.loads((output.parent / "project.json").read_bytes())
     require(json.loads((output / "config.json").read_bytes())["version"] == 3,
             "Expected Vercel Build Output API v3")
     require(json.loads((output / "builds.json").read_bytes())["target"] == "production",
@@ -208,6 +210,12 @@ def verify_artifact(release, space, receipt_path, revision):
     paths.extend(Path(item.source.path) for item in release.manifest.documents)
     pdf_path = Path("content/generated/pdf-manifest.json")
     pdf = json.loads(pdf_path.read_bytes())
+    require({locale: entry["inputHash"] for locale, entry in pdf["locales"].items()} == pdf_fingerprints,
+            "Artifact does not contain all three current PDF inputs")
+    packaged_pdfs = {f.relative_to(output / "static").as_posix()
+                     for f in (output / "static").rglob("*") if f.suffix.lower() == ".pdf"}
+    require(packaged_pdfs == {entry["url"].lstrip("/") for entry in pdf["locales"].values()},
+            "Prebuilt output contains missing or unexpected PDF files")
     for locale, entry in pdf["locales"].items():
         paths.append(Path(f"content/generated/cv.{locale}.json"))
         require(sha(output / "static/cv" / entry["filename"]) == entry["artifactSha256"],
@@ -233,46 +241,8 @@ def verify_artifact(release, space, receipt_path, revision):
         report_chat_package(functions, paths, candidates)
         raise VerificationError("Prebuilt chat function is missing verified corpus inputs")
     return {
-        **receipt,
-        "site_url": SITE_URL,
-        "vercel_org_id": project["orgId"],
-        "vercel_project_id": project["projectId"],
-        "embedding_space": space.model_dump(),
+
         "next_build_id": Path(".next/BUILD_ID").read_text().strip(),
         "pdf_manifest_sha256": sha(pdf_path),
         "pdfs": pdf["locales"],
     }
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("inputs", "hosted", "artifact"))
-    parser.add_argument("--revision")
-    parser.add_argument("--receipt", type=Path)
-    args = parser.parse_args()
-    release, space = release_inputs()
-    if args.mode == "inputs":
-        print(json.dumps(space.model_dump(), separators=(",", ":")))
-        return
-    require(args.revision and re.fullmatch(r"[a-f0-9]{40}", args.revision) and args.receipt,
-            "Expected a source revision and receipt path")
-    if args.mode == "hosted":
-        origin = verify_rpc(release)
-        with args.receipt.open("x") as file:
-            json.dump({
-                "revision": args.revision, "supabase_url": origin,
-                "release_id": release.release_id, "embedding_fingerprint": FINGERPRINT,
-                "corpus_manifest_sha256": sha(RELEASE_PATH),
-            }, file, indent=2)
-        print("Hosted ready release, all evidence descriptors, and restricted grants verified")
-    else:
-        print(json.dumps(verify_artifact(release, space, args.receipt, args.revision), indent=2))
-
-
-if __name__ == "__main__":
-    try:
-        main()
-    except VerificationError as error:
-        raise SystemExit(f"Release verification failed. {error}.") from None
-    except Exception:
-        raise SystemExit("Release verification failed. Check source, hosted read-back, and artifact inputs.") from None

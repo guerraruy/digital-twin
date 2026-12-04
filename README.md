@@ -61,6 +61,13 @@ and the Vercel prebuilt artifact to one revision. The [operator runbook](docs/ho
 records the live deployment, protected chat-disabled fallback, and release
 and rollback procedures.
 
+For routine CV or course publishing, follow the
+[coordinated M2 release procedure](docs/hosted-mvp-release.md#routine-coordinated-publishing-m2-10).
+It pairs one exact owner-approved candidate with a ready corpus, the verified
+three-locale PDFs and a protected prebuilt deployment. Stage A is local.
+[Hosted readiness and execution](docs/verification/M2-10.md#stage-b-readiness)
+require separate owner authorization.
+
 ## Post-MVP roadmap
 
 The [revised roadmap](IMPLEMENTATION_PLAN.md#3-epics-milestones-and-dependency-order)
@@ -635,7 +642,7 @@ Prepare a fresh snapshot after changing material inputs. Use the same
 separate editorial approval and publication authorization references in
 `decision.json` as for CV review. For a rehearsal use `--synthetic`, which
 marks the preview and disables both decisions. Release execution and durable
-retrieval withdrawal are handled by later tasks.
+retrieval withdrawal use the coordinated release and withdrawal procedures.
 
 ## Portfolio and CV visual review (M0-07 Stage A)
 

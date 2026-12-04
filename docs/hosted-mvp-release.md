@@ -9,9 +9,96 @@ authentication. The corrected chat-disabled fallback
 See the [public verification record](verification/M1-19.md#public-release-verification-and-owner-acceptance)
 for the checks, known gaps and owner acceptance.
 
-The preparation and staging procedures below document the workflow used
-for this release. Future deployment, promotion and DNS changes require
-separate owner authorization.
+## Routine coordinated publishing (M2-10)
+
+Stage A implements the workflow and rehearses it offline. Use the
+[Stage B readiness checklist](verification/M2-10.md#stage-b-readiness) before
+any hosted action. The M1 sections below retain the original launch evidence
+and credential procedures. Their launch-specific dispatch options are retired.
+
+1. Prepare and review one exact CV or course candidate in the private
+   workspace. Record editorial approval and permission to publish in the
+   existing decision file. One explicit owner message can authorize both
+   decisions for the same candidate ID. Apply the reviewed source and manifest
+   changes to the selected checkout. Validate all three reviewed CV bundles.
+   Keep the private workspace and original decisions under owner control.
+2. Run the existing owner-operated [admission review and bounded admission](indexing-setup.md#guarded-release-admission-m2-02).
+   Use the scoped writer for that exact database. Capture the successful
+   `admit` or `reconcile` JSON as `$PRIVATE_DIR/ready.json` with mode 0600.
+   Use the local `prepare` output's `release` object for
+   `content/generated/corpus-release.json`. Its release ID and fingerprint
+   must match the ready result. An uncertain commit requires reconciliation
+   before another attempt. Handle an explicit withdrawal independently of
+   replacement preparation when necessary.
+3. Produce the release-safe handoff from the repository root. This command
+   uses the existing private receipts, rechecks exact source and presentation
+   inputs, and exports approval hashes and ready identities. The output
+   carries neither decision text nor review files. Replace the previous
+   handoff in the proposed revision with the newly exported one.
+
+   ```sh
+   mkdir -p release
+   "$RAG_PY" scripts/stage-mvp-release.py export \
+     "$PRIVATE_DIR" "$PRIVATE_DIR/ready.json" release/publication.json
+   ```
+
+   Use a new destination file for the export. For a CV release with retained
+   review files, carry forward the verified `candidate-pdfs/pdf-manifest.json`
+   and its approved files. For an unchanged CV, use the manifest and exact
+   bytes from the owner archive of the last verified release. Supply the set
+   as `release/pdfs/pdf-manifest.json` with its named files adjacent, in the
+   selected Git revision. This uses the existing GitHub checkout as transport
+   for the exact PDF bytes the owner explicitly approved for publication,
+   plus their matching manifest. Keep draft previews, private candidate PDFs,
+   review workspaces, credentials and full release archives outside Git.
+   When replacing the set, remove superseded files
+   from the proposed handoff directory. Check the retained manifest digest
+   against its release receipt before preparing the handoff. The builder checks
+   each current input fingerprint, SHA-256, size, A4 structure, localized
+   content, contact exclusions and pagination before reuse. Missing current
+   files render from the exact selected inputs. Mismatching supplied bytes
+   fail the job. Inspect rerendered print layout during protected review if
+   equivalence to reviewed bytes cannot be established.
+4. After authorization to make the revision available on protected `main`,
+   dispatch **Actions → MVP validation → Run workflow → main** as the owner.
+   Supply the exact main revision, candidate ID, current apex deployment ID,
+   and expected chat state. Keep chat enabled for normal updates. Select
+   disabled only with explicit owner authorization for that operation.
+   The protected job checks current main, restricted Supabase read-back,
+   existing apex routing, project protection and configuration, and the
+   runtime pricing deadline. It verifies all PDFs, builds and checks the
+   prebuilt package, then repeats the live read gates before uploading with
+   `--prebuilt --prod --skip-domain`. Release pins and chat gates belong to
+   the deployment. The existing project-level corpus pins, apex, DNS,
+   provider secrets and Upstash ledger remain in place.
+5. Download both run artifacts while available. Store `release.json`,
+   `prebuilt.tar.gz`, `pdf-manifest.json` and `staging.json` together in the
+   owner archive, with the exact source revision and PDF bytes. Verify all
+   receipt digests and match Vercel deployment metadata to the staging record.
+   Review the changed routes and expected chat state through authenticated
+   staging. Verify anonymous denial and that the apex still resolves to the
+   recorded previous deployment. Establish eligibility for that previous
+   deployment too before relying on it for recovery. An unconfirmed upload
+   requires checking Vercel for the recorded revision, receipt and artifact
+   metadata before dispatching again.
+6. Immediately before routing, recheck current project protection, aliases,
+   exact deployment metadata, usable runtime and the
+   [current withdrawal and retained-artifact gate](#withdrawal-and-retained-deployment-eligibility-m2-03).
+   For the new candidate use `action: promote`. Rerun after any authority,
+   artifact, configuration or routing change, and within the returned
+   deadline. With owner authorization for cutover, promote that
+   exact protected deployment in Vercel. Confirm Vercel moved the existing
+   apex to the same deployment ID without rebuilding. Check the changed
+   journeys and expected chat state on the public alias. Owner execution and
+   the immediate read-back are the routing boundary. Coordinate these with any
+   withdrawal or admissions under the same single-owner release procedure.
+   [Vercel promotion](https://vercel.com/docs/cli/deploying-from-cli#deploying-a-staged-production-build)
+7. On ordinary failure keep the current eligible deployment and reconcile the
+   failed candidate. For recovery, use fresh `instant-rollback` eligibility
+   for the exact proposed target and rediscover its aliases and credential
+   validity. A withdrawal overrides both normal continuity and the historical
+   chat-disabled fallback. Apply the [urgent static withdrawal procedure](#owner-operated-urgent-withdrawal)
+   when previously published assets still expose withdrawn evidence.
 
 ## Required owner setup for M1-18
 
@@ -575,8 +662,10 @@ against the database used by the target. The owner supplies observations from
 the existing Vercel inventory and verified staging record. Save
 `rollback-inventory.json`, the retained `release.json`, the exact
 `pdf-manifest.json` and unchanged `prebuilt.tar.gz` in the same private
-directory. The receipt is the existing MVP artifact receipt. The tarball can
-be the retained `mvp-prebuilt.tar.gz` copied under the local input filename.
+directory. For a coordinated release, also save `staging.json`. The check matches the exact
+deployment and receipt digests against it and applies the recorded chat mode and
+pricing deadline. For historical MVP evidence, save the retained
+`mvp-prebuilt.tar.gz` under the local input filename.
 Use the prebuilt archive SHA-256 from independently verified release
 evidence. Record the deployment-to-receipt and deployment-to-archive binding
 from the exact staging record. A deployment URL or a ZIP checksum alone is

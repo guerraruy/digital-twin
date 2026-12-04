@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, TypeAdapter
 
-from . import database_harness as db, database_ownership as own, persistent_database as persistent
+from . import database_harness as db, database_ownership as own, hosted_database
 from .corpus_preparation import prepare_corpus, read_input, registrations
 from .embeddings import VoyageEmbeddingProvider
 from .indexer import RunBudget
@@ -44,7 +44,8 @@ def admission_code_hashes():
     files = (MIGRATION, WITHDRAWAL_MIGRATION, 'scripts/validate-translations.ts',
              'services/knowledge/src/knowledge/admission_cli.py',
              'services/knowledge/src/knowledge/release_admission.py',
-             'services/knowledge/src/knowledge/rollback.py')
+             'services/knowledge/src/knowledge/rollback.py',
+             'services/knowledge/src/knowledge/hosted_database.py')
     return {**code_hashes(), **{file: sha256(read_input(db.ROOT, file)) for file in files}}
 
 
@@ -193,11 +194,11 @@ def run(root, access_file, mode):
               'withdraw': WithdrawalAccess, 'rollback-check': RollbackAccess}[mode]
     access, access_hash = read_access(access_file, schema)
     receipt_file = directory/'database-receipt.json'
-    receipt, receipt_hash = persistent.read_receipt(receipt_file)
+    receipt, receipt_hash = hosted_database.read_receipt(receipt_file)
 
     def guard():
         if (read_access(access_file, schema)[1] != access_hash or access.target_receipt_sha256 != receipt_hash
-                or persistent.read_receipt(receipt_file)[1] != receipt_hash or access.code_sha256 != admission_code_hashes()):
+                or hosted_database.read_receipt(receipt_file)[1] != receipt_hash or access.code_sha256 != admission_code_hashes()):
             raise IndexingError()
 
     if mode == 'reconcile':
@@ -208,7 +209,14 @@ def run(root, access_file, mode):
     elif mode == 'admit' and access_file.name != 'admission.json':
         raise IndexingError()
 
-    with persistent.connect(receipt, directory, guard, require_admission=True) as connection:
+    def ready_output(result, decision_hash):
+        if result['status'] != 'ready':
+            return result
+        return {**result, 'decision_sha256': decision_hash, 'target_receipt_sha256': receipt_hash,
+                'supabase_url': getattr(receipt, 'origin', None),
+                'authority_sha256': authority_hash(store.source_authority(), store.revision_authority())}
+
+    with hosted_database.connect(receipt, directory, guard, require_admission=True) as connection:
         store = PostgresCorpusStore(connection, authorization_check=guard)
         with store.admission_lock():
             if mode == 'withdraw':
@@ -216,7 +224,8 @@ def run(root, access_file, mode):
                                 expected_withdrawal_id=access.expected_withdrawal_id,
                                 withdrawal_id=access.withdrawal_id, check_current=guard)
             if mode == 'rollback-check':
-                return rollback_check(store, directory, access.inventory_sha256, guard)
+                return rollback_check(store, directory, access.inventory_sha256, guard,
+                                      supabase_url=getattr(receipt, 'origin', None))
             if mode == 'reconcile':
                 def verified_release():
                     inputs = editorial_inputs(root, directory, original.binding.candidate_id, approved_for_release=True)
@@ -232,8 +241,8 @@ def run(root, access_file, mode):
 
                     return prepared.release, check_current
 
-                return reconcile(store, original.binding, attempt_id=access.attempt_id,
-                                 authorization_hash=original_hash, verified_release=verified_release)
+                return ready_output(reconcile(store, original.binding, attempt_id=access.attempt_id,
+                                 authorization_hash=original_hash, verified_release=verified_release), original.decision_sha256)
 
             candidate_id = access.candidate_id if mode == 'admission-review' else access.binding.candidate_id
             inputs = editorial_inputs(root, directory, candidate_id, approved_for_release=mode == 'admit')
@@ -258,11 +267,13 @@ def run(root, access_file, mode):
                     or max_cost > access.max_cost_nanodollars):
                 raise IndexingError()
             provider = VoyageEmbeddingProvider(transport=ApprovedTransport(directory, prepared, workload, check_current))
-            return admit(plan, store, provider, attempt_id=access.attempt_id,
-                         authorization_hash=access_hash, reviewed_path=inputs.reviewed_path, check_current=check_current)
+            return ready_output(admit(
+                plan, store, provider, attempt_id=access.attempt_id, authorization_hash=access_hash,
+                reviewed_path=inputs.reviewed_path, check_current=check_current,
+            ), inputs.decision_sha256)
 
 
-def rollback_check(store, directory, inventory_sha256, guard):
+def rollback_check(store, directory, inventory_sha256, guard, *, supabase_url=None):
     if inventory_sha256 is None:
         sources = store.source_authority()
         revisions = store.revision_authority()
@@ -274,6 +285,16 @@ def rollback_check(store, directory, inventory_sha256, guard):
         raise IndexingError()
     inventory = RollbackInventory.model_validate(evidence)
     receipt, receipt_hash = private_json(directory/'release.json')
+    if supabase_url is not None and receipt['supabase_url'] != supabase_url:
+        raise IndexingError()
+    staging_hash = None
+    if receipt.get('version') == 2:
+        staging, staging_hash = private_json(directory/'staging.json')
+        if ((staging['deployment_id'], staging['deployment_url'], staging['receipt_sha256'],
+             staging['artifact_sha256'], staging['previous_deployment_id'])
+                != (inventory.deployment_id, inventory.deployment_url, receipt_hash,
+                    inventory.artifact_sha256, receipt['previous_deployment_id'])):
+            raise IndexingError()
     pdfs, pdf_hash = private_json(directory/'pdf-manifest.json')
     result = assess_rollback(store, inventory, receipt, receipt_hash, pdfs, pdf_hash, directory/'prebuilt.tar.gz',
                              now=datetime.now(timezone.utc))
@@ -281,6 +302,7 @@ def rollback_check(store, directory, inventory_sha256, guard):
     if (private_json(directory/'rollback-inventory.json')[1] != digest
             or private_json(directory/'release.json')[1] != receipt_hash
             or private_json(directory/'pdf-manifest.json')[1] != pdf_hash
+            or (staging_hash is not None and private_json(directory/'staging.json')[1] != staging_hash)
             or datetime.now(timezone.utc) >= datetime.fromisoformat(result['valid_before'])):
         raise IndexingError()
     return result

@@ -1,322 +1,430 @@
-"""Consume pinned MVP artifacts for protected staging."""
+"""Coordinate one exact owner-authorized release through protected staging."""
+import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import shutil
 import subprocess
-import sys
 import tarfile
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
-from zipfile import ZipFile
+from urllib.request import Request, build_opener
 
-REPOSITORY = "guerraruy/digital-twin"
-RUN = 46921519949
-ARTIFACT = 15628381062
-REVISION = "c6901f4dceba55037916abe76109c4a2fcd97cbf"
-PROJECT = "prj_fQqixBFkh6nmcVqE6K4hL97i9h82"
-TEAM = "team_0Zk8aFuitmkRxiNUyNimIltV"
-SITE = "https://ruyguerra.dev"
-ACCEPTED_PREVIEW = "dpl_FXsy4o7JudviDZpCSv5t59RdEpRh"
-CORRECTED_PREVIEW = "dpl_BwmDnZbSo9Zn4H2WZq3KZW1x7Tey"
-DIGESTS = {
-    "artifact.zip": "a86610b08677bbd15fc4a197c9b19a08749995c8a95c905ba0e18518884f9cd7",
-    "mvp-prebuilt.tar.gz": "52c0ececf008bd2c86b669addccbf786d806b9d78ebbcddbe7aba0148e16bab3",
-    "release.json": "a6e7817c5984292e1d5a718d7b57aede088fddd0909cf52ca06e7964c31e9935",
-}
-SMOKE_ARTIFACT = (
-    46944781408, 15640369923, "08b0a5c2e11680fcbd5233fc7c0dd32411a5f25f",
-    {
-        "artifact.zip": "322ff09cb2d269928ff7d8341503fd375f63edfd30c9dfb73d186e6995acad31",
-        "mvp-prebuilt.tar.gz": "9ad519bdb7f82af6fd019b9b41c09b830957859939ffa66873b2652b67805c7c",
-        "release.json": "9204f64bf08153edcf9c2f1aa04bb5a21ae161e2fdc8eb5dfb9834493369f761",
-    },
+from knowledge.admission_cli import editorial_inputs, private_json
+from knowledge.corpus_preparation import capture
+from knowledge.normalize import content_hash
+from knowledge.release_admission import AdmissionBinding
+
+from hosted_release import (
+    NoRedirect, RELEASE_PATH, SITE_URL, VerificationError, release_inputs, require, sha,
+    verify_artifact, verify_rpc,
 )
 
-
-class VerificationError(Exception):
-    """Fixed diagnostics that omit secrets and service response bodies."""
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
-
-
-def require(condition, message):
-    if not condition:
-        raise VerificationError(message)
-
-
-def open_request(url, headers=None, payload=None):
-    data = None if payload is None else json.dumps(payload).encode()
-    return build_opener(NoRedirect()).open(Request(url, data=data, headers=headers or {}), timeout=30)
+PUBLICATION = Path("release/publication.json")
+ARCHIVE = "prebuilt.tar.gz"
+REPOSITORY = "guerraruy/digital-twin"
+OWNER = "guerraruy"
+PROJECT = "prj_fQqixBFkh6nmcVqE6K4hL97i9h82"
+TEAM = "team_0Zk8aFuitmkRxiNUyNimIltV"
+APEX = urlsplit(SITE_URL).hostname
+DIGEST = r"[a-f0-9]{64}"
+REVISION = r"[a-f0-9]{40}"
+DEPLOYMENT_ID = r"dpl_[a-zA-Z0-9]+"
+GENERATED = r"https://[a-z0-9-]+\.vercel\.app"
+OUTPUT = ".vercel/output"
+OUTPUT_MEMBERS = ("builds.json", "config.json", "static", "functions")
+PDF_MANIFEST = Path("content/generated/pdf-manifest.json")
+APPROVALS = ("editorialApproval", "releaseAuthorization")
+ADMISSION_FIELDS = ("attempt_id", "authority_sha256", "target_receipt_sha256", "decision_sha256")
 
 
-def json_request(url, headers, payload=None):
-    with open_request(url, headers, payload) as response:
+def matches(pattern, value):
+    return isinstance(value, str) and re.fullmatch(pattern, value) is not None
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def write_json(path, value):
+    with path.open("x") as stream:
+        json.dump(value, stream, indent=2)
+        stream.write("\n")
+
+
+def file_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def node_editorial(mode, path):
+    return json.loads(subprocess.run(
+        ["node", "--experimental-strip-types", "scripts/release-editorial.ts", mode, str(path)],
+        check=True, stdout=subprocess.PIPE, timeout=30,
+    ).stdout)
+
+
+def bind_inputs(publication, candidate_id, release):
+    require(set(publication) == {"version", "candidate", *APPROVALS, "admission", "reviewed_pdf_manifest_sha256"}
+            and type(publication["version"]) is int and publication["version"] == 1
+            and matches(DIGEST, candidate_id) and publication["candidate"]["id"] == candidate_id,
+            "The publication handoff does not match the selected candidate")
+    for decision in APPROVALS:
+        record = publication[decision]
+        require(set(record) == {"candidateId", "sha256"} and record["candidateId"] == candidate_id
+                and matches(DIGEST, record["sha256"]), "Missing or stale owner decision")
+    admission = publication["admission"]
+    require(set(admission) == {"binding", "supabase_url", *ADMISSION_FIELDS}
+            and all(matches(DIGEST, admission[field]) for field in ADMISSION_FIELDS)
+            and matches(r"https://[a-z0-9]{20}\.supabase\.co", admission["supabase_url"]),
+            "Expected the exact hosted admission handoff")
+    binding = AdmissionBinding.model_validate(admission["binding"])
+    entries, snapshot = capture(Path.cwd())
+    require((binding.candidate_id, binding.release_id, binding.embedding_fingerprint, binding.snapshot_sha256)
+            == (candidate_id, release.release_id, release.manifest.embedding_fingerprint, content_hash(snapshot)),
+            "Ready admission does not match the selected source and corpus")
+    content = publication["candidate"]["content"]
+    reviewed_pdf = publication["reviewed_pdf_manifest_sha256"]
+    require((content["domain"] == "cv-editorial-candidate-v1" and matches(DIGEST, reviewed_pdf))
+            or (content["domain"] == "course-editorial-candidate-v1" and reviewed_pdf is None),
+            "The PDF review reference does not match the candidate type")
+    if content["domain"] == "course-editorial-candidate-v1":
+        path = f'content/courses/{content["slug"]}.md'
+        entry = next((entry for entry in entries if entry["path"] == path), None)
+        require(
+            (content["sourceSha256"] is None and (entry is None or entry["status"] == "revoked"))
+            or (content["sourceSha256"] is not None and entry is not None
+                and (entry["visibility"], entry["status"]) == ("public", "approved")),
+            "Course publication authority does not match the reviewed change",
+        )
+    return admission
+
+
+def export_publication(workspace, ready_path, destination):
+    editorial = node_editorial("export", workspace)
+    candidate_id = editorial["candidate"]["id"]
+    root = Path.cwd()
+    inputs = editorial_inputs(root, workspace, candidate_id, approved_for_release=True)
+    ready, _ = private_json(ready_path)
+    require(ready["status"] == "ready" and ready["decision_sha256"] == inputs.decision_sha256,
+            "Only a ready admission for the exact owner decisions can be exported")
+    publication = {
+        "version": 1, **editorial,
+        "admission": {
+            **{field: ready[field] for field in (*ADMISSION_FIELDS, "supabase_url")},
+            "binding": {field: ready[field] for field in AdmissionBinding.model_fields},
+        },
+    }
+    release, _ = release_inputs()
+    bind_inputs(publication, candidate_id, release)
+    inputs.check_current()
+    write_json(destination, publication)
+
+
+def request(url, headers=None):
+    return build_opener(NoRedirect()).open(Request(url, headers=headers or {}), timeout=30)
+
+
+def json_request(url, token):
+    with request(url, {"Authorization": f"Bearer {token}", "User-Agent": REPOSITORY}) as response:
         return json.load(response)
 
 
-def github(path):
-    return open_request(f"https://api.github.com/repos/{REPOSITORY}{path}", {
-        "Authorization": "Bearer " + os.environ["GH_TOKEN"],
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "digital-twin-protected-staging",
-    })
+def vercel(path, **params):
+    return json_request("https://api.vercel.com" + path + "?" + urlencode({"teamId": TEAM, **params}),
+                        os.environ["VERCEL_TOKEN"])
 
 
-def verify_digest(path, recorded):
-    digest = hashlib.sha256()
-    with path.open("rb") as file:
-        for chunk in iter(lambda: file.read(1024 * 1024), b""):
-            digest.update(chunk)
-    require(digest.hexdigest() == recorded, f"Digest mismatch for {path.name}")
+def check_dispatch(revision):
+    require(matches(REVISION, revision) and os.environ.get("GITHUB_SHA") == revision
+            and os.environ.get("GITHUB_REF") == "refs/heads/main"
+            and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            and os.environ.get("GITHUB_REPOSITORY") == REPOSITORY
+            and os.environ.get("GITHUB_ACTOR") == os.environ.get("GITHUB_TRIGGERING_ACTOR") == OWNER,
+            "Expected the exact owner-dispatched main revision")
+    current = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    require(current == revision, "The selected revision differs from the checkout")
+    subprocess.run(["git", "diff", "--quiet", "HEAD"], check=True)
 
 
-def download_accepted(directory, artifact_ref=(RUN, ARTIFACT, REVISION, DIGESTS)):
-    run_id, artifact_id, revision, digests = artifact_ref
-    require(os.environ["GITHUB_REPOSITORY"] == REPOSITORY, "Unexpected GitHub repository")
-    with github(f"/actions/runs/{run_id}") as response:
-        run = json.load(response)
-    require((run["conclusion"], run["run_attempt"], run["head_sha"], run["head_branch"])
-            == ("success", 1, revision, "main"), "Accepted run metadata changed")
-    with github(f"/actions/artifacts/{artifact_id}") as response:
-        artifact = json.load(response)
-    require(not artifact["expired"] and artifact["workflow_run"]["id"] == run_id
-            and artifact["digest"] == "sha256:" + digests["artifact.zip"],
-            "Accepted artifact metadata changed")
-    try:
-        with github(f"/actions/artifacts/{artifact_id}/zip"):
-            raise VerificationError("Expected a signed archive redirect")
-    except HTTPError as error:
-        require(error.code == 302, "GitHub did not issue the archive redirect")
-        target = urlsplit(error.headers["Location"])
-    require(target.scheme == "https" and target.hostname and not target.username,
-            "Unexpected archive redirect destination")
+def check_main(revision):
+    ref = json_request(f"https://api.github.com/repos/{REPOSITORY}/git/ref/heads/main", os.environ["GH_TOKEN"])
+    require(ref["object"]["sha"] == revision, "Main changed after dispatch. Reconcile this release before retrying")
+
+
+def runtime_settings(release, space, origin, chat):
+    require(chat in {"enabled", "disabled"}, "Select the expected production chat state")
+    enabled = "true" if chat == "enabled" else "false"
+    return {
+        "SITE_URL": SITE_URL,
+        "RAG_CORPUS_RELEASE_ID": release.release_id,
+        "EMBEDDING_FINGERPRINT": release.manifest.embedding_fingerprint,
+        "EMBEDDING_SPACE_JSON": json.dumps(space.model_dump(), separators=(",", ":"), sort_keys=True),
+        "SUPABASE_URL": origin,
+        "CHAT_TRUSTED_PROXY": "vercel",
+        "CHAT_PROXY_VERIFIED": enabled,
+        "CHAT_PRIVACY_REVIEWED": enabled,
+        "CHAT_DEPLOYMENT_APPROVED": enabled,
+        "LLM_PROVIDER": "gemini",
+        "LLM_CHAT_MODEL": "gemini-3.5-flash-lite",
+        "EMBEDDING_PROVIDER": "voyage",
+        "EMBEDDING_MODEL": "voyage-context-4",
+        "EMBEDDING_DIMENSIONS": "1024",
+        "CHAT_LIMITER_NAMESPACE": "digital-twin-production",
+        "CHAT_LIMITER_EPOCH": "v1",
+    }
+
+
+def select_release(args):
+    check_dispatch(args.revision)
+    require(matches(DEPLOYMENT_ID, args.previous_deployment), "Select the deployment currently serving the apex")
+    require(os.environ.get("VERCEL_ORG_ID") == TEAM and os.environ.get("VERCEL_PROJECT_ID") == PROJECT,
+            "Protected environment target differs from the approved Vercel project")
+    publication = read_json(PUBLICATION)
+    release, space = release_inputs()
+    admission = bind_inputs(publication, args.candidate, release)
+    editorial = node_editorial("verify", PUBLICATION)
+    reviewed_pdf = publication["reviewed_pdf_manifest_sha256"]
+    pdf_transport = Path("release/pdfs/pdf-manifest.json")
+    require(not reviewed_pdf or not pdf_transport.exists() or sha(pdf_transport) == reviewed_pdf,
+            "The supplied CV PDF manifest differs from the verified review")
+    receipt = {
+        "version": 2, "revision": args.revision, "candidate_id": args.candidate,
+        **{field: publication[field] for field in APPROVALS},
+        "publication_sha256": sha(PUBLICATION),
+        "source_manifest_sha256": sha(Path("content/sources.yaml")),
+        "authority_sha256_at_admission": admission["authority_sha256"],
+        "admission_attempt_id": admission["attempt_id"],
+        "supabase_url": admission["supabase_url"], "release_id": release.release_id,
+        "corpus_manifest_sha256": sha(RELEASE_PATH), "embedding_fingerprint": release.manifest.embedding_fingerprint,
+        "embedding_space": space.model_dump(), "pdf_input_fingerprints": editorial["pdfFingerprints"],
+        "reviewed_pdf_manifest_sha256": reviewed_pdf,
+        "site_url": SITE_URL, "vercel_org_id": TEAM, "vercel_project_id": PROJECT,
+        "vercel_target": "production", "previous_deployment_id": args.previous_deployment,
+        "chat": args.chat,
+        "pricing": editorial["pricing"],
+        "runtime": runtime_settings(release, space, admission["supabase_url"], args.chat),
+    }
+    return release, receipt
+
+
+def check_project():
+    base = f"/v9/projects/{PROJECT}"
+    project = vercel(base)
+    require(project["id"] == PROJECT and project["accountId"] == TEAM and not project.get("link")
+            and project["autoExposeSystemEnvs"] is True and project["autoAssignCustomDomains"] is False,
+            "Vercel project, Git integration or automatic domain setting changed")
+    protection = (project.get("ssoProtection") or {}).get("deploymentType")
+    require(protection in {"all", "all_except_custom_domains", "prod_deployment_urls_and_all_previews"}
+            and not any(project.get(key) for key in ("protectionBypass", "deploymentProtectionExceptions")),
+            "Generated deployment URLs must remain protected without bypasses")
+    domains = vercel(base + "/domains")["domains"]
+    require({domain["name"] for domain in domains if not domain["name"].endswith(".vercel.app")} == {APEX}
+            and any(domain["name"] == APEX and domain.get("verified") is True
+                    and not domain.get("gitBranch") and not domain.get("redirect") for domain in domains),
+            "Expected only the verified existing public apex")
+    return base
+
+
+def deployment_aliases(deployment_id):
+    return {entry["alias"] for entry in vercel(f"/v2/deployments/{deployment_id}/aliases")["aliases"]}
+
+
+def check_previous(previous):
+    alias = vercel(f"/v4/aliases/{APEX}", projectId=PROJECT)
+    require((alias["alias"], alias["projectId"], alias["deploymentId"]) == (APEX, PROJECT, previous)
+            and not alias.get("deletedAt") and not alias.get("redirect"),
+            "The public apex no longer points to the selected deployment")
+    current = vercel(f"/v13/deployments/{previous}")
+    require(current["id"] == previous and current["projectId"] == PROJECT
+            and current["target"] == "production" and current["readyState"] == "READY"
+            and APEX in deployment_aliases(previous),
+            "The existing public alias changed. Preserve routing and reconcile")
+
+
+def check_runtime(base, receipt):
+    by_key = {}
+    for item in vercel(base + "/env")["envs"]:
+        if "production" in item.get("target", []):
+            require(item["key"] not in by_key, "Ambiguous Production environment setting")
+            by_key[item["key"]] = item
+    for key in ("SUPABASE_PUBLISHABLE_KEY", "SUPABASE_RUNTIME_TOKEN", "VOYAGE_API_KEY",
+                "GEMINI_API_KEY", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN",
+                "CHAT_IDENTITY_SECRET"):
+        require(by_key.get(key, {}).get("type") == "sensitive",
+                f"Expected an inherited sensitive Production setting: {key}")
+    require(not any(key in by_key for key in (
+        "CHAT_PREVIOUS_IDENTITY_SECRET", "CHAT_IDENTITY_ROTATION_DRAINED", "LLM_TIMEOUT_MS",
+        "LLM_MAX_INPUT_BYTES", "LLM_MAX_OUTPUT_TOKENS", "CHAT_MAX_INPUT_TOKENS",
+        "CHAT_MAX_CONTEXT_TOKENS",
+    )), "Unexpected Production limits override or identity rotation")
+    for key in ("SITE_URL", "SUPABASE_URL", "CHAT_LIMITER_NAMESPACE", "CHAT_LIMITER_EPOCH"):
+        item = by_key[key]
+        require(item["type"] != "sensitive"
+                and vercel(base + "/env/" + item["id"]).get("value") == receipt["runtime"][key],
+                f"Production continuity setting changed: {key}")
+
+
+def preflight(release, receipt):
+    check_main(receipt["revision"])
+    base = check_project()
+    check_previous(receipt["previous_deployment_id"])
+    check_runtime(base, receipt)
+    expiry = verify_rpc(release, receipt["supabase_url"])
+    if receipt["chat"] == "enabled":
+        require(receipt["pricing"]["validUntil"] / 1000 >
+                datetime.now(timezone.utc).timestamp() + 900,
+                "The approved runtime pricing table is no longer current")
+    return datetime.fromtimestamp(expiry, tz=timezone.utc).isoformat()
+
+
+def verify_members(archive, release):
+    seen = set()
+    names = {member.name for member in archive.getmembers()}
+    public_sources = {document.source.path for document in release.manifest.documents}
+    for member in archive:
+        parts = member.name.split("/")
+        require(len(parts) >= 3 and parts[:2] == [".vercel", "output"] and parts[2] in OUTPUT_MEMBERS
+                and not (set(parts) & {"", ".", "..", ".git", ".agents", ".aws", "cv-review", "course-review",
+                                      "candidate-pdfs", "decision.json", "candidate.json", "indexer.pgpass",
+                                      "database-ca.pem", "release"})
+                and not any(part.startswith(".env") or part.endswith((".key", ".pem", ".pfx", ".p12"))
+                            for part in parts)
+                and member.name not in seen and (member.isfile() or member.isdir() or member.issym()),
+                "Unexpected or private path in the prebuilt archive")
+        source = re.search(r"/(content/(?:cv\.md|courses/[^/]+\.md))$", member.name)
+        if source:
+            require(source[1] in public_sources, "The prebuilt archive contains an ineligible source")
+        if member.issym():
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(member.name), member.linkname))
+            require(target.startswith(OUTPUT + "/") and target in names,
+                    "Unsafe prebuilt symbolic link")
+        seen.add(member.name)
+
+
+def package(release, selected, directory):
+    details = verify_artifact(release, selected["pdf_input_fingerprints"])
     directory.mkdir()
-    with open_request(target.geturl()) as response, (directory / "artifact.zip").open("xb") as file:
-        shutil.copyfileobj(response, file)
-    verify_digest(directory / "artifact.zip", digests["artifact.zip"])
-
-    with ZipFile(directory / "artifact.zip") as bundle:
-        require(sorted(bundle.namelist()) == ["SHA256SUMS", "mvp-prebuilt.tar.gz", "release.json"],
-                "Unexpected archive members")
-        sums = bundle.read("SHA256SUMS").decode().splitlines()
-        for name in ("mvp-prebuilt.tar.gz", "release.json"):
-            require(f"{digests[name]}  {name}" in sums, "Internal checksum does not match approval")
-            with bundle.open(name) as source, (directory / name).open("xb") as file:
-                shutil.copyfileobj(source, file)
-            verify_digest(directory / name, digests[name])
-
-    receipt = json.loads((directory / "release.json").read_bytes())
-    require((receipt["revision"], receipt["vercel_project_id"], receipt["vercel_org_id"],
-             receipt["site_url"]) == (revision, PROJECT, TEAM, SITE), "Receipt identity mismatch")
+    with tarfile.open(directory / ARCHIVE, "x:gz", dereference=False) as archive:
+        for name in OUTPUT_MEMBERS:
+            archive.add(f"{OUTPUT}/{name}")
+    with tarfile.open(directory / ARCHIVE, "r:gz") as archive:
+        verify_members(archive, release)
+    shutil.copyfile(PDF_MANIFEST, directory / "pdf-manifest.json")
+    receipt = {**selected, **details, "artifact_sha256": file_digest(directory / ARCHIVE),
+               "artifact_name": ARCHIVE}
+    write_json(directory / "release.json", receipt)
     return receipt
 
 
-def reuse_pdfs(directory):
-    receipt = download_accepted(directory)
-    manifest = {
-        "schemaVersion": 1,
-        "canonicalJsonVersion": 1,
-        "hashAlgorithm": "sha256",
-        "filenameHashLength": 16,
-        "locales": receipt["pdfs"],
-    }
-    manifest_path = Path("content/generated/pdf-manifest.json")
-    payload = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
-    require(hashlib.sha256(payload).hexdigest() == receipt["pdf_manifest_sha256"],
-            "Reused PDF manifest digest does not match approval")
-    require(set(receipt["pdfs"]) == {"en-US", "it-IT", "pt-BR"}, "Missing approved locale PDF")
-    with tarfile.open(directory / "mvp-prebuilt.tar.gz", "r:gz") as archive:
-        for locale, pdf in receipt["pdfs"].items():
-            path = Path("public/cv") / pdf["filename"]
-            require(pdf["filename"] == path.name
-                    and re.fullmatch(rf"ruy-guerra-cv-{locale}-[a-f0-9]{{16}}\.pdf", path.name)
-                    and pdf["url"] == "/cv/" + path.name, "Unexpected PDF asset path")
-            member = archive.getmember(".vercel/output/static" + pdf["url"])
-            require(member.isfile() and member.size == pdf["byteLength"], "Unexpected PDF asset size")
-            with archive.extractfile(member) as source:
-                data = source.read()
-            require(hashlib.sha256(data).hexdigest() == pdf["artifactSha256"],
-                    "Reused PDF digest does not match approval")
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
-    manifest_path.write_bytes(payload)
-    print("Reused the three verified M1-18 PDF assets and their matching manifest")
+def verified_bundle(selected, directory):
+    receipt = read_json(directory / "release.json")
+    require(all(receipt.get(key) == value for key, value in selected.items())
+            and receipt["artifact_name"] == ARCHIVE
+            and file_digest(directory / ARCHIVE) == receipt["artifact_sha256"]
+            and sha(directory / "pdf-manifest.json") == receipt["pdf_manifest_sha256"]
+            and read_json(directory / "pdf-manifest.json")["locales"] == receipt["pdfs"],
+            "The archived prebuilt receipt, PDF manifest or archive differs from the selected release")
+    return receipt
 
 
-def prepare(directory, artifact_ref=(RUN, ARTIFACT, REVISION, DIGESTS)):
-    receipt = download_accepted(directory, artifact_ref)
-    run_id, artifact_id, revision, _ = artifact_ref
-    subprocess.run(["git", "diff", "--quiet", revision, "HEAD", "--", ".",
-                    ":!.github/workflows/validate.yml", ":!scripts/stage-mvp-release.py",
-                    ":!scripts/check-mvp-ledger.mjs",
-                    ":!IMPLEMENTATION_PLAN.md", ":!docs"], check=True)
-    corpus = Path("content/generated/corpus-release.json")
-    verify_digest(corpus, receipt["corpus_manifest_sha256"])
-    subprocess.run(["tar", "-xzf", str(directory / "mvp-prebuilt.tar.gz"), "-C", str(directory)], check=True)
-    builds = json.loads((directory / ".vercel/output/builds.json").read_bytes())
-    require(builds["target"] == "production", "Expected a prebuilt Production target")
-    (directory / ".vercel/project.json").write_text(json.dumps({"projectId": PROJECT, "orgId": TEAM}))
-    print(f"Verified run {run_id}, artifact {artifact_id}, source {revision}, and the Production build receipt")
-
-
-def vercel(path, **params):
-    token = os.environ.get("VERCEL_TOKEN")
-    require(token, "Vercel project credential is missing")
-    try:
-        return json_request("https://api.vercel.com" + path + "?" + urlencode({"teamId": TEAM, **params}),
-                            {"Authorization": "Bearer " + token})
-    except HTTPError as error:
-        if error.code == 401:
-            message = "Vercel did not accept the project credential (HTTP 401)"
-        elif error.code in {403, 404}:
-            message = f"Vercel project-scoped endpoint unavailable or denied (HTTP {error.code}): {path}"
-        else:
-            message = f"Vercel project-scoped request failed (HTTP {error.code}): {path}"
-        raise VerificationError(message) from None
-
-
-def preflight(directory, *, corrected=False, owner_smoke=False):
-    receipt = json.loads((directory / "release.json").read_bytes())
-    base = f"/v9/projects/{PROJECT}"
-    project = vercel(base)
-    require(project["id"] == PROJECT and project["accountId"] == TEAM,
-            "Vercel project credential resolved an unexpected project")
-    print("Vercel accepted the credential for the intended team and project", flush=True)
-    require(not project.get("link")
-            and project["autoExposeSystemEnvs"] is True and project["autoAssignCustomDomains"] is False,
-            "Project or domain safety settings changed")
-    protection = (project.get("ssoProtection") or {}).get("deploymentType")
-    require(protection in {"all", "all_except_custom_domains", "prod_deployment_urls_and_all_previews"},
-            "Vercel Authentication must protect generated Production deployment URLs")
-    require(not any(project.get(key) for key in ("protectionBypass", "deploymentProtectionExceptions")),
-            "An unexpected deployment protection bypass or exception exists")
-    domains = vercel(base + "/domains")["domains"]
-    require(all(item["name"].endswith(".vercel.app") for item in domains),
-            "An unexpected custom domain is attached")
-    deployments = vercel("/v6/deployments", projectId=PROJECT, limit=3)["deployments"]
-    if owner_smoke:
-        require(len(deployments) == 2
-                and {item["uid"] for item in deployments if item["state"] == "READY"
-                     and item["target"] == "production"} == {ACCEPTED_PREVIEW, CORRECTED_PREVIEW}
-                and receipt["revision"] == SMOKE_ARTIFACT[2],
-                "Expected only the two accepted previews and the corrected release receipt")
-    elif corrected:
-        require(len(deployments) == 1 and deployments[0]["uid"] == ACCEPTED_PREVIEW
-                and receipt["revision"] == os.environ["GITHUB_SHA"],
-                "Expected only the accepted preview and a receipt for the corrected revision")
-    else:
-        require(not deployments, "A deployment already exists; reconcile the one-time authorization")
-    settings = {
-        "CHAT_PROXY_VERIFIED": "false", "CHAT_PRIVACY_REVIEWED": "false",
-        "CHAT_DEPLOYMENT_APPROVED": "false", "SITE_URL": SITE,
-        "RAG_CORPUS_RELEASE_ID": receipt["release_id"],
-        "EMBEDDING_FINGERPRINT": receipt["embedding_fingerprint"],
-        "SUPABASE_URL": receipt["supabase_url"],
-        "CHAT_LIMITER_NAMESPACE": "digital-twin-production", "CHAT_LIMITER_EPOCH": "v1",
-    }
-    env = [item for item in vercel(base + "/env")["envs"] if "production" in item.get("target", [])]
-    for key, value in settings.items():
-        matches = [item for item in env if item["key"] == key]
-        require(len(matches) == 1 and vercel(base + "/env/" + matches[0]["id"]).get("value") == value,
-                f"Production config verification failed for {key}")
-
-    if owner_smoke:
-        require(not project.get("alias"), "Expected no project aliases before the private smoke")
-        for deployment in deployments:
-            require(not vercel(f"/v2/deployments/{deployment['uid']}/aliases")["aliases"],
-                    "Expected the accepted previews to remain unaliased")
-        expected = {
-            "LLM_PROVIDER": "gemini", "LLM_CHAT_MODEL": "gemini-3.5-flash-lite",
-            "EMBEDDING_PROVIDER": "voyage", "EMBEDDING_MODEL": "voyage-context-4",
-            "EMBEDDING_DIMENSIONS": "1024", "EMBEDDING_SPACE_JSON": receipt["embedding_space"],
-        }
-        by_key = {item["key"]: item for item in env}
-        for key, expected_value in expected.items():
-            value = vercel(base + "/env/" + by_key[key]["id"])["value"]
-            require((json.loads(value) if key == "EMBEDDING_SPACE_JSON" else value) == expected_value,
-                    f"Production provider config verification failed for {key}")
-        for key in ("SUPABASE_PUBLISHABLE_KEY", "SUPABASE_RUNTIME_TOKEN", "VOYAGE_API_KEY",
-                    "GEMINI_API_KEY", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN",
-                    "CHAT_IDENTITY_SECRET"):
-            require(by_key.get(key, {}).get("type") == "sensitive",
-                    f"Production sensitive setting is absent or has changed type: {key}")
-        require(not any(key in by_key for key in (
-            "CHAT_TRUSTED_PROXY", "CHAT_PREVIOUS_IDENTITY_SECRET",
-            "CHAT_IDENTITY_ROTATION_DRAINED", "LLM_TIMEOUT_MS", "LLM_MAX_INPUT_BYTES",
-            "LLM_MAX_OUTPUT_TOKENS", "CHAT_MAX_INPUT_TOKENS", "CHAT_MAX_CONTEXT_TOKENS",
-        )), "Unexpected Production override or identity rotation")
-        print("Verified project protection, aliases, runtime settings and retained corpus identity")
-        return
-
-    require(os.environ["SUPABASE_URL"] == receipt["supabase_url"], "Supabase receipt origin mismatch")
-    headers = {
-        "apikey": os.environ["SUPABASE_PUBLISHABLE_KEY"],
-        "Authorization": "Bearer " + os.environ["SUPABASE_RUNTIME_TOKEN"],
-        "Content-Type": "application/json",
-    }
-    corpus = json.loads(Path("content/generated/corpus-release.json").read_bytes())
-    for item in corpus["manifest"]["documents"]:
-        source = item["source"]["id"]
-        rows = json_request(receipt["supabase_url"] + "/rest/v1/rpc/retrieve_chunks", headers, {
-            "query_embedding": "[" + ",".join(["0"] * 1024) + "]",
-            "corpus_release_id": receipt["release_id"],
-            "embedding_fingerprint": receipt["embedding_fingerprint"],
-            "match_count": 1,
-            "filters": {"source_id": source},
-        })
-        require(len(rows) == 1 and rows[0]["source_id"] == source
-                and rows[0]["release_id"] == receipt["release_id"]
-                and rows[0]["fingerprint"] == receipt["embedding_fingerprint"],
-                "A current approved source was not found in the ready release")
-    print("Vercel protection, domain safety, disabled chat gates and current corpus verified")
-
-
-def check_deployment(directory):
-    url = (directory / "deployment-url.txt").read_text().strip()
-    require(re.fullmatch(r"https://[a-z0-9-]+\.vercel\.app", url), "Unexpected deployment URL")
+def check_staged(url, metadata, previous):
+    require(matches(GENERATED, url), "Unexpected generated deployment URL")
     hostname = urlsplit(url).hostname
     deployment = vercel(f"/v13/deployments/{hostname}")
-    require(deployment["projectId"] == PROJECT and deployment["url"] == hostname
-            and deployment["readyState"] == "READY" and deployment["target"] == "production",
-            "Unexpected staged deployment metadata")
-    aliases = vercel(f"/v2/deployments/{deployment['id']}/aliases")["aliases"]
-    require(not aliases and deployment.get("alias") == [],
+    require(matches(DEPLOYMENT_ID, deployment["id"]) and deployment["id"] != previous
+            and deployment["projectId"] == PROJECT and deployment["url"] == hostname
+            and deployment["readyState"] == "READY" and deployment["target"] == "production"
+            and all(deployment.get("meta", {}).get(key) == value for key, value in metadata.items()),
+            "The staged Vercel deployment does not match the exact prebuilt artifact")
+    require(not deployment_aliases(deployment["id"]) and deployment.get("alias") == [],
             "The staged deployment has assigned aliases")
     try:
-        with open_request(url + "/en-US"):
+        with request(url + "/en-US"):
             raise VerificationError("Anonymous request reached the deployment")
     except HTTPError as error:
         location = urlsplit(error.headers.get("Location", ""))
         require(error.code in {401, 403}
-                or (error.code in {302, 307} and location.hostname == "vercel.com"),
+                or (error.code in {302, 307} and location.scheme == "https"
+                    and location.netloc == "vercel.com"),
                 f"Unexpected anonymous HTTP status {error.code}")
-        status = error.code
-    with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as summary:
-        print(f"Protected staging deployment: [{deployment['id']}]({url})", file=summary)
-        print(f"READY · Production aliases absent · anonymous HTTP {status}", file=summary)
-    print(f"READY: {deployment['id']} {url}; no Production aliases; anonymous HTTP {status}")
+    check_previous(previous)
+    return deployment["id"]
+
+
+def stage(release, selected, directory, workspace, cli):
+    receipt = verified_bundle(selected, directory)
+    require(not (directory / "staging.json").exists(), "The release already has a staging record")
+    with tarfile.open(directory / ARCHIVE, "r:gz") as archive:
+        verify_members(archive, release)
+        workspace.mkdir()
+        archive.extractall(workspace, filter="data")
+    write_json(workspace / ".vercel/project.json", {"projectId": PROJECT, "orgId": TEAM})
+    metadata = {
+        "releaseRevision": receipt["revision"],
+        "releaseReceipt": sha(directory / "release.json"),
+        "releaseArtifact": receipt["artifact_sha256"],
+    }
+    expiry = preflight(release, receipt)
+    command = [str(cli), "deploy", "--prebuilt", "--prod", "--skip-domain", "--yes"]
+    for flag, values in (("--meta", metadata), ("--env", receipt["runtime"])):
+        for key, value in values.items():
+            command.extend((flag, f"{key}={value}"))
+    upload_env = {key: value for key, value in os.environ.items()
+                  if key not in {"GH_TOKEN", "SUPABASE_RUNTIME_TOKEN", "SUPABASE_PUBLISHABLE_KEY"}}
+    url = subprocess.check_output(command, cwd=workspace, env=upload_env, text=True).strip()
+    (workspace / "deployment-url.txt").write_text(url + "\n")
+    check_project()
+    deployment_id = check_staged(url, metadata, receipt["previous_deployment_id"])
+    write_json(directory / "staging.json", {
+        "deployment_id": deployment_id, "deployment_url": url,
+        "receipt_sha256": metadata["releaseReceipt"], "artifact_sha256": receipt["artifact_sha256"],
+        "previous_deployment_id": receipt["previous_deployment_id"],
+        "restricted_readback_token_expiry": expiry,
+    })
+    print(f"Verified READY protected unaliased deployment {deployment_id}. The previous apex is unchanged.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_subparsers(dest="mode", required=True)
+    export = modes.add_parser("export")
+    for item in ("workspace", "ready", "destination"):
+        export.add_argument(item, type=Path)
+    for mode in ("inputs", "hosted", "package", "stage"):
+        command = modes.add_parser(mode)
+        command.add_argument("--revision", required=True)
+        command.add_argument("--candidate", required=True)
+        command.add_argument("--previous-deployment", required=True)
+        command.add_argument("--chat", required=True)
+        if mode in {"package", "stage"}:
+            command.add_argument("directory", type=Path)
+        if mode == "stage":
+            command.add_argument("--workspace", type=Path, required=True)
+            command.add_argument("--cli", type=Path, required=True)
+    args = parser.parse_args()
+    if args.mode == "export":
+        export_publication(args.workspace, args.ready, args.destination)
+        return
+    release, receipt = select_release(args)
+    if args.mode == "hosted":
+        preflight(release, receipt)
+    elif args.mode == "package":
+        package(release, receipt, args.directory)
+    elif args.mode == "stage":
+        stage(release, receipt, args.directory, args.workspace, args.cli)
 
 
 if __name__ == "__main__":
     try:
-        modes = {
-            "prepare": prepare, "reuse-pdfs": reuse_pdfs, "preflight": preflight,
-            "preflight-corrected": lambda directory: preflight(directory, corrected=True),
-            "prepare-owner-smoke": lambda directory: prepare(directory, SMOKE_ARTIFACT),
-            "preflight-owner-smoke": lambda directory: preflight(directory, owner_smoke=True),
-            "check": check_deployment,
-        }
-        modes[sys.argv[1]](Path(sys.argv[2]))
+        main()
     except VerificationError as error:
-        raise SystemExit(str(error)) from None
+        raise SystemExit(f"Release verification failed. {error}.") from None
     except HTTPError as error:
-        raise SystemExit(f"Release staging request failed with HTTP {error.code}") from None
-    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
-        raise SystemExit(f"Release staging check failed ({type(error).__name__})") from None
+        raise SystemExit(f"Release verification failed with HTTP {error.code}.") from None
+    except Exception:
+        raise SystemExit("Release verification failed. Check the selected source, handoff and deployment evidence.") from None

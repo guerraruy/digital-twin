@@ -139,8 +139,8 @@ def exercise_isolated(root, harness, workspace, initial):
         return fake.post(body, **limits)
 
     with (patch.object(cli, 'PROJECT_ROOT', root), patch.object(cli, 'translation_inputs', return_value=TRANSLATIONS),
-          patch.object(cli.persistent, 'read_receipt', return_value=(None, receipt_hash)),
-          patch.object(cli.persistent, 'connect', connect), patch.object(StandardHttpsTransport, 'post', post),
+          patch.object(cli.hosted_database, 'read_receipt', return_value=(None, receipt_hash)),
+          patch.object(cli.hosted_database, 'connect', connect), patch.object(StandardHttpsTransport, 'post', post),
           local.host_indexer_connection(harness) as observer):
         store = PostgresCorpusStore(observer)
         original_artifact = workspace/'old-artifact'

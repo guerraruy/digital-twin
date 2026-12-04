@@ -51,6 +51,8 @@ def set_indexer(connection):
 
 def main():
     release, _ = release_inputs()
+    require(release.release_id == "7a69d265101e042cc9ae72a3911091972bb41d7d5dac64b3b8a74c241c66b81c",
+            "The historical transfer is scoped to the accepted D97 release")
     project = os.environ["SUPABASE_PROJECT_REF"]
     require(re.fullmatch(r"[a-z0-9]{20}", project), "Expected an approved Supabase project reference")
     with psycopg.connect("service=digital_twin_retained connect_timeout=10", autocommit=True) as source:

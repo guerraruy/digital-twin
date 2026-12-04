@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { GEMINI_MODEL } from "../ai/gemini";
+import { mvpPricing } from "./pricing-policy";
 import type { LLMUsage } from "../ai/llm-provider";
 import {
   BoundaryError,
@@ -9,14 +9,7 @@ import {
 } from "./rate-limit";
 import { completeUsageSchema } from "./usage";
 
-// Published standard paid rates. Fail closed at the internal pricing review deadline.
-export const mvpPricing = Object.freeze({
-  version: `${GEMINI_MODEL}-voyage-context-4-2026-12-01`,
-  validUntil: Date.UTC(2027, 2, 1),
-  inputMicrousdPerMillion: 300000,
-  outputMicrousdPerMillion: 2500000,
-  embeddingMicrousdPerMillion: 120000,
-});
+export { mvpPricing } from "./pricing-policy";
 const count = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 
 /** Round UP independently per provider, using integer arithmetic throughout. */

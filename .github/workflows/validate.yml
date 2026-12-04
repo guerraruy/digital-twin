@@ -3,19 +3,26 @@ name: MVP validation
 on:
   workflow_dispatch:
     inputs:
-      operation:
-        description: Release operation
+      revision:
+        description: Exact authorized main Git SHA
+        type: string
+        required: true
+      candidate:
+        description: Exact approved and release-authorized editorial candidate ID
+        type: string
+        required: true
+      previous_deployment:
+        description: Exact deployment ID currently serving the public apex
+        type: string
+        required: true
+      chat:
+        description: Expected chat state for this release (disabled requires explicit owner authorization)
         type: choice
-        default: prepare
+        required: true
+        default: enabled
         options:
-          - prepare
-          - stage-m1-18
-          - stage-m1-19
-          - owner-smoke
-      confirm_owner_smoke:
-        description: I authorize staging the chat-enabled candidate for my protected smoke only
-        type: boolean
-        default: false
+          - enabled
+          - disabled
   pull_request:
   push:
     branches: [main]
@@ -45,14 +52,13 @@ jobs:
       - name: Validate clean checkout
         run: bash scripts/validate-ci.sh
 
-  prepare-release:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.operation == 'prepare' || inputs.operation == 'stage-m1-19')
+  stage-release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'guerraruy' && github.triggering_actor == 'guerraruy' && inputs.revision == github.sha
     runs-on: ubuntu-22.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment: mvp-release
     permissions:
       contents: read
-      actions: read
     concurrency:
       group: mvp-release
       cancel-in-progress: false
@@ -61,6 +67,13 @@ jobs:
       CI: "true"
       NEXT_TELEMETRY_DISABLED: "1"
       VERCEL_TELEMETRY_DISABLED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      RELEASE_REVISION: ${{ inputs.revision }}
+      RELEASE_CANDIDATE: ${{ inputs.candidate }}
+      RELEASE_PREVIOUS: ${{ inputs.previous_deployment }}
+      RELEASE_CHAT: ${{ inputs.chat }}
     steps:
       - name: Require owner-approved CLI use
         env:
@@ -68,6 +81,7 @@ jobs:
         run: test "$APPROVED" = "68.2.0"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -77,9 +91,9 @@ jobs:
         with:
           version: "0.12.3"
           enable-cache: false
-      - name: Validate locked release inputs
+      - name: Validate the locked and exact editorial inputs
         run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$RELEASE_REVISION"
           test "$(npm --version)" = "10.9.9"
           npm ci --ignore-scripts --engine-strict --no-audit --no-fund
           uv python install "$(cat services/knowledge/.python-version)" --no-bin
@@ -87,35 +101,38 @@ jobs:
           npm run validate:cv
           npm run validate:courses
           npm run validate:translations
-          services/knowledge/.venv/bin/python scripts/hosted_release.py inputs > /dev/null
-      - name: Verify the hosted ready release
+          services/knowledge/.venv/bin/python scripts/stage-mvp-release.py inputs \
+            --revision "$RELEASE_REVISION" --candidate "$RELEASE_CANDIDATE" \
+            --previous-deployment "$RELEASE_PREVIOUS" --chat "$RELEASE_CHAT"
+      - name: Verify the project and restricted hosted read-back
         env:
+          GH_TOKEN: ${{ github.token }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
           SUPABASE_RUNTIME_TOKEN: ${{ secrets.SUPABASE_RUNTIME_TOKEN }}
         run: |
-          services/knowledge/.venv/bin/python scripts/hosted_release.py hosted \
-            --revision "$GITHUB_SHA" --receipt "$RUNNER_TEMP/hosted-corpus.json"
-      - name: Generate and verify all current PDFs
-        if: inputs.operation == 'prepare'
+          services/knowledge/.venv/bin/python scripts/stage-mvp-release.py hosted \
+            --revision "$RELEASE_REVISION" --candidate "$RELEASE_CANDIDATE" \
+            --previous-deployment "$RELEASE_PREVIOUS" --chat "$RELEASE_CHAT"
+      - name: Reuse approved PDFs and render only missing inputs
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/ms-playwright
         run: |
-          ./node_modules/.bin/playwright-core install chromium --no-shell --no-progress
-          npm run pdf:generate
+          disposition="$(node --experimental-strip-types scripts/release-pdfs.ts)"
+          case "$disposition" in
+            reuse) echo "Reused all three verified PDFs" ;;
+            render)
+              ./node_modules/.bin/playwright-core install chromium --no-shell --no-progress
+              npm run pdf:generate
+              ;;
+            *) exit 1 ;;
+          esac
           npm run pdf:verify
-      - name: Reuse the accepted PDF assets
-        if: inputs.operation == 'stage-m1-19'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/stage-mvp-release.py reuse-pdfs "$RUNNER_TEMP/accepted-m1-18"
       - name: Install approved Vercel CLI
         run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund --save-exact vercel@68.2.0
       - name: Build the Vercel prebuilt artifact
         env:
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           test -n "$VERCEL_TOKEN"
@@ -123,8 +140,6 @@ jobs:
           node --input-type=module <<'JS'
           import { writeFileSync } from "node:fs";
           const { VERCEL_ORG_ID: orgId, VERCEL_PROJECT_ID: projectId } = process.env;
-          if (!/^(team|user)_[A-Za-z0-9]+$/.test(orgId ?? "") || !/^prj_[A-Za-z0-9]+$/.test(projectId ?? ""))
-            throw new Error("Missing Vercel project or scope ID");
           writeFileSync(".vercel/project.json", JSON.stringify({
             orgId, projectId, settings: { framework: "nextjs", nodeVersion: "22.x" },
           }), { flag: "wx" });
@@ -139,126 +154,34 @@ jobs:
         run: |
           npm run verify:pdf:build
           DIGITAL_TWIN_BUILD_MODE=final npm run verify:csp
-          git diff --exit-code HEAD
-          mkdir "$RUNNER_TEMP/mvp"
-          services/knowledge/.venv/bin/python scripts/hosted_release.py artifact \
-            --revision "$GITHUB_SHA" --receipt "$RUNNER_TEMP/hosted-corpus.json" \
-            > "$RUNNER_TEMP/mvp/release.json"
-          tar -czf "$RUNNER_TEMP/mvp/mvp-prebuilt.tar.gz" \
-            .vercel/output/builds.json .vercel/output/config.json \
-            .vercel/output/static .vercel/output/functions
-          cd "$RUNNER_TEMP/mvp"
-          sha256sum mvp-prebuilt.tar.gz release.json > SHA256SUMS
-          cat SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
-      - name: Retain the verified release
+          services/knowledge/.venv/bin/python scripts/stage-mvp-release.py package \
+            --revision "$RELEASE_REVISION" --candidate "$RELEASE_CANDIDATE" \
+            --previous-deployment "$RELEASE_PREVIOUS" --chat "$RELEASE_CHAT" "$RUNNER_TEMP/release"
+      - name: Retain the verified prebuilt release
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: mvp-prebuilt-${{ github.sha }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/mvp/
+          name: prebuilt-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release/
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
-      - name: Verify the corrected staged release
-        if: inputs.operation == 'stage-m1-19'
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
-          SUPABASE_RUNTIME_TOKEN: ${{ secrets.SUPABASE_RUNTIME_TOKEN }}
-        run: python3 scripts/stage-mvp-release.py preflight-corrected "$RUNNER_TEMP/mvp"
-      - name: Deploy the corrected candidate with chat disabled
-        if: inputs.operation == 'stage-m1-19'
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
-        run: |
-          mkdir "$RUNNER_TEMP/mvp-stage"
-          tar -xzf "$RUNNER_TEMP/mvp/mvp-prebuilt.tar.gz" -C "$RUNNER_TEMP/mvp-stage"
-          cp .vercel/project.json "$RUNNER_TEMP/mvp-stage/.vercel/project.json"
-          cd "$RUNNER_TEMP/mvp-stage"
-          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes > deployment-url.txt
-      - name: Verify protection and absence of aliases
-        if: inputs.operation == 'stage-m1-19'
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: python3 scripts/stage-mvp-release.py check "$RUNNER_TEMP/mvp-stage"
-
-  stage-release:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.operation == 'stage-m1-18' || inputs.operation == 'owner-smoke')
-    runs-on: ubuntu-22.04
-    timeout-minutes: 20
-    environment: mvp-release
-    permissions:
-      contents: read
-      actions: read
-    concurrency:
-      group: mvp-release
-      cancel-in-progress: false
-    env:
-      CI: "true"
-      VERCEL_TELEMETRY_DISABLED: "1"
-    steps:
-      - name: Require explicit owner dispatch
-        if: inputs.operation == 'owner-smoke'
-        env:
-          CONFIRMED: ${{ inputs.confirm_owner_smoke }}
-        run: |
-          test "$CONFIRMED" = "true"
-          test "$GITHUB_ACTOR" = "guerraruy"
-          test "$GITHUB_TRIGGERING_ACTOR" = "guerraruy"
-      - name: Require owner-approved CLI use
-        env:
-          APPROVED: ${{ vars.MVP_VERCEL_CLI_APPROVED }}
-        run: test "$APPROVED" = "68.2.0"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          package-manager-cache: false
-      - name: Verify the accepted artifact and stage the prebuilt tree
+      - name: Recheck authority and stage the same protected, unaliased artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          OPERATION: ${{ inputs.operation }}
-        run: |
-          mode=prepare
-          if [ "$OPERATION" = "owner-smoke" ]; then mode=prepare-owner-smoke; fi
-          python3 scripts/stage-mvp-release.py "$mode" "$RUNNER_TEMP/mvp-stage"
-      - name: Install the approved Vercel CLI
-        run: npm install --prefix "$RUNNER_TEMP/vercel-cli" --ignore-scripts --no-audit --no-fund --save-exact vercel@68.2.0
-      - name: Verify project credential, protection, runtime gates and ready corpus
-        env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
           SUPABASE_RUNTIME_TOKEN: ${{ secrets.SUPABASE_RUNTIME_TOKEN }}
-          OPERATION: ${{ inputs.operation }}
         run: |
-          mode=preflight
-          if [ "$OPERATION" = "owner-smoke" ]; then mode=preflight-owner-smoke; fi
-          python3 scripts/stage-mvp-release.py "$mode" "$RUNNER_TEMP/mvp-stage"
-      - name: Upload the protected, unaliased Production candidate
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: team_0Zk8aFuitmkRxiNUyNimIltV
-          VERCEL_PROJECT_ID: prj_fQqixBFkh6nmcVqE6K4hL97i9h82
-          OPERATION: ${{ inputs.operation }}
-        run: |
-          cd "$RUNNER_TEMP/mvp-stage"
-          runtime=()
-          if [ "$OPERATION" = "owner-smoke" ]; then
-            runtime=(
-              --env CHAT_TRUSTED_PROXY=vercel
-              --env CHAT_PROXY_VERIFIED=true
-              --env CHAT_PRIVACY_REVIEWED=true
-              --env CHAT_DEPLOYMENT_APPROVED=true
-            )
-          fi
-          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --skip-domain --yes "${runtime[@]}" > deployment-url.txt
-      - name: Verify deployment identity, aliases and anonymous denial
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: python3 scripts/stage-mvp-release.py check "$RUNNER_TEMP/mvp-stage"
+          services/knowledge/.venv/bin/python scripts/stage-mvp-release.py stage \
+            --revision "$RELEASE_REVISION" --candidate "$RELEASE_CANDIDATE" \
+            --previous-deployment "$RELEASE_PREVIOUS" --chat "$RELEASE_CHAT" \
+            --workspace "$RUNNER_TEMP/staging" --cli "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" \
+            "$RUNNER_TEMP/release"
+      - name: Retain the exact protected deployment binding
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: staged-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release/staging.json
+          if-no-files-found: error
+          retention-days: 14

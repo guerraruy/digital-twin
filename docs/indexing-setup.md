@@ -53,11 +53,40 @@ latest admission attempt and its ready corpus are the reference for new
 admissions. The initial reference comes from the existing ready corpus. The
 deployment pin remains an independent input to protected release preparation.
 
+### Hosted owner target for M2-10
+
+Use this profile only after Stage B authorization and live verification. Apply
+`20261204000100_release_admission.sql` and
+`20261204000200_revision_withdrawals.sql` in order after the accepted migrations.
+Reuse the existing least-privilege model. The scoped login must have no direct
+privileged access or admin powers, and exactly one membership granting SET of
+`digital_twin_indexer` without inheritance or admin option. The publisher role
+stays non-login and exposes only the existing guarded transition. Establish the
+scoped login and verify its grants as the owner using separately authorized
+database administration.
+
+Save a private `database-receipt.json` with `version: 1`,
+`scope: M2-hosted-corpus`, the verified `project_ref`, the `digital_twin_…`
+`login`, exact string `server_version_num`, `vector_version` and
+`ca_sha256` for the project CA. Save the original dashboard CA as
+`database-ca.pem` and one scoped credential in `indexer.pgpass`
+in the same directory. The passfile uses
+`db.<project_ref>.supabase.co:5432:postgres:<login>:<64 lowercase hex characters>`.
+Store these files as mode 0600 in the owner-only directory. Use an egress path
+that can reach the authorized direct endpoint. The connector uses direct
+project DNS, TLS `verify-full` with the pinned CA, SCRAM and live
+server/role/schema checks. A different connection profile needs separate
+verification. Keep PostgreSQL writer credentials local. Actions uses its
+restricted runtime JWT only for HTTPS read-back.
+[Supabase direct connections and TLS](https://supabase.com/docs/guides/database/connecting-to-postgres)
+
 ### Owner-operated commands
 
 Use the approved Python 3.14.5 environment and the installed Node runtime. The
 examples assume `RAG_PY` points to the pinned Python executable and `PRIVATE_DIR`
-is an absolute owner-only directory outside the checkout with mode `0700`. Keep
+is an absolute owner-only directory outside the checkout with mode `0700`.
+Verify that the locked `knowledge` installation resolves to the selected
+checkout before using its capabilities. Keep
 the receipt, approval files, `indexer.pgpass`, and the separately approved
 `voyage.key` in that directory with mode `0600`. The key is read only if a
 guarded embedding request is needed. Retain the exact `admission.json` bytes
@@ -210,10 +239,9 @@ Re-use the same command with the selected capability.
 "$RAG_PY" -I -B -m knowledge.index_cli --mode rollback-check --authorization-file "$PRIVATE_DIR/rollback-access.json"
 ```
 
-The current connector is pinned to the authorized local corpus profile.
-Hosted writer issuance and a hosted execution path bound to the exact target
-remain prerequisites. A result from the isolated database cannot establish
-hosted eligibility. Use the [owner-operated withdrawal and recovery runbook](hosted-mvp-release.md#withdrawal-and-retained-deployment-eligibility-m2-03)
+The hosted target uses the same checks against the authorized project. The
+scoped writer and hosted migrations still require Stage B execution and
+verification. The result from an isolated database applies only to that database. Use the [owner-operated withdrawal and recovery runbook](hosted-mvp-release.md#withdrawal-and-retained-deployment-eligibility-m2-03)
 for artifact evidence and the public routing decision.
 
 ## M1-07 acceptance and history

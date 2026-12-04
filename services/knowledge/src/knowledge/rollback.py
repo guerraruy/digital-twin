@@ -111,6 +111,9 @@ def check_surfaces(release, inventory):
 
 
 def check_archive(path, artifact_sha256, receipt, release):
+    if receipt.get('version') == 2 and (receipt.get('artifact_sha256') != artifact_sha256
+                                        or receipt.get('artifact_name') != 'prebuilt.tar.gz'):
+        raise IndexingError()
     # Compare the entire prebuilt archive and read the PDF members in place.
     # Never extract or execute files from a retained artifact.
     own.private_directory(path.parent)
@@ -141,6 +144,14 @@ def check_archive(path, artifact_sha256, receipt, release):
                 if hashlib.sha256(data).hexdigest() == receipt['corpus_manifest_sha256']:
                     if ReleaseManifest.model_validate_json(data) != release:
                         raise IndexingError()
+                    if receipt.get('version') == 2:
+                        source_path = manifest.name.removesuffix('generated/corpus-release.json') + 'sources.yaml'
+                        source = archive.getmember(source_path)
+                        if not source.isfile():
+                            raise IndexingError()
+                        with archive.extractfile(source) as file:
+                            if hashlib.file_digest(file, 'sha256').hexdigest() != receipt['source_manifest_sha256']:
+                                raise IndexingError()
                     break
             else:
                 raise IndexingError()
@@ -169,6 +180,18 @@ def assess_rollback(store, inventory, receipt, receipt_sha256, pdf_manifest, pdf
             or receipt['pdfs'] != pdf_manifest['locales']):
         raise IndexingError()
     deadline = check_deployment(inventory, receipt, now)
+    if receipt.get('version') == 2:
+        expected_chat = 'ready' if receipt['chat'] == 'enabled' else 'disabled'
+        if (receipt['chat'] not in ('enabled', 'disabled') or inventory.chat.status != expected_chat
+                or receipt['vercel_target'] != inventory.target
+                or receipt['pdf_input_fingerprints'] != {locale: entry['inputHash']
+                                                         for locale, entry in receipt['pdfs'].items()}):
+            raise IndexingError()
+        if expected_chat == 'ready':
+            pricing_deadline = datetime.fromtimestamp(receipt['pricing']['validUntil'] / 1000, tz=now.tzinfo)
+            deadline = min(deadline, pricing_deadline)
+            if now >= deadline:
+                raise IndexingError()
     row = store.find_release(receipt['release_id'])
     if row is None:
         raise IndexingError()

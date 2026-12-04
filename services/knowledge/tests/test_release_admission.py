@@ -147,8 +147,8 @@ def exercise_isolated(root, harness, workspace, initial):
     manifest.write_text(complete_manifest)
 
     with (patch.object(cli, 'PROJECT_ROOT', root), patch.object(cli, 'translation_inputs', return_value=TRANSLATIONS),
-          patch.object(cli.persistent, 'read_receipt', return_value=(None, receipt_hash)),
-          patch.object(cli.persistent, 'connect', connect), local.host_indexer_connection(harness) as observer):
+          patch.object(cli.hosted_database, 'read_receipt', return_value=(None, receipt_hash)),
+          patch.object(cli.hosted_database, 'connect', connect), local.host_indexer_connection(harness) as observer):
         other = PostgresCorpusStore(observer)
         baseline = retained(other, initial)
         add_auth, review = authorize('addition', 'content/courses/second-course.md', '1'*64)
