@@ -7,10 +7,11 @@ const python = fileURLToPath(
   new URL("../services/knowledge/.venv/bin/python", import.meta.url),
 );
 const args = process.argv.slice(2);
-const publishing = args.some(
-  (arg, index) =>
-    arg === "--mode=publish" ||
-    (arg === "--mode" && args[index + 1] === "publish"),
+const databaseModes = ["publish", "admission-review", "admit", "reconcile"];
+const publishing = args.some((arg, index) =>
+  databaseModes.includes(
+    arg === "--mode" ? args[index + 1] : arg.replace(/^--mode=/, ""),
+  ),
 );
 const result = spawnSync(
   python,

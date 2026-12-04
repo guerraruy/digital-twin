@@ -1,0 +1,239 @@
+"""Private capabilities for review, admission and fresh reconciliation."""
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from typing import Annotated, Literal
+
+from pydantic import Field, TypeAdapter
+
+from . import database_harness as db, database_ownership as own, persistent_database as persistent
+from .corpus_preparation import prepare_corpus, read_input, registrations
+from .embeddings import VoyageEmbeddingProvider
+from .indexer import RunBudget
+from .models import Confirmed, Digest, StableId
+from .normalize import content_hash
+from .postgres_store import PostgresCorpusStore
+from .real_publication import ApprovedTransport, NANODOLLARS_PER_TOKEN, code_hashes
+from .release_admission import AdmissionBinding, admit, plan_admission, reconcile
+from .releases import IndexingError
+from .validation import StrictModel
+
+
+MIGRATION = 'supabase/migrations/20261204000100_release_admission.sql'
+LOCALES = ('en-US', 'it-IT', 'pt-BR')
+PROJECT_ROOT = db.ROOT
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def private_json(path):
+    raw = own.read_private(path)
+    return json.loads(raw, object_pairs_hook=own.unique), sha256(raw)
+
+
+def admission_code_hashes():
+    files = (MIGRATION, 'scripts/validate-translations.ts',
+             'services/knowledge/src/knowledge/admission_cli.py',
+             'services/knowledge/src/knowledge/release_admission.py')
+    return {**code_hashes(), **{file: sha256(read_input(db.ROOT, file)) for file in files}}
+
+
+class Access(StrictModel):
+    version: Literal[1]
+    expires_at: str
+    target_receipt_sha256: Digest
+    code_sha256: dict[str, Digest]
+
+
+class ReviewAccess(Access):
+    scope: Literal['M2-02-admission-review']
+    candidate_id: Digest
+
+
+class ReleaseAuthorization(Access, RunBudget):
+    scope: Literal['M2-02-admit']
+    attempt_id: Digest
+    binding: AdmissionBinding
+    decision_sha256: Digest
+    max_cost_nanodollars: Annotated[int, Field(ge=0, le=1000000000)]
+    provider_processing_approved: Confirmed
+    expense_approved: Confirmed
+
+
+class ReconciliationAccess(Access):
+    scope: Literal['M2-02-reconcile']
+    attempt_id: Digest
+    release_id: Digest
+    authorization_sha256: Digest
+
+
+class Decision(StrictModel):
+    candidateId: Digest
+    evidence: Annotated[str, Field(min_length=1, max_length=1000, pattern=r'^[^\r\n]+$')]
+
+
+class Decisions(StrictModel):
+    editorialApproval: Decision
+    releaseAuthorization: Decision | None
+
+
+def read_access(path, schema, *, historical=False):
+    value, digest = private_json(path)
+    grant = schema.model_validate(value)
+    expiry = datetime.fromisoformat(grant.expires_at)
+    now = datetime.now(timezone.utc)
+    if type(value['version']) is not int or expiry.tzinfo is None or (
+            not historical and not now < expiry <= now + timedelta(hours=1)):
+        raise IndexingError()
+    if schema is ReleaseAuthorization and not {'max_requests', 'max_input_tokens'} <= value.keys():
+        raise IndexingError()
+    return grant, digest
+
+
+@dataclass(frozen=True, repr=False)
+class EditorialInputs:
+    root: Path
+    directory: Path
+    candidate_sha256: str
+    decision_sha256: str
+    reviewed_path: str
+    file_hashes: dict[str, str]
+
+    def check_current(self):
+        if (private_json(self.directory/'candidate.json')[1] != self.candidate_sha256
+                or private_json(self.directory/'decision.json')[1] != self.decision_sha256
+                or any(sha256(read_input(self.root, path)) != digest for path, digest in self.file_hashes.items())):
+            raise IndexingError()
+
+
+def translation_inputs(root):
+    # Use the same production checks and PDF input identity as the website.
+    node = shutil.which('node')
+    if node is None:
+        raise IndexingError()
+    result = subprocess.run([node, '--experimental-strip-types', 'scripts/validate-translations.ts', '--release-inputs'],
+                            cwd=root, env={'PATH': os.defpath, 'LANG': 'C'}, capture_output=True, timeout=30, check=True)
+    return json.loads(result.stdout, object_pairs_hook=own.unique)
+
+
+def editorial_inputs(root, directory, candidate_id, *, approved_for_release):
+    candidate, candidate_hash = private_json(directory/'candidate.json')
+    records, decision_hash = private_json(directory/'decision.json')
+    records = Decisions.model_validate(records)
+    content = candidate['content']
+    if (candidate['id'] != candidate_id or content_hash(content) != candidate_id
+            or content['synthetic'] is not False or type(content['canonicalJsonVersion']) is not int
+            or content['canonicalJsonVersion'] != 1 or records.editorialApproval.candidateId != candidate_id
+            or not records.editorialApproval.evidence.strip()
+            or (approved_for_release and records.releaseAuthorization is None)
+            or (records.releaseAuthorization and (records.releaseAuthorization.candidateId != candidate_id
+                                                  or not records.releaseAuthorization.evidence.strip()))):
+        raise IndexingError()
+
+    hashes = {**content['presentation'], 'content/sources.yaml': content['manifestSha256']}
+    for locale in LOCALES:
+        path = f'content/generated/cv.{locale}.json'
+        hashes[path] = sha256(read_input(root, path))
+    translations = translation_inputs(root)
+    if content['domain'] == 'cv-editorial-candidate-v1':
+        reviewed_path = 'content/cv.md'
+        expected = [dict(locale=b['locale'], translationHash=b['translationHash'], fallback=[])
+                    for b in translations['locales']]
+        if (sorted(content['locales'], key=lambda b: b['locale']) != sorted(expected, key=lambda b: b['locale'])
+                or content['printTemplateVersion'] != translations['printTemplateVersion']):
+            raise IndexingError()
+    elif content['domain'] == 'course-editorial-candidate-v1':
+        slug = TypeAdapter(StableId).validate_python(content['slug'], strict=True)
+        reviewed_path = f'content/courses/{slug}.md'
+        if content['cvPdfFingerprints'] != {b['locale']: b['pdfFingerprint'] for b in translations['locales']}:
+            raise IndexingError()
+    else:
+        raise IndexingError()
+    if content['sourceSha256'] is not None:
+        hashes[reviewed_path] = content['sourceSha256']
+    elif (reviewed_path == 'content/cv.md' or any(e['path'] == reviewed_path and e['status'] != 'revoked'
+                                                 for e in registrations(root)[1])):
+        raise IndexingError()
+    inputs = EditorialInputs(root, directory, candidate_hash, decision_hash, reviewed_path, hashes)
+    inputs.check_current()
+    return inputs
+
+
+def run(root, access_file, mode):
+    if root.resolve() != PROJECT_ROOT:
+        raise IndexingError()
+    db.reject_environment(dict(os.environ))
+    access_file = Path(access_file)
+    directory = access_file.parent
+    schema = {'admission-review': ReviewAccess, 'admit': ReleaseAuthorization,
+              'reconcile': ReconciliationAccess}[mode]
+    access, access_hash = read_access(access_file, schema)
+    receipt_file = directory/'database-receipt.json'
+    receipt, receipt_hash = persistent.read_receipt(receipt_file)
+
+    def guard():
+        if (read_access(access_file, schema)[1] != access_hash or access.target_receipt_sha256 != receipt_hash
+                or persistent.read_receipt(receipt_file)[1] != receipt_hash or access.code_sha256 != admission_code_hashes()):
+            raise IndexingError()
+
+    if mode == 'reconcile':
+        original, original_hash = read_access(directory/'admission.json', ReleaseAuthorization, historical=True)
+        if (original_hash != access.authorization_sha256 or original.attempt_id != access.attempt_id
+                or original.binding.release_id != access.release_id or original.target_receipt_sha256 != receipt_hash):
+            raise IndexingError()
+    elif mode == 'admit' and access_file.name != 'admission.json':
+        raise IndexingError()
+
+    with persistent.connect(receipt, directory, guard, require_admission=True) as connection:
+        store = PostgresCorpusStore(connection, authorization_check=guard)
+        with store.admission_lock():
+            if mode == 'reconcile':
+                def verified_release():
+                    inputs = editorial_inputs(root, directory, original.binding.candidate_id, approved_for_release=True)
+                    prepared = prepare_corpus(root)
+                    if (inputs.decision_sha256 != original.decision_sha256
+                            or content_hash(prepared.snapshot) != original.binding.snapshot_sha256):
+                        raise IndexingError()
+
+                    def check_current():
+                        guard()
+                        inputs.check_current()
+                        prepared.check_current()
+
+                    return prepared.release, check_current
+
+                return reconcile(store, original.binding, attempt_id=access.attempt_id,
+                                 authorization_hash=original_hash, verified_release=verified_release)
+
+            candidate_id = access.candidate_id if mode == 'admission-review' else access.binding.candidate_id
+            inputs = editorial_inputs(root, directory, candidate_id, approved_for_release=mode == 'admit')
+            prepared = prepare_corpus(root)
+            plan = plan_admission(prepared, store, VoyageEmbeddingProvider(), candidate_id=candidate_id,
+                                  reviewed_path=inputs.reviewed_path)
+            workload = plan.workload.summary
+
+            def check_current():
+                guard()
+                inputs.check_current()
+                prepared.check_current()
+
+            check_current()
+            max_cost = workload['maximum_billable_tokens'] * NANODOLLARS_PER_TOKEN
+            if mode == 'admission-review':
+                return dict(binding=plan.binding.model_dump(), workload=workload,
+                            maximum_cost_nanodollars=max_cost, target_receipt_sha256=receipt_hash,
+                            code_sha256=access.code_sha256)
+            if (plan.binding != access.binding or inputs.decision_sha256 != access.decision_sha256
+                    or workload['requests'] > access.max_requests or workload['input_tokens'] > access.max_input_tokens
+                    or max_cost > access.max_cost_nanodollars):
+                raise IndexingError()
+            provider = VoyageEmbeddingProvider(transport=ApprovedTransport(directory, prepared, workload, check_current))
+            return admit(plan, store, provider, attempt_id=access.attempt_id,
+                         authorization_hash=access_hash, check_current=check_current)

@@ -157,8 +157,11 @@ PERMISSIONS = '''select current_user='digital_twin_indexer'
       where pg_catalog.has_table_privilege(current_user,t.name,'UPDATE,DELETE,TRUNCATE'))'''
 
 
+ADMISSION_SCHEMA = "select pg_catalog.to_regclass('public.corpus_admission_attempts') is not null"
+
+
 @contextmanager
-def connect(receipt, directory, guard):
+def connect(receipt, directory, guard, *, require_admission=False):
     """Explicit approved capability only; close never stops resources or deletes data."""
     connection = None
     try:
@@ -187,6 +190,9 @@ def connect(receipt, directory, guard):
             cursor.execute('set role digital_twin_indexer')
             cursor.execute(PERMISSIONS)
             if cursor.fetchone() != (True,):
+                raise IsolationError()
+            cursor.execute(ADMISSION_SCHEMA)
+            if cursor.fetchone() != (require_admission,):
                 raise IsolationError()
         guard()
         yield connection

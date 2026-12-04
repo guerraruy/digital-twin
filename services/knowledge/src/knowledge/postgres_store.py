@@ -32,6 +32,7 @@ class CommitOutcomeUnknown(PersistenceError):
     def __init__(self, release_id=None):
         super().__init__()
         self.release_id = release_id
+        self.attempt_id = None
 
 
 def safe(operation):
@@ -88,6 +89,7 @@ CHUNK_INSERT = '''insert into public.document_chunks
  group_key,group_position,evidence_kind,source_url,metadata)
  values (%s,%s,%s,%s,%s,%s,%s,%s,%s::extensions.vector,%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id'''
 TRANSITION = 'select public.transition_corpus_release(%s,%s,%s,%s)'
+ADMISSION_LOCK = (1941754253, 20261204)
 
 
 class PostgresCorpusStore:
@@ -217,6 +219,94 @@ class PostgresCorpusStore:
     def find_members(self, release_id):
         return [{**m, 'document_id': str(m['document_id'])} for m in self._rows(MEMBER_READ, (release_id,))]
 
+    @contextmanager
+    def admission_lock(self):
+        if not self._rows('select pg_catalog.pg_try_advisory_lock(%s,%s) as locked', ADMISSION_LOCK)[0]['locked']:
+            raise PersistenceError()
+        try:
+            yield
+        finally:
+            # Use the connection directly so expired authority cannot prevent
+            # releasing the lock. A lost session releases it server-side.
+            if not self.uncertain and not self.connection.closed:
+                try:
+                    self.connection.execute('select pg_catalog.pg_advisory_unlock(%s,%s)', ADMISSION_LOCK)
+                except psycopg.Error:
+                    self.close()
+
+    def source_authority(self):
+        return {s['id']: s for s in self._rows(SOURCE_READ)}
+
+    def find_attempt(self, attempt_id):
+        rows = self._rows('''select id, release_id, authorization_sha256, status, read_back
+            from public.corpus_admission_attempts where id=%s''', (attempt_id,))
+        return rows[0] if rows else None
+
+    def last_admitted_attempt(self):
+        rows = self._rows('''select id, release_id from public.corpus_admission_attempts
+            where status='ready' order by attempt_number desc limit 1''')
+        return rows[0] if rows else None
+
+    def begin_attempt(self, attempt_id, release_id, authorization_hash):
+        with self._transaction():
+            self._write('''insert into public.corpus_admission_attempts (id,release_id,authorization_sha256,status)
+                values (%s,%s,%s,'pending')''', (attempt_id, release_id, authorization_hash))
+
+    def finish_attempt(self, attempt_id, status):
+        if not self._write('''update public.corpus_admission_attempts set status=%s
+            where id=%s and status='pending' returning id''', (status, attempt_id)):
+            raise PersistenceError()
+
+    def close_unadmitted_attempt(self, attempt_id):
+        with self._transaction():
+            self.finish_attempt(attempt_id, 'not-admitted')
+
+    def confirm_admission_readback(self, attempt_id):
+        with self._transaction():
+            if not self._write('''update public.corpus_admission_attempts set read_back=true
+                where id=%s and status='ready' and not read_back returning id''', (attempt_id,)):
+                raise PersistenceError()
+
+    def revoke_sources(self, source_ids, *, check_current):
+        if source_ids:
+            with self._transaction():
+                for source_id in source_ids:
+                    if not self._write("""update public.sources set status='revoked'
+                        where id=%s and visibility='public' and status='approved' returning id""", (source_id,)):
+                        raise PersistenceError()
+                check_current()
+
+    @contextmanager
+    def atomic_admission(self, release, *, create):
+        if self.active or self.release is not None:
+            raise PersistenceError()
+        self.release = release
+        try:
+            with self.preparation():
+                if create:
+                    self._insert_release(release)
+                yield
+        finally:
+            self.release = None
+
+    def admit_sources(self, entries):
+        self._require_preparation()
+        existing = self.source_authority()
+        for source in entries:
+            old = existing.get(source.id)
+            if old is None:
+                self._write('''insert into public.sources (id,kind,visibility,status,source_path)
+                    values (%s,%s,'public','approved',%s)''', (source.id, source.source_type, source.path))
+            elif (old['kind'], old['source_path']) != (source.source_type, source.path):
+                raise PersistenceError()
+            elif (old['visibility'], old['status']) != ('public', 'approved'):
+                self._write("""update public.sources set visibility='public',status='approved' where id=%s""", (source.id,))
+
+    def _insert_release(self, release):
+        self._write('insert into public.corpus_releases (id,status,embedding_fingerprint,manifest) values (%s,%s,%s,%s)',
+                    (release.release_id, 'indexing', release.manifest.embedding_fingerprint,
+                     Jsonb(release.manifest.model_dump(exclude_unset=True))))
+
     @safe
     def begin_release(self, release):
         if self.active:
@@ -225,9 +315,7 @@ class PostgresCorpusStore:
         with self._transaction():
             if self.find_release(release.release_id):
                 raise PersistenceError()
-            self._write('insert into public.corpus_releases (id,status,embedding_fingerprint,manifest) values (%s,%s,%s,%s)',
-                        (release.release_id, 'indexing', release.manifest.embedding_fingerprint,
-                         Jsonb(release.manifest.model_dump(exclude_unset=True))))
+            self._insert_release(release)
 
     @contextmanager
     def preparation(self):
@@ -312,6 +400,20 @@ class PostgresCorpusStore:
     @safe
     def validate_complete(self, release):
         self._snapshot(release)
+
+    @safe
+    def verify_ready(self, release):
+        from .publication_integration import LOOKUP
+
+        snapshot = self._snapshot(release)
+        if snapshot.corpus_releases[release.release_id]['status'] != 'ready':
+            raise PersistenceError()
+        chunks = snapshot.document_chunks
+        sample = next(iter(chunks.values()))
+        rows = self._rows(LOOKUP, (release.release_id, release.manifest.embedding_fingerprint,
+                                   vector_text(sample['vector'])))
+        if not rows or any(str(row['id']) not in chunks for row in rows):
+            raise PersistenceError()
 
     @safe
     def mark_ready(self, release):

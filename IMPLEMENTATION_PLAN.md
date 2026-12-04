@@ -266,6 +266,19 @@ The owner's M2-01 request authorizes synthetic isolated verification. No new
 installation, connection or credential decision was needed.
 [Verification](docs/verification/M2-01.md)
 
+### M2-02 release admission tooling checkpoint
+
+December 4, 2026. Reused T20 Git, T21 verification tooling, the existing
+M1-17 Python 3.14.5 environment with locked pytest 9.1.1 and Psycopg 3.3.6,
+Node 22.23.3, and Docker Desktop 29.8.0 with the cached PostgreSQL 17.11 /
+pgvector 0.8.7 image and existing loopback harness. Reviewed available Skills,
+plugins and MCP capabilities and refreshed PostgreSQL advisory lock and Psycopg
+transaction guidance for the changed boundary. Existing approved tools cover
+the task. The isolated test authorization requires no new tool, connection,
+credential or service decision. [Verification](docs/verification/M2-02.md) ·
+[PostgreSQL advisory locks](https://www.postgresql.org/docs/17/explicit-locking.html#ADVISORY-LOCKS) ·
+[Psycopg transactions](https://www.psycopg.org/psycopg3/docs/basic/transactions.html)
+
 ### M1-16 targeted Week 5 acceptance (D164)
 
 December 2, 2026. The owner authorized the two recorded Week 5 questions once
@@ -4293,7 +4306,9 @@ review the path.
    out of the web runtime and Actions deployment job. The runtime JWT and
    publishable key are for read-back only. The existing hosted transfer was
    specific to D97. Confirm how to use the scoped writer for a new approved
-   revision before treating routine publication as available.
+   revision before treating routine publication as available. M2-02 rehearsed
+   exact corpus admission and recovery on the isolated database. Hosted
+   migration and writer authorization remain pending. [Admission evidence](docs/verification/M2-02.md)
 2. **Receipt-bound Actions and Vercel.** Replace the D97 and MVP-specific
    revision and artifact constants with an exact approved revision and a
    receipt containing the ready corpus ID, embedding fingerprint, PDF identity
@@ -4839,16 +4854,18 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance** — Identical input uses zero embedding requests. Partial edits reuse compatible vectors and embed only affected groups. Reordering/replacing a group member, or a changed fingerprint, invalidates the applicable reuse. Removed sources do not enter the new release.
 - **Verification and done** — Use deterministic provider requests and persisted release comparisons in isolated PostgreSQL/pgvector. Document the workload summary and incompatibility reasons. Any later live embedding has a separate bound and authorization. **Assistance:** T21.
 - **Implementation evidence** — The existing Python preparation, store and provider now compare complete ordered groups against a ready baseline. The guarded path uses the resulting request plan, and a new release persists reused values under the current metadata and membership. See the [tooling checkpoint](#m2-01-incremental-embedding-tooling-checkpoint) and [verification](docs/verification/M2-01.md). Hosted writer authorization in Section 3.3 and M2-02 admission remain separate.
-- **Owner acceptance** — On December 4, 2026, the owner accepted contextual-group reuse, full fingerprint compatibility, candidate metadata handling and the isolated PostgreSQL results. The owner accepted the single-ready-baseline strategy and the distinction between credential-free full-corpus estimates and store-backed incremental plans. M2-01 satisfies the prerequisite for M2-02, which remains not started.
+- **Owner acceptance** — On December 4, 2026, the owner accepted contextual-group reuse, full fingerprint compatibility, candidate metadata handling and the isolated PostgreSQL results. The owner accepted the single-ready-baseline strategy and the distinction between credential-free full-corpus estimates and store-backed incremental plans. M2-01 satisfies the prerequisite for M2-02.
 
 #### M2-02 — Prepare and admit immutable releases safely
 
-**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-01 · **Effort:** 6–10 h.
+**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Completed · **Prerequisites:** M2-01 · **Effort:** 6–10 h.
 
 - **Objective and reuse** — Extend existing guarded Python publication, PostgreSQL transition/RLS, persisted validation and runtime read-back. The single-release transition already locks the target row and validates before marking ready.
 - **Scope** — Use serialized owner operations and existing PostgreSQL safeguards and Actions concurrency controls. Pin the approved source snapshot and previous authority, reconcile uncertain commits by exact release/attempt ID, and make retries safe. Add no new concurrency services or cross-system orchestration. Keep candidate additions isolated until admitted. Protect previous live eligibility during ordinary preparation. Keep explicit revocation durable across failure and prevent stale jobs from restoring it. Keep owner-operated indexing/transfers when the documented constraints require them. No automatic provider retries, schema rewrite or separate hosted worker.
 - **Acceptance** — Concurrent/stale attempts cannot promote mixed inputs or overwrite ready evidence. Wrong fingerprints, drift, failed writes or uncertain outcomes cannot produce a promotable receipt. Uncertain outcomes require read-back before retry. Authorized revocation remains effective after failed preparation.
 - **Verification and done** — Exercise a stale or duplicate attempt and failure or unknown outcome in the real isolated DB. Record what existing safeguards were reused and how release admission hands off to Actions. **Assistance:** T21.
+- **Implementation evidence** — The guarded Python modes reuse exact editorial decision records, incremental request validation, the restricted writer, and the existing SQL release transition. The additive admission migration provides a serialized attempt journal and durable source revocation. A fresh authorized reconciliation verifies a committed handoff or closes an unadmitted attempt after read-back. See the [tooling checkpoint](#m2-02-release-admission-tooling-checkpoint), [operator runbook](docs/indexing-setup.md#guarded-release-admission-m2-02), and [isolated verification](docs/verification/M2-02.md). Hosted writer setup and coordinated release remain separate under [Section 3.3](#33-early-m2-publication-feasibility).
+- **Owner acceptance** — On December 4, 2026, the owner accepted exact release authorization, transactional admission, attempt reconciliation, immutable release preservation, and durable source withdrawal. Final review reused the passing focused tests and isolated PostgreSQL rehearsal. M2-02 satisfies the prerequisite for M2-03, which remains not started and requires separate authorization. [Acceptance and final review](docs/verification/M2-02.md#owner-acceptance-and-final-review)
 
 #### M2-03 — Verify rollback eligibility and revocation
 
@@ -5036,7 +5053,7 @@ task-level evidence and check only affected risks.
 - [ ] **AC-07 — Gemini, limits and grounded citations.** M1-10–M1-16, M3-07, M4-03. Reuse verified Gemini, budget/streaming and CV/course citation evidence. Pending project citation and maintenance checks. Public terms and audience findings remain open. OpenAI is optional.
 - [ ] **AC-08 — Supported work, learning and project attribution.** M0-03, M1-13, M1-16, M2-12, M3-07. Reuse [six accepted MVP cases](docs/verification/M1-16.md#live-result-and-final-acceptance). Pending changed case and negative project attribution evidence.
 - [ ] **AC-09 — Generic approved project capability.** M3-04–M3-08. Pending synthetic pinned repository inspection, three rendered previews, zero/one-approved discovery checks and real project citation anchors. No real project publication required. The former Inspector criterion is optional.
-- [ ] **AC-10 — Focused changed-boundary and fresh-session evidence.** M1-17–M1-19, M2-02, M2-03, M2-10–M2-12, M3-07, M3-08, M4-06. Reuse accepted tests and release checks. Pending focused isolated DB, publication and Skill rehearsal evidence. Paid evaluation stays separate.
+- [ ] **AC-10 — Focused changed-boundary and fresh-session evidence.** M1-17–M1-19, M2-02, M2-03, M2-10–M2-12, M3-07, M3-08, M4-06. Reuse accepted tests, release checks, and the [M2-02 isolated admission rehearsal](docs/verification/M2-02.md). Remaining changed-boundary, publication, and Skill rehearsal evidence is pending. Paid evaluation stays separate.
 - [ ] **AC-11 — Accepted MVP precedes V1.** M1-19, M4-06. The public technical MVP was accepted December 2, 2026. Preserve chronology and [the open terms, audience and privacy findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance) at integrated V1 review.
 - [ ] **AC-12 — English engineering and intentional localization.** Policy applies throughout, including M2-11, M3-08 and M4-06. Pending review of new artifacts and short Portuguese, Italian and English request support.
 - [ ] **AC-13 — Actual tool and Skill traceability.** Sections 1.4 and 1.7, M2-11, M3-08, M4-06. Existing T14 and scoped hosted evidence are available. Pending new Skills' fresh-session discovery/invocation and implementation-time tool decisions.

@@ -9,6 +9,7 @@ from .embeddings import VoyageEmbeddingProvider
 from .fake_embeddings import FakeEmbeddingProvider
 from .indexer import rehearse_index
 from .normalize import canonical_json
+from .postgres_store import CommitOutcomeUnknown
 
 
 class SafeParser(argparse.ArgumentParser):
@@ -18,11 +19,12 @@ class SafeParser(argparse.ArgumentParser):
 
 def main(argv=None):
     parser = SafeParser(description='Offline preparation/dry-run by default; separately authorized local publication.')
-    parser.add_argument('--mode', choices=('prepare', 'rehearse', 'dry-run', 'publish'), default='prepare')
+    guarded_modes = ('publish', 'admission-review', 'admit', 'reconcile')
+    parser.add_argument('--mode', choices=('prepare', 'rehearse', 'dry-run', *guarded_modes), default='prepare')
     parser.add_argument('--root', type=Path, default=Path.cwd())
     parser.add_argument('--authorization-file', type=Path)
     args = parser.parse_args(argv)
-    if (args.mode == 'publish') != (args.authorization_file is not None):
+    if (args.mode in guarded_modes) != (args.authorization_file is not None):
         parser.error('authorization')
     try:
         if args.mode == 'prepare':
@@ -35,12 +37,19 @@ def main(argv=None):
         elif args.mode == 'dry-run':
             from .real_publication import review
             _, result = review(args.root)
-        else:
+        elif args.mode == 'publish':
             from .real_publication import publish
             result = publish(args.root, args.authorization_file)
+        else:
+            from .admission_cli import run
+            result = run(args.root, args.authorization_file, args.mode)
         output = canonical_json(result) + '\n'
+    except CommitOutcomeUnknown as error:
+        print(canonical_json(dict(status='commit-outcome-unknown', release_id=error.release_id,
+                                  attempt_id=error.attempt_id)), file=sys.stderr)
+        return 1
     except Exception:
-        print('indexing: operation blocked or failed; inspect private attempt evidence before retrying', file=sys.stderr)
+        print('indexing: operation blocked or failed; reconcile any started admission before retrying', file=sys.stderr)
         return 1
     sys.stdout.write(output)
     return 0

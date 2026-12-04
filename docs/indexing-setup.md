@@ -1,4 +1,4 @@
-# Indexing setup — M1-07
+# Indexing setup
 
 ## Incremental embedding workload (M2-01)
 
@@ -26,12 +26,132 @@ with the target revision's chunk descriptors and citation IDs. Unchanged
 document revisions can retain their existing IDs. Removed evidence leaves the
 new membership and retained releases keep their existing rows.
 
-The guarded publication workflow checks the existing offline authorization
+The historical M1-07 publication workflow checks its offline authorization
 envelope before connecting and binds the transport to the incremental request
 hashes before transmission. The standalone CLI full-corpus estimate remains the
 conservative authorization envelope. The latest ready row is a comparison
 baseline. Use a named release for a review against a specific deployment pin.
 See the [isolated verification](verification/M2-01.md).
+
+## Guarded release admission (M2-02)
+
+The operator reviews one CV or course candidate per admission. Keep the
+private `candidate.json` and `decision.json` from the editorial workflow and
+select the exact reviewed inputs in the checkout. The indexer rederives the
+candidate ID, verifies the source and manifest bytes, checks reviewed presentation
+file hashes and runs existing production translation validation. A course review
+also pins its three CV PDF input fingerprints. Other eligible source bytes must
+match the ready baseline. The source manifest determines publication eligibility.
+
+The local database target requires the existing receipt and scoped SCRAM writer,
+the accepted retrieval schema, and `20261204000100_release_admission.sql` applied
+under separate database authorization. The retained M1-07 receipt identifies the
+original bootstrap. The connector checks the presence of the admission schema
+for M2 modes and requires its absence for the historical `publish` mode. The
+latest admission attempt and its ready corpus are the reference for new
+admissions. The initial reference comes from the existing ready corpus. The
+deployment pin remains an independent input to protected release preparation.
+
+### Owner-operated commands
+
+Use the approved Python 3.14.5 environment and the installed Node runtime. The
+examples assume `RAG_PY` points to the pinned Python executable and `PRIVATE_DIR`
+is an absolute owner-only directory outside the checkout with mode `0700`. Keep
+the receipt, approval files, `indexer.pgpass`, and the separately approved
+`voyage.key` in that directory with mode `0600`. The key is read only if a
+guarded embedding request is needed. Retain the exact `admission.json` bytes
+after execution for recovery. Use an expiry within one hour for each capability.
+
+Obtain the local implementation hashes using the installed package. The
+capabilities use `version: 1`, `expires_at` with timezone, `code_sha256` from
+this command, and `target_receipt_sha256` from the receipt's exact file bytes.
+
+```sh
+"$RAG_PY" -I -B -c 'import json; from knowledge.admission_cli import admission_code_hashes; print(json.dumps(admission_code_hashes()))'
+```
+
+1. Make `review.json` with the common fields, `scope: M2-02-admission-review`,
+   and `candidate_id` from the existing editorial record. Run the read-only
+   incremental review. It reports `binding`, `workload`, and the conservative
+   `maximum_cost_nanodollars`. The binding covers the exact source snapshot,
+   target corpus ID and fingerprint, prior ready release and admission attempt,
+   source authority, workload hash, and explicit source withdrawals.
+
+   ```sh
+   "$RAG_PY" -I -B -m knowledge.index_cli --mode admission-review --authorization-file "$PRIVATE_DIR/review.json"
+   ```
+
+2. Record the owner's release authorization separately in `decision.json` for
+   the same candidate ID. Make `admission.json` with the common fields,
+   `scope: M2-02-admit`, a fresh random 64-character lowercase hex `attempt_id`,
+   the exact reviewed `binding`, and `decision_sha256` from the final decision
+   file bytes. Record the approved `max_requests`, `max_input_tokens`,
+   `max_cost_nanodollars`, `provider_processing_approved`, and `expense_approved`.
+   Confirm current provider terms, account limits and pricing before any live
+   authorization. The existing cost bound is an estimate based on planned
+   request envelopes. Run admission only within the authorized limits.
+
+   ```sh
+   "$RAG_PY" -I -B -m knowledge.index_cli --mode admit --authorization-file "$PRIVATE_DIR/admission.json"
+   ```
+
+3. If an operation stops without a ready handoff, make a fresh `recovery.json`
+   with the common fields, `scope: M2-02-reconcile`, the original `attempt_id`
+   and `release_id`, and `authorization_sha256` from the exact original
+   `admission.json` file bytes. Run reconciliation from a new connection. The
+   original authorization may have expired. Keep it unchanged and use current
+   authorization for recovery.
+
+   ```sh
+   "$RAG_PY" -I -B -m knowledge.index_cli --mode reconcile --authorization-file "$PRIVATE_DIR/recovery.json"
+   ```
+
+### Transaction and recovery behavior
+
+A database-local session lock covers plan verification, bounded provider calls,
+and admission. PostgreSQL rejects competing writes while the session owns that
+lock. The attempt journal permits one unresolved attempt across private
+workspaces. A committed attempt continues to block new attempts until the exact
+outcome has been read back. An attempt pins the authorization digest and target
+release. The transport checks approved request-body hashes in order and stops
+after a failed provider call.
+
+An ordinary correction or addition changes source authority, documents, chunks,
+membership, and readiness in one database transaction. The existing SQL
+transition and persisted read-back validate complete membership, fingerprint,
+chunk descriptors, vector space and citations. Any failure rolls back the new
+evidence. The previous release keeps its authority. A matching current ready
+corpus is validated and reused with zero embedding requests. An exact older
+corpus can also be admitted for a new reviewed revision, for example when
+withdrawing a newly added source restores an earlier corpus identity. The
+attempt sequence prevents earlier authorizations from becoming current again.
+
+An explicit source withdrawal is the removal or revocation of a currently
+public and approved registration, listed in the exact authorization binding.
+The indexer commits those revocations before attempting the replacement.
+PostgreSQL blocks reversal of the source's `revoked` status. This source-level
+guard leaves retained evidence intact and withholds it from the existing
+retrieval RPC. M2-03 covers withdrawal within a still-published source,
+retained static artifacts, and rollback eligibility.
+
+If the acknowledgement is lost, the CLI exits unsuccessful and reports the
+attempt and release IDs. Reconciliation confirms the exact journal and
+ready target on a fresh authorized connection. It checks current editorial
+inputs, ready head, membership, fingerprint and source approval before
+returning a ready handoff. A confirmed commit with stale inputs is ineligible
+for handoff. If only the intent committed, reconciliation records
+`not-admitted` after read-back. If the intent is absent it reports `not-started`.
+Use only a `status: ready` handoff for coordinated release preparation. Replan
+against current database authority and use a fresh authorization and attempt
+ID for any new attempt. Previously committed withdrawals remain in force.
+
+The corpus handoff carries the attempt ID, reviewed candidate and source
+snapshot, ready corpus ID and embedding fingerprint, plus its prior authority
+and workload binding. M2-10 will associate that identity with the exact source
+revision, verified PDFs and prebuilt artifact, and independently read back the
+corpus with the restricted runtime credential. The scoped hosted writer and
+separately approved hosted migration remain operational prerequisites.
+[Isolated verification](verification/M2-02.md)
 
 ## M1-07 acceptance and history
 

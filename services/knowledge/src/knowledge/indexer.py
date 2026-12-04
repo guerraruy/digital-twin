@@ -40,6 +40,46 @@ def rehearse_index(root: Path, store: CorpusStore, provider: EmbeddingProvider, 
     return index_corpus(root, store, provider, budget)
 
 
+def embed_preparation(prepared, provider, plan):
+    artifact = prepared.artifact
+    vectors = dict(plan.reused_vectors)
+    usage = None
+    if plan.groups_to_embed:
+        new_keys = {c.chunk_key for g in plan.groups_to_embed for c in g.chunks}
+        expected = {c['chunk_key']: c for c in artifact['chunks'] if c['chunk_key'] in new_keys}
+        result = provider.embed_document_groups(plan.groups_to_embed)
+        result = DocumentEmbeddings.model_validate(result.model_dump(exclude_unset=True))
+        mapped = {c.chunk.chunk_key: c for c in result.chunks}
+        usage = result.usage
+        if (result.embedding_fingerprint != prepared.release.manifest.embedding_fingerprint
+                or len(mapped) != len(result.chunks) or mapped.keys() != expected.keys()
+                or usage.request_count != plan.summary['requests']
+                or usage.local_input_tokens != plan.summary['input_tokens']
+                or any(canonical_json(mapped[k].chunk.model_dump(exclude_unset=True)) != canonical_json(c)
+                       for k, c in expected.items())):
+            raise IndexingError()
+        vectors.update({k: c.vector for k, c in mapped.items()})
+    if vectors.keys() != {c['chunk_key'] for c in artifact['chunks']}:
+        raise IndexingError()
+    return vectors, usage
+
+
+def persist_preparation(prepared, store, vectors):
+    release = prepared.release
+    artifact = prepared.artifact
+    group_map = {g['group_key']: g for g in artifact['groups']}
+    for revision in artifact['documents']:
+        document_id = store.persist_document(revision)
+        for chunk in artifact['chunks']:
+            if chunk['source_id'] == revision['source_id']:
+                store.persist_chunk(document_id, release.manifest.embedding_fingerprint, chunk,
+                                    group_map[chunk['group_key']], vectors[chunk['chunk_key']])
+        store.add_member(release.release_id, document_id, revision['source_id'])
+    store.validate_complete(release)
+    prepared.check_current()
+    store.mark_ready(release)
+
+
 def index_corpus(root: Path, store: CorpusStore, provider: EmbeddingProvider, budget=None, *,
                  baseline_release_id=None, check_workload=None):
     """Shared orchestration. Connection/provider construction requires its own gate.
@@ -63,7 +103,6 @@ def index_corpus(root: Path, store: CorpusStore, provider: EmbeddingProvider, bu
         prepared = prepare_corpus(root)
         release = prepared.release
         release_id = release.release_id
-        fingerprint = release.manifest.embedding_fingerprint
         plan = plan_embeddings(prepared, provider, store, baseline_release_id=baseline_release_id)
         requests, tokens = plan.summary['requests'], plan.summary['input_tokens']
         if tokens > budget.max_input_tokens or requests > budget.max_requests:
@@ -73,25 +112,7 @@ def index_corpus(root: Path, store: CorpusStore, provider: EmbeddingProvider, bu
         prepared.check_current()
         if plan.reuse_ready:
             return outcome(plan)
-        artifact = prepared.artifact
-        vectors = dict(plan.reused_vectors)
-        usage = None
-        if plan.groups_to_embed:
-            new_keys = {c.chunk_key for g in plan.groups_to_embed for c in g.chunks}
-            expected = {c['chunk_key']: c for c in artifact['chunks'] if c['chunk_key'] in new_keys}
-            result = provider.embed_document_groups(plan.groups_to_embed)
-            result = DocumentEmbeddings.model_validate(result.model_dump(exclude_unset=True))
-            mapped = {c.chunk.chunk_key: c for c in result.chunks}
-            usage = result.usage
-            if (result.embedding_fingerprint != fingerprint
-                    or len(mapped) != len(result.chunks) or mapped.keys() != expected.keys()
-                    or usage.request_count != requests or usage.local_input_tokens != tokens
-                    or any(canonical_json(mapped[k].chunk.model_dump(exclude_unset=True)) != canonical_json(c)
-                           for k, c in expected.items())):
-                raise IndexingError()
-            vectors.update({k: c.vector for k, c in mapped.items()})
-        if vectors.keys() != {c['chunk_key'] for c in artifact['chunks']}:
-            raise IndexingError()
+        vectors, usage = embed_preparation(prepared, provider, plan)
         prepared.check_current()
         store.begin_release(release)
         created = True
@@ -100,17 +121,7 @@ def index_corpus(root: Path, store: CorpusStore, provider: EmbeddingProvider, bu
         prepared.check_current()
         sync_current_sources(root, store)
         with store.preparation():
-            group_map = {g['group_key']: g for g in artifact['groups']}
-            for revision in artifact['documents']:
-                document_id = store.persist_document(revision)
-                for c in artifact['chunks']:
-                    if c['source_id'] == revision['source_id']:
-                        store.persist_chunk(document_id, fingerprint, c, group_map[c['group_key']],
-                                            vectors[c['chunk_key']])
-                store.add_member(release_id, document_id, revision['source_id'])
-            store.validate_complete(release)
-            prepared.check_current()
-            store.mark_ready(release)
+            persist_preparation(prepared, store, vectors)
         return outcome(plan, usage)
     except CommitOutcomeUnknown:
         # Never retry, resynchronize, mark failed, or mask an uncertain COMMIT.

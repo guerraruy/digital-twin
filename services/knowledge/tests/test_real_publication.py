@@ -216,6 +216,7 @@ def test_persistent_connection_is_fixed_scram_and_closes_without_resource_cleanu
         def execute(self,sql):self.sql=sql;calls.append(sql)
         def fetchone(self):
             if self.sql==persistent.PERMISSIONS:return (defect!='permissions',)
+            if self.sql==persistent.ADMISSION_SCHEMA:return (False,)
             return ('unexpected' if defect=='identity' else persistent.DATABASE,persistent.LOGIN,'170011','0.8.7',
                     'digital-twin-corpus-v1:'+receipt.owner_nonce+':'+own.digest(persistent.MIGRATIONS),True)
     class Probe:

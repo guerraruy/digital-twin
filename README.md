@@ -1098,3 +1098,9 @@ include a credential-free, full-corpus embedding estimate. An authorized caller
 can also use the read-only Python review to compare the candidate against a
 ready release and see reused, recomputed and removed groups before transmitting
 any input. [Indexing runbook](docs/indexing-setup.md#incremental-embedding-workload-m2-01)
+
+For a reviewed revision, the guarded admission commands bind the exact candidate,
+source snapshot, prior database authority and incremental workload to one owner
+authorization. A fresh reconciliation capability resolves interrupted attempts
+from persisted evidence. The ready corpus identity can then enter protected
+release preparation. [Admission runbook](docs/indexing-setup.md#guarded-release-admission-m2-02)
