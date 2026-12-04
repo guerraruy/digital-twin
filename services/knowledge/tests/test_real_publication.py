@@ -173,6 +173,7 @@ def test_persistent_connection_is_fixed_scram_and_closes_without_resource_cleanu
     if defect=='mixed-credential':
         private(directory/'indexer.pgpass','PRIVATE-SENTINEL:administrator')
     if defect=='inherited':monkeypatch.setenv('PGHOST','PRIVATE-SENTINEL')
+    monkeypatch.setattr(persistent.platform, 'system', lambda: 'Darwin')
     monkeypatch.setattr(persistent,'attest',lambda r:None)
     calls=[]
     class Cursor:
