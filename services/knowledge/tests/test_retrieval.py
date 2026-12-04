@@ -31,7 +31,12 @@ def test_accepted_migrations_and_dependencies_are_unchanged():
         baseline = subprocess.run(['git', 'show', 'befed0a4b66627edb0befaf12cfcc161a4046f84:' + path],
             cwd=ROOT, check=True, capture_output=True).stdout
         assert hashlib.sha256((ROOT / path).read_bytes()).digest() == hashlib.sha256(baseline).digest()
-    assert tuple(p.name for p in sorted((ROOT / 'supabase/migrations').glob('*.sql'))) == cases.MIGRATIONS
+    expected_migrations = (
+        *cases.MIGRATIONS,
+        '20261204000100_release_admission.sql',
+        '20261204000200_revision_withdrawals.sql',
+    )
+    assert tuple(p.name for p in sorted((ROOT / 'supabase/migrations').glob('*.sql'))) == expected_migrations
 
 
 def test_migration_has_only_existing_definer_and_rpc_privileges():
