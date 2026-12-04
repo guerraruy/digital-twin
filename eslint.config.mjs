@@ -6,6 +6,7 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypeScript,
   globalIgnores([
+    ".cache/ms-playwright/**",
     ".next/**",
     ".next-pdf/**",
     "out/**",
