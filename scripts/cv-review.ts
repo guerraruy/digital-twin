@@ -15,6 +15,11 @@ import {
   validateDecisions,
 } from "./cv-review/candidate.ts";
 import {
+  candidatePdfDirectory,
+  prepareReviewPdfs,
+  verifyReviewPdfs,
+} from "./cv-review/pdfs.ts";
+import {
   isOutside,
   makeWorkspace,
   openWorkspace,
@@ -55,6 +60,7 @@ function handoff(
   summary: string,
   records: ReturnType<typeof decisionsSchema.parse>,
   port: number,
+  pdfs?: Awaited<ReturnType<typeof verifyReviewPdfs>>,
 ) {
   const { synthetic } = candidate.content;
   const sourceDiff = [
@@ -83,6 +89,36 @@ function handoff(
     ...candidate.locales.map(
       ({ locale }) => `- [${locale}](http://127.0.0.1:${port}/${locale}/cv)`,
     ),
+    "",
+    "## Local candidate A4 PDFs",
+    "",
+    ...(pdfs
+      ? [
+          "These private review copies are separate from the public downloads. The local manifest and receipt bind all three artifacts to this review.",
+          "",
+          ...candidate.locales.flatMap(({ locale }) => {
+            const entry = pdfs.manifest.locales[locale];
+            const path = `${candidatePdfDirectory}/${entry.filename}`;
+            const disposition = pdfs.receipt.disposition[locale];
+            return [
+              `- [${locale}](${path}) — ${entry.pageCount} pages, ${entry.byteLength} bytes. ${
+                disposition === "generated"
+                  ? "Generated because no verified matching PDF was available."
+                  : `Reused verified bytes from the ${disposition === "reused candidate" ? "prior candidate" : "public PDF"}; the inputs match.`
+              }`,
+              `  Local path: \`${workspace}/${path}\``,
+              `  Input SHA-256: \`${entry.inputHash}\``,
+              `  Artifact SHA-256: \`${entry.artifactSha256}\``,
+              "",
+            ];
+          }),
+          "[PDF manifest](candidate-pdfs/pdf-manifest.json) · [Candidate PDF receipt](candidate-pdfs/receipt.json)",
+        ]
+      : [
+          candidate.complete
+            ? "This snapshot predates PDF review. Prepare it again to review PDFs."
+            : "Complete the target-locale translations before preparing the PDFs.",
+        ]),
     "",
     "## Before and after",
     "",
@@ -131,7 +167,7 @@ function handoff(
         .filter(({ pdfChanged }) => pdfChanged)
         .map(({ locale }) => locale)
         .join(", ") || "none"
-    }. Candidate PDFs are outside this review.`,
+    }.`,
     `- Corpus: ${candidate.corpusChanged ? "canonical source or CV registration changes. Re-evaluate the exact revision in the later indexing workflow." : "canonical corpus inputs are unchanged."}`,
     "",
     "Request a correction by naming the candidate, locale and section or field. Prepare a new snapshot for changed inputs.",
@@ -161,6 +197,38 @@ async function editorInput(root: string, file: string) {
   );
 }
 
+async function loadReview(root: string, path: string) {
+  const workspace = await openWorkspace(root, path);
+  const stored = (await readPrivateJson(workspace, "inputs.json")) as Record<
+    string,
+    unknown
+  >;
+  const source = async (path: string) =>
+    (await readRegular(workspace, path)).toString("utf8");
+  const inputs = inputsSchema.parse({
+    baseline: {
+      cv: await source(sourcePaths.beforeCv),
+      manifest: await source(sourcePaths.beforeManifest),
+      bundles: stored.bundles,
+    },
+    cv: await source(sourcePaths.cv),
+    manifest: await source(sourcePaths.manifest),
+    edits: stored.edits,
+    summary: stored.summary,
+    synthetic: stored.synthetic,
+    printTemplateVersion: stored.printTemplateVersion,
+  });
+  const withPdfs = stored.pdfReview === true;
+  const files = await presentationFiles(`${workspace}/presentation`, withPdfs);
+  const candidate = prepareCandidate(inputs, presentationIdentity(files));
+  const receipt = await readPrivateJson(workspace, "candidate.json");
+  if (canonicalJson(receipt) !== canonicalJson(filesReceipt(candidate)))
+    throw new Error(
+      "Review snapshot changed. Prepare and review a new candidate.",
+    );
+  return { workspace, inputs, files, candidate, withPdfs };
+}
+
 async function main() {
   const root = await realpath(process.cwd());
   const [command, ...args] = process.argv.slice(2);
@@ -173,6 +241,7 @@ async function main() {
         edits: { type: "string", multiple: true },
         summary: { type: "string" },
         synthetic: { type: "boolean", default: false },
+        reuse: { type: "string" },
       },
     });
     if (
@@ -208,6 +277,13 @@ async function main() {
     });
     const files = await presentationFiles(root);
     const candidate = prepareCandidate(inputs, presentationIdentity(files));
+    const previous = values.reuse
+      ? await loadReview(root, values.reuse)
+      : undefined;
+    if (previous && (!previous.withPdfs || !previous.candidate.complete))
+      throw new Error(
+        "Select a previous review with a complete candidate PDF set.",
+      );
     const workspace = await makeWorkspace(root);
     try {
       await writePrivate(workspace, sourcePaths.beforeCv, before.cv);
@@ -227,6 +303,7 @@ async function main() {
           summary: inputs.summary,
           synthetic: inputs.synthetic,
           printTemplateVersion: inputs.printTemplateVersion,
+          pdfReview: true,
         }),
       );
       await writePrivate(
@@ -243,12 +320,16 @@ async function main() {
           `reviews/cv.${locale}.md`,
           translationReview(bundle),
         );
+      const pdfs = candidate.complete
+        ? await prepareReviewPdfs(root, workspace, files, candidate, previous)
+        : undefined;
       const report = handoff(
         workspace,
         candidate,
         inputs.summary,
         emptyDecisions,
         3414,
+        pdfs,
       );
       await writePrivate(workspace, "handoff.md", report);
       console.log(report);
@@ -278,38 +359,21 @@ async function main() {
     throw new Error(
       "Provide a review directory and optional unprivileged --port.",
     );
-  const workspace = await openWorkspace(root, positionals[0]);
-  const stored = (await readPrivateJson(workspace, "inputs.json")) as Record<
-    string,
-    unknown
-  >;
-  const source = async (path: string) =>
-    (await readRegular(workspace, path)).toString("utf8");
-  const inputs = inputsSchema.parse({
-    baseline: {
-      cv: await source(sourcePaths.beforeCv),
-      manifest: await source(sourcePaths.beforeManifest),
-      bundles: stored.bundles,
-    },
-    cv: await source(sourcePaths.cv),
-    manifest: await source(sourcePaths.manifest),
-    edits: stored.edits,
-    summary: stored.summary,
-    synthetic: stored.synthetic,
-    printTemplateVersion: stored.printTemplateVersion,
-  });
-  const files = await presentationFiles(`${workspace}/presentation`);
-  const candidate = prepareCandidate(inputs, presentationIdentity(files));
-  const receipt = await readPrivateJson(workspace, "candidate.json");
-  if (canonicalJson(receipt) !== canonicalJson(filesReceipt(candidate)))
-    throw new Error(
-      "Review snapshot changed. Prepare and review a new candidate.",
-    );
+  const { workspace, inputs, files, candidate, withPdfs } = await loadReview(
+    root,
+    positionals[0],
+  );
   const records = validateDecisions(
     candidate,
     await readPrivateJson(workspace, "decision.json"),
   );
-  console.log(handoff(workspace, candidate, inputs.summary, records, port));
+  const pdfs =
+    withPdfs && candidate.complete
+      ? await verifyReviewPdfs(workspace, candidate)
+      : undefined;
+  console.log(
+    handoff(workspace, candidate, inputs.summary, records, port, pdfs),
+  );
   if (command === "open")
     await servePreview(root, workspace, files, candidate, port);
 }

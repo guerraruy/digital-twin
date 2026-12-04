@@ -48,7 +48,7 @@ export async function stopOwnedProcess(child: ChildProcess) {
   }
 }
 
-async function availablePort() {
+export async function availablePort() {
   const socket = createServer();
   await new Promise<void>((accept, reject) => {
     socket.once("error", reject);
@@ -139,7 +139,10 @@ export async function preparePrintServer(root: string) {
 
 export async function launchPdfBrowser(
   root: string,
-  options: { headless?: boolean } = {},
+  options: {
+    headless?: boolean;
+    env?: Record<string, string | undefined>;
+  } = {},
 ) {
   const pkg = JSON.parse(
     await readFile(
@@ -169,6 +172,7 @@ export async function launchPdfBrowser(
     chromiumSandbox: true,
     timeout: 20000,
     host: "127.0.0.1",
+    env: options.env,
   });
   let closing: Promise<void> | undefined;
   const close = () => (closing ??= closeOwnedBrowser(server));
@@ -310,6 +314,7 @@ export async function renderPdf(
     readinessMs?: number;
     operationMs?: number;
     cleanupMs?: number;
+    candidateId?: string;
   } = {},
 ): Promise<Buffer> {
   const context = await bounded(
@@ -327,6 +332,20 @@ export async function renderPdf(
   try {
     return await bounded(
       (async () => {
+        if (limits.candidateId) {
+          await context.routeWebSocket("**/*", (socket) => {
+            const url = new URL(socket.url());
+            if (
+              url.host === new URL(origin).host &&
+              url.pathname === "/_next/hmr"
+            ) {
+              socket.connectToServer();
+            } else {
+              errors.push("Unexpected print WebSocket request");
+              return socket.close();
+            }
+          });
+        }
         await context.route("**/*", async (route) => {
           const url = new URL(route.request().url());
           if (
@@ -367,7 +386,18 @@ export async function renderPdf(
         if (response?.status() !== 200 || page.url() !== url)
           throw new Error("Print navigation failed");
         const html = await response.text();
-        if (!html.includes('http-equiv="Content-Security-Policy"'))
+        if (limits.candidateId) {
+          if (
+            !html.includes(
+              `data-cv-editorial-review="${limits.candidateId}"`,
+            ) ||
+            !response.headers()["x-robots-tag"]?.includes("noindex") ||
+            !response.headers()["cache-control"]?.includes("no-store")
+          )
+            throw new Error(
+              "Private print candidate or response protections mismatch",
+            );
+        } else if (!html.includes('http-equiv="Content-Security-Policy"'))
           throw new Error("Finalized production CSP missing");
         await assertPrintPage(page, input, evidence, limits.readinessMs);
         if (errors.length) throw new Error(errors[0]);

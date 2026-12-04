@@ -481,6 +481,8 @@ owner approval of the exact verified revisions. See the
 
 ### Private CV revision review (M2-04)
 
+M2-09 adds verified candidate A4 PDFs to this review workflow.
+
 Prepare owner-requested edits in a private directory outside the checkout. Start
 from a copy of `content/cv.md` and change only the requested facts. For a
 translation-only revision, supply the existing locale field-edit JSON without
@@ -499,7 +501,28 @@ npm run cv:review -- prepare \
 The command prints the review directory and writes `handoff.md`, the three
 editorial text exports under `reviews/`, the exact input receipt
 `candidate.json`, and an empty `decision.json`. Unchanged field reviews carry
-forward. Incomplete target text remains visible as source-language fallback,
+forward. For a complete candidate, the handoff also links the three actual A4
+PDFs under `candidate-pdfs/files/`. It records the input fingerprint, byte
+digest, page count and generation or reuse for each locale. The private
+`candidate-pdfs/pdf-manifest.json` uses the existing manifest contract, and
+`candidate-pdfs/receipt.json` binds it to the candidate ID. The manifest's
+`/cv/` values are the contract's expected site paths. Open the private files
+using the local paths in the handoff.
+
+Preparation first checks a prior review when supplied with
+`--reuse /private/path/to/prior-review`, then considers the current public
+manifest and PDFs. It copies matching bytes only after checking the fingerprint,
+file size, SHA-256, A4 structure, localized text and contact annotations. A
+missing or invalid matching file is skipped. Preparation renders the remaining
+locales with the existing Playwright print generator, shared CV document and
+print styles. It uses the approved local browser and the pinned PDF verifier
+environment described below. An invalid reuse manifest or receipt excludes that
+PDF set from reuse.
+Pass `--reuse` again when preparing a correction to recover unaffected locale
+files from the preceding review. A canonical content change can change all
+three fingerprints, while a translation-only change affects the edited locale.
+
+Incomplete target text remains visible as source-language fallback,
 with the affected fields listed on the page and in the handoff. Supply the
 intended translation in an edit file and prepare again. An explicit identical
 translation is supported for a field whose correct text is the same in both
@@ -515,9 +538,13 @@ presentation inputs. It serves only the local review on `127.0.0.1:3414`.
 Follow the three locale links in the handoff. The first request compiles the
 page. Use `--port 3415` if another process owns the default port. Stop with
 Ctrl+C. `status` rederives the identity and shows the current review state.
+Both commands check the candidate receipt, manifest and PDF bytes before
+displaying the handoff. Older website-only snapshots can still be opened.
 The directory starts in the OS temporary area. Keep it in owner-only storage
 outside the checkout if the review needs to survive temporary-file cleanup.
-Reopen with the same locked dependencies. Candidate PDFs are handled in M2-09.
+Copy the whole review directory with restrictive permissions intact and reopen
+from its new location with the same locked dependencies. Publishing or hosting
+the private directory would expose draft content.
 
 Request a correction with the candidate ID, locale and section or field, then
 prepare a new snapshot. For a complete real candidate, the owner can explicitly
@@ -539,6 +566,19 @@ The decision file attests what was reviewed. Production still requires the
 existing manifest and locale bundle approvals. `--synthetic` identifies workflow
 demonstrations whose decisions cannot be recorded. Never put personal telephone
 information or credentials in editorial inputs or review records.
+
+#### Retaining verified PDFs and release receipts
+
+Keep the full private snapshot and its PDF receipt together while reviewing. For
+an authorized release, keep an owner-only local archive outside the checkout
+organized by exact release revision. Save the verified PDF files, their matching
+manifest, and the final release receipt together. Preserve their original bytes
+and filenames and retain the archives needed for release recovery beyond the
+14-day Actions artifact window. A retained release set supplies PDF bytes for
+M2-10, which must revalidate current production approvals, all PDF inputs and
+digests, and the final artifact. If a retained release set is unavailable or
+fails verification, recover or render from the exact approved inputs. Keep draft
+snapshots, decision records and credentials out of release artifacts.
 
 ## Portfolio and CV visual review (M0-07 Stage A)
 

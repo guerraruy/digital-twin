@@ -146,13 +146,12 @@ export function prepareCandidate(
         bundle.fields[key].text === source[key] &&
         !Object.hasOwn(fields ?? {}, key),
     );
-    const fingerprint = (item: typeof bundle) =>
-      pdfInputHash({
-        sourceHash: item.sourceHash,
-        locale,
-        translationHash: item.translationHash,
-        printTemplateVersion: inputs.printTemplateVersion,
-      });
+    const pdfInput = {
+      sourceHash: bundle.sourceHash,
+      locale,
+      translationHash: bundle.translationHash,
+      printTemplateVersion: inputs.printTemplateVersion,
+    };
     return {
       locale,
       before,
@@ -161,7 +160,13 @@ export function prepareCandidate(
       removed,
       preservedReviews,
       fallback,
-      pdfChanged: fingerprint(before) !== fingerprint(bundle),
+      pdfInput,
+      pdfChanged:
+        pdfInputHash({
+          ...pdfInput,
+          sourceHash: before.sourceHash,
+          translationHash: before.translationHash,
+        }) !== pdfInputHash(pdfInput),
     };
   });
 

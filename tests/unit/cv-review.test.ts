@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseCv } from "../../lib/cv/parse.ts";
+import { pdfInputHash } from "../../lib/cv/pdf.ts";
 import { getPublicCv } from "../../lib/cv/public";
 import * as files from "../../lib/cv/translation-files.ts";
 import { printTemplateVersion } from "../../lib/cv/print-template.ts";
@@ -174,6 +175,52 @@ describe("exact CV editorial review", () => {
     vi.spyOn(files, "approvedCv").mockResolvedValue(parseCv(completeInput.cv));
     vi.spyOn(files, "readBundle").mockResolvedValue(bundle);
     await expect(getPublicCv("it-IT")).rejects.toThrow("need owner review");
+  });
+
+  it("fingerprints only changed CV inputs and preserves PDF identity across decisions", () => {
+    const translated = structuredClone(completeInput);
+    translated.edits.find(({ locale }) => locale === "it-IT")!.fields[
+      "summary.body"
+    ] += " Esempio.";
+    const next = prepareCandidate(translated, presentation);
+    expect(next.id).not.toBe(complete.id);
+    const fingerprints = (candidate: typeof complete) =>
+      candidate.locales.map(({ pdfInput }) => pdfInputHash(pdfInput));
+    const previous = fingerprints(complete);
+    expect(
+      next.locales
+        .filter(
+          ({ pdfInput }, index) => pdfInputHash(pdfInput) !== previous[index],
+        )
+        .map(({ locale }) => locale),
+    ).toEqual(["it-IT"]);
+
+    const approvedSnapshot = structuredClone(completeInput);
+    const italianBaseline = approvedSnapshot.baseline.bundles["it-IT"] as {
+      approval: { evidence: string };
+    };
+    italianBaseline.approval.evidence = "Different approval record reference.";
+    const withDifferentEvidence = prepareCandidate(
+      approvedSnapshot,
+      presentation,
+    );
+    expect(withDifferentEvidence.id).toBe(complete.id);
+    expect(fingerprints(withDifferentEvidence)).toEqual(fingerprints(complete));
+
+    const courseManifest = completeInput.manifest.replace(
+      /(source_type: course[\s\S]+?)status: approved/,
+      "$1status: draft",
+    );
+    expect(courseManifest).not.toBe(completeInput.manifest);
+    const withCourseChange = prepareCandidate(
+      {
+        ...completeInput,
+        baseline: { ...completeInput.baseline, manifest: courseManifest },
+        manifest: courseManifest,
+      },
+      presentation,
+    );
+    expect(fingerprints(withCourseChange)).toEqual(previous);
   });
 
   it("blocks private contact inputs before any handoff or rendering", () => {

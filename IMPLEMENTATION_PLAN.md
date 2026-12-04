@@ -231,6 +231,18 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M2-09 private PDF review tooling checkpoint
+
+December 4, 2026. Reused the approved T14 React guidance, T15 bundled Next.js
+16.4.6 routing documentation, T20 local Git and T21 verification tools. Node
+22.23.3, npm 10.9.9, Playwright Core 1.64.1 and Chromium 156.0.8078.4 were
+available. The checkout's PDF verifier environment resolves to Python 3.14.10.
+The isolated rehearsal reused the retained M1-17 Python 3.14.5 environment and
+verified pypdf 6.21.1 there before executing PDF inspection. The installed
+macOS `sips` command supplied local pagination evidence. The available
+Skills, plugins and MCP tools offered no additional prerequisite. No new tool,
+installation, connection or credential decision was needed. [Verification](docs/verification/M2-09.md)
+
 ### M1-16 targeted Week 5 acceptance (D164)
 
 December 2, 2026. The owner authorized the two recorded Week 5 questions once
@@ -4267,8 +4279,10 @@ review the path.
    and confirm the same deployment will be promoted. No independent deploy.
 3. **PDF artifact availability.** The current Actions artifact retention is
    14 days. Prefer verified approved candidate or retained PDF bytes. Confirm
-   the simplest owner-controlled location for the matching approved artifacts
-   and receipts. Check current inputs, paths, manifest and digests before reuse.
+   the owner-controlled location for the matching approved artifacts and
+   receipts. M2-09 documents an owner-only archive outside the checkout with
+   the matching PDFs, manifest and final receipt grouped by exact release
+   revision. Check current inputs, paths, manifest and digests before reuse.
    If a required artifact cannot be verified or recovered after expiry, render
    from the exact approved inputs. Repeat visual review only where presentation
    inputs materially change or visual equivalence cannot be established.
@@ -4773,12 +4787,14 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M2-09 — Review and reuse candidate CV PDFs
 
-**Epic:** E3 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-02, M1-03, M2-04 · **Effort:** 6–10 h.
+**Epic:** E3 · **Milestone:** M2 · **Priority:** P1 · **Status:** Done · **Prerequisites:** M1-02, M1-03, M2-04 · **Effort:** 6–10 h.
 
 - **Objective and reuse** — Use the existing print components, Playwright generator/verifier and PDF manifest contracts to deliver three actual private review PDFs and reusable verified artifacts.
 - **Scope** — Reuse the actual print path in the private review workspace and add links or paths for all three candidate PDFs to the handoff. Preserve the existing source/locale/translation/template fingerprint and record verified file digests. Reuse existing verified bytes per locale. Render only where a current, verified file is unavailable. Course- and project-only updates reuse unchanged CV files. Keep the matching approved files and receipt available beyond the temporary Actions window as needed. Verify the final artifact in M2-10 even when no PDF rendering was needed. No runtime PDF API.
 - **Acceptance** — The owner can inspect all three candidate A4 files. A translation-only change invalidates only locales whose verified inputs change. Course-only input reuses all three files. Approval metadata alone does not force regeneration. Stale or tampered candidates cannot enter a release manifest.
 - **Verification and done** — Compare one changed and one unchanged fingerprint scenario, exercise a tampered candidate, and review pagination and localized text when changed. Record the before/after manifest and reusable bytes for the affected candidates. **Assistance:** T20, T21.
+- **Local evidence** — The integrated M2-04 handoff contains the exact snapshot, three private website URLs and three verified A4 files. The unchanged and Italian-only rehearsals exercised byte reuse and selective rendering. The approved artifacts and production gates were preserved. [Verification and review instructions](docs/verification/M2-09.md)
+- **Owner acceptance** — On December 4, 2026, the owner accepted the technical implementation and visual review of all three localized CV pages and candidate PDFs. The synthetic review carried neither editorial approval nor publication authorization. M2-09 is complete. M2-08 is next when separately authorized.
 
 #### M2-08 — Prepare and visually review course changes
 
@@ -4987,7 +5003,7 @@ task-level evidence and check only affected risks.
 - [ ] **AC-01 — Canonical sources and approval boundary.** M0-02, M0-03, M0-10, M2-08, M3-05, M3-07. Reuse validated CV/course and template-exclusion evidence. Pending approved-project adapter and cross-surface exclusion checks.
 - [ ] **AC-02 — Actual CV/course review and exact revision approval.** M0-06, M0-08, M2-04, M2-08, M2-12. Verify rendered previews, exact review binding, stale input rejection and public draft exclusion. Existing localized pages and course anchors are accepted.
 - [ ] **AC-03 — Changed usability and basic crawlability.** M0-05, M0-07–M0-09, M3-06, M4-01, M4-02. Reuse the accepted [Lighthouse evidence](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review). Pending crawler files and focused checks of changed project and editorial journeys.
-- [ ] **AC-04 — Candidate PDFs and verified artifact reuse.** M1-01–M1-03, M1-18, M2-09, M2-10, M2-12. Existing three PDFs and manifest are verified. Pending private candidate review, fingerprint-based reuse and exact new-artifact receipt.
+- [ ] **AC-04 — Candidate PDFs and verified artifact reuse.** M1-01–M1-03, M1-18, M2-09, M2-10, M2-12. The three public and three private candidate PDFs are verified, and the owner accepted the private candidate review workflow and visuals. The exact final release-artifact receipt and integrated release acceptance remain pending.
 - [ ] **AC-05 — Incremental contextual indexing.** M1-04–M1-08, M2-01, M3-07. Existing Python/Voyage pipeline and immutable releases are verified. Pending changed-group and compatible reuse evidence in isolated PostgreSQL/pgvector.
 - [ ] **AC-06 — Coherent protected publication and safe recovery.** M1-18, M1-19, M2-02, M2-03, M2-10, M2-12. Reuse the [accepted production path](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance). Pending routine exact-artifact preparation, promotion/rollback rehearsal and revocation enforcement against older retrieval and static surfaces.
 - [ ] **AC-07 — Gemini, limits and grounded citations.** M1-10–M1-16, M3-07, M4-03. Reuse verified Gemini, budget/streaming and CV/course citation evidence. Pending project citation and maintenance checks. Public terms and audience findings remain open. OpenAI is optional.

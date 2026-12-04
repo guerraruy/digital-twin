@@ -52,9 +52,17 @@ export async function checkArtifactBytes(
   root: string,
   entry: PdfEntry,
 ): Promise<string> {
+  return (await readPdfArtifact(root, "public/cv", entry)).path;
+}
+
+export async function readPdfArtifact(
+  root: string,
+  directory: string,
+  entry: PdfEntry,
+) {
   if (!ownedPdfName.test(entry.filename))
     throw new Error("Unsafe PDF filename");
-  const path = await safePdfPath(root, `public/cv/${entry.filename}`);
+  const path = await safePdfPath(root, `${directory}/${entry.filename}`);
   const info = await lstat(path);
   if (
     !info.isFile() ||
@@ -63,7 +71,10 @@ export async function checkArtifactBytes(
   )
     throw new Error("Missing or invalid PDF artifact size");
   const bytes = await readFile(path);
-  if (artifactDigest(bytes) !== entry.artifactSha256)
+  if (
+    bytes.length !== entry.byteLength ||
+    artifactDigest(bytes) !== entry.artifactSha256
+  )
     throw new Error("Corrupt PDF artifact");
-  return path;
+  return { path, bytes };
 }

@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import {
   lstat,
@@ -13,6 +13,7 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { stopOwnedProcess } from "../lib/pdf-browser.ts";
 import { byteHash, type Candidate } from "./candidate.ts";
 
 const sharedDirectories = [
@@ -49,7 +50,9 @@ const stagedRoutes = {
   "scripts/cv-review/preview-layout.tsx": "app/[locale]/layout.tsx",
   "scripts/cv-review/preview/page.tsx": "app/[locale]/cv/page.tsx",
   "scripts/cv-review/local-next.config.mjs": "next.config.mjs",
+  "scripts/cv-review/preview/print/page.tsx": "app/[locale]/cv/print/page.tsx",
 };
+const printRoute = "scripts/cv-review/preview/print/page.tsx";
 const releaseInputs = [
   "app/[locale]/layout.tsx",
   "app/[locale]/cv/page.tsx",
@@ -100,14 +103,18 @@ export async function readRegular(root: string, path: string) {
   return readFile(absolute);
 }
 
+export async function readPrivate(workspace: string, file: string) {
+  const metadata = await lstat(join(workspace, file));
+  if ((metadata.mode & 0o077) !== 0 || metadata.uid !== process.getuid?.())
+    throw new Error("Review records must be owner-only files.");
+  return readRegular(workspace, file);
+}
+
 export async function readPrivateJson(
   workspace: string,
   file: string,
 ): Promise<unknown> {
-  const metadata = await lstat(join(workspace, file));
-  if ((metadata.mode & 0o077) !== 0 || metadata.uid !== process.getuid?.())
-    throw new Error("Review records must be owner-only files.");
-  return JSON.parse((await readRegular(workspace, file)).toString("utf8"));
+  return JSON.parse((await readPrivate(workspace, file)).toString("utf8"));
 }
 
 export async function writePrivate(
@@ -133,7 +140,7 @@ async function sourceTree(root: string, directory: string): Promise<string[]> {
   return result.flat();
 }
 
-export async function presentationFiles(root: string) {
+export async function presentationFiles(root: string, withPdfs = true) {
   const directoryFiles = (
     await Promise.all(
       sharedDirectories.map((directory) => sourceTree(root, directory)),
@@ -141,7 +148,9 @@ export async function presentationFiles(root: string) {
   ).flat();
   const files = [
     ...sharedFiles,
-    ...Object.keys(stagedRoutes),
+    ...Object.keys(stagedRoutes).filter(
+      (file) => withPdfs || file !== printRoute,
+    ),
     ...releaseInputs,
     ...directoryFiles,
   ];
@@ -154,7 +163,7 @@ export async function presentationFiles(root: string) {
   );
 }
 
-type Presentation = Awaited<ReturnType<typeof presentationFiles>>;
+export type Presentation = Awaited<ReturnType<typeof presentationFiles>>;
 
 export function presentationIdentity(files: Presentation) {
   return Object.fromEntries(
@@ -198,6 +207,7 @@ export async function servePreview(
   files: Presentation,
   candidate: Candidate,
   port: number,
+  render?: (origin: string) => Promise<void>,
 ) {
   // A fresh run directory prevents an existing Next.js cache or running server
   // from being reused for a different candidate. Only this invocation removes it.
@@ -268,18 +278,52 @@ export async function servePreview(
         },
       },
     );
+    const exited = once(child, "exit");
     const stop = () => child.kill("SIGTERM");
     process.once("SIGINT", stop);
     process.once("SIGTERM", stop);
     try {
-      const [code, signal] = await once(child, "exit");
+      if (render) {
+        const origin = `http://127.0.0.1:${port}`;
+        await Promise.race([
+          waitForPreview(origin, child),
+          exited.then(() => {
+            throw new Error("The private print preview failed to start.");
+          }),
+        ]);
+        await render(origin);
+        return;
+      }
+      const [code, signal] = await exited;
       if (code !== 0 && signal !== "SIGTERM" && signal !== "SIGINT")
         throw new Error("The local CV review server stopped with an error.");
     } finally {
       process.off("SIGINT", stop);
       process.off("SIGTERM", stop);
+      if (child.pid) await stopOwnedProcess(child);
     }
   } finally {
     await rm(runtime, { recursive: true, force: true });
   }
+}
+
+async function waitForPreview(origin: string, child: ChildProcess) {
+  const deadline = Date.now() + 30000;
+  while (
+    child.exitCode === null &&
+    child.signalCode === null &&
+    Date.now() < deadline
+  ) {
+    try {
+      const response = await fetch(origin, {
+        redirect: "manual",
+        signal: AbortSignal.timeout(1000),
+      });
+      await response.body?.cancel();
+      return;
+    } catch {
+      await new Promise((accept) => setTimeout(accept, 100));
+    }
+  }
+  throw new Error("The private print preview failed to start.");
 }
