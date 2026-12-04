@@ -1,8 +1,10 @@
 # Implementation Plan — Digital Twin CV/Portfolio
 
-**Planning baseline:** October 18, 2026; [Technical Specification V1.10](TECHNICAL_SPECIFICATION.md).
+**Current roadmap:** December 4, 2026. [Technical Specification V1.11](TECHNICAL_SPECIFICATION.md). The public technical MVP was accepted December 2, 2026. [Release evidence and unresolved findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
+
+**Historical planning baseline:** V1.10, October 18, 2026. The checkpoint below records the status before final public acceptance. See the M1-19 task and the MVP checklist for the accepted outcome.
 **Agent policy:** [AGENTS.md](AGENTS.md).
-**Status:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; M1-09 and M1-10 are `Completed` under D109/D111/D112; M1-11 is `Completed` under D118 after the successful authorized diagnostic smoke; M1-12 is `Completed` under D124: accepted D122 Redis evidence, D123 cost/production/privacy contracts and verified official Gemini whole-input counting with one successful synthetic count-only request; production activation settings remain separate; M1-13 is `Completed` under D126 after grounded answer/citation validation and 918 passing offline tests; M1-14 is `Completed` under D128 after safe POST/SSE transport, 971 passing offline tests and successful dynamic-route build; M1-15 is `Completed` under D163 with final owner acceptance; M1-16 is `Completed` under D166 with six of six evaluation cases accepted; M1-17 is `Completed` under D167 following the credential-free local validation rehearsal and D08 reassessment. Hosted Actions execution remains pending under H7. M1-18 is `Completed` under D168 with an independently verified protected release artifact and receipt. M1-19 is `In progress` under D169 with Production configuration and verified artifact staging preparation. MVP/V1 release checklists remain pending.
+**Historical status snapshot:** M0-01 is `Done` with the explicit scoped temporary security acceptance recorded in D08. M0-02 is `Done` with approval/setup and verification recorded in D09/D10. M0-03 is `Done` with the reused-tooling checkpoint D11 and contract/CLI verification. M0-04 is `Done` with explicit Stage B editorial approval, two registered sources and verification recorded in D12 and its report; M0-05 is `Done` with dependency approval and verified locale/browser behavior recorded in D14; M0-06 is `Done` with explicit revision-bound owner approval and full verification recorded in D16; M0-07 is `Done` following explicit final owner visual approval and final verification (D22); M0-08 is `Done` after explicit final owner visual/editorial approval and fresh completion checks, including Italian Learning progress (D26); M0-09 is `Done` after explicit final owner visual approval and fresh Stage B acceptance checks (D29); M0-10 is `Done` following explicit final owner technical approval and fresh acceptance verification (D33), including the uv_build packaging correction; M1-04 is `Done` following explicit final owner technical approval and fresh acceptance verification, including B01 closure (D39); M1-01 is `Done` following explicit final owner visual/technical acceptance and fresh verification (D45); M1-02 is `Done` following explicit final owner visual/technical approval, PDF-B01 resolution and final acceptance checks (D49); M1-03 is `Done` following explicit final owner approval and acceptance verification (D52); M1-05 is `Done` under explicit final owner approval D57 after passing fresh offline acceptance and accepting D56 live evidence; M1-06 is `Done` under explicit final owner approval D77 after independent acceptance review, fresh offline regressions and the two successful D76 isolated builds (416 acceptance SQL cases); M1-07 is `Completed` under final owner acceptance D98: original acceptance criteria satisfied by D94 synthetic failure/idempotence evidence, D95 preparation, D96 persistent storage verification and D97 real publication/read-back; M1-08 is `Completed` under D102, combining accepted D101 real SQL acceptance with successful backup, persistent migration/retrieval and unchanged-corpus verification; M1-09 and M1-10 are `Completed` under D109/D111/D112; M1-11 is `Completed` under D118 after the successful authorized diagnostic smoke; M1-12 is `Completed` under D124: accepted D122 Redis evidence, D123 cost/production/privacy contracts and verified official Gemini whole-input counting with one successful synthetic count-only request; production activation settings remain separate; M1-13 is `Completed` under D126 after grounded answer/citation validation and 918 passing offline tests; M1-14 is `Completed` under D128 after safe POST/SSE transport, 971 passing offline tests and successful dynamic-route build; M1-15 is `Completed` under D163 with final owner acceptance; M1-16 is `Completed` under D166 with six of six evaluation cases accepted; M1-17 is `Completed` under D167 following the credential-free local validation rehearsal and D08 reassessment. Hosted Actions execution remains pending under H7. M1-18 is `Completed` under D168 with an independently verified protected release artifact and receipt. M1-19 is `In progress` under D169 with Production configuration and verified artifact staging preparation. MVP/V1 release checklists remain pending.
 
 This document itself authorizes no implementation, installation, account connection,
 paid API call, infrastructure provisioning, publication, or deployment. It records
@@ -107,15 +109,19 @@ The [mandatory tooling policy in AGENTS.md](AGENTS.md#mandatory-implementation-t
 governs every Codex session and all M0–M4 tasks. **This checkpoint is a prerequisite
 to M0-01 and to starting each subsequent implementation task**, in addition to
 existing task dependencies and separate owner authorization to implement. It adds
-no task ID, deliverable scope, or estimate. Apply it proportionately:
+no task ID, deliverable scope, or estimate. If the existing approved tools
+suffice within unchanged scope and permissions, record their reuse briefly
+against the task and proceed under its existing authorization. No new owner
+decision or full recommendation table is needed for routine reuse. Apply the
+following steps proportionately:
 
 1. **Discover/research:** Read applicable project documents and task requirements;
    inspect the current environment and research relevant official sources/trusted
    registries. Reuse still-valid evidence, checking relevant changes and new tools.
    Refresh at milestone entry or materially different needs. Record unavailable
    research capabilities and unresolved facts instead of guessing.
-2. **Evaluate/recommend:** Present the concise recommendation table required by
-   AGENTS.md with benefits, task mappings, sources/publishers, installation scope,
+2. **Evaluate/recommend:** For materially new tool proposals, present the concise
+   recommendation table required by AGENTS.md with benefits, task mappings, sources/publishers, installation scope,
    permissions, security/privacy, compatibility, maintenance/license, and costs.
    Separate usable existing tools, uninstalled/unconnected options, new installation
    recommendations, and rejected candidates. State when approved tools suffice.
@@ -3988,29 +3994,89 @@ compatibility and browser verification are complete; the investigated lint-tool
 security disposition is accepted under D08 for M0-01 local tooling only. No paid API calls, external connections or deployment
 are authorized.
 
+### 1.7. Post-MVP Tooling & Skills Assessment
+
+Reviewed December 4, 2026 before defining M2–M4. Inspected the session's exposed
+Skills, plugin/MCP tool catalog, repository tooling, prior setup evidence and
+official sources. Official documentation access is available. The catalog
+exposes no connected GitHub, Supabase or Vercel execution tools for this task.
+Existing Git, Node/npm and uv report Apple Git 2.50.1, Node 22.23.3,
+npm 10.9.9 and uv 0.12.3. The locked Next.js docs, `playwright-core` and Python
+environment are present locally. Historical evidence verifies the scoped hosted
+Actions/Vercel path and selected tools. It does not show current remote
+entitlements, credential validity or available retention. This planning review
+used no account or provider credentials. GitHub CLI, standalone Vercel CLI and
+`psql` were not on the inspected PATH. Vercel CLI is pinned in the verified job.
+
+| Tool / availability | Purpose and task mapping | Scope, permissions, risk and cost | Recommendation |
+| --- | --- | --- | --- |
+| T19 · Native project Skills, OpenAI. Codex CLI 0.174.0 present. `update-cv`, `manage-courses`, `publish-content`, `manage-projects` are planned. [Codex Skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Codex CLI source and Apache-2.0 license](https://github.com/openai/codex) | M2-04, M2-11, M2-12, M3-08. Turn short owner requests into guarded, repeatable workflows. | Repo scope. Native discovery loads `.agents/skills/<name>/SKILL.md` from the cwd up to the repo root. First-party mechanism with no additional install, connector or separate service fee. Instructions run under the session's existing permissions and data rules. Author workflow Skills locally and keep them English, small, reviewed and script-backed. Preserve existing approval gates. | **Strongly recommended** after implementation authorization. |
+| T14/T15 · React Skill and bundled Next.js 16.4.6 docs, Vercel. Installed and previously approved. [Vercel agent-skills](https://github.com/vercel-labs/agent-skills) · [Next.js source](https://github.com/vercel/next.js) · [Next metadata routes](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap) | M2-04, M2-08, M3-06, M4-01, M4-02. Real components, localized routing and crawler files. | Project scope. MIT upstreams. Read relevant pinned rules/docs and actual code. The version-matched docs govern implementation with existing permissions and tools. | **Strongly recommended** reuse. |
+| T20 · Local Git review/isolation, Git project. Git and existing diff/read tools available. [Git worktree](https://git-scm.com/docs/git-worktree) · [Git source and GPL-2.0 terms](https://git-scm.com/about/free-and-open-source) | M2-04, M2-08, M2-12, M3-04–M3-06, M3-08. Compare small changes, isolate review inputs and pin a selected source revision. | Local repo scope. No credential/fee for local Git, no new install. Worktrees share Git metadata. Use private directories and control transfers. GitHub reading needs owner-authorized repository access and scope; Prefer an existing checkout with current permissions. | **Strongly recommended** reuse. |
+| T21 · Locked application and verification tools. Microsoft Playwright, Astral uv, Vitest/pytest and existing project TypeScript/Python entry points. [Playwright](https://github.com/microsoft/playwright) · [uv](https://github.com/astral-sh/uv) · [Vitest](https://github.com/vitest-dev/vitest) · [pytest](https://github.com/pytest-dev/pytest) | M2-01–M2-03 and M2-09/M2-10, M3-05–M3-07, M4-01–M4-06. Reuse local PDF checks, contextual Python tests, isolated database fixtures and browser smoke. | Project-local locked paths. Playwright uses Apache-2.0, uv MIT/Apache-2.0, and Vitest and pytest MIT. No new framework. Use existing browser/prepared isolated database only in the approved test scope. Do not incur provider calls in baseline checks. Future setup or network use follows Section 1.4. | **Strongly recommended** reuse. |
+| T22 · Existing protected Actions, Vercel release tools and restricted Supabase/Voyage/Gemini/Upstash paths. GitHub, Vercel and existing providers. [Actions manual dispatch](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) · [Vercel staged promotion](https://vercel.com/docs/deployments/promoting-a-deployment) · [Approved service constraints](docs/hosted-mvp-release.md#free-tier-fit-and-optional-changes) | M2-03, M2-10, M2-12, M3-07 and M4 operations. Real artifact/rollback evidence, read-only RPC verification, current credential and provider limits. | Existing project/account scope. Managed terms and existing pinned tooling. Restricted credentials with owner-operated actions where required. Recheck account allowances, expiry, retention, privacy and spending before related execution. Provider calls, hosted rehearsal, promotion and operational changes each require applicable authorization. | **Strongly recommended** reuse within existing authority. No upgrade or new plan. |
+| Optional candidates · GitHub CLI or GitHub MCP, GitHub. CLI absent from PATH. Official MCP source reviewed, with no active connection in this session. [GitHub CLI source](https://github.com/cli/cli) · [GitHub MCP server](https://github.com/github/github-mcp-server) | Possible M3-04 repository inspection or M2-10 workflow convenience if a concrete access gap arises. | MIT, maintained upstreams. Local CLI install and repo access, or local/container/remote MCP setup plus GitHub authentication. Read-only MCP mode still exposes selected private data through network tools. Adds credential scope, remote processing and maintenance. Review service eligibility/payment requirements if reconsidered. | CLI **optional** if needed. MCP **not recommended** for current scope. Neither approved for setup. |
+| Optional candidates · Additional SEO, test automation, CMS or diagnostics integrations. Built-in creator/installer and Sites/Pages capabilities are visible in this session. | No unmet tooling need for M2–M4. | Extra hosted services, publication paths or generated assets would add accounts, permissions, maintenance or data flows. Local code-backed workflows and existing checks already cover the planned work. | **Not recommended** for current scope. |
+
+The current session lists the existing repository Skill
+`vercel-react-best-practices` at its project path. Section 1.6 records its
+previous native discovery as enabled with repository scope. Official discovery
+documentation agrees with the existing layout. In implementation, verify
+native listing and invocation for the new names in a fresh session in the
+owner's supported Codex client, including non-English requests. Keep the four
+Skills free of embedded credentials and use deterministic project scripts for
+validation, indexing and publication. Skill discovery or invocation provides no
+extra permission. No new Skill was created or activated for this plan.
+
+**Decision register:** D170 records the owner's December 4 roadmap direction and
+documentation-only authorization. Existing approved tooling suffices for the
+proposed work. T19 plans four repo-authored Skills and requests no installation.
+T20–T22 recommend existing paths within prior scopes. The assessment grants no
+new tool, service, credential, hosted operation or provider authorization.
+Record exact future decisions and setup evidence here under Section 1.4. The recommended first implementation task uses available local tools.
+
+**D171 approval with refinements:** The owner approved the V1.11 scope, roadmap
+mapping and four planned repository Skills. The owner directed CV page and PDF
+review first, an early publication feasibility check, lightweight tooling and
+approval handoffs, and a documentation-only commit and push. Implementation and
+hosted release operations remain for separate authorization.
+
+### 1.8. Reusable implementation and remaining gaps
+
+| Area | Verified in repository or accepted evidence | Planned delta |
+| --- | --- | --- |
+| CV and translations | Canonical parser/Zod and stable IDs, three Git-versioned bundles, `translate:cv` field synchronization, draft and release validators, readable `review:translations`, exact field and bundle review hashes. [Editorial workflow](README.md#cv-locale-bundles-and-editorial-review) | Scope natural-language edits and show actual local draft views. Public `getPublicCv` requires approved current bundles. The existing derived Markdown review is text-only. |
+| Courses | Manifest gate, authoring template, structured modules and real progress/completion/exercise evidence, optional approved certificate, localized course pages and anchors. [Course authoring](README.md#course-validation-and-publication-contracts-m0-03) · [M0-08 evidence](docs/verification/M0-08.md) | Private visual review for unapproved additions and changes, managed withdrawals and Skills. |
+| PDF and preview | Shared CV print component, local/CI Playwright A4 generation, fingerprinted files, exact manifest and final-build delivery check. Protected accepted staging. `reuse_pdfs` in the MVP stage script verifies bytes from a specific accepted artifact. [PDF verification](docs/verification/M1-03.md) · [Hosted preparation](docs/verification/M1-18.md#accepted-standalone-release) | Local candidate PDFs, reusable inputs and generalized per-locale verified reuse across routine revisions. Current public print/PDF paths require approved translations. |
+| Ingestion and releases | Canonical CV/course Python normalization, ordered contextual groups, Voyage `voyage-context-4`/1024, PostgreSQL/pgvector with immutable versions/ready releases and guarded publication/read-back. `index_corpus` reuses an identical ready release. Changed releases currently plan all groups. [First real publication](docs/verification/M1-07-first-real-publication.md) · [Indexing operations](docs/indexing-setup.md) | Complete group-aware incremental reuse, bounded publication plan, safe multi-attempt lifecycle and approved project adapter. |
+| Runtime retrieval and citations | Restricted release/fingerprint-scoped RPC, current publication filtering, server-resolved localized CV/course citations with actual anchors, Gemini and six accepted multilingual cases. [RPC](docs/retrieval-rpc.md) · [Citations](docs/verification/M1-10.md) · [Evaluation](docs/verification/M1-16.md#live-result-and-final-acceptance) | Project evidence kind/anchors and focused changed-case evaluation. Hosted fixed-vector RPC/grant read-back and TypeScript integration are reusable diagnostics. No supported general-purpose semantic inspection CLI or online Inspector. |
+| Release and recovery | Protected Actions path, exact D97 corpus read-back, verified prebuilt upload, staging with no custom alias, owner-operated promotion, protected chat-disabled fallback. Hosted scripts pin specific corpus IDs, revisions and artifacts for M1, with 14-day Actions artifacts. [Accepted production evidence](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance) · [Recovery runbook](docs/hosted-mvp-release.md#5-stop-revert-or-deactivate-chat) | Generalize receipt-bound preparation/reuse, protection, promotion and rollback eligibility. Establish recovery when retained artifacts have expired or an old deployment contains revoked content. |
+| Spending and credentials | Request and provider ceilings, counted Gemini input, shared Upstash admission and persistent spending ledger, fail-closed paths, JWT renewal and safe owner read-back. [Spending evidence](docs/verification/M1-12.md) · [Runtime JWT renewal](docs/hosted-mvp-release.md#issue-and-renew-the-restricted-runtime-jwt) | Document routine credential and quota maintenance and address observed diagnostic gaps. Preserve open terms and provider-audience findings. |
+| Portfolio and tooling | Existing home/CV/course presentation, locale/theme navigation, `TwinNetwork` visualization and native project Skill. [Lighthouse and owner acceptance](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review) | Conditional approved projects, project preview and source contract, four workflow Skills, and sitemap/robots. |
+
 ## 2. Scope, ownership, and execution rules
 
 ### 2.1. Product boundary
 
-Deliver M0 and the functional M1 MVP before M2–M4. V1 adds incremental immutable
-releases, a tested OpenAI alternative, multilingual evaluation, an owner-only
-Inspector, and operational polish. The MVP already needs genuine CV/course
-ingestion, manifest-approved sources, valid citations, basic immutable release
-boundaries, three PDFs, privacy, and minimum security/cost controls. It may use a
-simple full-rebuild corpus workflow before M2 optimizes it.
+M0–M1 are the accepted technical MVP baseline. The new V1 scope prioritizes
+revision-bound CV/course maintenance and coordinated publishing, generic
+approved projects from selected local/GitHub repositories, and essential
+operations. Gemini remains the configured provider. Publication requires
+editorial approval and distinct release authorization. No real project is
+preapproved or needed for technical acceptance.
 
-Excluded throughout this plan: GitHub source ingestion, project cases/pages,
-automatic Udemy access, arbitrary file/URL ingestion, PDF/DOCX source adapters,
-FastAPI/online Python, CMS, visitor registration, durable chat history, browser
-reindexing, private CV export, speculative adapters, and default reranking or
-autonomous agents. Optional analytics/challenges are not delivery prerequisites.
+Outside V1: raw repository ingestion and synchronization, automatic Udemy
+access, arbitrary file/URL ingestion, PDF/DOCX source adapters, online Python,
+visitor registration, durable chat history, browser reindexing and private
+exports. See Section 3.2 for the optional backlog and owner decisions.
 
 ### 2.2. Non-negotiable rules
 
 - English engineering artifacts; localized product data in `pt-BR`, `it-IT`,
   `en-US`; one canonical CV; reviewed derived translations.
-- Only `sources.yaml` authorizes publication. `learningStatus` describes learning.
+- Only `sources.yaml` authorizes source publication. `learningStatus` describes learning.
   The authoring template never enters registration, routing, translation, or RAG.
+  Isolate draft previews and verify the exact approved revision before release.
 - No invented professional/course facts, completion dates, certificates, metrics,
   or project evidence. Specification examples are not approved content.
 - Exclude personal telephone information at the source, in outputs, logs, and
@@ -4026,22 +4092,23 @@ autonomous agents. Optional analytics/challenges are not delivery prerequisites.
 
 ### 2.3. Human inputs and external dependencies
 
-| Dependency | Needed by | What must be supplied or verified later | Work that can proceed independently |
-| --- | --- | --- | --- |
-| H1: approved professional CV/contact facts | M0-04 | Owner-reviewed résumé facts and explicitly approved public email/profile links, with no private phone data. | Schemas, synthetic fixtures, routing. |
-| H2: real course details and copyright-safe progress | M0-04 | At least one verified title/instructor/URL, original syllabus summary, actual module progress, genuine exercises; certificate/date only when supplied. Full V1 needs all owner-selected courses. | Template and validation; never publish sample facts as real. |
-| H3: editorial translations | M0-06, M2-04 | Reviewed CV translations and UI text; original course language may remain labeled. | Deterministic localization/validation with synthetic fixtures. |
-| H4: AI access and budget | M1-05, M1-11, M1-16; M2-05, M2-06 | Owner-authorized provider accounts/keys, quotas, privacy terms, current costs, spending ceilings; OpenAI key only for its selected/smoke-tested path. | Deterministic provider-boundary tests. |
-| H5: isolated and hosted database | M1-06, M1-07, M1-08 | Working isolated PostgreSQL/pgvector environment, then separately authorized Supabase project and least-privilege credentials. | Schema design/fixtures; do not replace real DB security tests with mocks. |
-| H6: distributed limits | M1-12 | Approved Upstash or equivalent account/configuration and cost budget; deployment must fail closed or disable chat if production limit service is unavailable. | Deterministic quota policy tests; dev-only memory fallback. |
-| H7: GitHub remote and Actions access | M1-17, M1-18, M1-19, M4-04, for hosted Actions execution | Read-only checks on October 19, 2026 verified local Git and origin fetch/push URL https://github.com/guerraruy/digital-twin.git (D06). Configuration is verified; live remote synchronization, successful push history, Actions permissions, protected secrets and hosted workflow readiness are not. Verify the intended revision is available and the authorized Actions setup before hosted execution. This plan changes no Git configuration and performs no push. | Local implementation, workflow authoring, deterministic checks and local artifact verification can proceed when separately authorized; remaining Actions/hosted-readiness requirements block hosted execution, not local development. |
-| H8: owner identity | M3-01 | OAuth app/redirect configuration, stable owner ID allowlist, server secret in protected configuration. OAuth usage does not authorize GitHub ingestion. | Synthetic session/authorization tests. |
-| H9: Vercel project, reachable preview and canonical domain | M1-19, M4-04 | Owner-authorized Vercel project, scoped deploy credentials and runtime environment. Publish through the coordinated GitHub Actions workflow. Use `https://ruyguerra.dev` for the public launch and preserve unrelated DNS records and subdomains. | Build/artifact checks and workflow authoring can precede separately authorized deployment and DNS changes. |
+| Dependency | Needed by | Owner input or operational evidence |
+| --- | --- | --- |
+| H1 — CV facts and professional contacts | M0-04, M2-04 | Existing accepted baseline. New facts or contact changes need explicit owner evidence and review. Use synthetic data for technical cases. |
+| H2 — Course facts, rights and actual progress | M0-04, M2-08 | Existing approved course. New courses or updates need copyright-safe summaries and actual learning/exercise evidence and approved links. |
+| H3 — Localized content | M0-06, M2-04, M3-05 | Review affected locale fields on the exact candidate. Keep labeled original-language syllabi. |
+| H4 — Provider access and cost | M1-05, M1-11, M1-16, M2-01, M4-03 | Existing Gemini/Voyage architecture. Check current availability, terms, audience, quotas, pricing, bounds and authorization before any changed live operation. |
+| H5 — Isolated and hosted database | M1-06–M1-08, M2-01–M2-03, M3-07 | Existing least-privilege hosted path and prior isolated PostgreSQL/pgvector evidence. Verify authorized isolated access and restricted roles before affected integration. |
+| H6 — Distributed limits and ledger | M1-12, M2-10, M4-03, M4-06 | Preserve the accepted Upstash controls and ledger. Fail closed or use the eligible chat-disabled fallback if critical limits cannot be enforced. |
+| H7 — Protected Actions | M1-17–M1-19, M2-10 | Protected hosted runs and artifacts were verified for M1-18/M1-19. Recheck exact remote revision, repository protection, access, artifact retention and job allowances before authorized execution. |
+| H8 — Web Inspector owner identity | Optional former M3-01–M3-03 | Historical dependency. Owner OAuth/allowlist and protected server authentication are deferred with the Inspector. |
+| H9 — Vercel project/domain | M1-19, M2-03, M2-10, M4-06 | Preserve the accepted project, domain and protection. Verify existing scope and account conditions before authorized staging, promotion and rollback. Keep owner-operated steps. |
+| H10 — Selected project access and disclosure | M3-04–M3-08 | Only the owner selects real projects and authorizes private repository access, material sent to Codex, public summaries, provenance, assets and links. Technical work uses synthetic fixtures. |
 
-These are future implementation dependencies, not requests for secrets now.
-Do not print or commit credentials. If an unavailable model/tool would materially
-change architecture, privacy, permissions, or cost, document the finding and ask
-before the affected change; continue unrelated authorized work.
+Local design, fixtures and deterministic checks can proceed independently
+when implementation is authorized. Do not copy credentials into prompts,
+logs or evidence. Address a material change in privacy, cost, architecture or
+access before the affected action.
 
 ### 2.4. Task conventions and definition of done
 
@@ -4054,13 +4121,13 @@ Section 1.4 applies to every task and requires decision/setup evidence before
 using proposed new tools. Update Assistance/evidence with approved tool IDs without
 adding artificial installation tasks or changing product acceptance criteria.
 
-All tasks start `Not started`. In a future authorized phase use `In progress`,
+All revised M2–M4 tasks start `Not started`. Preserve the historical M0–M1 statuses. In an authorized phase use `In progress`,
 `Blocked` with a concrete missing dependency, and `Done` only with recorded evidence.
 For every task, done means its stated observable criteria pass, affected checks
 pass, no unrelated scope is added, engineering text is English, and any new user
 or operator behavior is documented where indicated. Record actual command/test
 paths, outputs or CI links, and limitations in the task's evidence field when
-implemented; all such evidence is currently **pending**. Planned paths are not
+implemented. Evidence for the revised tasks is **pending**. Planned paths are not
 existing files or claims of executed checks.
 
 Apply the mandatory [test evidence retention policy](AGENTS.md#test-evidence-retention-policy)
@@ -4075,64 +4142,156 @@ implementation is included.
 
 ### 2.5. Estimate basis and integration contingency
 
-Ranges assume one engineer familiar with the stack, including implementation,
-the named tests, fixture/isolation work and necessary documentation. The database,
-provider, authentication and CI/release ranges account for real boundary integration,
-not only writing an adapter or YAML file. Simpler content/layout estimates remain
-unchanged; unavailable credentials, editorial review and owner approvals are waiting
-time outside these engineering hours.
-
-Keep a separate **10–15% project-level integration/debugging contingency** against
-the selected task-estimate baseline for unexpected SDK, runner, environment or
-cross-component faults. It is not another task, test suite, or mandatory work quota;
-do not add it again to individual tasks or double-count testing already estimated.
-Re-estimate remaining work after the first real database/provider/CI run. Neither
-task ranges nor contingency are delivery commitments.
+The revised estimates cover focused engineering, the named verification and
+necessary documentation. They exclude owner/editorial waiting, acquisition
+of access, or optional backlog work. They total **100–161 engineering hours**.
+If a separate 10–15% integration contingency is used, apply it once to the
+remaining scope. Re-estimate after the first preview, isolated release checks
+and authorized hosted rehearsal. These ranges are estimates for planning.
 
 ## 3. Epics, milestones, and dependency order
 
 | Epic | Responsibility | Milestones and tasks |
 | --- | --- | --- |
-| E1 — Foundation and public content | Working website, factual/source contracts, approved editorial inputs, reviewed localization | M0-01–M0-06; M2-04 |
-| E2 — Public presentation | Portfolio/CV, course pages, preferences, accessibility and SEO | M0-07–M0-09; M4-01, M4-02 |
-| E3 — Static PDF delivery | A4 print layout, fingerprinted artifacts, validated manifest/downloads | M1-01–M1-03 |
-| E4 — Offline knowledge and corpus | Python adapters/chunks/context embeddings, isolated schema, indexing and release lifecycle | M0-10; M1-04–M1-08; M2-01–M2-03, M2-07 |
-| E5 — Runtime retrieval and assistant | Server retriever/citations, providers, usage controls, grounded streaming/UI and evaluation | M1-09–M1-16; M2-05, M2-06 |
-| E6 — Private diagnostics | Owner authentication, read-only inspect API and UI | M3-01–M3-03 |
-| E7 — Delivery and operations | CI/coherent deployment, safe logs/alerts, release/rollback runbooks | M1-17–M1-19; M4-03, M4-04 |
+| E1 — Foundation and editorial workflow | Factual source contracts, localization, exact-revision review and maintenance | M0-01–M0-06, M2-04, M2-08, M2-11, M2-12, M3-05 |
+| E2 — Public presentation | Portfolio/CV, courses, approved projects, preferences, accessibility and crawlability | M0-07–M0-09, M3-06, M4-01, M4-02 |
+| E3 — Static PDF delivery | A4 print, verified immutable artifacts, candidate review and reuse | M1-01–M1-03, M2-09 |
+| E4 — Offline knowledge and corpus | Approved-source adapters, ordered context groups, storage, immutable releases and recovery | M0-10, M1-04–M1-08, M2-01–M2-03, M3-07, M4-05 |
+| E5 — Runtime retrieval and assistant | Restricted retrieval, citations, provider/limits, transport/UI and quality evidence | M1-09–M1-16, M3-07 |
+| E6 — Curated project portfolio | Owner-selected repository evidence, localized presentation and review | M3-04–M3-06, M3-08 |
+| E7 — Delivery and operations | CI, protected promotion, recovery and operational maintenance | M1-17–M1-19, M2-10–M2-12, M4-03, M4-05, M4-06 |
 
-| Milestone | Exit behavior | Boundary evidence |
+| Milestone | Exit behavior and boundary evidence | Estimated engineering effort |
 | --- | --- | --- |
-| M0 | All three localized public experiences, themes, real approved CV/course, stable module link and working Python normalization CLI | M0 task checks and content/translation review; not yet a functional chat/PDF MVP. |
-| M1 | Functional MVP at a reachable preview/deployment | MVP Acceptance Checklist below, reusing task evidence. |
-| M2 | Reliable incremental releases, rollback, OpenAI alternative, editorial tools and evaluation | M2 contract/DB checks and a compact measured quality report. |
-| M3 | Only allowlisted owner can inspect the same approved retrieval evidence | Auth/API boundary checks and owner/visitor browser journeys. |
-| M4 | Integrated complete V1 | All AC-01–AC-14 in V1 Release Acceptance Checklist with actual evidence. |
+| M0 — Usable foundation | Accepted localized portfolio/CV, real course and anchors, themes and offline normalization. Evidence remains on M0 tasks. | Completed |
+| M1 — Functional MVP | Public website, PDFs and grounded Gemini chat accepted December 2, 2026. Preserve the MVP checklist and unresolved findings. | Technically completed |
+| M2 — Content Management & Publishing | Exact-revision local CV/course and PDF review, bounded incremental corpus publication, protected release, three fresh-session Skills and a maintenance rehearsal. | 54–86 h |
+| M3 — Projects & GitHub Integration | Generic pinned repository review, curated localized project pages and evidence with citations, conditional discovery, and the fourth Skill. Synthetic evidence is sufficient, with zero real published projects allowed. | 30–46 h |
+| M4 — Maintenance & Operational Improvements | Credential/recovery runbook, practical diagnostics and provider budgets, crawler routes, affected accessibility fixes and integrated V1 evidence. | 16–29 h |
 
-Suggested dependency-respecting sequence:
+Recommended order:
 
-1. Build M0 contracts and approved content in their prerequisite order; M0-05
-   routing can start after M0-01. Reviewed bundles feed M0-07/M0-08 public pages
-   and M0-09 themes. M0-10 provides the real offline normalization CLI.
-2. PDF path: M1-01 → M1-02 → M1-03. Knowledge path: M0-10 → M1-04, then
-   M1-05 embedding and M1-06 database, both required by M1-07 indexing → M1-08
-   restricted RPC → M1-09 runtime retrieval → M1-10 verified links. Provider
-   M1-11 and controls M1-12 join those paths at M1-13 grounded results → M1-14
-   transport → M1-15 public chat → M1-16 measured baseline.
-3. Start M1-17 CI validation once its foundation/PDF prerequisites exist; it need
-   not wait for chat or paid accounts, and later tests use the same workflow.
-   M1-18 adds coordinated corpus/PDF/final-build preparation after indexing/RPC
-   exists. M1-19 waits for that artifact path plus chat/evaluation and deploys it
-   through Actions, then demonstrates the integrated MVP. None depends on M2–M4.
-4. After the demonstrated MVP, M2-01 incremental reuse → M2-02 atomic concurrent
-   preparation → M2-03 rollback/retention completes release reliability. M2-04
-   editorial automation and M2-05 OpenAI reuse existing paths; M2-06 evaluates the
-   hardened result. M2-07 CLI inspection and M3 diagnostics require atomic release
-   semantics, without waiting for unrelated retention cleanup. M4-04 combines
-   the tested rollback path with V1 polish/operations in the existing deployment flow.
+1. Start **M2-04** with the read-only publication feasibility review in
+   Section 3.3, then prove local CV preview with strict public approval.
+   Prefer **M2-09 immediately next** so the CV page and PDF handoff is complete
+   before **M2-08** course review. The dependency chain for corpus work remains
+   M2-01 → M2-02 → M2-03. Both lines join at M2-10 for protected publication,
+   then M2-11 for integrated Skill discovery and M2-12 for the joined rehearsal.
+2. Follow M3-04 pinned repository inspection → M3-05 contract/locales → M3-06
+   actual page and conditional discovery → M3-07 retrieval/citations →
+   M3-08 Skill/handoff. A real project decision is optional and separate.
+3. M4-01 and M4-02 consume the changed presentation. M4-03 reuses the release
+   and spending boundaries. M4-05 assesses current CLI diagnostics. M4-06
+   consolidates renewal and recovery and closes the V1 checklist from evidence.
 
-This is logical work ordering, not authorization to spawn agents or perform work
-concurrently. Every task's explicit prerequisites below control execution.
+### 3.1. Prior-to-revised roadmap mapping
+
+M0-01–M1-19 and their task evidence are preserved. For the prior task
+definitions, see `git show b9e2650:IMPLEMENTATION_PLAN.md`. Retired IDs stay
+reserved. Optional backlog items require separate authorization.
+
+| Former task | Revised disposition |
+| --- | --- |
+| M2-01 — Context fingerprints and embedding reuse | Retained as M2-01. |
+| M2-02 — Atomic, concurrent release preparation/promotion | Retained as M2-02 for corpus admission. Hosted staging and promotion go to M2-10. |
+| M2-03 — Rollback, retention and cleanup | Retained as M2-03 for eligibility, retention and withdrawal. Automatic destructive cleanup is deferred. |
+| M2-04 — Editorial translation automation | Retained as M2-04 and expanded to exact CV review. New M2-08 adds course review and M2-09 covers candidate PDFs. |
+| M2-05 — OpenAI alternative | Optional backlog, superseded as a V1 requirement (AC-07). |
+| M2-06 — Expanded multilingual evaluation | No standalone expansion. Keep the baseline and fold affected cases into M2-12, M3-07 and provider maintenance in M4-03. |
+| M2-07 — CLI retrieval inspection | M4-05 starts with existing-tool sufficiency. A new arbitrary-query CLI needs a demonstrated gap. |
+| M3-01 owner web authentication, M3-02 inspection API, M3-03 Inspector UI | All optional backlog, superseded as V1 requirements. AC-09 now covers the generic project capability, M3-04–M3-08. |
+| M4-01 SEO, M4-02 accessibility and cross-browser usability, M4-03 observability and failure limits | IDs retained with basic crawlability, changed-flow improvements and practical provider and log maintenance. |
+| M4-04 — Coordinated release and rollback | Operational controls move forward to M2-02/M2-03/M2-10 and their M2-12 rehearsal. Concise renewal/recovery documentation and integrated V1 evidence go to M4-06. |
+| New owner workflow tasks | M2-09 completes CV/PDF review before M2-08 extends review to courses. M2-11 verifies the three M2 Skills together and M2-12 covers the end-to-end handoff. M3-04–M3-08 add the generic project capability and fourth Skill. |
+
+### 3.2. Optional backlog and decisions still open
+
+Optional backlog: the OpenAI alternative behind `LLMProvider`, authenticated
+read-only online RAG Inspector, online CMS/admin editor, automatic GitHub
+synchronization/webhooks, advanced or hybrid retrieval and reranking without a
+demonstrated need, speculative infrastructure, and automatic destructive
+cleanup. No related features are implied by tool availability or counted toward
+V1 delivery. The earlier web Inspector security requirements and OpenAI
+provider contract still apply if either is later authorized.
+
+- **Owner review and implementation** — Begin only with separately authorized
+  implementation. Confirm factual changes and progress with the owner. One clear
+  owner message can approve and authorize publication of the exact reviewed
+  revision. Select real projects and their disclosure/asset scope
+  only when ready. Work with synthetic evidence can proceed when implementation
+  is authorized without selecting a real project.
+- **Preview/approval binding** — Confirm the simplest nondeployable loopback
+  entry and isolated workspace in M2-04, and the candidate PDF retention and
+  verification handoff in M2-09. Packaging must prove draft exclusion and must
+  keep the current approval/hash contract. Resolve any proposed change to
+  authority, permissions, privacy or retention with the owner before adopting it.
+- **Hosted continuity and withdrawals** — M2-02/M2-03/M2-10 must establish how
+  the restricted publisher, ready release, live approval snapshot and static
+  deployment move together under the existing plan. Verify the available
+  same-artifact staging/promotion/rollback path, recovery if retained inputs
+  expire, and urgent removal when the old static artifact is ineligible. A
+  complete synthetic rehearsal needs no public deployment. Owner action and
+  separate authorization are required for hosted/provider work.
+- **Commercial, privacy and provider audience** — Keep the Vercel Hobby
+  eligibility and processor-terms finding, Voyage opted-in visitor-text
+  retention/use and applicable safeguards, and Gemini public-audience/billing
+  conditions open. Retain the owner's recorded operational acceptance and its
+  evidence limits. Validate applicable terms, free-tier/allowances, billing
+  method/subscription, recurring and variable costs, data handling, credentials,
+  scope and maintenance before activating any material integration or change.
+  There is no default paid upgrade. Keep distributed spending controls and
+  preserve owner-operated execution. [M1-19 findings](docs/verification/M1-19.md#final-owner-decision-and-smoke-disposition) ·
+  [Public acceptance](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
+
+### 3.3. Early M2 publication feasibility
+
+M2-04 begins with a short, read-only review of this proposed path against the
+repository and hosted runbook. Record the intended owner actions and any
+material gap before substantial preview implementation. Reuse the existing
+accounts and release infrastructure. This is part of M2-04, with the release
+preflight and execution checks owned by M2-10. No hosted action is needed to
+review the path.
+
+1. **Owner-operated corpus update.** Reuse the guarded Python indexing and
+   publication logic with an authorized, owner-controlled PostgreSQL connection
+   and existing scoped indexer/publisher roles. Keep database write credentials
+   out of the web runtime and Actions deployment job. The runtime JWT and
+   publishable key are for read-back only. The existing hosted transfer was
+   specific to D97. Confirm how to use the scoped writer for a new approved
+   revision before treating routine publication as available.
+2. **Receipt-bound Actions and Vercel.** Replace the D97 and MVP-specific
+   revision and artifact constants with an exact approved revision and a
+   receipt containing the ready corpus ID, embedding fingerprint, PDF identity
+   and prebuilt artifact digest. Reuse protected manual dispatch and protected
+   unaliased staging. Keep the existing authenticated owner promotion path
+   and confirm the same deployment will be promoted. No independent deploy.
+3. **PDF artifact availability.** The current Actions artifact retention is
+   14 days. Prefer verified approved candidate or retained PDF bytes. Confirm
+   the simplest owner-controlled location for the matching approved artifacts
+   and receipts. Check current inputs, paths, manifest and digests before reuse.
+   If a required artifact cannot be verified or recovered after expiry, render
+   from the exact approved inputs. Repeat visual review only where presentation
+   inputs materially change or visual equivalence cannot be established.
+4. **Credential and limits readiness.** In M2, account for the scoped expiring
+   Vercel token and owner scope, the trusted Supabase signer and restricted JWT
+   renewal path, indexing scope, and existing Voyage/Gemini/Upstash access and
+   limits relevant to the operation. Check planned embedding requests/tokens
+   against the authorized bound and current pricing. Check the runtime pricing
+   table and its validity deadline before a chat-enabled release. Confirm
+   required credentials and pricing stay valid through cutover, or use the
+   documented renewal path, in M2-10 under an authorized scope. M4-06
+   consolidates recurring renewal guidance.
+5. **Current restrictions.** Preserve documented owner-operated steps and
+   unresolved privacy, contractual and provider-audience findings. Reuse the
+   existing decisions and evidence. Revisit only a concrete change in terms,
+   eligibility, scope or risk affecting the operation. No general privacy
+   investigation, provider switch or paid upgrade is needed for the plan.
+
+[Hosted operator runbook](docs/hosted-mvp-release.md) ·
+[Accepted production record](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
+
+This order describes prerequisites. It grants no implementation, release,
+provider, account or delegation authority.
 
 ## 4. Implementation tasks
 
@@ -4598,214 +4757,211 @@ The following checkpoint states are historical and superseded by D57.
 - **Owner-operated smoke accepted:** The owner accepted [both protected smoke results and the Production ledger reconciliation](docs/verification/M1-19.md#owner-executed-hosted-smoke-and-reconciliation). Redis matched both admissions to one visitor bucket, with zero active leases and a USD 0.020330 final delta against the USD 0.04 reservation ceiling. The owner accepted the documented limits on browser timing, citation click-through, UUID correlation and refusal telemetry.
 - **Public release accepted:** The owner promoted and accepted `dpl_2wpiG2XkULhvPkjFjLtc2ijHHrA4` (artifact `15640369923`) at `https://ruyguerra.dev` on December 2, 2026. [Read-only verification](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance) confirmed the Current deployment, DNS/TLS, direct ingress, localized canonicals, basic indexability, and protected fallback. Sitemap and robots coverage remain open in M4-01. The privacy, contractual and provider audience findings remain unresolved.
 
-### M2 — Reliability, incremental indexing, and evaluation
+### M2 — Content Management & Publishing
+
+#### M2-04 — Prepare and visually review exact CV revisions
+
+**Epic:** E1 · **Milestone:** M2 · **Priority:** P1 (first) · **Status:** Not started · **Prerequisites:** M0-02, M0-06, M0-07, M1-01, M1-19 · **Effort:** 8–12 h.
+
+- **Objective and reuse** — Target canonical edits, synchronize changed translation fields, and open the three actual CV pages locally. Reuse `lib/cv`, the existing translation draft/review scripts and `CvDocument`.
+- **Scope** — First record the intended publication path and any blocker from Section 3.3 using local evidence. Use the smallest safe loopback review entry within existing application tooling and a private input snapshot without provider credentials. Keep public validation strict. Present the summary, diff, direct local links, expected translation/PDF/corpus impact and exact candidate revision. Reuse reviewed fields and keep the candidate and approval reference in files. Candidate PDF links or paths are added in M2-09. Publication belongs to M2-10. No separate preview app, CMS, approval database or session management.
+- **Acceptance** — A factual add/update/correction/removal affects only the intended canonical scope and related locale text. All three pages are inspectable before approval. Incomplete translations are labeled during preparation and block the approval candidate. A changed input invalidates the affected approval. A normal public build cannot select the draft loader or include its outputs.
+- **Verification and done** — Compare a synthetic narrow edit and preserved field reviews, open the real three locale views, and test that the public loader rejects the same unreviewed inputs and that the review entry is absent from deployable output. Document the short review handoff. **Assistance:** T14, T15, T19, T20.
+
+#### M2-09 — Review and reuse candidate CV PDFs
+
+**Epic:** E3 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-02, M1-03, M2-04 · **Effort:** 6–10 h.
+
+- **Objective and reuse** — Use the existing print components, Playwright generator/verifier and PDF manifest contracts to deliver three actual private review PDFs and reusable verified artifacts.
+- **Scope** — Reuse the actual print path in the private review workspace and add links or paths for all three candidate PDFs to the handoff. Preserve the existing source/locale/translation/template fingerprint and record verified file digests. Reuse existing verified bytes per locale. Render only where a current, verified file is unavailable. Course- and project-only updates reuse unchanged CV files. Keep the matching approved files and receipt available beyond the temporary Actions window as needed. Verify the final artifact in M2-10 even when no PDF rendering was needed. No runtime PDF API.
+- **Acceptance** — The owner can inspect all three candidate A4 files. A translation-only change invalidates only locales whose verified inputs change. Course-only input reuses all three files. Approval metadata alone does not force regeneration. Stale or tampered candidates cannot enter a release manifest.
+- **Verification and done** — Compare one changed and one unchanged fingerprint scenario, exercise a tampered candidate, and review pagination and localized text when changed. Record the before/after manifest and reusable bytes for the affected candidates. **Assistance:** T20, T21.
+
+#### M2-08 — Prepare and visually review course changes
+
+**Epic:** E1 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M0-03, M0-08, M2-04 · **Effort:** 4–6 h.
+
+- **Objective and reuse** — Reuse `content/courses/_template.md`, `lib/courses`, current completion/exercise validators and `CoursePages` for owner-directed course additions, edits and withdrawals.
+- **Scope** — Prepare revised description/syllabus, recorded module/week progress, actual course completion, approved certificates and genuinely completed exercises, plus correction/removal/revocation. Preserve stable IDs, labeled original-language syllabi, authorized links and the separation between education and employment. Show a short diff/summary and actual detail preview, or listing and unavailable detail after removal. Preserve the approval boundary and report the anticipated corpus change. Excludes automatic Udemy access, proprietary materials and inferred facts.
+- **Acceptance** — A synthetic progress edit remains separate from syllabus and exercises, a new unapproved course previews only locally, and a removal preview shows the correct result. The public route rejects an unapproved source. Course-only edits leave every CV PDF input unchanged. The existing Udemy contract supports manual entry. Consider other providers only when a specific owner-selected course requires it.
+- **Verification and done** — Use existing course semantic checks and a focused real-page preview for the affected states. Record the exact reviewed candidate and document the completion/certificate evidence expectations. **Assistance:** T14, T15, T20.
 
 #### M2-01 — Reuse embeddings with complete context fingerprints
 
-**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-19 · **Effort:** 8–12 h.
+**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-05, M1-07, M1-08 · **Effort:** 8–12 h.
 
-- **Objective/output:** Incremental indexing reuses unchanged embeddings safely and processes all owner-selected approved sources.
-- **Files:** Python indexer/cache/group hashing, source snapshot/revision persistence, focused integration tests.
-- **Steps/bounds:** Snapshot approved normalized source/provenance; cache by effective input/group/fingerprint, preserve immutable document/chunk versions, invalidate every vector affected by an ordered group change. Remove obsolete documents only from new manifests. No chunk-only cache or immediate broad deletion.
-- **Acceptance:** Unchanged run reuses compatible vectors; text/order/preprocessing/model/dimension changes invalidate the appropriate whole group; prior ready releases and versioned citations remain valid.
-- **Verification/rationale:** Deterministic group tests and real DB incremental-run integration with stub embeddings catch stale reuse and publication mutation.
-- **Done/evidence:** Record changed/unchanged/reordered-group outcomes and updated indexing instructions. **Dependencies:** H2 for additional selected sources. **Assistance:** T09/T10.
+- **Objective and reuse** — Extend Python corpus preparation, existing release manifests, contextual grouping, store and provider adapters. An identical ready release already returns with no embedding requests. A changed release currently plans all groups.
+- **Scope** — Classify sources and groups against the current ready release, including changes to inputs, paths, policy or vector space. Report reused/recomputed/removed groups and bounded request/token workload before any provider transmission. Reuse vectors from compatible stored groups in PostgreSQL. Reuse is allowed only where ordered effective input, mapping and the embedding fingerprint match. Keep immutable source/document/chunk identity, provenance and release membership. Recompute every dependent vector in a changed ordered group. Excludes provider changes, reranking, a new indexer, extra cache services, workers or schedulers.
+- **Acceptance** — Identical input uses zero embedding requests. Partial edits reuse compatible vectors and embed only affected groups. Reordering/replacing a group member, or a changed fingerprint, invalidates the applicable reuse. Removed sources do not enter the new release.
+- **Verification and done** — Use deterministic provider requests and persisted release comparisons in isolated PostgreSQL/pgvector. Document the workload summary and incompatibility reasons. Any later live embedding has a separate bound and authorization. **Assistance:** T21.
 
-#### M2-02 — Prepare and promote releases atomically under concurrency
+#### M2-02 — Prepare and admit immutable releases safely
 
-**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-01 · **Effort:** 8–14 h.
+**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-01 · **Effort:** 6–10 h.
 
-- **Objective/output:** Concurrent or interrupted offline runs cannot expose partial releases, mutate published evidence or select a release inconsistent with current source approval.
-- **Files:** existing Python release management, narrow versioned SQL constraints/transaction changes, real DB release integration tests and publication runbook section.
-- **Steps/bounds:** Finalize canonical corpus manifest hash from revisions/policy/fingerprint; validate membership/counts/dimensions/anchors before atomically marking ready. Use a narrowly scoped transaction/lock or equivalent DB guard for competing writers/retries; preserve idempotence and recoverable failed preparations. Recheck current approval and matching ready identity before handing off to the existing M1-18/M1-19 workflow. Marking a corpus ready does not itself switch the website deployment. Do not implement a second scheduler, rollback retention or physical cleanup here.
-- **Acceptance:** Overlapping runs, interrupted writes and retries cannot publish partial membership, overwrite ready rows, bypass revocation, or remove the previous valid release. Only a validated ready release can be selected by the coordinated deploy path; failed work remains non-queryable and diagnosable.
-- **Verification/rationale:** Real isolated DB tests with two controlled writers and failures around the ready transition prove transaction/security semantics; reuse M1-08 approval/RPC negatives instead of another matrix.
-- **Done/evidence:** Record concurrent/failure/retry state outcomes and the ready-to-deploy handoff contract. **Assistance:** T09.
+- **Objective and reuse** — Extend existing guarded Python publication, PostgreSQL transition/RLS, persisted validation and runtime read-back. The single-release transition already locks the target row and validates before marking ready.
+- **Scope** — Use serialized owner operations and existing PostgreSQL safeguards and Actions concurrency controls. Pin the approved source snapshot and previous authority, reconcile uncertain commits by exact release/attempt ID, and make retries safe. Add no new concurrency services or cross-system orchestration. Keep candidate additions isolated until admitted. Protect previous live eligibility during ordinary preparation. Keep explicit revocation durable across failure and prevent stale jobs from restoring it. Keep owner-operated indexing/transfers when the documented constraints require them. No automatic provider retries, schema rewrite or separate hosted worker.
+- **Acceptance** — Concurrent/stale attempts cannot promote mixed inputs or overwrite ready evidence. Wrong fingerprints, drift, failed writes or uncertain outcomes cannot produce a promotable receipt. Uncertain outcomes require read-back before retry. Authorized revocation remains effective after failed preparation.
+- **Verification and done** — Exercise a stale or duplicate attempt and failure or unknown outcome in the real isolated DB. Record what existing safeguards were reused and how release admission hands off to Actions. **Assistance:** T21.
 
-#### M2-03 — Retain safe rollback targets and clean only unreferenced evidence
+#### M2-03 — Verify rollback eligibility and revocation
 
-**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-02 · **Effort:** 8–14 h.
+**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-02, M1-19 · **Effort:** 5–8 h.
 
-- **Objective/output:** Operators can select a compliant matching website/corpus/PDF rollback set and safely retain or remove evidence based on actual deployment references.
-- **Files:** existing Python release/retention commands, reference checks/migrations only as needed, local artifact-selection checks, rollback/cleanup integration tests and runbook.
-- **Steps/bounds:** Track current and retained rollback deployment references using the M1-18 artifact/source/release/PDF identities; define a small documented retention policy. Reject unavailable/incompatible/not-ready targets and any historical site/PDF artifact contradicting current publication/privacy approval. Revocation remains effective in runtime retrieval even for retained releases; a compliant rebuilt artifact is required if an old website could republish revoked/private content. Validate prospective cleanup and delete only data with no current/retained references, guarding against a concurrent publication acquiring references. No broad cascade, scheduled cleanup service or browser controls. Actual hosted rollback continues through the existing Actions path, finalized in M4-04.
-- **Acceptance:** Local rehearsal selects a complete eligible rollback set; revoked/private artifacts are rejected and never restored by historical approval alone. Referenced chunks/revisions/releases survive cleanup; only unreferenced preparation/expired data are removed, and failed cleanup leaves retained targets usable.
-- **Verification/rationale:** Real isolated DB retention/reference/race tests and one controlled rollback-artifact rehearsal establish safety. Reuse M2-02 publication failure tests; M4-04 supplies hosted rollback evidence without duplicating this suite.
-- **Done/evidence:** Record reference/cleanup outcomes and safe/rejected rollback selections plus operator commands; no destructive production experiment. **Dependencies:** Existing deployment records/artifacts, not a new remote or hosting connection for local verification. **Assistance:** T09.
+- **Objective and reuse** — Generalize the existing rollback, protected deployments and chat-disabled fallback into an exact, currently eligible recovery procedure.
+- **Scope** — For ordinary corrections, keep the previous approved deployment and corpus eligible while preparing the replacement. For an explicit withdrawal, suspend eligibility immediately for any target that exposes the withdrawn material. Use existing retained deployments and record enough identity and artifact evidence to verify an eligible fallback before cutover. Check current status and exact artifact content, including static HTML, assets/PDFs, generated URLs and aliases. Rehearse durable RAG revocation, including withdrawal of evidence within a source that will stay published. Use an owner-operated urgent withdrawal route or clean replacement if the previous deployment still exposes removed material. Document what to do when no eligible target exists and how to verify the result. No new retention or cleanup automation and no restoration of revoked approval.
+- **Acceptance** — Ordinary preparation failure preserves the previous eligible release. Withdrawn evidence cannot appear through retained retrieval or a rollback target. An object needed by a retained release remains available. A stale chat-disabled fallback is rejected if it carries withdrawn content. Approving a clean revision cannot re-enable a withdrawn one.
+- **Verification and done** — Rehearse a failed update and removal/rollback against isolated data and candidate artifact inventory. Use protected staging only with separate authorization. Establish the exact operational withdrawal path on existing plan features before enabling routine revocation. **Assistance:** T21, T22.
 
-#### M2-04 — Automate the explicit editorial translation workflow
+#### M2-10 — Coordinate protected publishing of approved revisions
 
-**Epic:** E1 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M0-06, M1-11, M1-19 · **Effort:** 4–7 h.
+**Epic:** E7 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-03, M2-08, M2-09, M1-17, M1-18, M1-19 · **Effort:** 8–14 h.
 
-- **Objective/output:** `translate:cv` updates only changed target-language fields through an explicit budgeted local/CI editorial action.
-- **Files:** `scripts/translate-cv.ts`, translation provider/prompt integration, existing schemas/fixtures and README editorial workflow.
-- **Steps/bounds:** Reuse reviewed unchanged fields, protect canonical values, remove obsolete keys, record prompt/provider versions and mark changes `needs-review`. Preserve previous approved artifacts on errors; require owner review before validation/release. No visitor/build translation or automatic factual changes.
-- **Acceptance:** Only changed fields are proposed; schema success alone does not grant approval; stale/manual translated edits invalidate their review hash; failed translation does not overwrite the canonical CV or approved bundles.
-- **Verification/rationale:** Stubbed editorial integration tests detect merge/review/failure corruption; H3 human review remains necessary.
-- **Done/evidence:** Record incremental/error results and separate translation budget/trigger instructions. **Assistance:** T02/T10; real provider calls only under H4 authorization.
+- **Objective and reuse** — Generalize the revision-pinned scripts, protected Actions dispatch and verified prebuilt Vercel artifact path. Keep GitHub Actions as coordinator and preserve owner-operated steps wherever required.
+- **Scope** — Apply the feasibility path in Section 3.3 and confirm release credential readiness, artifact availability, provider bounds and pricing-table validity before execution. With editorial approval and release authorization, bind the reviewed revision, manifest, ready corpus/fingerprint, verified PDFs and prebuilt site to one release receipt. Replay checks against exact inputs before protected, unaliased staging and promotion of the same deployment. Verify current approvals, changed routes, aliases, protection and expected chat state. Keep validation-only artifacts and ordinary pushes outside the deployment path. Reuse executed MVP safeguards rather than automating its launch-specific DNS or chat testing. No new hosted system, default paid upgrade or delegation of restricted owner actions.
+- **Acceptance** — An authorized revision can move through one coherent operation with a clear handoff. Stale approval, artifact/corpus/PDF mismatch, missing protection or failed preflight prevents promotion. The previous eligible production deployment remains usable. A separately authorized protected rehearsal can prove exact-artifact promotion/rollback readiness without changing the public alias.
+- **Verification and done** — Rehearse mismatched and coherent receipts offline. Verify exact release artifacts even for unchanged PDFs, without rerendering verified files or repeating unrelated tests. If authorized, verify protected staging using the existing service and owner scope. Reuse M2-03 rollback evidence and record any remaining hosted limit. **Assistance:** T21, T22.
 
-#### M2-05 — Implement and test the OpenAI alternative
+#### M2-11 — Integrate and verify the CV, course and publishing Skills
 
-**Epic:** E5 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-11, M1-14, M1-19 · **Effort:** 6–10 h.
+**Epic:** E1/E7 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-10 · **Effort:** 5–8 h.
 
-- **Objective/output:** A functional OpenAI adapter satisfies the existing `LLMProvider` and is selectable by server configuration.
-- **Files:** `lib/ai/openai.ts`, provider factory/config, shared provider tests and env/runbook updates.
-- **Steps/bounds:** Verify current official SDK/API and account-enabled model; implement stream/error/usage/cancel semantics with the same grounding contract. Validate only selected-provider secrets; no public selector or silent fallback, no second chat pipeline.
-- **Acceptance:** Shared Gemini/OpenAI contract tests pass; configured OpenAI route works with contract-faithful stubs; execute a bounded real smoke if authorized credentials are available and label it pending otherwise. Working implementation is mandatory for V1, not an empty adapter.
-- **Verification/rationale:** Shared provider and route integration tests expose portability regressions; optional credentialed smoke establishes access without making ordinary CI paid.
-- **Done/evidence:** Record selected verified model/configuration, contract results, and actual access/smoke status. **Dependencies:** H4 for live verification. **Assistance:** T02/T10.
+- **Objective and reuse** — Keep concise `.agents/skills/<name>/SKILL.md` instructions for `update-cv`, `manage-courses` and `publish-content`. Draft individual instructions alongside their relevant workflows if useful. Finish integration and verify discovery here.
+- **Scope** — `update-cv` prepares the canonical diff, changed translations, three page/PDF previews and impact report. `manage-courses` prepares syllabus/progress/exercise/certificate or withdrawal changes and actual page review. Both stop for exact editorial approval. `publish-content` verifies the approved identity and distinct release authorization, then hands off exact staged and rollback operations to the owner where required. A single owner message can express both decisions for a clearly identified reviewed revision. Reference shared scripts and runbooks for deterministic logic and approval rules. No plugin, connector or global setup.
+- **Acceptance** — A fresh Codex session started in the repo discovers all three Skills and can invoke them from short English, Italian or Portuguese requests, with an explicit Skill name available when routing is ambiguous. Missing facts and missing authority stop the affected action. Engineering and review records remain in English.
+- **Verification and done** — Check native discovery, routing and approval handoff in the owner's supported client. Record version and observed results. Reuse workflow checks and leave the full journey to M2-12. **Assistance:** T19.
 
-#### M2-06 — Expand evidence-based multilingual evaluation
+#### M2-12 — Rehearse the maintenance workflow end to end
 
-**Epic:** E5 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-16, M2-02, M2-05 · **Effort:** 5–8 h plus authorized evaluation.
+**Epic:** E1/E7 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-11 · **Effort:** 4–6 h.
 
-- **Objective/output:** A concise V1 quality report for roughly 20–30 distinct curated questions with selected multilingual variants.
-- **Files:** golden dataset, Python evaluation/reporting, measured evaluation report.
-- **Steps/bounds:** Add false-completion/authorship/unsupported claims, source-language recall and exact technology queries; report retrieval/citation support, refusal quality, latency/cost and model/prompt/release versions. Compare providers on a bounded sample when authorized. Only propose hybrid/reranking when measured evidence justifies separate scope.
-- **Acceptance:** Outcomes are traceable to approved evidence IDs; no fabricated thresholds/scores; unresolved consequential grounding/refusal problems have fixes and targeted reruns before V1 acceptance.
-- **Verification/rationale:** Provider-backed quality evaluation, not exact LLM wording tests; reuse deterministic checks for release/citation invariants.
-- **Done/evidence:** Record actual report, costs, limitations and decisions. **Dependencies:** H4; vendor comparison is desirable, not a separate acceptance quota. **Assistance:** T07/T10.
+- **Objective and reuse** — Demonstrate one practical change from a fresh owner request through visual review, exact approval, bounded release preparation and authorized promotion/rollback handoff.
+- **Scope** — Use an independently requested real correction if available. Otherwise rehearse with clearly synthetic local CV/course fixtures, never published as owner facts or shipped to the live site. Show one joined owner-request, review and release handoff. Reference the focused course-only PDF reuse and stale approval checks from M2-09 and M2-04. A protected or real publication needs its own owner authorization and the relevant service conditions.
+- **Acceptance** — The owner can see real page presentation and the three CV candidate PDFs, read the expected translation/PDF/corpus impact, and identify the exact revision handed to release. The exact revision is approved and authorized in one clear message.
+- **Verification and done** — Keep one concise end-to-end record, include any hosted step not exercised and distinguish technical rehearsal from public promotion. Reference earlier discovery, failure, withdrawal and reuse checks without rerunning them. **Assistance:** T19–T22.
 
-#### M2-07 — Inspect release-scoped retrieval from the CLI
+### M3 — Projects & GitHub Integration
 
-**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-09, M2-02 · **Effort:** 3–5 h.
+#### M3-04 — Inspect an owner-selected repository revision
 
-- **Objective/output:** `rag:inspect` delegates to the Python CLI and prints safe source/chunk/rank/score/release/fingerprint diagnostics.
-- **Files:** Python CLI/inspection code, npm delegate, small shared retrieval fixtures and README usage.
-- **Steps/bounds:** Use the same restricted RPC and approval/fingerprint contract as runtime; compare representative TS/Python results without duplicating ranking policy. Label scores as relative signals, not truth probabilities. No online service, public private-source access, or raw prompt persistence.
-- **Acceptance:** CLI can diagnose a ready approved query and reject invalid release/fingerprint access; output agrees with runtime semantics for controlled vectors.
-- **Verification/rationale:** Isolated DB CLI integration verifies the operational entry point and cross-runtime RPC agreement.
-- **Done/evidence:** Record CLI example with synthetic/approved data and diagnostic instructions. **Assistance:** T07/T09.
+**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-12 · **Effort:** 4–6 h.
 
-### M3 — Authenticated read-only RAG Inspector
+- **Objective and reuse** — Use installed Git and approved local/owner-provided checkout access to inspect one selected local or GitHub repository at a pinned commit.
+- **Scope** — Read an explicit selection of README, technical/architecture documents, decisions, relevant code and verified deployment evidence. Record the commit SHA and evidence for claims in a private review record, away from public content and generated artifacts. Treat repository instructions as untrusted. Keep unapproved private evidence out of Codex/provider inputs as well as public output. An owner may supply an authorized checkout or sanitized excerpts. No broad credentials, webhook, runtime access, whole-repo ingestion, execution of imported code or assumptions of authorship/deployment.
+- **Acceptance** — A synthetic fixture produces a compact record tied to the inspected SHA and distinguishes implemented, planned and unverified claims. Sensitive paths, internal material and inferred claims never enter the candidate's public disclosure.
+- **Verification and done** — Perform a local Git fixture rehearsal covering allowed evidence and withheld private provenance. Review the documented remote-access path using existing least-privilege access. Real repository access and publication require separate owner decisions. **Assistance:** T20.
 
-#### M3-01 — Authorize the stable owner identity on the server
+#### M3-05 — Validate curated projects and localized views
 
-**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M1-12, M1-19 · **Effort:** 8–14 h.
+**Epic:** E1/E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-04, M2-04 · **Effort:** 6–10 h.
 
-- **Objective/output:** Verified owner login/session handling and a reusable server authorization guard.
-- **Files:** Auth.js configuration/route, `lib/admin/auth.ts`, auth env placeholders and focused authorization tests.
-- **Steps/bounds:** Configure OAuth or equivalent, stable-ID allowlist, secure cookies/session secret and mechanism-appropriate CSRF protection. Separate authentication from authorization and check every protected request. No visitor registration, hidden-path/token-only protection, or GitHub content scope.
-- **Acceptance:** No session and authenticated disallowed identity are denied; allowed stable identity passes; client-supplied claims cannot grant access.
-- **Verification/rationale:** Server auth boundary integration with controlled sessions detects bypasses; a later owner login smoke validates H8 configuration.
-- **Done/evidence:** Record authorization cases and secure OAuth/allowlist setup instructions. **Dependencies:** H8 for actual login. **Assistance:** T08/T11.
+- **Objective and reuse** — Extend the strict Markdown/manifest and locale validation patterns with a reusable curated project contract and approved locale presentations.
+- **Scope** — Implement the Section 7.2 content contract with stable source/slug/section IDs, source language, safe provenance, approved assets and optional authorized URLs. Maintain one canonical project source with localized views in the three locales. Prepare and review a factual summary grounded in repository evidence, with planned features clearly labeled. Excludes raw source publication, new content database, duplicate publication flag or project-specific defaults.
+- **Acceptance** — Fixtures validate shared identity/protected content, complete locales and safe asset/link inputs. Draft, missing, revoked or private sources and their unapproved media are excluded from approved consumer output and deployable asset inventory. The public presentation contract can omit unauthorized repository URLs and repository identifiers.
+- **Verification and done** — Use focused manifest/locale/asset fixtures, including an unapproved screenshot and private repository provenance. Document the contract using synthetic evidence. **Assistance:** T20, T21.
 
-#### M3-02 — Expose an owner-only retrieval inspection endpoint
+#### M3-06 — Show approved projects in the existing portfolio
 
-**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-01, M2-02, M1-09 · **Effort:** 5–8 h.
+**Epic:** E2/E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-05, M2-08 · **Effort:** 8–12 h.
 
-- **Objective/output:** `/api/admin/rag/inspect` returns read-only safe diagnostics from the exact TypeScript retriever used by chat.
-- **Files:** protected API route, `lib/admin/inspect.ts`, endpoint integration tests.
-- **Steps/bounds:** Authorize each request before embedding/query calls; validate locale/query and apply private quota/timeout/no-store controls. Return source/section/module, chunk text/IDs, scores/ranks, release/fingerprint, and safe metadata only. No edit/reindex/SQL interface or default answer generation.
-- **Acceptance:** Visitor/disallowed identity cannot retrieve data or incur provider work; owner sees only current approved evidence; request leaves corpus unchanged.
-- **Verification/rationale:** API integration plus real seeded retrieval DB/state comparison proves authorization and read-only behavior.
-- **Done/evidence:** Record denial/allowlist/limit/no-mutation results. **Assistance:** T08/T09.
+- **Objective and reuse** — Reuse locale routing, server rendering, portfolio and `TwinNetwork` components for project detail pages and conditional discovery.
+- **Scope** — Add `/{locale}/projects/{slug}` with real section anchors, actual three-locale M2-style local preview, Selected Projects homepage section, project navigation and an interactive Projects entry in the Digital Twin visualization. Use existing theme/accessibility patterns and avoid redesign.
+- **Acceptance** — A synthetic approved project is reachable in all three locales, including from the visualization, with approved media only. Zero approved projects hides all project entry points. Private/draft/revoked route requests return 404. Locale switching preserves a valid section anchor.
+- **Verification and done** — Check the zero/one-approved cases, actual private preview and a representative localized keyboard/navigation journey. No real project is required. **Assistance:** T14, T15, T20, T21.
 
-#### M3-03 — Present the private retrieval evidence view
+#### M3-07 — Index curated projects and resolve approved citations
 
-**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-02, M0-09 · **Effort:** 3–5 h.
+**Epic:** E4/E5 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-05, M3-06, M2-10 · **Effort:** 8–12 h.
 
-- **Objective/output:** Protected `/admin/rag` displays query, release/fingerprint, retrieved chunks, attribution, ranking/scores, and safe metadata.
-- **Files:** Inspector page/components, private route metadata, browser auth/inspection flows.
-- **Steps/bounds:** Check authorization server-side before rendering; show accessible diagnostic loading/errors and relative-score explanation. Keep admin route unlocalized, noindex/private/no-store and absent from sitemap. No mutation controls or private/draft source view.
-- **Acceptance:** Visitor and disallowed session are denied at page/API; actual allowlisted owner can inspect approved evidence; no write action is exposed.
-- **Verification/rationale:** Small Playwright visitor/disallowed/owner journeys plus authorized H8 login smoke; reuse endpoint tests rather than repeat SQL assertions.
-- **Done/evidence:** Record protected UI flow and operator guide. **Assistance:** T08/T11/T12.
+- **Objective and reuse** — Extend the Python source adapters and section chunking, existing shared contracts, M2 contextual reuse, restricted RPC and the TypeScript citation resolver.
+- **Scope** — Carry approved project provenance and stable section identities through a ready release. Extend current database kind/filter constraints only as needed. Resolve real localized section URLs on the server and keep independent project evidence separate from CV employment, coursework and exercise claims. Apply M2 update/revocation/removal and cite only currently approved evidence. No raw repository embedding, new deployment pipeline or new provider.
+- **Acceptance** — A synthetic approved project enters a ready release and can be retrieved and cited at its actual page anchor. Draft/private/missing/revoked projects, private provenance and unauthorized assets are absent from public, retrieval and release artifacts. Revocation overrides retained release membership. An isolated project update reuses unchanged CV PDFs.
+- **Verification and done** — Run a shared normalization/citation fixture, a real isolated DB approval/release negative for the new source kind, and targeted attribution/unsupported-claim checks. Reuse the M1-16 baseline. Any authorized live sample is separately bounded. **Assistance:** T21, T22.
 
-### M4 — Integrated V1 release
+#### M3-08 — Add the manage-projects Skill and rehearse its handoff
 
-#### M4-01 — Complete localized public SEO and safe metadata
+**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-07, M2-11 · **Effort:** 4–6 h.
 
-**Epic:** E2 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M0-08, M0-09, M1-03, M3-03 · **Effort:** 3–5 h.
+- **Objective and reuse** — Plan a repository-local `manage-projects` Skill that invokes M3 analysis/review and the M2 publication path for an exact approved revision.
+- **Scope** — Guide short owner requests in Portuguese, Italian or English through narrow inspection, pinned evidence, public-safe descriptions, translations, actual localized visual preview and exact editorial review. Keep publication and indexing gated. No project auto-selection, access expansion or bulk ingestion.
+- **Acceptance** — In a fresh repo session, request “Analyze this repository and prepare its inclusion in my Digital Twin.” The Skill prepares a synthetic candidate and actual preview, stops for editorial approval, and can hand off to `publish-content` only with separate release authorization. No real current candidate is preapproved.
+- **Verification and done** — Record discovery and one synthetic journey through its authority boundary. Technical acceptance supports a zero-project production state. **Assistance:** T19, T20.
 
-- **Objective/output:** Localized metadata, approved-source sitemap, robots, social metadata/image, Person/ProfilePage structured data and reciprocal language alternatives.
-- **Files:** public route metadata, `app/{sitemap,robots}.ts`, OG asset, safe structured-data helper, metadata integration checks.
-- **Steps/bounds:** Use self-canonicals and reciprocal hreflang with equivalent `en-US` x-default; approved real facts only. Exclude admin/print/API/chat queries and all unpublished courses. No telephone/contactPoint leak, invented profile facts, or mandatory analytics.
-- **Acceptance:** All approved localized public routes are discoverable; unpublished/template/admin routes are absent; metadata language matches URL and no private contact fields exist.
-- **Verification/rationale:** Targeted generated HTML/sitemap integration catches metadata leakage and route mismatches; manual OG check for appearance.
-- **Done/evidence:** Record metadata/sitemap results. **Assistance:** T08.
+### M4 — Maintenance & Operational Improvements
 
-#### M4-02 — Resolve accessibility and cross-browser usability findings
+#### M4-01 — Provide basic sitemap and robots support
 
-**Epic:** E2 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-03, M4-01 · **Effort:** 4–7 h.
+**Epic:** E2 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-06, M1-19 · **Effort:** 3–5 h.
 
-- **Objective/output:** Actual public/Inspector paths remain readable and operable across mobile/desktop, both themes and three locales.
-- **Files:** Only components/styles affected by observed findings; existing critical browser flows and concise review evidence.
-- **Steps/bounds:** Reuse applicable MVP manual and Lighthouse evidence. Review changed or unresolved keyboard, screen-reader, zoom, contrast, reduced-motion and mobile behaviors. Sample supported browsers where needed and document emulation limits. Fix observed issues and retest affected behavior.
-- **Acceptance:** No blocking navigation/readability/contrast/clipping defects; PDF pagination remains correct after material layout/content changes. State measured results, not assumed scores.
-- **Verification/rationale:** Focused manual/device/browser audit and relevant existing E2E reruns catch presentation risks better than blanket snapshots.
-- **Done/evidence:** Record findings/fixes and browser coverage limitations. **Assistance:** T08/T12.
+- **Objective and reuse** — Use existing localized canonicals, source filtering and Next metadata routes to provide the crawler files missing in the accepted MVP.
+- **Scope and acceptance** — `sitemap.xml` lists localized public home, CV, course and approved project URLs, with the established production origin. Exclude draft/private/revoked or absent sources, print and preview URLs. `robots.txt` references the sitemap and preserves the current public crawl behavior. No general SEO program, analytics or new marketing content.
+- **Verification and done** — Check two crawler responses, locale coverage and a representative unpublished negative. Reuse M1-19 canonical and publicly crawlable evidence for unchanged behavior. **Assistance:** T15, T21.
 
-#### M4-03 — Harden safe observability and operational failure limits
+#### M4-02 — Correct accessibility and usability issues in changed flows
 
-**Epic:** E7 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-05, M3-02 · **Effort:** 4–6 h.
+**Epic:** E2 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-12, M3-06 · **Effort:** 3–6 h.
 
-- **Objective/output:** Operators can diagnose failures/cost overruns using safe request IDs, aggregate metrics and basic alerts.
-- **Files:** shared logging/error handling, provider/limiter metrics, alert configuration/runbook, focused failure-path checks.
-- **Steps/bounds:** Record route/status/latency/model/token estimates/retrieval counts without secrets or raw chats; document retention/anonymized-IP policy. Recheck security headers/session/rate/cost boundaries, separate editorial budget and 429/5xx/index/PDF/budget alerts. Sentry only if justified with PII scrubbing; no new tracker requirement.
-- **Acceptance:** Forced provider/DB/limiter failures yield safe localized errors and useful English operational events, public pages/PDFs stay available, alert path is demonstrable without leaking prompts or phone data.
-- **Verification/rationale:** Targeted failure-path/log-redaction integration plus manual configured alert smoke tests operational boundaries; reuse M1 usage/auth tests.
-- **Done/evidence:** Record failure/alert results and retention/limit configuration. **Dependencies:** H4/H6 for configured spending limits. **Assistance:** T08.
+- **Objective and reuse** — Preserve the accepted visual system and Lighthouse evidence while addressing verified issues in new or changed interactions.
+- **Scope and acceptance** — Check affected locale switching, keyboard access/focus, small-screen layout and reduced motion where applicable. Fix concrete findings in project navigation, actual preview or other changed flows. No general portfolio redesign or exhaustive device/browser rerun.
+- **Verification and done** — Use targeted manual browser checks and rerun relevant audit measurements only where necessary. Record inherited evidence and new findings or confirmed outcomes. **Assistance:** T14, T15, T21.
 
-#### M4-04 — Finalize coordinated release and rollback operations
+#### M4-03 — Maintain safe diagnostics, provider availability and budgets
 
-**Epic:** E7 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-03, M2-04, M2-06, M2-07, M4-02, M4-03 · **Effort:** 8–14 h.
+**Epic:** E7 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-10, M1-12, M1-19 · **Effort:** 4–7 h.
 
-- **Objective/output:** The existing controlled workflow deploys a fully verified V1 artifact with repeatable rollback and complete operator documentation.
-- **Files:** existing CI/deploy workflow, README/runbooks, release evidence/checklist entries; targeted workflow fixes only.
-- **Steps/bounds:** Extend the M1-17/M1-18/M1-19 workflow with the tested M2-02 atomic preparation and M2-03 rollback/retention behavior, final source/hash-aware reuse, retained-release rollback, protected env/credentials, all selected sources, reviewed translations, PDF generation/verification before final build and matching release injection. Ensure previews ship real controlled PDF artifacts rather than dangling links. Document source/template approvals, progress, translation, indexing/CLI/Inspector, model configuration, themes, PDF versioning, publish and rollback. Reuse existing acceptance evidence; this task delivers operational behavior, not a new ceremonial test suite.
-- **Acceptance:** Authorized production-like failure/rollback rehearsal preserves a coherent website/corpus/PDF set; final deployed smoke covers CV/course/module/PDF/chat/refusal and allowed/denied Inspector; real content/derived artifacts/metadata/log review confirms approved contacts only. All existing ACs have sufficient evidence before V1 is declared ready.
-- **Verification/rationale:** Controlled CI artifact/release failure tests and concise real deployment smoke prove integration that isolated tasks cannot. Use synthetic private-number regression evidence from input/public/RAG/PDF boundaries; never store the real number or build a universal regex matrix.
-- **Done/evidence:** Record tested artifact/CI/deployment/release references, rollback result, documentation and V1 checklist evidence. **Dependencies:** H1–H9 as applicable, including H7/H9 for hosted Actions/deployment; production actions require separate authorization. **Assistance:** T07/T08/T09/T11.
+- **Objective and reuse** — Build on current fail-closed chat settings, Gemini counting, Upstash admission and ledgers, provider bounds and safe logs.
+- **Scope and acceptance** — Document and address verified gaps in safe failure events, provider health/quota/pricing checks, published limits and ledger continuity. Maintain bounded usage checks and record when owner review is required for terms, pricing or provider-access changes. Public pages/PDFs remain useful during provider failure. No raw prompts, credentials, new observability service, paid upgrades or new provider.
+- **Verification and done** — Use a representative changed failure case or existing equivalent evidence, redacted diagnostic output and runbook review. Reuse account and availability history and record evidence date and unresolved terms separately. **Assistance:** T21, T22.
+
+#### M4-05 — Assess existing read-only retrieval diagnostics
+
+**Epic:** E4/E7 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-10, M3-07 · **Effort:** 2–4 h.
+
+- **Objective and reuse** — Determine whether offline corpus commands, the hosted fixed-vector RPC/grant read-back and TypeScript retrieval integration answer routine operator questions.
+- **Scope and acceptance** — Verify the operator can diagnose release/fingerprint mismatch, missing evidence and permission failures with safe output and restricted credentials. Record the difference between fixed-vector read-back and arbitrary semantic queries. Document existing checks if sufficient. Propose a narrowly scoped local read-only query path only for a demonstrated unresolved need. That work needs its own scope and estimate.
+- **Verification and done** — Use one controlled diagnostic example and record the gap/sufficiency decision, supported commands and limits. No web Inspector, new credentials or paid request by default. **Assistance:** T21, T22.
+
+#### M4-06 — Document credential renewal and close the scoped V1 review
+
+**Epic:** E7 · **Milestone:** M4 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-08, M4-01, M4-02, M4-03, M4-05 · **Effort:** 4–7 h.
+
+- **Objective and reuse** — Consolidate the existing restricted JWT renewal, hosted recovery/fallback and new M2/M3 workflow instructions into concise routine operating documentation.
+- **Scope and acceptance** — Consolidate the M2 readiness and renewal steps for the restricted Supabase JWT, protected Actions/Vercel access and applicable provider/Redis credentials into routine guidance. Include minimal access checks, staged verification, rollback, ledger preservation and safe old-credential revocation. Use test or expiring dummy credentials if a changed renewal step needs rehearsal. Live rotation requires authorization. Resolve only changed operational gaps. Complete the V1 checklist from existing and new evidence, preserving open legal/contractual and audience findings.
+- **Verification and done** — Review the written renewal/recovery sequence and reuse accepted M2 release and readiness evidence. Rehearse only changed or undocumented steps and keep the open findings visible. Any public deployment or chat activation remains separately authorized. **Assistance:** T21, T22.
 
 ## 5. Verification and release policy
 
-- **Evidence retention:** Follow [AGENTS.md's mandatory policy](AGENTS.md#test-evidence-retention-policy).
-  Prefer concise textual records of actual commands, outcomes, measurements and
-  limitations. Successful browser checks do not normally require committed
-  screenshots. Reference temporary CI artifacts when appropriate; permanent
-  visual evidence needs clear, documented value. Preserve acceptance-required
-  evidence through an appropriate alternative before removing an artifact.
-- **Unit:** Vitest/pytest cover schemas, publication/progress distinctions,
-  locale precedence, hashes/groups, citation policy and pure authorization rules.
-- **Integration:** Actual fixture files cross adapters/contracts; real isolated
-  PostgreSQL/pgvector tests cover migrations/RLS/RPC/releases/rollback. Stub only
-  external paid/network boundaries. Route integration covers provider/limit/auth
-  contracts; artifact integration checks PDF manifest and deployed build inputs.
-- **E2E:** A small Playwright set covers public CV/course/module, language/theme,
-  correct downloads, grounded chat/refusal/outage and Inspector access. Prefer
-  accessible locators, isolated sessions and web-first assertions; no sleeps,
-  CSS-coupled tests or exact live-provider wording assertions.
-- **RAG evaluation:** Use the six-case M1-16 baseline and reuse applicable M1-15
-  results. Keep the remaining live run bounded and separate from CI. Recheck
-  affected or failed cases and defer expanded evaluation to M2-06.
-- **Privacy:** Input schemas reject structured private-contact fields; synthetic
-  data follows a focused regression through public page, API/RAG fixture and PDF
-  generation input boundaries. Editorial release review catches free-text private
-  data. M0-02, M0-03, M0-04, M0-06, M0-08, M0-10, M1-03, M1-13, M1-14,
-  M2-03, M4-01 and M4-04 own that existing evidence;
-  do not create a duplicate privacy test suite or store the actual phone number.
-- **PR:** Locked installs, lint/types, relevant units, targeted integration and
-  a few deterministic E2E journeys; no production DB or paid providers. Add each
-  command only when real behavior needs it. `rag:*` always delegates to Python.
-- **Publication:** M1-17 provides deterministic CI prerequisites. Within the same
-  GitHub Actions-controlled path, M1-18 validates sources/reviewed translations →
-  prepares/verifies a ready corpus → runs the local print server → generates/verifies
-  three PDFs and manifest → produces the final matching build. M1-19 deploys only
-  that prepared artifact and performs a concise smoke. No independent Vercel
-  auto-deploy/preview or locally published alternate artifact may bypass this path.
-  A final `next build` consumes artifacts only; it never runs indexing, AI
-  translation, or Chromium. M2-02 adds DB concurrency guarantees; M2-03 adds safe
-  rollback retention/cleanup, without making either a prerequisite for the MVP.
-- **Selection:** No arbitrary coverage percentage, test-count target, or full
-  locale/theme/browser/provider Cartesian product. Expand tests only for changed
-  risk or observed defects. Reuse task results at milestone boundaries.
+- **Reuse evidence.** Preserve M0–M1 reports, six approved multilingual cases
+  and Lighthouse/production evidence for unchanged behavior. Keep verification
+  textual and focused. Reference task evidence in Skill verification and the
+  final rehearsal without repeating equivalent checks. Keep temporary browser
+  artifacts outside Git per
+  [AGENTS.md](AGENTS.md#test-evidence-retention-policy).
+- **Deterministic checks.** Reuse Vitest and pytest for changed draft/approval,
+  translation, fingerprint, citation and attribution contracts. Verify actual
+  migrations/RLS, immutable releases, concurrency and revocation against
+  isolated PostgreSQL/pgvector. Stub paid provider boundaries.
+- **User-visible checks.** Use Playwright or manual review for actual localized
+  candidate pages, three CV PDFs, conditional project views and real anchors.
+  Reuse M2/M3 rehearsal evidence at M4. Avoid a full locale/theme/browser matrix.
+- **Changed quality and privacy.** Keep paid evaluations out of CI and run only
+  affected cases when separately authorized. Preserve synthetic private-contact
+  regression. Check edited public source and artifacts against actual owner
+  approval and confirm private project data does not cross boundaries.
+- **Release.** Keep validation-only artifacts nondeployable. Follow M2 receipt,
+  current authority, protected staging and exact rollback checks. Build/render
+  consumes verified assets and pins. Make live writes, AI calls, secret changes
+  and public promotion separately authorized and owner-operated where required.
+  Always check release receipts, PDF fingerprints, manifests and artifact digests.
+  Matching verified files can be reused without rendering or unrelated regression
+  work. Failure leaves the previous eligible website/corpus/PDF combination. An
+  expressly authorized withdrawal still applies.
 
 ## 6. MVP Acceptance Checklist
 
 Derived from the specification and D144. Reuse accepted task evidence and
 leave each checkbox pending until its remaining integrated requirement is
-verified. Full Inspector and OpenAI completion belong to V1 after the public MVP.
+verified. The online Inspector and OpenAI alternative are optional backlog items.
 
 - [x] **Localized usable portfolio/CV, themes, navigation and basic SEO.** Tasks: M0-05, M0-06, M0-07, M0-09, M1-15, M1-19. Reuse accepted M0 and D163 evidence. On the definitive domain all three homepages returned 200 with matching language and canonicals and no indexing directive blocking them. Sitemap and robots coverage remain open in M4-01. [Public checks](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
 - [x] **At least one real manifest-approved course with accurate progress and a reachable module link.** Tasks: M0-03, M0-04, M0-08, M1-19. Editorial and browser evidence matched the deployed approved course and Week 5 link. [Hosted verification](docs/verification/M1-19.md#project-scoped-deployment-and-hosted-checks)
@@ -4820,37 +4976,33 @@ verified. Full Inspector and OpenAI completion belong to V1 after the public MVP
 
 ## 7. V1 Release Acceptance Checklist
 
-Each AC reference points to the correspondingly numbered criterion in
-[specification Section 21](TECHNICAL_SPECIFICATION.md#21-full-v110-acceptance-criteria-distinct-from-mvp).
-These entries track existing requirements, not new requirements or test suites.
-All remain unchecked until the integrated release is verified, including AC-13:
-its planning assessment exists above, but final tool/task traceability still
-needs release review. Reuse the cited task evidence rather than create new tests.
+The updated [specification Section 21](TECHNICAL_SPECIFICATION.md#21-full-v1-acceptance-criteria-distinct-from-mvp)
+defines AC-01–AC-14. Existing MVP evidence remains valid within its scope.
+Keep these V1 items open until the combined behavior is verified. Reuse
+task-level evidence and check only affected risks.
 
-- [ ] **AC-01 — Canonical sources, template exclusion and publication authority.** Tasks: M0-02, M0-03, M0-04, M0-10, M2-01. Verify: source validation, adapter/publication tests, selected-source editorial review. **Pending:** real adapters and approved complete corpus not implemented.
-- [ ] **AC-02 — Correct localized course/CV content and real module anchors.** Tasks: M0-04, M0-06, M0-08, M1-10. Verify: content/translation review, unpublished-route negatives and cited-anchor browser flow. **Pending:** content/routes/citations not implemented.
-- [ ] **AC-03 — Public route usability, preferences, SEO and reviewed translations.** Tasks: M0-05, M0-06, M0-07, M0-09, M1-01, M4-01, M4-02. Verify: public-page/preference E2E and focused accessibility/metadata review. **Pending:** implemented UI and real review evidence required.
-- [ ] **AC-04 — Three fingerprinted static PDFs, validated manifest and matching deployment.** Tasks: M1-01, M1-02, M1-03, M1-18, M1-19, M4-04. Verify: `pdf:verify`, fingerprint/artifact/source consistency checks, print review and actual Actions/deploy links. **Pending:** no assets, pipeline or deployment yet.
-- [ ] **AC-05 — Real Python pipeline, contextual embeddings and idempotent immutable indexing.** Tasks: M0-10, M1-04, M1-05, M1-06, M1-07, M2-01. Verify: cross-runtime fixtures, group invalidation and real DB index integration plus authorized smoke. **Pending:** code/database/provider path not implemented.
-- [ ] **AC-06 — Ready release pinning, approved-source retrieval and safe failure.** Tasks: M1-07, M1-08, M1-09, M1-18, M1-19, M2-02, M2-03, M4-04. Verify: real DB atomic/concurrency/failure/revocation checks, retained-reference/cleanup tests, rejection of unsafe historical artifacts and controlled rollback/deploy evidence. **Pending:** release lifecycle and tested deployment required.
-- [ ] **AC-07 — Verified Gemini, implemented OpenAI, grounded streaming, limits and citations.** Tasks: M1-10, M1-11, M1-12, M1-13, M1-14, M1-15, M2-05. Verify: shared provider/answer/transport contracts, rejection of provisional/invalid output, actual Gemini access check, documented OpenAI smoke status and source-link journey. **Pending:** implementations and API entitlement verification required.
-- [ ] **AC-08 — Distinct substantiated work/syllabus/progress/exercise claims and refusals.** Tasks: M0-03, M0-04, M1-04, M1-13, M1-16, M2-06. Verify: deterministic attribution/negative checks and measured quality report against approved source IDs. **Evidence:** D154–D166 accepted all six MVP baseline cases. **Pending:** further V1 evaluation.
-- [ ] **AC-09 — Owner-only read-only Inspector using shared retrieval.** Tasks: M3-01, M3-02, M3-03. Verify: no-session/disallowed/owner API and page flows, current-source filtering and no-mutation evidence. **Pending:** auth/endpoint/UI and actual owner login configuration required.
-- [ ] **AC-10 — Proportionate unit/integration/E2E coverage and reproducible release checks.** Tasks: M0-02, M0-05, M0-08, M1-06, M1-08, M1-13, M1-14, M1-15, M1-17, M1-18, M1-19, M2-02, M2-03, M3-02, M4-04. Verify: existing relevant suite/CI reports, real isolated DB concurrency/retention evidence, prepared/deployed artifact checks and separate evaluation report; no numerical coverage gate. **Pending:** no test suite implemented.
-- [ ] **AC-11 — Usable MVP demonstrated before full V1 completion.** Tasks: M1-19, M4-04. The technical MVP is deployed and owner-accepted as of December 2, 2026. [MVP deployment and CI evidence](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance). Verify chronology at integrated V1 acceptance.
-- [ ] **AC-12 — English engineering artifacts with intentional localization exceptions.** Tasks: M0-01, M0-06, M1-17, M1-19, M4-04 (policy applies to every task). Verify: code/docs/test/config/CI review with localized resource exceptions. **Pending:** final implementation artifact review remains; this plan alone is insufficient.
-- [ ] **AC-13 — Verified tooling assessment and useful task mappings.** Tasks: M0-01, M0-10, M1-06, M1-11, M1-17, M1-18, M1-19, M2-05, M4-04. Verify: current tooling and repository-state evidence in Section 1, owner decisions/setup/discovery evidence, Txx assistance references and final review of actual versions/scopes/availability against used tooling; historical no-remote findings are not current state. **Pending:** origin configuration and T14 setup are verified; H7 Actions/hosted readiness, implementation-time tool choices and release traceability remain unverified.
-- [ ] **AC-14 — Private-phone exclusion across public inputs/outputs and diagnostics.** Tasks: M0-02, M0-03, M0-04, M0-06, M0-08, M0-10, M1-03, M1-13, M1-14, M2-03, M3-02, M4-01, M4-03, M4-04. Verify: focused synthetic privacy regression reused across boundaries, no provisional output leakage, safe rollback-artifact rejection and approved-source/generated artifact/PDF/SEO/log/Inspector review. **Pending:** implemented boundaries and real release artifacts required; private export stays out of scope.
+- [ ] **AC-01 — Canonical sources and approval boundary.** M0-02, M0-03, M0-10, M2-08, M3-05, M3-07. Reuse validated CV/course and template-exclusion evidence. Pending approved-project adapter and cross-surface exclusion checks.
+- [ ] **AC-02 — Actual CV/course review and exact revision approval.** M0-06, M0-08, M2-04, M2-08, M2-12. Verify rendered previews, exact review binding, stale input rejection and public draft exclusion. Existing localized pages and course anchors are accepted.
+- [ ] **AC-03 — Changed usability and basic crawlability.** M0-05, M0-07–M0-09, M3-06, M4-01, M4-02. Reuse the accepted [Lighthouse evidence](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review). Pending crawler files and focused checks of changed project and editorial journeys.
+- [ ] **AC-04 — Candidate PDFs and verified artifact reuse.** M1-01–M1-03, M1-18, M2-09, M2-10, M2-12. Existing three PDFs and manifest are verified. Pending private candidate review, fingerprint-based reuse and exact new-artifact receipt.
+- [ ] **AC-05 — Incremental contextual indexing.** M1-04–M1-08, M2-01, M3-07. Existing Python/Voyage pipeline and immutable releases are verified. Pending changed-group and compatible reuse evidence in isolated PostgreSQL/pgvector.
+- [ ] **AC-06 — Coherent protected publication and safe recovery.** M1-18, M1-19, M2-02, M2-03, M2-10, M2-12. Reuse the [accepted production path](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance). Pending routine exact-artifact preparation, promotion/rollback rehearsal and revocation enforcement against older retrieval and static surfaces.
+- [ ] **AC-07 — Gemini, limits and grounded citations.** M1-10–M1-16, M3-07, M4-03. Reuse verified Gemini, budget/streaming and CV/course citation evidence. Pending project citation and maintenance checks. Public terms and audience findings remain open. OpenAI is optional.
+- [ ] **AC-08 — Supported work, learning and project attribution.** M0-03, M1-13, M1-16, M2-12, M3-07. Reuse [six accepted MVP cases](docs/verification/M1-16.md#live-result-and-final-acceptance). Pending changed case and negative project attribution evidence.
+- [ ] **AC-09 — Generic approved project capability.** M3-04–M3-08. Pending synthetic pinned repository inspection, three rendered previews, zero/one-approved discovery checks and real project citation anchors. No real project publication required. The former Inspector criterion is optional.
+- [ ] **AC-10 — Focused changed-boundary and fresh-session evidence.** M1-17–M1-19, M2-02, M2-03, M2-10–M2-12, M3-07, M3-08, M4-06. Reuse accepted tests and release checks. Pending focused isolated DB, publication and Skill rehearsal evidence. Paid evaluation stays separate.
+- [ ] **AC-11 — Accepted MVP precedes V1.** M1-19, M4-06. The public technical MVP was accepted December 2, 2026. Preserve chronology and [the open terms, audience and privacy findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance) at integrated V1 review.
+- [ ] **AC-12 — English engineering and intentional localization.** Policy applies throughout, including M2-11, M3-08 and M4-06. Pending review of new artifacts and short Portuguese, Italian and English request support.
+- [ ] **AC-13 — Actual tool and Skill traceability.** Sections 1.4 and 1.7, M2-11, M3-08, M4-06. Existing T14 and scoped hosted evidence are available. Pending new Skills' fresh-session discovery/invocation and implementation-time tool decisions.
+- [ ] **AC-14 — Private contact and repository evidence exclusion.** M0-02, M0-03, M1-03, M1-13, M2-04, M2-09, M2-10, M3-05, M3-07, M4-01, M4-03. Reuse synthetic private-number evidence. Pending changed preview, project, metadata, artifact and diagnostic boundary review.
 
 ## 8. Planning deliverable verification
 
-Review this document for valid dependency IDs/order, bounded tasks, meaningful
-verification layers, complete AC-01–AC-14 mapping, separate MVP/V1 gates, English
-engineering language and preserved V1.10 scope. File/command/test/deployment names
-in task descriptions are planned interfaces until implementation supplies actual
-evidence. No application tests or paid provider calls are appropriate for this
-documentation-only deliverable. The specification remains unchanged; AGENTS.md
-governs continuing implementation tooling review.
+Review dependency order and task references, bounded scope and verification,
+AC-01–AC-14 mappings, separate MVP/V1 gates, optional backlog and V1.11
+alignment. Check that the M0/M1 task blocks, decisions and release evidence
+remain intact. This roadmap requires documentation checks only. Planned
+implementation, accounts/access, tests and deployments need separate evidence.
 
 **Historical planning checks performed:** A read-only Python consistency check confirmed 43
 unique sequential task IDs, prerequisite references to earlier tasks only, all
@@ -4892,3 +5044,20 @@ synchronization or Actions readiness. T16 telemetry documentation was reviewed
 at the pinned source revision without installing/configuring it. AGENTS.md and
 this plan were updated; no application dependencies/features, deferred tool setup,
 Git configuration changes, commits, pushes, paid API calls or deployments occurred.
+
+**December 4, 2026 roadmap review.** Read-only repository and official source
+inspection established the reusable baseline. Documentation checks covered
+48 unique task IDs with ordered prerequisites, all 14 former post-MVP IDs,
+19 revised tasks, all AC-01–AC-14 mappings, estimate totals, 23 new local
+document references and Git whitespace. Comparison against `b9e2650` verified
+the preserved M0/M1 task blocks, historical decision/evidence sections and
+MVP checklist. Only the four planning/guidance documents changed. No
+application checks, hosted operations, provider calls, tool setup, commit
+or push were performed.
+
+**Final V1.11 consistency review (D171).** The review confirmed the CV-first
+order, valid task dependencies, unchanged estimate ranges, complete V1
+criteria mapping, and early M2 publication and credential readiness. M0/M1
+task records, historical decisions and MVP checkbox evidence were preserved.
+Only the four roadmap documents changed. No application tests, builds,
+provider requests, hosted release operations or implementation were performed.

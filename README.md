@@ -61,6 +61,16 @@ and the Vercel prebuilt artifact to one revision. The [operator runbook](docs/ho
 records the live deployment, protected chat-disabled fallback, and release
 and rollback procedures.
 
+## Post-MVP roadmap
+
+The [revised roadmap](IMPLEMENTATION_PLAN.md#3-epics-milestones-and-dependency-order)
+plans local CV page and PDF review first in M2, followed by course review and
+coordinated publishing. M3 adds curated project pages and citations. M4 covers
+routine maintenance. The four repository workflow Skills and draft page/PDF review are planned.
+The commands below describe the current MVP implementation. Existing production
+builds continue to require approved sources and reviewed translations. The
+alternative OpenAI provider and online RAG Inspector are optional backlog items.
+
 ## Verification and production-mode preview
 
 ```sh
@@ -290,8 +300,8 @@ sources:
     status: draft
 ```
 
-Only `cv` and `course` source types exist in V1. Entries require unique IDs and
-paths, `visibility: public|private`, and publication `status: draft|approved|revoked`.
+The current MVP supports `cv` and `course` source types. Curated project sources
+are planned for M3. Entries require unique IDs and paths, `visibility: public|private`, and publication `status: draft|approved|revoked`.
 Every registered course must match its frontmatter ID and slug-derived path.
 This also guarantees unique course slugs. Paths are restricted to the canonical CV
 or a kebab-case course filename, with no traversal, absolute paths, encoded names,
