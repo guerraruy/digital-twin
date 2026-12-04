@@ -479,6 +479,67 @@ owner approval of the exact verified revisions. See the
 [Stage A verification](docs/verification/M0-06-stage-a.md) and
 [final M0-06 verification](docs/verification/M0-06.md).
 
+### Private CV revision review (M2-04)
+
+Prepare owner-requested edits in a private directory outside the checkout. Start
+from a copy of `content/cv.md` and change only the requested facts. For a
+translation-only revision, supply the existing locale field-edit JSON without
+`--cv`. Do the same for each affected target locale with a separate `--edits`.
+Use an optional `--manifest` copy of `content/sources.yaml` only for a proposed
+change to the existing CV registration.
+
+```sh
+npm run cv:review -- prepare \
+  --cv /private/path/cv.md \
+  --edits /private/path/it-IT.json \
+  --edits /private/path/pt-BR.json \
+  --summary 'One line describing the owner-requested change'
+```
+
+The command prints the review directory and writes `handoff.md`, the three
+editorial text exports under `reviews/`, the exact input receipt
+`candidate.json`, and an empty `decision.json`. Unchanged field reviews carry
+forward. Incomplete target text remains visible as source-language fallback,
+with the affected fields listed on the page and in the handoff. Supply the
+intended translation in an edit file and prepare again. An explicit identical
+translation is supported for a field whose correct text is the same in both
+languages. Review the rendered pages and the exported SEO text.
+
+```sh
+npm run cv:review -- open "/path/from/the/printed/handoff"
+npm run cv:review -- status "/path/from/the/printed/handoff"
+```
+
+`open` starts the existing Next.js tooling against a private copy of the exact
+presentation inputs. It serves only the local review on `127.0.0.1:3414`.
+Follow the three locale links in the handoff. The first request compiles the
+page. Use `--port 3415` if another process owns the default port. Stop with
+Ctrl+C. `status` rederives the identity and shows the current review state.
+The directory starts in the OS temporary area. Keep it in owner-only storage
+outside the checkout if the review needs to survive temporary-file cleanup.
+Reopen with the same locked dependencies. Candidate PDFs are handled in M2-09.
+
+Request a correction with the candidate ID, locale and section or field, then
+prepare a new snapshot. For a complete real candidate, the owner can explicitly
+approve the exact ID and separately authorize publication, including both
+decisions in one message. After that message, record each actual reference in
+the corresponding private `decision.json` field. Keep undecided entries null.
+
+```json
+{
+  "editorialApproval": {
+    "candidateId": "<exact 64-character candidate hash>",
+    "evidence": "<reference to the explicit owner decision>"
+  },
+  "releaseAuthorization": null
+}
+```
+
+The decision file attests what was reviewed. Production still requires the
+existing manifest and locale bundle approvals. `--synthetic` identifies workflow
+demonstrations whose decisions cannot be recorded. Never put personal telephone
+information or credentials in editorial inputs or review records.
+
 ## Portfolio and CV visual review (M0-07 Stage A)
 
 The homepage and complete CV are server-rendered at `/{locale}` and

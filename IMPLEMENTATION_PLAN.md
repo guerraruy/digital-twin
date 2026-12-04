@@ -4761,12 +4761,15 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M2-04 — Prepare and visually review exact CV revisions
 
-**Epic:** E1 · **Milestone:** M2 · **Priority:** P1 (first) · **Status:** Not started · **Prerequisites:** M0-02, M0-06, M0-07, M1-01, M1-19 · **Effort:** 8–12 h.
+**Epic:** E1 · **Milestone:** M2 · **Priority:** P1 (first) · **Status:** Completed · **Prerequisites:** M0-02, M0-06, M0-07, M1-01, M1-19 · **Effort:** 8–12 h.
 
 - **Objective and reuse** — Target canonical edits, synchronize changed translation fields, and open the three actual CV pages locally. Reuse `lib/cv`, the existing translation draft/review scripts and `CvDocument`.
 - **Scope** — First record the intended publication path and any blocker from Section 3.3 using local evidence. Use the smallest safe loopback review entry within existing application tooling and a private input snapshot without provider credentials. Keep public validation strict. Present the summary, diff, direct local links, expected translation/PDF/corpus impact and exact candidate revision. Reuse reviewed fields and keep the candidate and approval reference in files. Candidate PDF links or paths are added in M2-09. Publication belongs to M2-10. No separate preview app, CMS, approval database or session management.
 - **Acceptance** — A factual add/update/correction/removal affects only the intended canonical scope and related locale text. All three pages are inspectable before approval. Incomplete translations are labeled during preparation and block the approval candidate. A changed input invalidates the affected approval. A normal public build cannot select the draft loader or include its outputs.
 - **Verification and done** — Compare a synthetic narrow edit and preserved field reviews, open the real three locale views, and test that the public loader rejects the same unreviewed inputs and that the review entry is absent from deployable output. Document the short review handoff. **Assistance:** T14, T15, T19, T20.
+- **Publication feasibility and tooling** — The owner accepted the read-only Section 3.3 review at `dc1d7d4`. Existing guarded Python components, restricted hosted retrieval, verified PDF receipts and protected Actions/Vercel staging provide the path. Scoped hosted writer authorization and admission, durable receipt/PDF recovery, credential and limits preflight, and routine release coordination remain in their assigned M2 tasks. The existing operational findings remain open. Local implementation reused T14, T15, T20 and locked T21 verification tools. No setup decision, dependency installation or service connection was needed.
+- **Implementation evidence** — The private Next.js review reuses the real locale shell, CV document and translation contracts, with an exact snapshot receipt and separate decision file. See [the operator workflow](README.md#private-cv-revision-review-m2-04) and [focused verification](docs/verification/M2-04.md).
+- **Owner acceptance** — The owner manually reviewed the synthetic candidate in `en-US`, `it-IT` and `pt-BR` and accepted the technical implementation and visual review experience. Editorial approval and publication authorization were not granted for the synthetic content. M2-04 is complete and its prerequisite for M2-09 is satisfied.
 
 #### M2-09 — Review and reuse candidate CV PDFs
 

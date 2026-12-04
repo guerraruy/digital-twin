@@ -32,7 +32,8 @@ export default function ThemeSwitcher({
     serverSnapshot,
   );
   const { theme, setTheme } = useTheme();
-  const preference = normalizeTheme(theme);
+  // The mobile trigger's label and icon must agree with the server until hydration.
+  const preference = mounted ? normalizeTheme(theme) : "system";
   const options = (
     <fieldset
       id={mobile ? "theme-choice-mobile" : "theme-choice"}

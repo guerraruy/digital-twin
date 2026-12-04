@@ -5,6 +5,11 @@ export const cvLocales = ["en-US", "pt-BR", "it-IT"] as const;
 export type CvLocale = (typeof cvLocales)[number];
 export const hashSchema = z.string().regex(/^[a-f0-9]{64}$/);
 const evidence = z.string().trim().min(1).max(1000);
+export const translationEditsSchema = z.strictObject({
+  locale: z.enum(cvLocales),
+  fields: z.record(z.string(), z.string().min(1)),
+});
+
 export const translationFieldSchema = z.strictObject({
   sourceTextHash: hashSchema,
   text: z

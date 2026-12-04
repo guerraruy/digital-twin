@@ -1,0 +1,285 @@
+import { spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
+import {
+  lstat,
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  realpath,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { byteHash, type Candidate } from "./candidate.ts";
+
+const sharedDirectories = [
+  "app/fonts",
+  "components/cv",
+  "i18n",
+  "lib/content",
+  "lib/cv",
+  "lib/theme",
+  "styles",
+];
+const sharedFiles = [
+  "components/HeaderDisclosure.tsx",
+  "components/Icon.tsx",
+  "components/LanguageSwitcher.module.css",
+  "components/LanguageSwitcher.tsx",
+  "components/LocaleShell.tsx",
+  "components/SiteNavigation.tsx",
+  "components/ThemeProvider.tsx",
+  "components/ThemeSwitcher.module.css",
+  "components/ThemeSwitcher.tsx",
+  "messages/en-US.json",
+  "messages/it-IT.json",
+  "messages/pt-BR.json",
+  "package.json",
+  "package-lock.json",
+  "postcss.config.mjs",
+  "public/favicon.ico",
+  "scripts/cv-review/local-proxy.ts",
+  "scripts/cv-review/view.ts",
+  "tsconfig.json",
+];
+const stagedRoutes = {
+  "scripts/cv-review/preview-layout.tsx": "app/[locale]/layout.tsx",
+  "scripts/cv-review/preview/page.tsx": "app/[locale]/cv/page.tsx",
+  "scripts/cv-review/local-next.config.mjs": "next.config.mjs",
+};
+const releaseInputs = [
+  "app/[locale]/layout.tsx",
+  "app/[locale]/cv/page.tsx",
+  "app/[locale]/cv/print/page.tsx",
+  "lib/rag/manifest.ts",
+  "next.config.ts",
+  "proxy.ts",
+  "scripts/build-site.ts",
+  "scripts/generate-pdfs.ts",
+  "scripts/lib/pdf-browser.ts",
+  "scripts/lib/pdf-inputs.ts",
+];
+
+export function isOutside(root: string, path: string) {
+  const local = relative(root, path);
+  return local === ".." || local.startsWith("../") || isAbsolute(local);
+}
+
+export async function makeWorkspace(root: string) {
+  const parent = await realpath(tmpdir());
+  if (!isOutside(root, parent))
+    throw new Error(
+      "The operating system temporary directory must be outside the checkout.",
+    );
+  return mkdtemp(join(parent, "digital-twin-cv-review-"));
+}
+
+export async function openWorkspace(root: string, path: string) {
+  const workspace = await realpath(path);
+  const info = await lstat(workspace);
+  if (
+    !isOutside(root, workspace) ||
+    !info.isDirectory() ||
+    (info.mode & 0o077) !== 0 ||
+    info.uid !== process.getuid?.()
+  )
+    throw new Error(
+      "Select an owner-only review directory outside the checkout.",
+    );
+  return workspace;
+}
+
+export async function readRegular(root: string, path: string) {
+  const absolute = join(root, path);
+  const metadata = await lstat(absolute);
+  if (!metadata.isFile() || (await realpath(absolute)) !== absolute)
+    throw new Error("Review inputs must use regular, non-symlinked files.");
+  return readFile(absolute);
+}
+
+export async function readPrivateJson(
+  workspace: string,
+  file: string,
+): Promise<unknown> {
+  const metadata = await lstat(join(workspace, file));
+  if ((metadata.mode & 0o077) !== 0 || metadata.uid !== process.getuid?.())
+    throw new Error("Review records must be owner-only files.");
+  return JSON.parse((await readRegular(workspace, file)).toString("utf8"));
+}
+
+export async function writePrivate(
+  root: string,
+  file: string,
+  content: string | Buffer,
+) {
+  const path = join(root, file);
+  await mkdir(dirname(path), { recursive: true, mode: 0o700 });
+  await writeFile(path, content, { mode: 0o600, flag: "wx" });
+}
+
+async function sourceTree(root: string, directory: string): Promise<string[]> {
+  const entries = await readdir(join(root, directory), { withFileTypes: true });
+  const result = await Promise.all(
+    entries.map(async (entry) => {
+      const path = join(directory, entry.name);
+      if (entry.name.startsWith(".")) return [];
+      if (entry.isDirectory()) return sourceTree(root, path);
+      return /\.(?:[cm]?ts|tsx|css|woff2|txt)$/.test(entry.name) ? [path] : [];
+    }),
+  );
+  return result.flat();
+}
+
+export async function presentationFiles(root: string) {
+  const directoryFiles = (
+    await Promise.all(
+      sharedDirectories.map((directory) => sourceTree(root, directory)),
+    )
+  ).flat();
+  const files = [
+    ...sharedFiles,
+    ...Object.keys(stagedRoutes),
+    ...releaseInputs,
+    ...directoryFiles,
+  ];
+  return new Map(
+    await Promise.all(
+      files
+        .sort()
+        .map(async (path) => [path, await readRegular(root, path)] as const),
+    ),
+  );
+}
+
+type Presentation = Awaited<ReturnType<typeof presentationFiles>>;
+
+export function presentationIdentity(files: Presentation) {
+  return Object.fromEntries(
+    [...files].map(([path, bytes]) => [path, byteHash(bytes)]),
+  );
+}
+
+export function textDiff(workspace: string, oldName: string, newName: string) {
+  const result = spawnSync(
+    "git",
+    [
+      "--no-pager",
+      "diff",
+      "--no-index",
+      "--no-ext-diff",
+      "--no-textconv",
+      "--no-color",
+      "--",
+      oldName,
+      newName,
+    ],
+    {
+      cwd: workspace,
+      encoding: "utf8",
+      env: {
+        PATH: process.env.PATH,
+        NODE_ENV: "development",
+        GIT_CONFIG_GLOBAL: "/dev/null",
+        GIT_CONFIG_NOSYSTEM: "1",
+      },
+    },
+  );
+  if (result.status !== 0 && result.status !== 1)
+    throw new Error("Unable to create the local before/after diff.");
+  return result.stdout.trimEnd();
+}
+
+export async function servePreview(
+  root: string,
+  workspace: string,
+  files: Presentation,
+  candidate: Candidate,
+  port: number,
+) {
+  // A fresh run directory prevents an existing Next.js cache or running server
+  // from being reused for a different candidate. Only this invocation removes it.
+  const runtime = await mkdtemp(join(workspace, "preview-"));
+  try {
+    if (
+      !(await readRegular(root, "package-lock.json")).equals(
+        files.get("package-lock.json")!,
+      )
+    )
+      throw new Error(
+        "Reopen from a checkout with the same locked dependencies.",
+      );
+    for (const [file, content] of files) {
+      if (!releaseInputs.includes(file))
+        await writePrivate(
+          runtime,
+          stagedRoutes[file as keyof typeof stagedRoutes] ?? file,
+          content,
+        );
+    }
+    await writePrivate(
+      runtime,
+      "proxy.ts",
+      'export { proxy } from "./scripts/cv-review/local-proxy";\n',
+    );
+    await writePrivate(
+      runtime,
+      "scripts/cv-review/render-input.json",
+      JSON.stringify({
+        identity: candidate.id,
+        synthetic: candidate.content.synthetic,
+        complete: candidate.complete,
+        locales: Object.fromEntries(
+          candidate.locales.map(({ locale, bundle, fallback }) => [
+            locale,
+            { cv: bundle.content, fallback },
+          ]),
+        ),
+      }),
+    );
+    await symlink(
+      resolve(root, "node_modules"),
+      join(runtime, "node_modules"),
+      "dir",
+    );
+    const child = spawn(
+      process.execPath,
+      [
+        resolve(root, "node_modules/next/dist/bin/next"),
+        "dev",
+        "--webpack",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        String(port),
+      ],
+      {
+        cwd: runtime,
+        stdio: "inherit",
+        env: {
+          PATH: process.env.PATH,
+          NODE_ENV: "development",
+          HOME: runtime,
+          PORT: String(port),
+          NEXT_TELEMETRY_DISABLED: "1",
+          WATCHPACK_POLLING: "1000",
+        },
+      },
+    );
+    const stop = () => child.kill("SIGTERM");
+    process.once("SIGINT", stop);
+    process.once("SIGTERM", stop);
+    try {
+      const [code, signal] = await once(child, "exit");
+      if (code !== 0 && signal !== "SIGTERM" && signal !== "SIGINT")
+        throw new Error("The local CV review server stopped with an error.");
+    } finally {
+      process.off("SIGINT", stop);
+      process.off("SIGTERM", stop);
+    }
+  } finally {
+    await rm(runtime, { recursive: true, force: true });
+  }
+}
