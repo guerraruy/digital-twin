@@ -156,7 +156,9 @@ export function CourseListing({
                   </a>
                 </h2>
                 <CourseFacts course={course} locale={locale} labels={labels} />
-                <p className="course-language">{labels.original}</p>
+                <p className="course-language">
+                  {labels.original(course.meta.sourceLocale)}
+                </p>
                 <div lang={course.meta.sourceLocale}>
                   <Markdown
                     text={
@@ -245,7 +247,9 @@ export function CourseDetail({
             </External>
           )}
         </div>
-        <p className="course-language">{labels.original}</p>
+        <p className="course-language">
+          {labels.original(course.meta.sourceLocale)}
+        </p>
       </header>
       <div className="course-detail-grid">
         <aside className="course-nav">

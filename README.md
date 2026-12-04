@@ -580,6 +580,63 @@ digests, and the final artifact. If a retained release set is unavailable or
 fails verification, recover or render from the exact approved inputs. Keep draft
 snapshots, decision records and credentials out of release artifacts.
 
+### Private course review (M2-08)
+
+Prepare one owner-requested course change at a time in a private directory
+outside the checkout. For an addition, copy `content/courses/_template.md`
+and replace the placeholders with owner-supplied facts. For an update, copy the
+registered course and preserve its ID, slug and existing module anchors.
+
+Record only confirmed learning progress. Completion needs owner confirmation
+and supplied evidence. Keep unknown dates empty. Add exercise records only
+for actually completed exercises and include an evidence or certificate link
+only with authorization for the intended public audience. Course text retains
+its labeled source language and the app localizes navigation and status labels.
+
+```sh
+npm run course:review -- prepare <slug> \
+  --course /private/path/course.md \
+  --summary 'One line describing the owner-requested change'
+```
+
+By default, an addition proposes a private draft and an update keeps the
+current registration. Supply `--manifest /private/path/sources.yaml` to
+review the exact intended registration for the selected course. The command
+checks the stable ID and path and rejects changes to other registrations.
+Learning status is separate from the registration in `content/sources.yaml`.
+
+Use `--remove` in place of `--course` to preview a course removal. It proposes
+dropping the registration by default. To rehearse withdrawal with the source
+file retained, pass `--remove --manifest /private/path/sources.yaml` with that
+entry set to `revoked`. Both proposals remove the course card and show the
+localized unavailable detail page in the private preview.
+
+```sh
+npm run course:review -- open "/path/from/the/printed/handoff"
+npm run course:review -- status "/path/from/the/printed/handoff"
+```
+
+The handoff includes a readable source and manifest diff, the exact candidate
+ID, and links to the listing and detail in `en-US`, `it-IT` and `pt-BR`.
+`open` uses the existing local Next.js review launcher on `127.0.0.1:3418`.
+Use `--port` to select another port, or set it during preparation to save that
+port in the handoff. The first request compiles the page. Stop with Ctrl+C.
+After a temporary directory cleanup, reopen from an owner-only archive of
+the whole workspace using the same dependency lockfile.
+
+`status` and `open` rederive the identity from the private snapshot, including
+the source, proposed manifest, presentation files and assets, and baseline
+used to render the localized layout. The handoff reports prospective corpus
+impact and the three unchanged CV PDF input fingerprints. Course review can
+run before PDF files exist locally and requires no PDF rendering.
+
+Request a correction with the exact ID and affected course section or module.
+Prepare a fresh snapshot after changing material inputs. Use the same
+separate editorial approval and publication authorization references in
+`decision.json` as for CV review. For a rehearsal use `--synthetic`, which
+marks the preview and disables both decisions. Release execution and durable
+retrieval withdrawal are handled by later tasks.
+
 ## Portfolio and CV visual review (M0-07 Stage A)
 
 The homepage and complete CV are server-rendered at `/{locale}` and

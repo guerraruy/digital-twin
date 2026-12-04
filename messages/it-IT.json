@@ -36,7 +36,7 @@
     "planned": "Pianificato",
     "not_started": "Non iniziato",
     "completedOn": "Completato il",
-    "original": "Contenuti editoriali in inglese (lingua originale della fonte).",
+    "original": "Contenuti editoriali in {language} (lingua originale della fonte).",
     "overview": "Panoramica",
     "syllabus": "Programma",
     "progress": "Progressi di apprendimento",

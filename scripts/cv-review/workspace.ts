@@ -12,7 +12,14 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import {
+  basename,
+  dirname,
+  isAbsolute,
+  join,
+  relative,
+  resolve,
+} from "node:path";
 import { stopOwnedProcess } from "../lib/pdf-browser.ts";
 import { byteHash, type Candidate } from "./candidate.ts";
 
@@ -53,6 +60,15 @@ const stagedRoutes = {
   "scripts/cv-review/preview/print/page.tsx": "app/[locale]/cv/print/page.tsx",
 };
 const printRoute = "scripts/cv-review/preview/print/page.tsx";
+const courseRoutes = {
+  "scripts/course-review/preview/page.tsx": "app/[locale]/courses/page.tsx",
+  "scripts/course-review/preview/[slug]/page.tsx":
+    "app/[locale]/courses/[slug]/page.tsx",
+};
+const courseReleaseInputs = [
+  "app/[locale]/courses/page.tsx",
+  "app/[locale]/courses/[slug]/page.tsx",
+];
 const releaseInputs = [
   "app/[locale]/layout.tsx",
   "app/[locale]/cv/page.tsx",
@@ -71,13 +87,13 @@ export function isOutside(root: string, path: string) {
   return local === ".." || local.startsWith("../") || isAbsolute(local);
 }
 
-export async function makeWorkspace(root: string) {
+export async function makeWorkspace(root: string, section = "cv") {
   const parent = await realpath(tmpdir());
   if (!isOutside(root, parent))
     throw new Error(
       "The operating system temporary directory must be outside the checkout.",
     );
-  return mkdtemp(join(parent, "digital-twin-cv-review-"));
+  return mkdtemp(join(parent, `digital-twin-${section}-review-`));
 }
 
 export async function openWorkspace(root: string, path: string) {
@@ -117,6 +133,23 @@ export async function readPrivateJson(
   return JSON.parse((await readPrivate(workspace, file)).toString("utf8"));
 }
 
+export async function editorInput(root: string, file: string) {
+  const path = resolve(file);
+  const parent = await realpath(dirname(path));
+  const metadata = await lstat(path);
+  if (
+    !isOutside(root, parent) ||
+    !metadata.isFile() ||
+    metadata.size > 2 * 1024 * 1024
+  )
+    throw new Error(
+      "Provide regular input files outside the checkout, at most 2 MiB each.",
+    );
+  return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+    await readRegular(parent, basename(path)),
+  );
+}
+
 export async function writePrivate(
   root: string,
   file: string,
@@ -140,17 +173,35 @@ async function sourceTree(root: string, directory: string): Promise<string[]> {
   return result.flat();
 }
 
-export async function presentationFiles(root: string, withPdfs = true) {
+export async function presentationFiles(
+  root: string,
+  mode: boolean | "courses" = true,
+) {
+  const courses = mode === "courses";
   const directoryFiles = (
     await Promise.all(
-      sharedDirectories.map((directory) => sourceTree(root, directory)),
+      [...sharedDirectories, ...(courses ? ["components/courses"] : [])].map(
+        (directory) => sourceTree(root, directory),
+      ),
     )
   ).flat();
   const files = [
     ...sharedFiles,
-    ...Object.keys(stagedRoutes).filter(
-      (file) => withPdfs || file !== printRoute,
+    ...Object.keys(stagedRoutes).filter((file) =>
+      courses
+        ? !file.startsWith("scripts/cv-review/preview/")
+        : mode || file !== printRoute,
     ),
+    ...(courses
+      ? [
+          ...Object.keys(courseRoutes),
+          "lib/courses/labels.ts",
+          "lib/courses/schema.ts",
+          ...courseReleaseInputs,
+          "app/[locale]/not-found.tsx",
+          "app/[locale]/404/page.tsx",
+        ]
+      : []),
     ...releaseInputs,
     ...directoryFiles,
   ];
@@ -209,6 +260,40 @@ export async function servePreview(
   port: number,
   render?: (origin: string) => Promise<void>,
 ) {
+  return serveEditorialPreview(
+    root,
+    workspace,
+    files,
+    port,
+    {
+      identity: candidate.id,
+      synthetic: candidate.content.synthetic,
+      complete: candidate.complete,
+      locales: Object.fromEntries(
+        candidate.locales.map(({ locale, bundle, fallback }) => [
+          locale,
+          { cv: bundle.content, fallback },
+        ]),
+      ),
+    },
+    render,
+  );
+}
+
+export async function serveEditorialPreview(
+  root: string,
+  workspace: string,
+  files: Presentation,
+  port: number,
+  input: {
+    identity: string;
+    synthetic: boolean;
+    complete?: boolean;
+    locales: object;
+    courses?: { meta: { slug: string } }[];
+  },
+  render?: (origin: string) => Promise<void>,
+) {
   // A fresh run directory prevents an existing Next.js cache or running server
   // from being reused for a different candidate. Only this invocation removes it.
   const runtime = await mkdtemp(join(workspace, "preview-"));
@@ -222,32 +307,26 @@ export async function servePreview(
         "Reopen from a checkout with the same locked dependencies.",
       );
     for (const [file, content] of files) {
-      if (!releaseInputs.includes(file))
+      if (!releaseInputs.includes(file) && !courseReleaseInputs.includes(file))
         await writePrivate(
           runtime,
-          stagedRoutes[file as keyof typeof stagedRoutes] ?? file,
+          courseRoutes[file as keyof typeof courseRoutes] ??
+            stagedRoutes[file as keyof typeof stagedRoutes] ??
+            file,
           content,
         );
     }
     await writePrivate(
       runtime,
       "proxy.ts",
-      'export { proxy } from "./scripts/cv-review/local-proxy";\n',
+      files.has("scripts/course-review/preview/page.tsx")
+        ? 'import { reviewProxy } from "./scripts/cv-review/local-proxy";\nexport const proxy = reviewProxy("courses");\n'
+        : 'export { proxy } from "./scripts/cv-review/local-proxy";\n',
     );
     await writePrivate(
       runtime,
       "scripts/cv-review/render-input.json",
-      JSON.stringify({
-        identity: candidate.id,
-        synthetic: candidate.content.synthetic,
-        complete: candidate.complete,
-        locales: Object.fromEntries(
-          candidate.locales.map(({ locale, bundle, fallback }) => [
-            locale,
-            { cv: bundle.content, fallback },
-          ]),
-        ),
-      }),
+      JSON.stringify(input),
     );
     await symlink(
       resolve(root, "node_modules"),
@@ -273,6 +352,9 @@ export async function servePreview(
           NODE_ENV: "development",
           HOME: runtime,
           PORT: String(port),
+          COURSE_REVIEW_SLUGS: JSON.stringify(
+            input.courses?.map(({ meta }) => meta.slug) ?? [],
+          ),
           NEXT_TELEMETRY_DISABLED: "1",
           WATCHPACK_POLLING: "1000",
         },
@@ -296,7 +378,9 @@ export async function servePreview(
       }
       const [code, signal] = await exited;
       if (code !== 0 && signal !== "SIGTERM" && signal !== "SIGINT")
-        throw new Error("The local CV review server stopped with an error.");
+        throw new Error(
+          "The local editorial review server stopped with an error.",
+        );
     } finally {
       process.off("SIGINT", stop);
       process.off("SIGTERM", stop);

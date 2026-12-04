@@ -50,6 +50,24 @@ export function parseManifest(input: string): SourceManifest {
   return manifest;
 }
 
+export function isPublicApproved(entry: SourceEntry) {
+  return entry.visibility === "public" && entry.status === "approved";
+}
+
+export function parseRegisteredCourse(entry: SourceEntry, source: string) {
+  const document = parseCourse(source);
+  if (
+    document.meta.id !== entry.id ||
+    entry.path !== `content/courses/${document.meta.slug}.md`
+  )
+    fail(
+      1,
+      "manifest.sources",
+      "Course source ID, slug and path must match the manifest",
+    );
+  return document;
+}
+
 /** No glob discovery or caller-supplied approval; validate the entire registry first. */
 export async function resolvePublicSources(
   root: string,
@@ -84,19 +102,9 @@ export async function resolvePublicSources(
     const rawSourceHash = createHash("sha256")
       .update(source, "utf8")
       .digest("hex");
-    const approved =
-      entry.visibility === "public" && entry.status === "approved";
+    const approved = isPublicApproved(entry);
     if (entry.source_type === "course") {
-      const document = parseCourse(source);
-      if (
-        document.meta.id !== entry.id ||
-        entry.path !== `content/courses/${document.meta.slug}.md`
-      )
-        fail(
-          1,
-          "manifest.sources",
-          "Course source ID, slug and path must match the manifest",
-        );
+      const document = parseRegisteredCourse(entry, source);
       if (approved)
         eligible.push({
           entry: { ...entry, source_type: "course" },

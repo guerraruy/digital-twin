@@ -243,6 +243,17 @@ macOS `sips` command supplied local pagination evidence. The available
 Skills, plugins and MCP tools offered no additional prerequisite. No new tool,
 installation, connection or credential decision was needed. [Verification](docs/verification/M2-09.md)
 
+### M2-08 private course review tooling checkpoint
+
+December 4, 2026. Reused the approved T14 React guidance, T15 bundled Next.js
+16.4.6 routing documentation, T20 Git and T21 verification tooling from
+M2-04/M2-09. Verified Node 22.23.3, npm 10.9.9, Vitest 5.0.5 and Playwright
+Core 1.64.1 with the previously installed Chromium 156.0.8078.4. Available
+Skills, plugins and MCP tools added no requirement for this offline task.
+Existing local tooling covers the preview, semantic validation and production
+boundary checks. No new installation, connection, credential or service
+decision was needed. [Verification](docs/verification/M2-08.md)
+
 ### M1-16 targeted Week 5 acceptance (D164)
 
 December 2, 2026. The owner authorized the two recorded Week 5 questions once
@@ -4798,12 +4809,14 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M2-08 — Prepare and visually review course changes
 
-**Epic:** E1 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M0-03, M0-08, M2-04 · **Effort:** 4–6 h.
+**Epic:** E1 · **Milestone:** M2 · **Priority:** P1 · **Status:** Complete · **Prerequisites:** M0-03, M0-08, M2-04, M2-09 · **Effort:** 4–6 h.
 
 - **Objective and reuse** — Reuse `content/courses/_template.md`, `lib/courses`, current completion/exercise validators and `CoursePages` for owner-directed course additions, edits and withdrawals.
 - **Scope** — Prepare revised description/syllabus, recorded module/week progress, actual course completion, approved certificates and genuinely completed exercises, plus correction/removal/revocation. Preserve stable IDs, labeled original-language syllabi, authorized links and the separation between education and employment. Show a short diff/summary and actual detail preview, or listing and unavailable detail after removal. Preserve the approval boundary and report the anticipated corpus change. Excludes automatic Udemy access, proprietary materials and inferred facts.
 - **Acceptance** — A synthetic progress edit remains separate from syllabus and exercises, a new unapproved course previews only locally, and a removal preview shows the correct result. The public route rejects an unapproved source. Course-only edits leave every CV PDF input unchanged. The existing Udemy contract supports manual entry. Consider other providers only when a specific owner-selected course requires it.
 - **Verification and done** — Use existing course semantic checks and a focused real-page preview for the affected states. Record the exact reviewed candidate and document the completion/certificate evidence expectations. **Assistance:** T14, T15, T20.
+- **Local evidence** — Three synthetic reviews cover a single-module progress update, a draft addition and a proposed withdrawal. The handoffs identify the exact snapshots, local routes and corpus impact. The approved content and all three CV PDF fingerprints are unchanged. [Verification and handoffs](docs/verification/M2-08.md)
+- **Owner acceptance** — On December 4, 2026, the owner accepted the technical implementation and visual review of all three synthetic scenarios. That acceptance grants no editorial approval, withdrawal authorization or publication authorization for any candidate. The private previews were stopped and M2-08 is complete.
 
 #### M2-01 — Reuse embeddings with complete context fingerprints
 

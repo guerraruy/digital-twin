@@ -36,7 +36,7 @@
     "planned": "Planned",
     "not_started": "Not started",
     "completedOn": "Completed on",
-    "original": "Editorial content in English (original source language).",
+    "original": "Editorial content in {language} (original source language).",
     "overview": "Overview",
     "syllabus": "Syllabus",
     "progress": "Learning progress",

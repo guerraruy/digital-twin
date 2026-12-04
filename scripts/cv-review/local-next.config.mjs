@@ -4,6 +4,7 @@ export default createNextIntlPlugin("./i18n/request.ts")({
   agentRules: false,
   devIndicators: false,
   poweredByHeader: false,
+  skipProxyUrlNormalize: true,
   async headers() {
     return [
       {

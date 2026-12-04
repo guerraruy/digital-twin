@@ -51,12 +51,16 @@ export const decisionsSchema = z.strictObject({
   editorialApproval: decision.nullable(),
   releaseAuthorization: decision.nullable(),
 });
+export const emptyDecisions = {
+  editorialApproval: null,
+  releaseAuthorization: null,
+};
 
 export function byteHash(bytes: Buffer | string) {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
-function requirePrivateContactExcluded(text: string) {
+export function requirePrivateContactExcluded(text: string) {
   const pattern =
     /\b(?:tel|sms)\s*:|(?:^|[\s"'(=,+])(?:\+|00)\d[\d ().-]{7,}\d|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b|\(\d{3}\)\s*\d{3}[-. ]\d{4}\b|(?:^|[\s{,])["']?(?:phone|mobile|telephone|whatsapp|fax|cellphone|telefone|celular|telefono|cellulare)(?:[-_ ]?number)?["']?\s*:/iu;
   if (pattern.test(text))
@@ -199,7 +203,10 @@ export function prepareCandidate(
 
 export type Candidate = ReturnType<typeof prepareCandidate>;
 
-export function validateDecisions(candidate: Candidate, input: unknown) {
+export function validateDecisions(
+  candidate: { id: string; complete: boolean; content: { synthetic: boolean } },
+  input: unknown,
+) {
   const records = decisionsSchema.parse(input);
   for (const record of Object.values(records)) {
     if (!record) continue;

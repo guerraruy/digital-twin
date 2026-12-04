@@ -1,5 +1,4 @@
-import { lstat, realpath, rm } from "node:fs/promises";
-import { dirname, basename, resolve } from "node:path";
+import { realpath, rm } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { ContentValidationError } from "../lib/content/validation.ts";
 import { TranslationValidationError } from "../lib/cv/localize.ts";
@@ -10,6 +9,7 @@ import { translationReview } from "../lib/cv/translation-review.ts";
 import {
   type Candidate,
   decisionsSchema,
+  emptyDecisions,
   inputsSchema,
   prepareCandidate,
   validateDecisions,
@@ -20,7 +20,7 @@ import {
   verifyReviewPdfs,
 } from "./cv-review/pdfs.ts";
 import {
-  isOutside,
+  editorInput,
   makeWorkspace,
   openWorkspace,
   presentationFiles,
@@ -44,10 +44,6 @@ const filesReceipt = ({ id, content, baselineSha256 }: Candidate) => ({
   content,
   baselineSha256,
 });
-const emptyDecisions = {
-  editorialApproval: null,
-  releaseAuthorization: null,
-};
 const indent = (value: string) =>
   value
     .split("\n")
@@ -178,23 +174,6 @@ function handoff(
     `Reopen: npm run cv:review -- open "${workspace}" --port ${port}`,
     "",
   ].join("\n");
-}
-
-async function editorInput(root: string, file: string) {
-  const path = resolve(file);
-  const parent = await realpath(dirname(path));
-  const metadata = await lstat(path);
-  if (
-    !isOutside(root, parent) ||
-    !metadata.isFile() ||
-    metadata.size > 2 * 1024 * 1024
-  )
-    throw new Error(
-      "Provide regular input files outside the checkout, at most 2 MiB each.",
-    );
-  return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
-    await readRegular(parent, basename(path)),
-  );
 }
 
 async function loadReview(root: string, path: string) {

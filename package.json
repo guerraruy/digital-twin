@@ -24,6 +24,7 @@
     "schema:sources": "node --experimental-strip-types scripts/generate-source-schemas.ts",
     "translate:cv": "node --experimental-strip-types scripts/translate-cv.ts",
     "cv:review": "node --experimental-strip-types scripts/cv-review.ts",
+    "course:review": "node --experimental-strip-types scripts/course-review.ts",
     "validate:translations": "node --experimental-strip-types scripts/validate-translations.ts",
     "check:translation-drafts": "node --experimental-strip-types scripts/validate-translations.ts --draft",
     "review:translations": "node --experimental-strip-types scripts/review-translations.ts",
