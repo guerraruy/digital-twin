@@ -30,6 +30,53 @@ class AdmissionPlan:
     binding: AdmissionBinding
 
 
+def authority_hash(sources, revisions):
+    return content_hash(dict(sources=sources, revision_authority=revisions))
+
+
+def withdraw(store, *, source_id, kind, expected_withdrawal_id, withdrawal_id, check_current):
+    """Apply an explicit owner action independently of any admission attempt."""
+    check_current()
+    source = store.source_authority().get(source_id)
+    previous = store.revision_authority().get(source_id, {}).get('withdrawal_id')
+    if (source is None or (source['visibility'], source['status']) != ('public', 'approved')
+            or previous != expected_withdrawal_id):
+        raise IndexingError()
+    if kind == 'source':
+        store.revoke_sources([source_id], check_current=check_current)
+    elif kind == 'revision':
+        store.withdraw_revisions(source_id, withdrawal_id, check_current=check_current)
+    else:
+        raise IndexingError()
+    return dict(status='withdrawn', source_id=source_id, kind=kind, withdrawal_id=withdrawal_id,
+                authority_sha256=authority_hash(store.source_authority(), store.revision_authority()))
+
+
+def new_revision_approvals(release, store, revisions, *, reviewed_path):
+    approvals = []
+    for document in release.manifest.documents:
+        source_id = document.source.id
+        authority = revisions.get(source_id)
+        raw_hash = document.revision.raw_source_hash
+        if authority is None or raw_hash in authority['approved_hashes']:
+            continue
+        if document.source.path != reviewed_path or store.has_retained_source_hash(source_id, raw_hash):
+            raise IndexingError()
+        approvals.append((source_id, authority['withdrawal_id'], raw_hash))
+    return approvals
+
+
+def verify_admitted_release(store, release):
+    # A ready release remains immutable. Read-back for admission or routing
+    # additionally requires every exact member to still be eligible.
+    revisions = store.revision_authority()
+    for document in release.manifest.documents:
+        authority = revisions.get(document.source.id)
+        if authority is not None and document.revision.raw_source_hash not in authority['approved_hashes']:
+            raise IndexingError()
+    store.verify_ready(release)
+
+
 def plan_admission(prepared, store, provider, *, candidate_id, reviewed_path):
     """Use the latest admitted corpus as the comparison base, independent of deployment routing."""
     admitted = store.last_admitted_attempt()
@@ -44,6 +91,7 @@ def plan_admission(prepared, store, provider, *, candidate_id, reviewed_path):
     before = {d.source.path: d.revision.raw_source_hash for d in baseline.manifest.documents}
     after = {d.source.path: d.revision.raw_source_hash for d in release.manifest.documents}
     authority = store.source_authority()
+    revisions = store.revision_authority()
     known_revoked_paths = {s['source_path'] for s in authority.values() if s['status'] == 'revoked'}
     if any(before.get(path) != after.get(path) for path in before.keys() | after.keys()
            if path != reviewed_path and not (path in known_revoked_paths and path not in after)):
@@ -62,13 +110,14 @@ def plan_admission(prepared, store, provider, *, candidate_id, reviewed_path):
             if old['source_path'] != reviewed_path or (entry and entry['status'] != 'revoked'):
                 raise IndexingError()
             withdrawals.append(source_id)
+    new_revision_approvals(release, store, revisions, reviewed_path=reviewed_path)
     workload = plan_embeddings(prepared, provider, store, baseline_release_id=baseline.release_id)
     prepared.check_current()
     return AdmissionPlan(prepared, workload, AdmissionBinding(
         candidate_id=candidate_id, snapshot_sha256=content_hash(prepared.snapshot), release_id=release.release_id,
         embedding_fingerprint=fingerprint, previous_release_id=baseline.release_id,
         previous_attempt_id=admitted['id'] if admitted else None,
-        previous_authority_sha256=content_hash(authority), workload_sha256=content_hash(workload.summary),
+        previous_authority_sha256=authority_hash(authority, revisions), workload_sha256=content_hash(workload.summary),
         withdrawals=sorted(withdrawals), reuse_ready=workload.reuse_ready))
 
 
@@ -76,11 +125,15 @@ def handoff(binding, attempt_id):
     return dict(status='ready', attempt_id=attempt_id, **binding.model_dump())
 
 
-def admit(plan, store, provider, *, attempt_id, authorization_hash, check_current):
+def admit(plan, store, provider, *, attempt_id, authorization_hash, reviewed_path, check_current):
     """Call under the admission lock after the exact binding and budget are authorized."""
     binding = plan.binding
     release = plan.prepared.release
     check_current()
+    revisions = store.revision_authority()
+    if binding.previous_authority_sha256 != authority_hash(store.source_authority(), revisions):
+        raise IndexingError()
+    approvals = new_revision_approvals(release, store, revisions, reviewed_path=reviewed_path)
     try:
         store.begin_attempt(attempt_id, release.release_id, authorization_hash)
         check_current()
@@ -90,11 +143,12 @@ def admit(plan, store, provider, *, attempt_id, authorization_hash, check_curren
         with store.atomic_admission(release, create=not plan.workload.reuse_ready):
             if not plan.workload.reuse_ready:
                 store.admit_sources(d.source for d in release.manifest.documents)
+                store.approve_source_revisions(approvals)
                 persist_preparation(plan.prepared, store, vectors)
-            store.verify_ready(release)
+            verify_admitted_release(store, release)
             store.finish_attempt(attempt_id, 'ready')
             check_current()
-        store.verify_ready(release)
+        verify_admitted_release(store, release)
         if store.find_attempt(attempt_id)['status'] != 'ready':
             raise IndexingError()
         check_current()
@@ -134,7 +188,7 @@ def reconcile(store, binding, *, attempt_id, authorization_hash, verified_releas
         release, check_current = verified_release()
         if release != persisted:
             raise IndexingError()
-        store.verify_ready(release)
+        verify_admitted_release(store, release)
         check_current()
         return handoff(binding, attempt_id)
     if attempt['status'] == 'pending':
@@ -148,4 +202,4 @@ def reconcile(store, binding, *, attempt_id, authorization_hash, verified_releas
             error.attempt_id = attempt_id
             raise
     return dict(status='not-admitted', attempt_id=attempt_id, release_id=binding.release_id,
-                authority_sha256=content_hash(store.source_authority()))
+                authority_sha256=authority_hash(store.source_authority(), store.revision_authority()))

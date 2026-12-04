@@ -542,8 +542,10 @@ fi
   Restaging, if later authorized, requires the pinned retained artifact and
   another explicit owner dispatch. Never delete by project name.
 
-- **Emergency after public launch.** Move the Production domain to the
-  chat-disabled corrected deployment `dpl_BwmDnZbSo9Zn4H2WZq3KZW1x7Tey`
+- **Emergency after public launch.** First assess the corrected disabled
+  deployment against current withdrawal authority and the exact artifact.
+  If eligible, move the Production domain to
+  `dpl_BwmDnZbSo9Zn4H2WZq3KZW1x7Tey`
   using **Deployments → corrected disabled candidate → Promote to
   Production**. Verify that exact ID is current and the CV/course/PDFs
   serve. Project flags already remain false. If a valid previously public
@@ -555,6 +557,95 @@ fi
   described below. Neither setting the project flags false nor rolling
   back public aliases disables an immutable deployment at its own URL.
   [Vercel rollback eligibility](https://vercel.com/docs/instant-rollback)
+
+### Withdrawal and retained deployment eligibility (M2-03)
+
+For an ordinary correction, keep serving the previous eligible website,
+corpus and PDFs while preparing the replacement. Recheck that exact
+combination before routing back to it. Keep the approved source revision,
+release receipt, prebuilt archive, exact PDF manifest and deployment binding
+in the existing owner-controlled archive. Keep the required database objects.
+An expired Actions download, missing archive or unverified deployment binding
+can leave a retained deployment without enough evidence for recovery.
+
+#### Assess a candidate before routing
+
+Use the [read-only rollback check](indexing-setup.md#withdrawal-authority-and-rollback-checks-m2-03)
+against the database used by the target. The owner supplies observations from
+the existing Vercel inventory and verified staging record. Save
+`rollback-inventory.json`, the retained `release.json`, the exact
+`pdf-manifest.json` and unchanged `prebuilt.tar.gz` in the same private
+directory. The receipt is the existing MVP artifact receipt. The tarball can
+be the retained `mvp-prebuilt.tar.gz` copied under the local input filename.
+Use the prebuilt archive SHA-256 from independently verified release
+evidence. Record the deployment-to-receipt and deployment-to-archive binding
+from the exact staging record. A deployment URL or a ZIP checksum alone is
+insufficient.
+
+| Inventory fields                                                                                                                   | Evidence to record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`, `observed_at`, `authority_sha256`                                                                                       | Version 1, fresh observation time with timezone, and the digest from the exact database authority check.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `revision`, `receipt_sha256`, `artifact_sha256`                                                                                    | Exact Git SHA, release receipt SHA-256 and prebuilt tarball SHA-256.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `html_routes`, `surfaces_reviewed`                                                                                                 | Reviewed URL paths, including all three localized home, CV, print, course listing and applicable course detail routes. Confirm `true` only after reviewing the exact artifact against current withdrawals. Include direct routes, HTML and serialized page data, metadata, PDF contents and direct file paths, and other public assets that could carry the evidence. Check for copies outside the original source's detail route and for stale extra files.                                                                                                                             |
+| `deployment_id`, `deployment_url`, `deployment_receipt_sha256`, `deployment_artifact_sha256`, `vercel_org_id`, `vercel_project_id` | Exact READY deployment ID, its unique HTTPS origin, bound receipt and tarball digests, and matching team/project IDs.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `target`, `status`, `action`, `assigned_aliases`, `protected_hosts`, `deployment_verified`                                         | Observe `production` and `READY`. Record `keep-current` for the deployment serving the canonical domain, `promote` for an unaliased production-target candidate, or `instant-rollback` if Vercel offers that exact previous target. Use bare hostnames for actual assigned aliases and for generated URLs confirmed to deny anonymous access. Include the deployment's own generated host and any project/branch generated hosts that can reach it. Confirm `true` after checking the exact ID, status, action availability, all aliases, protection exceptions and anonymous responses. |
+| `chat`                                                                                                                             | For disabled chat, use `{"status":"disabled","verified":true}` after confirming the deployed flags and unavailable response. For enabled chat, record `status: ready`, `verified: true`, `release_id`, `embedding_fingerprint`, `supabase_url` and an ISO timestamp `usable_until` from the exact deployment's shortest verified credential or pricing validity. Confirm the runtime pins, restricted RPC read-back, deployment-specific credentials and provider/cost controls using the existing hosted procedure.                                                                     |
+
+The check compares current withdrawal and publication authority, retained
+corpus membership and fingerprint, the archive and its packaged corpus
+manifest, and the exact three PDF digests. Both chat modes must pass the
+same static artifact and corpus checks. Current Vercel inventory and
+semantic review of public surfaces are operator evidence. Capture them
+fresh and rerun eligibility immediately before routing under the existing
+single-owner release procedure. The result expires within 15 minutes of the
+observation, or at an earlier verified runtime expiry. Recheck upon any
+authority, artifact, credential, protection or alias change. If a necessary
+observation or check is unavailable, withhold routing to that candidate.
+
+#### Owner-operated urgent withdrawal
+
+1. Record the exact owner-authorized withdrawal and pause other publication
+   or rollback work. Apply and read back durable database withdrawal using the
+   [guarded authority procedure](indexing-setup.md#withdrawal-authority-and-rollback-checks-m2-03).
+   Verify affected retained retrieval with the restricted runtime role.
+   If the writer, database migration or read-back is unavailable, contain
+   public deployment exposure immediately while resolving retrieval. A
+   not-yet-prepared replacement leaves the withdrawal in force.
+2. Inventory every reachable deployment carrying the evidence, including
+   the current site, chat-disabled fallback, unique generated URLs, project
+   or branch aliases and manually assigned hosts. For each, inspect the
+   affected pages and applicable public files. If a clean eligible candidate
+   exists, use the existing owner-operated **Promote to Production** action
+   for that exact production-target deployment, or use **Instant Rollback**
+   only when Vercel offers the exact eligible previous deployment. On Hobby
+   that rollback is limited to the immediately previous deployment, and
+   a protected, never-promoted fallback uses promotion. A preview
+   promotion that would rebuild requires a fresh release check.
+   [Promotion rules](https://vercel.com/docs/deployments/promoting-a-deployment)
+   · [Instant Rollback](https://vercel.com/docs/instant-rollback)
+3. If there is no eligible target, take the public site offline. Use the
+   project's Domains settings to remove the affected public domain
+   mappings and any separately assigned public aliases. Preserve the domain
+   registration. Keep generated URLs authenticated and verify that no
+   bypass or exception still exposes the material. If existing access
+   controls cannot contain a reachable deployment, use the documented
+   owner-authorized exact-ID removal procedure. Deletion is permanent.
+   Never remove an eligible retained artifact as part of routine recovery.
+   [Remove a project domain](https://vercel.com/docs/domains/working-with-domains/remove-a-domain)
+   · [Deployment Protection](https://vercel.com/docs/deployment-protection)
+4. Verify the resulting public aliases, direct generated URLs and affected
+   HTML, page-data and PDF paths anonymously. Check the exact current
+   deployment ID and its expected chat state if service resumes. Alias
+   changes leave older deployment URLs intact. Authentication limits access
+   to permitted viewers while the deployment still exists. Separately
+   remove access to affected retained URLs if the withdrawal requires it.
+   Previously downloaded PDFs and third-party caches cannot be recalled.
+   Record the observed disposition of each URL and any continuing exposure.
+
+Hosted migration, scoped writer authorization, fresh runtime read-back and
+protected coordinated release remain prerequisites. The accepted M1-19
+inventory establishes the historical baseline. The M2-03 rehearsal uses
+controlled deployment observations and runs no hosted changes.
 
 ### Owner-operated public launch
 

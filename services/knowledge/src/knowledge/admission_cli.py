@@ -19,12 +19,14 @@ from .models import Confirmed, Digest, StableId
 from .normalize import content_hash
 from .postgres_store import PostgresCorpusStore
 from .real_publication import ApprovedTransport, NANODOLLARS_PER_TOKEN, code_hashes
-from .release_admission import AdmissionBinding, admit, plan_admission, reconcile
+from .release_admission import AdmissionBinding, admit, authority_hash, plan_admission, reconcile, withdraw
 from .releases import IndexingError
+from .rollback import RollbackInventory, assess_rollback
 from .validation import StrictModel
 
 
 MIGRATION = 'supabase/migrations/20261204000100_release_admission.sql'
+WITHDRAWAL_MIGRATION = 'supabase/migrations/20261204000200_revision_withdrawals.sql'
 LOCALES = ('en-US', 'it-IT', 'pt-BR')
 PROJECT_ROOT = db.ROOT
 
@@ -39,9 +41,10 @@ def private_json(path):
 
 
 def admission_code_hashes():
-    files = (MIGRATION, 'scripts/validate-translations.ts',
+    files = (MIGRATION, WITHDRAWAL_MIGRATION, 'scripts/validate-translations.ts',
              'services/knowledge/src/knowledge/admission_cli.py',
-             'services/knowledge/src/knowledge/release_admission.py')
+             'services/knowledge/src/knowledge/release_admission.py',
+             'services/knowledge/src/knowledge/rollback.py')
     return {**code_hashes(), **{file: sha256(read_input(db.ROOT, file)) for file in files}}
 
 
@@ -72,6 +75,20 @@ class ReconciliationAccess(Access):
     attempt_id: Digest
     release_id: Digest
     authorization_sha256: Digest
+
+
+class WithdrawalAccess(Access):
+    scope: Literal['M2-03-withdraw']
+    kind: Literal['source', 'revision']
+    source_id: StableId
+    expected_withdrawal_id: Digest | None
+    withdrawal_id: Digest
+    withdrawal_approved: Confirmed
+
+
+class RollbackAccess(Access):
+    scope: Literal['M2-03-rollback-check']
+    inventory_sha256: Digest | None
 
 
 class Decision(StrictModel):
@@ -172,8 +189,8 @@ def run(root, access_file, mode):
     db.reject_environment(dict(os.environ))
     access_file = Path(access_file)
     directory = access_file.parent
-    schema = {'admission-review': ReviewAccess, 'admit': ReleaseAuthorization,
-              'reconcile': ReconciliationAccess}[mode]
+    schema = {'admission-review': ReviewAccess, 'admit': ReleaseAuthorization, 'reconcile': ReconciliationAccess,
+              'withdraw': WithdrawalAccess, 'rollback-check': RollbackAccess}[mode]
     access, access_hash = read_access(access_file, schema)
     receipt_file = directory/'database-receipt.json'
     receipt, receipt_hash = persistent.read_receipt(receipt_file)
@@ -194,6 +211,12 @@ def run(root, access_file, mode):
     with persistent.connect(receipt, directory, guard, require_admission=True) as connection:
         store = PostgresCorpusStore(connection, authorization_check=guard)
         with store.admission_lock():
+            if mode == 'withdraw':
+                return withdraw(store, source_id=access.source_id, kind=access.kind,
+                                expected_withdrawal_id=access.expected_withdrawal_id,
+                                withdrawal_id=access.withdrawal_id, check_current=guard)
+            if mode == 'rollback-check':
+                return rollback_check(store, directory, access.inventory_sha256, guard)
             if mode == 'reconcile':
                 def verified_release():
                     inputs = editorial_inputs(root, directory, original.binding.candidate_id, approved_for_release=True)
@@ -236,4 +259,28 @@ def run(root, access_file, mode):
                 raise IndexingError()
             provider = VoyageEmbeddingProvider(transport=ApprovedTransport(directory, prepared, workload, check_current))
             return admit(plan, store, provider, attempt_id=access.attempt_id,
-                         authorization_hash=access_hash, check_current=check_current)
+                         authorization_hash=access_hash, reviewed_path=inputs.reviewed_path, check_current=check_current)
+
+
+def rollback_check(store, directory, inventory_sha256, guard):
+    if inventory_sha256 is None:
+        sources = store.source_authority()
+        revisions = store.revision_authority()
+        return dict(authority_sha256=authority_hash(sources, revisions),
+                    withdrawn_sources=sorted(sid for sid, source in sources.items() if source['status'] == 'revoked'),
+                    revision_authority=revisions)
+    evidence, digest = private_json(directory/'rollback-inventory.json')
+    if digest != inventory_sha256:
+        raise IndexingError()
+    inventory = RollbackInventory.model_validate(evidence)
+    receipt, receipt_hash = private_json(directory/'release.json')
+    pdfs, pdf_hash = private_json(directory/'pdf-manifest.json')
+    result = assess_rollback(store, inventory, receipt, receipt_hash, pdfs, pdf_hash, directory/'prebuilt.tar.gz',
+                             now=datetime.now(timezone.utc))
+    guard()
+    if (private_json(directory/'rollback-inventory.json')[1] != digest
+            or private_json(directory/'release.json')[1] != receipt_hash
+            or private_json(directory/'pdf-manifest.json')[1] != pdf_hash
+            or datetime.now(timezone.utc) >= datetime.fromisoformat(result['valid_before'])):
+        raise IndexingError()
+    return result

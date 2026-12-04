@@ -44,10 +44,11 @@ also pins its three CV PDF input fingerprints. Other eligible source bytes must
 match the ready baseline. The source manifest determines publication eligibility.
 
 The local database target requires the existing receipt and scoped SCRAM writer,
-the accepted retrieval schema, and `20261204000100_release_admission.sql` applied
-under separate database authorization. The retained M1-07 receipt identifies the
-original bootstrap. The connector checks the presence of the admission schema
-for M2 modes and requires its absence for the historical `publish` mode. The
+the accepted retrieval schema, and the admission and revision-withdrawal
+migrations applied under separate database authorization. The retained M1-07
+receipt identifies the original bootstrap. The connector requires the admission
+journal and revision guard for M2 modes and requires the journal's absence for
+the historical `publish` mode. The
 latest admission attempt and its ready corpus are the reference for new
 admissions. The initial reference comes from the existing ready corpus. The
 deployment pin remains an independent input to protected release preparation.
@@ -131,8 +132,8 @@ public and approved registration, listed in the exact authorization binding.
 The indexer commits those revocations before attempting the replacement.
 PostgreSQL blocks reversal of the source's `revoked` status. This source-level
 guard leaves retained evidence intact and withholds it from the existing
-retrieval RPC. M2-03 covers withdrawal within a still-published source,
-retained static artifacts, and rollback eligibility.
+retrieval RPC. Use the independent withdrawal command below for an urgent
+withdrawal while the replacement or reconciliation is still pending.
 
 If the acknowledgement is lost, the CLI exits unsuccessful and reports the
 attempt and release IDs. Reconciliation confirms the exact journal and
@@ -152,6 +153,68 @@ revision, verified PDFs and prebuilt artifact, and independently read back the
 corpus with the restricted runtime credential. The scoped hosted writer and
 separately approved hosted migration remain operational prerequisites.
 [Isolated verification](verification/M2-02.md)
+
+## Withdrawal authority and rollback checks (M2-03)
+
+Apply `20261204000100_release_admission.sql` and
+`20261204000200_revision_withdrawals.sql` in order after the accepted retrieval
+migration. Apply them only under separately authorized database operation. The
+new migration leaves the existing retrieval RPC and ready corpus rows intact.
+A restrictive document read policy applies to its existing definer. The runtime
+role still executes only the restricted RPC, and the scoped writer can read
+retained evidence and append authority records. Retain all referenced release,
+document, membership, chunk and vector rows.
+
+An ordinary correction leaves earlier approved revisions eligible while a
+replacement is prepared. For an explicit withdrawal, save the owner's decision
+and affected source and evidence privately, separately from any replacement
+approval. Make `withdraw.json` with the common M2 capability fields, scope
+`M2-03-withdraw`, `source_id`, `withdrawal_approved: true`, and `kind`
+`source` for the whole registration or `revision` for evidence within it.
+Use a fresh random 64-character lowercase hex `withdrawal_id` and the current
+partial `expected_withdrawal_id` from the authority check, or `null` if there
+has been none. Run against the exact authorized database target.
+
+```sh
+"$RAG_PY" -I -B -m knowledge.index_cli --mode withdraw --authorization-file "$PRIVATE_DIR/withdraw.json"
+```
+
+The whole registration becomes irreversibly revoked. A partial withdrawal
+immediately withholds the entire affected source from all retained corpora.
+Each new partial withdrawal replaces the set of eligible source hashes with an
+empty set. It commits independently of a replacement and can run with an
+unresolved admission journal once the earlier writer releases the lock. A
+lock conflict requires checking the guarded writer's state. On an uncertain
+withdrawal commit, use fresh authority read-back before taking further action
+and verify the exact source's status or withdrawal ID.
+
+For a partial withdrawal, review an exact replacement that removes the
+withdrawn material, including any translated or rendered copies. Run a fresh
+`admission-review` and exact M2 admission with separate release authorization.
+The source becomes retrievable only for the exact clean source bytes approved
+with a ready release under the current withdrawal. New ordinary corrections
+can add approved hashes under the same withdrawal without removing earlier
+clean hashes. Historical indexed bytes excluded by a withdrawal cannot be
+reregistered as clean. A clean replacement never lifts a whole-source
+revocation. The authority digest in the admission binding changes on
+withdrawal, so stale plans fail before a provider request or an admission write.
+
+Make `rollback-access.json` with the common fields, scope
+`M2-03-rollback-check` and `inventory_sha256: null` for read-only authority
+inspection. The result is the current digest, revoked source IDs and any
+partial withdrawal IDs with eligible hashes. Set `inventory_sha256` to the
+digest of the reviewed `rollback-inventory.json` to assess one exact candidate.
+Re-use the same command with the selected capability.
+
+```sh
+"$RAG_PY" -I -B -m knowledge.index_cli --mode rollback-check --authorization-file "$PRIVATE_DIR/rollback-access.json"
+```
+
+The current connector is pinned to the authorized local corpus profile.
+Hosted writer issuance and a hosted execution path bound to the exact target
+remain prerequisites. A result from the isolated database cannot establish
+hosted eligibility. Use the [owner-operated withdrawal and recovery runbook](hosted-mvp-release.md#withdrawal-and-retained-deployment-eligibility-m2-03)
+for artifact evidence and the public routing decision.
 
 ## M1-07 acceptance and history
 

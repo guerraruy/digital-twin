@@ -237,6 +237,35 @@ class PostgresCorpusStore:
     def source_authority(self):
         return {s['id']: s for s in self._rows(SOURCE_READ)}
 
+    def revision_authority(self):
+        authorities = {}
+        for row in self._rows('''select source_id, withdrawal_id, raw_source_hash
+            from public.source_revision_authority order by sequence_number'''):
+            source_id = row['source_id']
+            withdrawal_id = row['withdrawal_id']
+            raw_hash = row['raw_source_hash']
+            if raw_hash is None:
+                authorities[source_id] = dict(withdrawal_id=withdrawal_id, approved_hashes=[])
+            elif source_id in authorities and authorities[source_id]['withdrawal_id'] == withdrawal_id:
+                authorities[source_id]['approved_hashes'].append(raw_hash)
+        return authorities
+
+    def has_retained_source_hash(self, source_id, raw_hash):
+        return bool(self._rows('''select 1 from public.documents
+            where source_id=%s and raw_source_hash=%s limit 1''', (source_id, raw_hash)))
+
+    def withdraw_revisions(self, source_id, withdrawal_id, *, check_current):
+        with self._transaction():
+            self._write('''insert into public.source_revision_authority (source_id,withdrawal_id)
+                values (%s,%s)''', (source_id, withdrawal_id))
+            check_current()
+
+    def approve_source_revisions(self, approvals):
+        self._require_preparation()
+        for source_id, withdrawal_id, raw_hash in approvals:
+            self._write('''insert into public.source_revision_authority (source_id,withdrawal_id,raw_source_hash)
+                values (%s,%s,%s)''', (source_id, withdrawal_id, raw_hash))
+
     def find_attempt(self, attempt_id):
         rows = self._rows('''select id, release_id, authorization_sha256, status, read_back
             from public.corpus_admission_attempts where id=%s''', (attempt_id,))

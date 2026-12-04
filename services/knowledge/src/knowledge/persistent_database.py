@@ -158,6 +158,14 @@ PERMISSIONS = '''select current_user='digital_twin_indexer'
 
 
 ADMISSION_SCHEMA = "select pg_catalog.to_regclass('public.corpus_admission_attempts') is not null"
+REVISION_AUTHORITY_SCHEMA = """select exists (
+    select 1 from pg_catalog.pg_class c
+    where c.oid=pg_catalog.to_regclass('public.source_revision_authority')
+      and c.relrowsecurity and c.relforcerowsecurity
+    ) and exists (
+    select 1 from pg_catalog.pg_policy p where p.polrelid='public.documents'::regclass
+      and p.polname='documents_publisher_revision_authority' and not p.polpermissive
+    )"""
 
 
 @contextmanager
@@ -194,6 +202,10 @@ def connect(receipt, directory, guard, *, require_admission=False):
             cursor.execute(ADMISSION_SCHEMA)
             if cursor.fetchone() != (require_admission,):
                 raise IsolationError()
+            if require_admission:
+                cursor.execute(REVISION_AUTHORITY_SCHEMA)
+                if cursor.fetchone() != (True,):
+                    raise IsolationError()
         guard()
         yield connection
     finally:

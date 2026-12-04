@@ -19,7 +19,7 @@ class SafeParser(argparse.ArgumentParser):
 
 def main(argv=None):
     parser = SafeParser(description='Offline preparation/dry-run by default; separately authorized local publication.')
-    guarded_modes = ('publish', 'admission-review', 'admit', 'reconcile')
+    guarded_modes = ('publish', 'admission-review', 'admit', 'reconcile', 'withdraw', 'rollback-check')
     parser.add_argument('--mode', choices=('prepare', 'rehearse', 'dry-run', *guarded_modes), default='prepare')
     parser.add_argument('--root', type=Path, default=Path.cwd())
     parser.add_argument('--authorization-file', type=Path)
@@ -49,7 +49,12 @@ def main(argv=None):
                                   attempt_id=error.attempt_id)), file=sys.stderr)
         return 1
     except Exception:
-        print('indexing: operation blocked or failed; reconcile any started admission before retrying', file=sys.stderr)
+        messages = {
+            'withdraw': 'withdrawal: operation blocked or failed; verify authority before retrying',
+            'rollback-check': 'rollback: current authority or candidate eligibility could not be established',
+        }
+        default = 'indexing: operation blocked or failed; reconcile any started admission before retrying'
+        print(messages.get(args.mode, default), file=sys.stderr)
         return 1
     sys.stdout.write(output)
     return 0

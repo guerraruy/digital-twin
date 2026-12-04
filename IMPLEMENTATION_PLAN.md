@@ -279,6 +279,21 @@ credential or service decision. [Verification](docs/verification/M2-02.md) ·
 [PostgreSQL advisory locks](https://www.postgresql.org/docs/17/explicit-locking.html#ADVISORY-LOCKS) ·
 [Psycopg transactions](https://www.psycopg.org/psycopg3/docs/basic/transactions.html)
 
+### M2-03 rollback and withdrawal tooling checkpoint
+
+December 4, 2026. Reused T20 Git, T21 Python 3.14.5, pytest 9.1.1,
+Psycopg 3.3.6 and the Docker Desktop 29.8.0 loopback harness with the
+cached PostgreSQL 17.11 / pgvector 0.8.7 profile. Reused T22 Vercel
+deployment and domain guidance for the owner-operated runbook. Reviewed
+available Skills, plugins and MCP tools and checked current official
+documentation for restrictive row policies, promotion, protection, rollback
+and project domain removal. Existing tools cover the changed SQL, Python
+and operational boundaries. The owner authorized isolated synthetic
+verification. No new installation, service connection, credential or hosted
+operation was needed. [Verification](docs/verification/M2-03.md) ·
+[PostgreSQL policy semantics](https://www.postgresql.org/docs/17/sql-createpolicy.html) ·
+[Vercel rollback](https://vercel.com/docs/instant-rollback)
+
 ### M1-16 targeted Week 5 acceptance (D164)
 
 December 2, 2026. The owner authorized the two recorded Week 5 questions once
@@ -4345,6 +4360,16 @@ review the path.
 This order describes prerequisites. It grants no implementation, release,
 provider, account or delegation authority.
 
+The M2-03 isolated rehearsal verifies durable whole-source and partial
+withdrawal, retained corpus preservation and a fail-closed eligibility check
+for one exact artifact. Before hosted use, authorize and apply the admission
+and revision-withdrawal migrations in order, establish the scoped writer and
+the target-bound read-back path, and recheck current protection, aliases,
+artifact availability and credential validity. Static withdrawal uses the
+owner-operated Vercel procedure. M2-10 owns coordinated integration.
+[Rollback evidence](docs/verification/M2-03.md) ·
+[Urgent withdrawal runbook](docs/hosted-mvp-release.md#withdrawal-and-retained-deployment-eligibility-m2-03)
+
 ## 4. Implementation tasks
 
 ### M0 — Usable foundation
@@ -4869,12 +4894,14 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M2-03 — Verify rollback eligibility and revocation
 
-**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-02, M1-19 · **Effort:** 5–8 h.
+**Epic:** E4 · **Milestone:** M2 · **Priority:** P1 · **Status:** Done · **Prerequisites:** M2-02, M1-19 · **Effort:** 5–8 h.
 
 - **Objective and reuse** — Generalize the existing rollback, protected deployments and chat-disabled fallback into an exact, currently eligible recovery procedure.
 - **Scope** — For ordinary corrections, keep the previous approved deployment and corpus eligible while preparing the replacement. For an explicit withdrawal, suspend eligibility immediately for any target that exposes the withdrawn material. Use existing retained deployments and record enough identity and artifact evidence to verify an eligible fallback before cutover. Check current status and exact artifact content, including static HTML, assets/PDFs, generated URLs and aliases. Rehearse durable RAG revocation, including withdrawal of evidence within a source that will stay published. Use an owner-operated urgent withdrawal route or clean replacement if the previous deployment still exposes removed material. Document what to do when no eligible target exists and how to verify the result. No new retention or cleanup automation and no restoration of revoked approval.
 - **Acceptance** — Ordinary preparation failure preserves the previous eligible release. Withdrawn evidence cannot appear through retained retrieval or a rollback target. An object needed by a retained release remains available. A stale chat-disabled fallback is rejected if it carries withdrawn content. Approving a clean revision cannot re-enable a withdrawn one.
 - **Verification and done** — Rehearse a failed update and removal/rollback against isolated data and candidate artifact inventory. Use protected staging only with separate authorization. Establish the exact operational withdrawal path on existing plan features before enabling routine revocation. **Assistance:** T21, T22.
+- **Technical evidence** — A disposable PostgreSQL/pgvector database and controlled artifact inventory demonstrated ordinary failure recovery, independent partial withdrawal, source retrieval after clean replacement only, rejection of stale admission and rollback, whole-source revocation, and preservation of two retained ready corpora. Hosted execution remains gated. [Verification and commands](docs/verification/M2-03.md)
+- **Owner acceptance** — On December 4, 2026, the owner accepted the technical implementation and focused verification and authorized the scoped commit. M2-03 is complete and its prerequisite for M2-10 is satisfied. Hosted migration, scoped writer authorization, target-bound runtime read-back and coordinated deployment remain prerequisites for hosted operation. [Acceptance and final review](docs/verification/M2-03.md#owner-acceptance-and-final-review)
 
 #### M2-10 — Coordinate protected publishing of approved revisions
 
