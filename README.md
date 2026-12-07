@@ -68,12 +68,34 @@ three-locale PDFs and a protected prebuilt deployment. Stage A is local.
 [Hosted readiness and execution](docs/verification/M2-10.md#stage-b-readiness)
 require separate owner authorization.
 
+## Maintain content with Codex
+
+Start a fresh Codex session at the repository root and describe the change in
+English, Italian, or Brazilian Portuguese. Use `/skills` in the Codex CLI to
+find the repository Skills, or include the `$skill-name` in your request to
+select it explicitly.
+
+| Skill              | Example request                                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `$update-cv`       | “Update my CV with the facts below and prepare it for review.”                                                      |
+| `$manage-courses`  | “Marque a semana 5 do curso [título] como concluída.” or “Aggiungi questo corso al mio portfolio.”                  |
+| `$publish-content` | “I approve candidate [ID] and authorize publication of that exact revision. The review handoff is at [local path].” |
+
+Review the diff, exact candidate ID and localized page links in the private
+handoff. CV reviews also include the three candidate PDFs. Keep the whole
+review folder private so another session can reopen the same candidate.
+Editorial approval and release authorization are separate decisions. One
+message can grant both for an exact reviewed candidate. The owner operates
+bounded admission, protected dispatch and final promotion through the
+[publishing runbook](docs/hosted-mvp-release.md#routine-coordinated-publishing-m2-10).
+
 ## Post-MVP roadmap
 
 The [revised roadmap](IMPLEMENTATION_PLAN.md#3-epics-milestones-and-dependency-order)
 plans local CV page and PDF review first in M2, followed by course review and
 coordinated publishing. M3 adds curated project pages and citations. M4 covers
-routine maintenance. The four repository workflow Skills and draft page/PDF review are planned.
+routine maintenance. The three M2 Skills use the existing private page and PDF
+reviews. The project Skill is planned for M3.
 The commands below describe the current MVP implementation. Existing production
 builds continue to require approved sources and reviewed translations. The
 alternative OpenAI provider and online RAG Inspector are optional backlog items.
