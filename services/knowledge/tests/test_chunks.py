@@ -125,9 +125,9 @@ def test_oversized_attribution_and_indivisible_cluster(tokenizer):
         split_body('x' + '\u0301' * 2000, {}, tokenizer)
 
 
-def test_real_sources_modules_and_no_projection_duplication(tokenizer):
-    documents = normalize_sources(ROOT)
-    output = chunk_sources(ROOT)
+def test_real_sources_modules_and_no_projection_duplication(accepted_corpus):
+    documents = normalize_sources(accepted_corpus)
+    output = chunk_sources(accepted_corpus)
     assert len(output['documents']) == 2
     course = documents[1]['document']
     syllabus = [c for c in output['chunks'] if c['source_type'] == 'course' and 'module_id' in c['attribution'] and c['evidence_kind'] == 'syllabus']
@@ -143,11 +143,11 @@ def test_real_sources_modules_and_no_projection_duplication(tokenizer):
     assert max(c['token_count'] for c in output['chunks']) <= 800
 
 
-def test_existing_normalization_bytes(tokenizer):
-    raw = canonical_json(normalize_sources(ROOT)) + '\n'
+def test_existing_normalization_bytes(accepted_corpus):
+    raw = canonical_json(normalize_sources(accepted_corpus)) + '\n'
     assert hashlib.sha256(raw.encode()).hexdigest() == '7db665fd3e127ecf4f8e37eed5bff3250aaf154164b7993f916ecdcbe36f5e4c'
-    chunk_sources(ROOT)
-    assert canonical_json(normalize_sources(ROOT)) + '\n' == raw
+    chunk_sources(accepted_corpus)
+    assert canonical_json(normalize_sources(accepted_corpus)) + '\n' == raw
 
 
 def test_schema_and_cross_runtime(artifact, documents, tokenizer, ts_reference):
@@ -328,15 +328,25 @@ def test_template_and_unregistered_never_read(fixture_root):
 
 
 def test_citations_match_real_rendering_contract():
-    documents = normalize_sources(ROOT)
+    documents = {e['source']['id']: e['document'] for e in normalize_sources(ROOT)}
     x = chunk_sources(ROOT)
-    cv, course = (e['document'] for e in documents)
-    cv_anchors = {'summary','skills','experience','education','languages'} | {e['id'] for e in cv['experiences']} | {s['id'] for s in cv['skills']} | {s['id'] for s in cv['sections'] if s['id'].startswith('education-')}
-    course_anchors = {'overview','syllabus','progress'} | {m['id'] for m in course['modules']}
-    if course['exercises']: course_anchors.add('exercises')
-    if next(s for s in course['sections'] if s['id']=='notes')['markdown'].strip(): course_anchors.add('notes')
+    anchors = {}
+    for source_id, document in documents.items():
+        if 'experiences' in document:
+            anchors[source_id] = (
+                {'summary', 'skills', 'experience', 'education', 'languages'}
+                | {entry['id'] for entry in document['experiences'] + document['skills']}
+                | {section['id'] for section in document['sections'] if section['id'].startswith('education-')}
+            )
+        else:
+            routes = {'overview', 'syllabus', 'progress'} | {module['id'] for module in document['modules']}
+            if document['exercises']:
+                routes.add('exercises')
+            if any(section['id'] == 'notes' and section['markdown'].strip() for section in document['sections']):
+                routes.add('notes')
+            anchors[source_id] = routes
     for c in x['chunks']:
-        assert c['citation']['anchor'] in (cv_anchors if c['source_type']=='cv' else course_anchors)
+        assert c['citation']['anchor'] in anchors[c['source_id']]
     # Assert known renderers still establish these IDs without adding React work.
     assert 'id={item.id}' in (ROOT/'components/cv/Experience.tsx').read_text()
     assert 'id={module.id}' in (ROOT/'components/courses/CoursePages.tsx').read_text()

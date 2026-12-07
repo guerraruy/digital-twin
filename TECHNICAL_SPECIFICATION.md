@@ -1,6 +1,9 @@
-# Technical Specification — Digital Twin CV/Portfolio (V1.11)
+# Technical Specification — Digital Twin CV/Portfolio (V1.12)
 
-**V1.11 · December 4, 2026**
+**V1.12 · December 7, 2026**
+
+V1.12 adds the owner-requested M2-13 publication extension after the accepted
+M2-12 journey. The V1.11 scope and accepted release evidence remain the baseline.
 
 The owner accepted the public technical MVP at ruyguerra.dev on December 2, 2026. This revision defines the remaining M2–M4 work. [Production evidence and unresolved findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
 
@@ -633,11 +636,35 @@ Write an **English-schema, machine-readable manifest** at `content/generated/pdf
 
 ### Coordinated release workflow (M2)
 
-At the start of M2-04, review the intended publication path from the existing code and runbook before substantial preview work. Have the owner operate the guarded Python corpus update with authorized indexing and publisher access. Protected Actions then reads back the ready corpus with the restricted runtime JWT and publishable key, verifies reusable PDFs and builds and stages a receipt-bound prebuilt artifact. The owner performs the documented promotion. Generalize the launch-specific corpus, revision and artifact pins to the exact approved release. Confirm how to recover verified PDFs when short-lived Actions artifacts expire. Complete the credential and limits readiness checks in M2 before live use. [Operational feasibility and readiness](IMPLEMENTATION_PLAN.md#33-early-m2-publication-feasibility)
+M2-10 and M2-12 established the protected release path, scoped owner-local
+writer and retained artifacts. M2-13 brings operational readiness and the
+store-backed workload estimate into the exact visual review handoff, before
+approval. The owner makes a content request and reviews the actual localized
+pages and applicable PDFs. A single explicit response can approve the exact
+candidate, authorize publication and authorize the displayed requests, token
+and estimated cost ceilings. Record both decisions and bind them to that
+handoff. Downstream Git and deployment IDs are derived and verified from those
+inputs. Material drift, changed authority, a higher workload or an uncertain
+write pauses the affected operation. [Routine publication](docs/hosted-mvp-release.md#routine-publication-m2-13)
 
 GitHub Actions remains the sole production deployment coordinator. After editorial approval and exact release authorization, use the existing protected release path, preserving any documented owner-operated steps. Validate the selected source revision, reviewed translations and source approvals. Use the guarded Python pipeline, current hashes, contextual groups and PostgreSQL safeguards to reuse compatible vectors and index only affected groups under explicit bounds. Process one owner-authorized release at a time through the existing gates. Additional cache services, workers, schedulers and concurrency infrastructure are outside scope. Bind a ready corpus and embedding fingerprint to the exact approved source revision. Verify all three PDF entries and file digests against the approved inputs before building. Reuse verified candidate or retained PDFs per input fingerprint. Render only where a current, verified file is unavailable. Reusing verified bytes still requires the release-artifact checks. The coordinated receipt identifies the source revision, corpus release and fingerprint, PDF manifest/files and prebuilt website artifact. Never build with AI calls, run indexing as part of the site build or use Chromium in Vercel functions.
 
 Stage one exact prebuilt artifact with generated URLs protected and no public alias. Check the matching receipt, anonymous staging denial and changed public journeys. Promote the same deployment, subject to owner authority and current provider/privacy conditions. Keep the previous eligible website/corpus/PDF combination and chat-disabled fallback. Fail closed on snapshot drift, unverified credentials, partial output, stale receipts or unknown commit/deployment outcomes. Inspect exact status before retrying. Independent Vercel auto-deploy remains gated. Per-locale reuse is accepted only with matching input hashes and intact files; a course-only or project-only change reuses all unchanged CV PDFs.
+
+The owner-local coordinator reuses guarded admission and protected GitHub PR,
+CI and staging. It verifies the actual merged main tree, fresh promotion
+eligibility, exact cutover, public delivery and retained recovery archive. It
+resumes verified work from private evidence. The owner keeps custody of writer
+access. Automated execution uses existing verified identity, permission and
+provider scope. Preserve platform and tool requirements for owner operation and
+the documented contractual, privacy and audience findings. The protected
+workflow inspects and promotes the exact staged deployment with existing
+credentials and a short-lived cutover authorization. It may restore the
+automatic domain assignment flag to its verified disabled state after exact
+promotion if all other release-relevant settings still agree. The established
+dashboard procedure remains available for operator recovery. For ordinary CI,
+reuse current verified PDFs for eligible changes and retain a rendering check
+for print-affecting inputs. The protected build verifies the actual artifact.
 
 ### Revocation and rollback
 
@@ -926,6 +953,10 @@ Make CV and course edits, translations, actual private visual previews and PDF r
 
 Plan three concise repository Skills under `.agents/skills/<name>/SKILL.md`. Use `update-cv` for CV edits and page/PDF review, `manage-courses` for factual course edits and page review, and `publish-content` for exact revision checks and the owner-controlled release handoff. Draft instructions alongside the relevant workflows where useful, with M2-11 for integrated discovery and verification. Reference shared scripts and runbooks for deterministic work and approval rules. Support fresh sessions and Portuguese, Italian or English requests. Skills convey no provider access, editorial approval or release authority.
 
+M2-13 is a focused extension after the accepted M2-12 journey and before M3.
+Share the coordinator with later curated project publication when those source
+and review contracts exist.
+
 ### M3 — Projects & GitHub Integration
 
 Deliver the generic repository inspection, localized project presentation, approved project evidence, citations and revocation in Sections 7.2 and 10 using M2 publication. `manage-projects` guides a fresh-session owner request through narrow repository access, pinned provenance, public-safe drafting, translations and actual visual review. It ends at editorial approval and sends the exact approved revision through `publish-content` only with separate release authorization. No real candidate is preapproved or needed for technical acceptance.
@@ -984,6 +1015,8 @@ These checklists are **release summaries, not additional test suites**. Reuse ev
 - Analyze owner-selected repositories only after M2. Publish curated, explicitly approved project summaries through the same pipeline.
 
 ## 24. Revision log and confirmed decisions
+
+**V1.12 owner-directed publication extension (December 7, 2026).** Bring bounded workload and readiness into private visual review and coordinate routine publication after one exact approval. Preserve existing protected release, credential custody, withdrawal and recovery guarantees. Keep the accepted M2-12 evidence. [M2-13](IMPLEMENTATION_PLAN.md#m2-13--automate-approved-content-publication)
 
 **V1.11 owner-directed scope revision (December 4, 2026).** Preserve the public technical MVP accepted December 2 and its open operational findings. Prioritize M2 content maintenance and coordinated publication, add generic owner-selected project support in M3, and narrow M4 to practical operations. V1.10 treated GitHub/project publication as post-V1 and a working OpenAI alternative and authenticated online Inspector as full-V1 requirements. This revision admits curated repository-derived projects into V1, defers OpenAI and the online Inspector, and leaves automated synchronization optional. The previous technical text and task definitions are preserved in Git at `b9e2650`. [Prior-to-revised roadmap mapping](IMPLEMENTATION_PLAN.md#31-prior-to-revised-roadmap-mapping)
 

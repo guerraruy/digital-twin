@@ -136,7 +136,7 @@ def test_invalid_registered_inputs_fail_without_content_diagnostics(fixture_root
         prepare_corpus(fixture_root)
 
 
-def test_original_artifact_provenance_and_real_corpus_parity(fixture_root):
+def test_original_artifact_provenance_and_real_corpus_parity(fixture_root, accepted_corpus):
     prepared = prepare_corpus(fixture_root)
     assert prepared.artifact == chunk_sources(fixture_root)
     normalized = normalize_sources(fixture_root)
@@ -148,9 +148,12 @@ def test_original_artifact_provenance_and_real_corpus_parity(fixture_root):
             artifact['chunks'][0]['provenance']['normalized_refs'] = ['/document/missing']
         with pytest.raises((IndexingError, KeyError)):
             validate_citations(artifact, normalized)
-    real = prepare_corpus(ROOT)
+    real = prepare_corpus(accepted_corpus)
     assert real.release.manifest.counts.model_dump() == dict(sources=2, documents=2, chunks=33, groups=25)
     assert hashlib.sha256((canonical_json(real.artifact) + '\n').encode()).hexdigest() == '049d3ec114aac8ced7b6794dcdaea2c06403b3f1ea568335e36526928101b2f1'
+    assert prepare_corpus(ROOT).release == ReleaseManifest.model_validate_json(
+        (ROOT / 'content/generated/corpus-release.json').read_bytes()
+    )
 
 
 def test_reversed_provider_mapping_and_idempotent_ready_evidence(fixture_root):

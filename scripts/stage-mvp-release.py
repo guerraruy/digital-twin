@@ -65,6 +65,7 @@ def node_editorial(mode, path):
     return json.loads(subprocess.run(
         ["node", "--experimental-strip-types", "scripts/release-editorial.ts", mode, str(path)],
         check=True, stdout=subprocess.PIPE, timeout=30,
+        env={key: value for key, value in os.environ.items() if key in {"PATH", "LANG", "LC_ALL"}},
     ).stdout)
 
 
@@ -104,7 +105,7 @@ def bind_inputs(publication, candidate_id, release):
     return admission
 
 
-def export_publication(workspace, ready_path, destination):
+def export_publication(workspace, ready_path, destination=None):
     editorial = node_editorial("export", workspace)
     candidate_id = editorial["candidate"]["id"]
     root = Path.cwd()
@@ -122,7 +123,9 @@ def export_publication(workspace, ready_path, destination):
     release, _ = release_inputs()
     bind_inputs(publication, candidate_id, release)
     inputs.check_current()
-    write_json(destination, publication)
+    if destination is not None:
+        write_json(destination, publication)
+    return publication
 
 
 def request(url, headers=None):
@@ -212,11 +215,15 @@ def select_release(args):
     return release, receipt
 
 
-def check_project():
+def project_configuration(*, allow_assignment_drift=False):
     base = f"/v9/projects/{PROJECT}"
     project = vercel(base)
     require(project["id"] == PROJECT and project["accountId"] == TEAM and not project.get("link")
-            and project["autoExposeSystemEnvs"] is True and project["autoAssignCustomDomains"] is False,
+            and not project.get("deployHooks")
+            and not project.get("rollingRelease")
+            and project["autoExposeSystemEnvs"] is True
+            and (project["autoAssignCustomDomains"] is False
+                 or (allow_assignment_drift and project["autoAssignCustomDomains"] is True)),
             "Vercel project, Git integration or automatic domain setting changed")
     protection = (project.get("ssoProtection") or {}).get("deploymentType")
     require(protection in {"all", "all_except_custom_domains", "prod_deployment_urls_and_all_previews"}
@@ -227,7 +234,24 @@ def check_project():
             and any(domain["name"] == APEX and domain.get("verified") is True
                     and not domain.get("gitBranch") and not domain.get("redirect") for domain in domains),
             "Expected only the verified existing public apex")
-    return base
+    fields = ("name", "framework", "nodeVersion", "rootDirectory", "buildCommand",
+              "installCommand", "outputDirectory", "commandForIgnoringBuildStep",
+              "autoExposeSystemEnvs", "link", "ssoProtection", "protectionBypass",
+              "deploymentProtectionExceptions", "rollingRelease", "deployHooks", "security",
+              "passwordProtection", "trustedIps", "productionDeploymentsFastLane")
+    stable_domains = sorted(
+        ({key: domain.get(key) for key in ("name", "verified", "gitBranch", "redirect", "redirectStatusCode",
+                                           "customEnvironmentId")} for domain in domains),
+        key=lambda domain: domain["name"],
+    )
+    configuration = content_hash({"settings": {key: project.get(key) for key in fields},
+                                  "domains": stable_domains})
+    production = (project.get("targets") or {}).get("production") or {}
+    return base, configuration, project["autoAssignCustomDomains"], production.get("id")
+
+
+def check_project():
+    return project_configuration()[0]
 
 
 def deployment_aliases(deployment_id):
@@ -267,6 +291,8 @@ def check_runtime(base, receipt):
         require(item["type"] != "sensitive"
                 and vercel(base + "/env/" + item["id"]).get("value") == receipt["runtime"][key],
                 f"Production continuity setting changed: {key}")
+    return content_hash({key: {field: item.get(field) for field in ("id", "type", "updatedAt", "target")}
+                         for key, item in by_key.items()})
 
 
 def preflight(release, receipt):

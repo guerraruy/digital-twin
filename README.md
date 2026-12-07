@@ -64,11 +64,10 @@ records the live deployment, protected chat-disabled fallback, and release
 and rollback procedures.
 
 For routine CV or course publishing, follow the
-[coordinated M2 release procedure](docs/hosted-mvp-release.md#routine-coordinated-publishing-m2-10).
-It pairs one exact owner-approved candidate with a ready corpus, the verified
-three-locale PDFs and a protected prebuilt deployment. Stage A is local.
-[Hosted readiness and execution](docs/verification/M2-10.md#stage-b-readiness)
-require separate owner authorization.
+[routine M2-13 release procedure](docs/hosted-mvp-release.md#routine-publication-m2-13).
+It pairs one exact owner-approved review and bounded workload with a ready
+corpus, verified three-locale PDFs and a protected prebuilt deployment. See
+the [operational capability checks](docs/verification/M2-13.md) before live use.
 
 ## Maintain content with Codex
 
@@ -83,23 +82,25 @@ Brazilian Portuguese requests.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `$update-cv`       | “Update my CV with the facts below and prepare it for review.”                                                      |
 | `$manage-courses`  | “Marque a semana 5 do curso [título] como concluída.” or “Aggiungi questo corso al mio portfolio.”                  |
-| `$publish-content` | “I approve candidate [ID] and authorize publication of that exact revision. The review handoff is at [local path].” |
+| `$publish-content` | “I approve this revision. Publish it.” |
 
-Review the diff, exact candidate ID and localized page links in the private
-handoff. CV reviews also include the three candidate PDFs. Keep the whole
-review folder private so another session can reopen the same candidate.
-Editorial approval and release authorization are separate decisions. One
-message can grant both for an exact reviewed candidate. The owner operates
-bounded admission, protected dispatch and final promotion through the
-[publishing runbook](docs/hosted-mvp-release.md#routine-coordinated-publishing-m2-10).
+Review the diff, exact candidate ID, localized pages, candidate PDFs for a CV
+change, store-backed corpus estimate and maximum provider workload in the
+private handoff. One message grants both decisions and authorizes the displayed
+bounds. Retain the review folder so the same command can resume interrupted
+work. The [publishing runbook](docs/hosted-mvp-release.md#routine-publication-m2-13)
+explains existing credential custody, protected automatic promotion, and
+operator recovery when an actual blocker occurs.
 
 ## Post-MVP roadmap
 
-M2 is complete. It delivers private CV and course review, localized PDF
+The original M2 scope is complete. It delivers private CV and course review, localized PDF
 review and reuse, and owner-operated coordinated publishing. The
 [owner-accepted rehearsal](docs/verification/M2-12.md) verified the production
 handoff, retention of the previous release, and publication with zero new
 embedding or LLM usage.
+The [M2-13 extension](docs/verification/M2-13.md) adds routine publication
+coordination for technical review before M3.
 
 The [revised roadmap](IMPLEMENTATION_PLAN.md#3-epics-milestones-and-dependency-order)
 plans curated project pages, citations and a project Skill for M3. M4 covers

@@ -27,9 +27,6 @@ python_version="$(cat services/knowledge/.python-version)"
 uv python install "$python_version" --no-bin
 UV_PYTHON_DOWNLOADS=never uv sync --locked --project services/knowledge
 services/knowledge/.venv/bin/python -m knowledge.provision_tokenizer
-PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/ms-playwright" \
-  ./node_modules/.bin/playwright-core install chromium --no-shell --no-progress
-
 npm run validate:cv
 npm run validate:courses
 npm run typecheck
@@ -41,6 +38,24 @@ uv run --locked --offline --project services/knowledge \
 # These are disposable build inputs. Remove the final receipt on every exit
 # so the supported start and release verification cannot consume this output.
 trap 'rm -f -- .next/pdf-delivery.json' EXIT
-npm run pdf:generate
+# Model, renderer, dependency and presentation changes still exercise generation.
+# Unknown comparison bases also exercise it. A release-only diff can reuse the
+# supplied bytes, subject to the same current-input and delivery validation.
+disposition=render
+if [[ "${PDF_COMPARISON_BASE:-}" =~ ^[0-9a-f]{40}$ ]] &&
+   git cat-file -e "$PDF_COMPARISON_BASE^{commit}" &&
+   git diff --quiet "$PDF_COMPARISON_BASE" HEAD -- . \
+     ':(exclude)content/**' ':(exclude)release/**' ':(exclude)docs/**'; then
+  disposition="$(node --experimental-strip-types scripts/release-pdfs.ts)"
+fi
+case "$disposition" in
+  reuse) npm run pdf:verify ;;
+  render)
+    PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/ms-playwright" \
+      ./node_modules/.bin/playwright-core install chromium --no-shell --no-progress
+    npm run pdf:generate
+    ;;
+  *) exit 1 ;;
+esac
 npm run build
 printf '%s\n' 'CI validation only' > .next/validation-only

@@ -231,6 +231,16 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M2-13 publication checkpoint
+
+December 7, 2026. Reuse T19–T22 and the installed Git, Node 22.23.3,
+uv 0.12.3, the accepted Python 3.14.5 runtime, and locked project packages.
+Use existing GitHub Actions, Vercel and the owner-local Supabase profile.
+Review official GitHub and Vercel operation contracts and Voyage pricing within
+that scope. No new tool or connection was proposed or activated. This session
+has no authorized hosted write scope. The next live capability check belongs
+to a separately authorized operation. [Verification](docs/verification/M2-13.md)
+
 ### M2-12 maintenance rehearsal checkpoint
 
 December 7, 2026. Reused T19 native session evidence, T20 isolated Git and
@@ -4259,13 +4269,13 @@ and authorized hosted rehearsal. These ranges are estimates for planning.
 | E4 — Offline knowledge and corpus | Approved-source adapters, ordered context groups, storage, immutable releases and recovery | M0-10, M1-04–M1-08, M2-01–M2-03, M3-07, M4-05 |
 | E5 — Runtime retrieval and assistant | Restricted retrieval, citations, provider/limits, transport/UI and quality evidence | M1-09–M1-16, M3-07 |
 | E6 — Curated project portfolio | Owner-selected repository evidence, localized presentation and review | M3-04–M3-06, M3-08 |
-| E7 — Delivery and operations | CI, protected promotion, recovery and operational maintenance | M1-17–M1-19, M2-10–M2-12, M4-03, M4-05, M4-06 |
+| E7 — Delivery and operations | CI, protected promotion, recovery and operational maintenance | M1-17–M1-19, M2-10–M2-13, M4-03, M4-05, M4-06 |
 
 | Milestone | Exit behavior and boundary evidence | Estimated engineering effort |
 | --- | --- | --- |
 | M0 — Usable foundation | Accepted localized portfolio/CV, real course and anchors, themes and offline normalization. Evidence remains on M0 tasks. | Completed |
 | M1 — Functional MVP | Public website, PDFs and grounded Gemini chat accepted December 2, 2026. Preserve the MVP checklist and unresolved findings. | Technically completed |
-| M2 — Content Management & Publishing | Exact-revision local CV/course and PDF review, bounded incremental corpus publication, protected release, three repository Skills and the [owner-accepted integrated rehearsal](docs/verification/M2-12.md). | Completed |
+| M2 — Content Management & Publishing | Original scope and [integrated rehearsal](docs/verification/M2-12.md) accepted. The owner technically accepted the M2-13 extension. | Original scope complete. M2-13 hosted verification pending. |
 | M3 — Projects & GitHub Integration | Generic pinned repository review, curated localized project pages and evidence with citations, conditional discovery, and the fourth Skill. Synthetic evidence is sufficient, with zero real published projects allowed. | 30–46 h |
 | M4 — Maintenance & Operational Improvements | Credential/recovery runbook, practical diagnostics and provider budgets, crawler routes, affected accessibility fixes and integrated V1 evidence. | 16–29 h |
 
@@ -4277,6 +4287,7 @@ Recommended order:
    before **M2-08** course review. The dependency chain for corpus work remains
    M2-01 → M2-02 → M2-03. Both lines join at M2-10 for protected publication,
    then M2-11 for integrated Skill discovery and M2-12 for the joined rehearsal.
+   Review the owner-requested M2-13 extension before starting M3.
 2. Follow M3-04 pinned repository inspection → M3-05 contract/locales → M3-06
    actual page and conditional discovery → M3-07 retrieval/citations →
    M3-08 Skill/handoff. A real project decision is optional and separate.
@@ -4973,6 +4984,41 @@ The following checkpoint states are historical and superseded by D57.
 - **Acceptance** — The owner can see real page presentation and the three CV candidate PDFs, read the expected translation/PDF/corpus impact, and identify the exact revision handed to release. The exact revision is approved and authorized in one clear message.
 - **Verification and done** — Keep one concise end-to-end record, include any hosted step not exercised and distinguish technical rehearsal from public promotion. Reuse [M2-11 discovery and explicit invocation](docs/verification/M2-11.md#fresh-codex-sessions). Start the integrated rehearsal with an unprefixed owner request in a fresh session and record whether Codex selects the intended Skill before using the explicit fallback. Keep automatic selection unverified if the check cannot run. Reference earlier failure, withdrawal and reuse checks without rerunning them. **Assistance:** T19–T22.
 - **Evidence** — The session log shows implicit selection of `update-cv` and `publish-content` from plain Portuguese. The owner reviewed and approved the exact three-locale CV revision, including the permanent private preview download and two-row PDF header. Admission reused all 33 embeddings with zero recalculations, zero AI provider calls, zero new provider tokens and US$0.00. The protected PR passed, the owner dispatched staging and promoted the same artifact, and public read-back verified the CV, all three approved PDFs, the enabled chat interface and prior deployment recovery eligibility. No live LLM response was requested. M2 is complete and the existing privacy, contractual and provider-audience findings remain open. [Integrated verification](docs/verification/M2-12.md)
+
+#### M2-13 — Automate approved content publication
+
+**Epic** E1/E7 · **Milestone** M2 extension · **Priority** P1 · **Status** Technically accepted December 7, 2026. Hosted end-to-end verification pending. · **Prerequisites** M2-12 · **Effort** 8–14 h.
+
+- **Objective** — Reduce routine maintenance to a content request and one exact
+  visual approval with bounded operational work. Reuse the accepted protected
+  release path and coordinate owner-local execution.
+- **Scope** — Carry review identities, verified PDF bytes, store-backed
+  workload, explicit decisions and existing eligibility through admission,
+  protected PR, mandatory CI, exact staging, promotion and public read-back.
+  Reuse artifacts and retain safe continuation. Keep emergency withdrawals on
+  their existing owner-operated path. No new hosted system, credential or
+  provider account, or live release within the implementation scope.
+- **Acceptance** — A fixture exercises one approval through public read-back.
+  A stale candidate, excess bounds, incomplete authority, failed check or
+  ambiguous result stops safely. Successful work can be resumed. A fresh
+  withdrawal check and exact previous-release eligibility gate precede
+  routing. CI retains generator coverage and reuses matching artifacts for
+  eligible diffs.
+- **Verification and done** — Use controlled fixtures and accepted archives.
+  Record remaining account or platform requirements. Stop for technical
+  review before committing, and require separate authorization for hosted
+  activation. [M2-13 evidence](docs/verification/M2-13.md)
+- **Automatic cutover follow-up** — Reuse the protected Actions Vercel token for
+  inspection and exact-deployment promotion. Permit single-field restoration of
+  automatic assignment only on verified flag drift after successful promotion.
+  Keep the owner-local writer and active cutover fence. Verify token permissions
+  and real Vercel behavior during the next genuine authorized publication.
+- **Technical acceptance and integration** — On December 7, 2026, the owner
+  accepted the local implementation and focused offline verification. The
+  owner authorized the protected implementation PR, mandatory validation,
+  merge after passing checks, and read-only operational inspection. End-to-end
+  hosted acceptance remains pending the next genuine approved publication.
+  [Acceptance record](docs/verification/M2-13.md#technical-acceptance-and-integration)
 
 ### M3 — Projects & GitHub Integration
 

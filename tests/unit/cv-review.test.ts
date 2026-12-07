@@ -22,10 +22,7 @@ const baseline = {
 const fixtureSentence = "Temporary wording for a unit test.";
 const input = inputsSchema.parse({
   baseline,
-  cv: baseline.cv.replace(
-    "continuous learning and technical improvement.",
-    `continuous learning and technical improvement. ${fixtureSentence}`,
-  ),
+  cv: baseline.cv.replace(/^(# .* \{#summary\}\n\n)/m, `$1${fixtureSentence} `),
   manifest: baseline.manifest,
   edits: [],
   summary: "Verification fixture for a synthetic summary edit.",

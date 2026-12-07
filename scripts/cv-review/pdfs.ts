@@ -27,6 +27,7 @@ import {
   type Presentation,
   readPrivate,
   readPrivateJson,
+  readRegular,
   servePreview,
   writePrivate,
 } from "./workspace.ts";
@@ -138,6 +139,9 @@ export async function prepareReviewPdfs(
     console.warn("Public PDF manifest was rejected for private reuse.");
     return undefined;
   });
+  const retained = await readRegular(root, "release/pdfs/pdf-manifest.json")
+    .then((raw) => parsePdfManifest(JSON.parse(raw.toString("utf8"))))
+    .catch(() => undefined);
   const sources = [
     ...(prior && previous
       ? [
@@ -155,6 +159,16 @@ export async function prepareReviewPdfs(
             workspace: root,
             directory: "public/cv",
             manifest: published,
+            disposition: "reused public" as const,
+          },
+        ]
+      : []),
+    ...(retained
+      ? [
+          {
+            workspace: root,
+            directory: "release/pdfs",
+            manifest: retained,
             disposition: "reused public" as const,
           },
         ]

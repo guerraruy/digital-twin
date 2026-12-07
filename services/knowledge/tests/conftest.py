@@ -56,3 +56,18 @@ def fixture_root(tmp_path, fixture_text):
     status: approved
 ''')
     return tmp_path
+
+
+@pytest.fixture(scope="session")
+def accepted_corpus(tmp_path_factory):
+    """Keep the M2-12 known answers stable across routine editorial updates."""
+    root = tmp_path_factory.mktemp("accepted-m2-12-corpus")
+    revision = "121720cbfd2b1b79956f2b3fc641b5ef26565518"
+    for path in ("content/sources.yaml", "content/cv.md",
+                 "content/courses/ai-engineer-core-track-llm-engineering.md"):
+        destination = root / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(subprocess.check_output(
+            ["git", "show", f"{revision}:{path}"], cwd=ROOT,
+        ))
+    return root
