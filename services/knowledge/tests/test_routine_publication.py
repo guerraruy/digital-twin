@@ -200,8 +200,23 @@ def test_stale_review_or_unapproved_budget_stops_before_admission(routine, appro
     assert events == [] and current == [report["previous"]]
 
 
-def test_uncertain_promotion_continues_by_readback_without_repeating_work(routine, approved, monkeypatch):
-    publication, _, _ = approved
+@pytest.mark.parametrize("combined", [False, True])
+def test_uncertain_promotion_continues_by_readback_without_repeating_work(routine, approved, monkeypatch, combined):
+    publication, report, prepared = approved
+    if combined:
+        selection = report["selection"]
+        course = "content/courses/synthetic-course.md"
+        selection["paths"] = [selection.pop("path"), course]
+        selection["files"][course] = routine.stage.sha(publication.review / report["checkout"] / course)
+        workload = dict(requests=1, input_tokens=1000, maximum_billable_tokens=30000,
+                        fingerprint_transition={"previous": "f"*64, "target": prepared.release.manifest.embedding_fingerprint})
+        report.update(workload=workload, bounds=routine.workload_bounds(workload))
+        report["binding"]["workload_sha256"] = content_hash(workload)
+        routine.save(publication.review / routine.REPORT, report)
+        evidence = "Fixture owner message | publication-review-sha256:" + routine.stage.sha(publication.review / routine.REPORT)
+        routine.save(publication.review / routine.DECISION, {
+            name: {"candidateId": report["candidate"], "evidence": evidence} for name in routine.stage.APPROVALS
+        })
     events, current = simulate_release(routine, approved, monkeypatch, interrupted=True)
     with pytest.raises(URLError):
         publication.publish()

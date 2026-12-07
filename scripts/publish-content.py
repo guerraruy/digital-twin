@@ -32,6 +32,7 @@ DECISION = "decision.json"
 CREDENTIALS = ("GH_TOKEN", "SUPABASE_URL", "SUPABASE_RUNTIME_TOKEN", "SUPABASE_PUBLISHABLE_KEY")
 PUBLICATION_CODE = (
     "scripts/publish-content.py", "scripts/publication_hosted.py", "scripts/select-publication.ts",
+    "scripts/publication-candidate.ts",
     "scripts/release-editorial.ts", "scripts/stage-mvp-release.py", "scripts/hosted_release.py",
     "scripts/protected-release-control.py", "scripts/cv-review/snapshot.ts", "scripts/project-review/snapshot.ts", "scripts/project-review.ts", ".github/workflows/validate.yml",
 )
@@ -73,6 +74,10 @@ def review_binding(report, report_sha, decisions):
                 and record.get("evidence", "").endswith(suffix)
                 and record["evidence"].removesuffix(suffix).strip(),
                 "The exact candidate and workload handoff require both owner decision records")
+
+
+def selection_paths(selection):
+    return tuple(selection["paths"]) if "paths" in selection else (selection["path"],)
 
 
 def workload_bounds(summary):
@@ -163,7 +168,7 @@ class Publication:
                 "The retained deployment is not the verified current production target")
         return observed
 
-    def estimate(self):
+    def estimate(self, *, allow_fingerprint_transition=False):
         require(not (self.review / REPORT).exists(), "Reuse the existing review handoff for this candidate")
         self.verify_local_code()
         hosted.readiness()
@@ -184,14 +189,20 @@ class Publication:
         require(selection["candidate"] == candidate["id"], "The selected source does not match the reviewed candidate")
         prepared = prepare_corpus(self.checkout)
         with self.store(self.verify_local_code) as store:
-            if candidate["content"]["domain"] == "project-editorial-candidate-v1":
+            if any(path.startswith("content/projects/") for path in selection_paths(selection)):
                 require(store.supports_project_evidence(),
                         "The selected publication database needs the separately approved M3 migration")
             # Verify the exact recovery target while the apex is still serving it.
             eligible, _ = hosted.eligibility(store, self.previous_archive, "keep-current", observation)
             require(eligible["deployment_id"] == previous, "Supply the archive of the deployment currently serving the apex")
+            if not allow_fingerprint_transition:
+                admitted = store.last_admitted_attempt()
+                baseline = store.find_release(admitted["release_id"]) if admitted else store.find_latest_ready_release()
+                require(baseline and baseline["embedding_fingerprint"] == prepared.release.manifest.embedding_fingerprint,
+                        "Review the fingerprint change explicitly with --allow-fingerprint-transition")
             plan = plan_admission(prepared, store, VoyageEmbeddingProvider(), candidate_id=candidate["id"],
-                                  reviewed_path=selection["path"])
+                                  reviewed_paths=selection_paths(selection),
+                                  allow_fingerprint_transition=allow_fingerprint_transition)
         bounds = workload_bounds(plan.workload.summary)
         require(not plan.binding.withdrawals, "Use the owner-operated withdrawal procedure")
         provider = None
@@ -219,6 +230,8 @@ class Publication:
         dollars = Decimal(bounds["max_cost_nanodollars"]) / Decimal(1_000_000_000)
         print(f"Candidate {candidate['id']}  |  Publication review {report_sha}")
         print(f"Corpus {plan.binding.previous_release_id} → {plan.binding.release_id}")
+        if transition := report["workload"].get("fingerprint_transition"):
+            print(f"Embedding space {transition['previous']} → {transition['target']}")
         print(f"{report['workload']['reusable_vectors']} reusable vectors, "
               f"{report['workload']['recompute_vectors']} to recompute, "
               f"{len(report['workload']['removed_groups'])} removed groups")
@@ -261,6 +274,7 @@ class Publication:
         # exact workload, authority, source and cost before it can call Voyage.
         save(access_file, dict(**common, scope="M2-02-admit", attempt_id=attempt,
                               binding=report["binding"], decision_sha256=decision_sha, **report["bounds"],
+                              allow_fingerprint_transition="fingerprint_transition" in report["workload"],
                               provider_processing_approved=True, expense_approved=True))
         self.checkpoint(admission_requested=True)
         result = run(access_file, "admit")
@@ -553,8 +567,9 @@ class Publication:
                 require(selected_files(self.checkout, material) == material,
                         "The selected draft inputs changed after review")
                 selected = self.select("approve")
-                require(all(selected[key] == report["selection"][key]
-                            for key in ("path", "candidate", "pdfFingerprints", "pdfManifestSha256"))
+                require(selection_paths(selected) == selection_paths(report["selection"])
+                        and all(selected[key] == report["selection"][key]
+                                for key in ("candidate", "pdfFingerprints", "pdfManifestSha256"))
                         and all(selected["files"].get(path) == sha
                                 for path, sha in report["selection"]["files"].items()
                                 if not path.startswith("content/generated/cv.")),
@@ -601,7 +616,11 @@ def main():
     parser.add_argument("review_directory", type=Path)
     parser.add_argument("--profile", required=True, type=Path)
     parser.add_argument("--previous-archive", type=Path)
+    parser.add_argument("--allow-fingerprint-transition", action="store_true",
+                        help="Include an incompatible baseline and bounded reindex in the review")
     args = parser.parse_args()
+    require(args.mode == "review" or not args.allow_fingerprint_transition,
+            "The reviewed workload determines publication scope")
     require(Path.cwd().resolve() == ROOT, "Run from the root of the reviewed checkout")
     require(admission.PROJECT_ROOT == ROOT, "Use the pinned Python environment installed for this checkout")
     os.umask(0o077)
@@ -620,7 +639,7 @@ def main():
                 previous = Path(retained["directory"])
         publication = Publication(args.review_directory, args.profile, previous)
         if args.mode == "review":
-            publication.estimate()
+            publication.estimate(allow_fingerprint_transition=args.allow_fingerprint_transition)
         else:
             publication.publish()
 

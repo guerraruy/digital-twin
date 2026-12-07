@@ -52,7 +52,7 @@ def withdraw(store, *, source_id, kind, expected_withdrawal_id, withdrawal_id, c
                 authority_sha256=authority_hash(store.source_authority(), store.revision_authority()))
 
 
-def new_revision_approvals(release, store, revisions, *, reviewed_path):
+def new_revision_approvals(release, store, revisions, *, reviewed_paths):
     approvals = []
     for document in release.manifest.documents:
         source_id = document.source.id
@@ -60,7 +60,7 @@ def new_revision_approvals(release, store, revisions, *, reviewed_path):
         raw_hash = document.revision.raw_source_hash
         if authority is None or raw_hash in authority['approved_hashes']:
             continue
-        if document.source.path != reviewed_path or store.has_retained_source_hash(source_id, raw_hash):
+        if document.source.path not in reviewed_paths or store.has_retained_source_hash(source_id, raw_hash):
             raise IndexingError()
         approvals.append((source_id, authority['withdrawal_id'], raw_hash))
     return approvals
@@ -77,16 +77,18 @@ def verify_admitted_release(store, release):
     store.verify_ready(release)
 
 
-def plan_admission(prepared, store, provider, *, candidate_id, reviewed_path):
+def plan_admission(prepared, store, provider, *, candidate_id, reviewed_paths, allow_fingerprint_transition=False):
     """Use the latest admitted corpus as the comparison base, independent of deployment routing."""
     admitted = store.last_admitted_attempt()
     previous = store.find_release(admitted['release_id']) if admitted else store.find_latest_ready_release()
     release = prepared.release
     fingerprint = release.manifest.embedding_fingerprint
-    if not previous or previous['status'] != 'ready' or previous['embedding_fingerprint'] != fingerprint:
+    if not previous or previous['status'] != 'ready':
         raise IndexingError()
     baseline = ReleaseManifest(release_id=previous['id'], manifest=previous['manifest'])
-    if baseline.manifest.embedding_fingerprint != fingerprint:
+    previous_fingerprint = baseline.manifest.embedding_fingerprint
+    transition = previous_fingerprint != fingerprint
+    if previous['embedding_fingerprint'] != previous_fingerprint or (transition and not allow_fingerprint_transition):
         raise IndexingError()
     before = {d.source.path: d.revision.raw_source_hash for d in baseline.manifest.documents}
     after = {d.source.path: d.revision.raw_source_hash for d in release.manifest.documents}
@@ -94,7 +96,7 @@ def plan_admission(prepared, store, provider, *, candidate_id, reviewed_path):
     revisions = store.revision_authority()
     known_revoked_paths = {s['source_path'] for s in authority.values() if s['status'] == 'revoked'}
     if any(before.get(path) != after.get(path) for path in before.keys() | after.keys()
-           if path != reviewed_path and not (path in known_revoked_paths and path not in after)):
+           if path not in reviewed_paths and not (path in known_revoked_paths and path not in after)):
         raise IndexingError()
 
     selected = {d.source.id: d.source for d in release.manifest.documents}
@@ -107,11 +109,17 @@ def plan_admission(prepared, store, provider, *, candidate_id, reviewed_path):
         if source_id in selected and old['status'] == 'revoked':
             raise IndexingError()
         if ((old['visibility'], old['status']) == ('public', 'approved') and source_id not in selected):
-            if old['source_path'] != reviewed_path or (entry and entry['status'] != 'revoked'):
+            if old['source_path'] not in reviewed_paths or (entry and entry['status'] != 'revoked'):
                 raise IndexingError()
             withdrawals.append(source_id)
-    new_revision_approvals(release, store, revisions, reviewed_path=reviewed_path)
+    new_revision_approvals(release, store, revisions, reviewed_paths=reviewed_paths)
     workload = plan_embeddings(prepared, provider, store, baseline_release_id=baseline.release_id)
+    if transition:
+        # Plan from the admitted baseline, never by vector dimension alone.
+        # An exact, already ready target may be reused after full verification.
+        if not workload.reuse_ready and (workload.reused_vectors or workload.summary['recompute_vectors'] != release.manifest.counts.chunks):
+            raise IndexingError()
+        workload.summary['fingerprint_transition'] = dict(previous=previous_fingerprint, target=fingerprint)
     prepared.check_current()
     return AdmissionPlan(prepared, workload, AdmissionBinding(
         candidate_id=candidate_id, snapshot_sha256=content_hash(prepared.snapshot), release_id=release.release_id,
@@ -125,7 +133,7 @@ def handoff(binding, attempt_id):
     return dict(status='ready', attempt_id=attempt_id, **binding.model_dump())
 
 
-def admit(plan, store, provider, *, attempt_id, authorization_hash, reviewed_path, check_current):
+def admit(plan, store, provider, *, attempt_id, authorization_hash, reviewed_paths, check_current):
     """Call under the admission lock after the exact binding and budget are authorized."""
     binding = plan.binding
     release = plan.prepared.release
@@ -133,7 +141,7 @@ def admit(plan, store, provider, *, attempt_id, authorization_hash, reviewed_pat
     revisions = store.revision_authority()
     if binding.previous_authority_sha256 != authority_hash(store.source_authority(), revisions):
         raise IndexingError()
-    approvals = new_revision_approvals(release, store, revisions, reviewed_path=reviewed_path)
+    approvals = new_revision_approvals(release, store, revisions, reviewed_paths=reviewed_paths)
     try:
         store.begin_attempt(attempt_id, release.release_id, authorization_hash)
         check_current()
