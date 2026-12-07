@@ -65,6 +65,13 @@ includes every target group. Existing ready corpora and deployment pins remain
 intact, and the next ordinary review can reuse vectors in the new space.
 The `publish` command derives scope from the approved report.
 
+The first M3 transition changes the hashed inputs for the approved adapter.
+The project parser and schema changed `chunking.py`, and project evidence
+changed `chunker.py` and `chunk_models.py`. Those digests contribute to the
+preprocessing fingerprint even when the approved Python 3.14.5 interpreter
+and tokenizer are unchanged. Python 3.14.10 produces another fingerprint
+because the interpreter version is also an input. Use 3.14.5 for admission.
+
 The review selects the exact snapshot in a private checkout, reads the scoped
 store and records `publication-review.json`. Its owner-dispatched inspection
 records only release evidence from read-only Vercel operations. Use an existing
@@ -209,8 +216,9 @@ M3_REVISION=517cd28d6d58d37ff8926e5f6693d487eaebd734
 M3_SQL=supabase/migrations/20261207000100_curated_projects.sql
 git diff --exit-code "$M3_REVISION" -- "$M3_SQL" &&
   PGSERVICEFILE="$M3_MIGRATION_SERVICE_FILE" PGSERVICE="$M3_MIGRATION_SERVICE" \
-  PGOPTIONS='-c lock_timeout=3s -c statement_timeout=30s' \
-  psql --no-psqlrc --set ON_ERROR_STOP=1 --file "$M3_SQL"
+  psql --no-psqlrc --set ON_ERROR_STOP=1 \
+    --command "set lock_timeout = '3s'" \
+    --command "set statement_timeout = '30s'" --file "$M3_SQL"
 ```
 
 Use the existing session pooler settings if needed, with the same target and
