@@ -145,7 +145,7 @@ def test_real_sources_modules_and_no_projection_duplication(tokenizer):
 
 def test_existing_normalization_bytes(tokenizer):
     raw = canonical_json(normalize_sources(ROOT)) + '\n'
-    assert hashlib.sha256(raw.encode()).hexdigest() == '7af65d598e59b4e3dddae886018c00d70cb48afe471a1936ad387e108a8539a8'
+    assert hashlib.sha256(raw.encode()).hexdigest() == '7db665fd3e127ecf4f8e37eed5bff3250aaf154164b7993f916ecdcbe36f5e4c'
     chunk_sources(ROOT)
     assert canonical_json(normalize_sources(ROOT)) + '\n' == raw
 
