@@ -231,6 +231,17 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M2-11 repository Skills checkpoint
+
+December 7, 2026. Reused T19 native Codex repository Skills and the bundled
+`skill-creator` validator, T20 local Git, and T21 installed Node, Python and
+local review tools. Checked the current client and tool catalog and reviewed
+the official [Skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+and [App Server](https://learn.chatgpt.com/docs/app-server#skills) guidance.
+Local authoring and native verification cover the task without a separate
+Skill runner, plugin, connector or dependency. Existing release tooling is
+referenced within its documented authority. [Verification](docs/verification/M2-11.md)
+
 ### M2-10 Session Pooler and public repository checkpoint
 
 The owner selected Supabase Session Pooler for IPv4 and accepted the local
@@ -4930,12 +4941,13 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M2-11 — Integrate and verify the CV, course and publishing Skills
 
-**Epic:** E1/E7 · **Milestone:** M2 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-10 · **Effort:** 5–8 h.
+**Epic:** E1/E7 · **Milestone:** M2 · **Priority:** P1 · **Status:** Complete, owner-accepted · **Prerequisites:** M2-10 · **Effort:** 5–8 h.
 
 - **Objective and reuse** — Keep concise `.agents/skills/<name>/SKILL.md` instructions for `update-cv`, `manage-courses` and `publish-content`. Draft individual instructions alongside their relevant workflows if useful. Finish integration and verify discovery here.
 - **Scope** — `update-cv` prepares the canonical diff, changed translations, three page/PDF previews and impact report. `manage-courses` prepares syllabus/progress/exercise/certificate or withdrawal changes and actual page review. Both stop for exact editorial approval. `publish-content` verifies the approved identity and distinct release authorization, then hands off exact staged and rollback operations to the owner where required. A single owner message can express both decisions for a clearly identified reviewed revision. Reference shared scripts and runbooks for deterministic logic and approval rules. No plugin, connector or global setup.
 - **Acceptance** — A fresh Codex session started in the repo discovers all three Skills and can invoke them from short English, Italian or Portuguese requests, with an explicit Skill name available when routing is ambiguous. Missing facts and missing authority stop the affected action. Engineering and review records remain in English.
 - **Verification and done** — Check native discovery, routing and approval handoff in the owner's supported client. Record version and observed results. Reuse workflow checks and leave the full journey to M2-12. **Assistance:** T19.
+- **Evidence** — On December 7, 2026, the owner accepted the three repository Skills, native fresh-session discovery and explicit invocation with short English, Italian and Brazilian Portuguese requests. The explicit invocation path and the local command handoffs satisfy the M2-11 acceptance checks. Automatic selection from a plain request remains unverified and is tracked in M2-12. [Verification and owner acceptance](docs/verification/M2-11.md)
 
 #### M2-12 — Rehearse the maintenance workflow end to end
 
@@ -4944,7 +4956,7 @@ The following checkpoint states are historical and superseded by D57.
 - **Objective and reuse** — Demonstrate one practical change from a fresh owner request through visual review, exact approval, bounded release preparation and authorized promotion/rollback handoff.
 - **Scope** — Use an independently requested real correction if available. Otherwise rehearse with clearly synthetic local CV/course fixtures, never published as owner facts or shipped to the live site. Show one joined owner-request, review and release handoff. Reference the focused course-only PDF reuse and stale approval checks from M2-09 and M2-04. A protected or real publication needs its own owner authorization and the relevant service conditions.
 - **Acceptance** — The owner can see real page presentation and the three CV candidate PDFs, read the expected translation/PDF/corpus impact, and identify the exact revision handed to release. The exact revision is approved and authorized in one clear message.
-- **Verification and done** — Keep one concise end-to-end record, include any hosted step not exercised and distinguish technical rehearsal from public promotion. Reference earlier discovery, failure, withdrawal and reuse checks without rerunning them. **Assistance:** T19–T22.
+- **Verification and done** — Keep one concise end-to-end record, include any hosted step not exercised and distinguish technical rehearsal from public promotion. Reuse [M2-11 discovery and explicit invocation](docs/verification/M2-11.md#fresh-codex-sessions). Start the integrated rehearsal with an unprefixed owner request in a fresh session and record whether Codex selects the intended Skill before using the explicit fallback. Keep automatic selection unverified if the check cannot run. Reference earlier failure, withdrawal and reuse checks without rerunning them. **Assistance:** T19–T22.
 
 ### M3 — Projects & GitHub Integration
 
@@ -5096,10 +5108,10 @@ task-level evidence and check only affected risks.
 - [ ] **AC-07 — Gemini, limits and grounded citations.** M1-10–M1-16, M3-07, M4-03. Reuse verified Gemini, budget/streaming and CV/course citation evidence. Pending project citation and maintenance checks. Public terms and audience findings remain open. OpenAI is optional.
 - [ ] **AC-08 — Supported work, learning and project attribution.** M0-03, M1-13, M1-16, M2-12, M3-07. Reuse [six accepted MVP cases](docs/verification/M1-16.md#live-result-and-final-acceptance). Pending changed case and negative project attribution evidence.
 - [ ] **AC-09 — Generic approved project capability.** M3-04–M3-08. Pending synthetic pinned repository inspection, three rendered previews, zero/one-approved discovery checks and real project citation anchors. No real project publication required. The former Inspector criterion is optional.
-- [ ] **AC-10 — Focused changed-boundary and fresh-session evidence.** M1-17–M1-19, M2-02, M2-03, M2-10–M2-12, M3-07, M3-08, M4-06. Reuse accepted tests, release checks, and the [M2-02 isolated admission rehearsal](docs/verification/M2-02.md). Remaining changed-boundary, publication, and Skill rehearsal evidence is pending. Paid evaluation stays separate.
+- [ ] **AC-10 — Focused changed-boundary and fresh-session evidence.** M1-17–M1-19, M2-02, M2-03, M2-10–M2-12, M3-07, M3-08, M4-06. Reuse the [M2-02 isolated admission rehearsal](docs/verification/M2-02.md) and [M2-11 local Skill checks](docs/verification/M2-11.md). Integrated maintenance and remaining changed-boundary checks are pending. Paid evaluation stays separate.
 - [ ] **AC-11 — Accepted MVP precedes V1.** M1-19, M4-06. The public technical MVP was accepted December 2, 2026. Preserve chronology and [the open terms, audience and privacy findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance) at integrated V1 review.
-- [ ] **AC-12 — English engineering and intentional localization.** Policy applies throughout, including M2-11, M3-08 and M4-06. Pending review of new artifacts and short Portuguese, Italian and English request support.
-- [ ] **AC-13 — Actual tool and Skill traceability.** Sections 1.4 and 1.7, M2-11, M3-08, M4-06. Existing T14 and scoped hosted evidence are available. Pending new Skills' fresh-session discovery/invocation and implementation-time tool decisions.
+- [ ] **AC-12 — English engineering and intentional localization.** Policy applies throughout, including M2-11, M3-08 and M4-06. [M2-11](docs/verification/M2-11.md#fresh-codex-sessions) verified explicit invocation with English, Brazilian Portuguese and Italian requests. Automatic selection and integrated review remain pending.
+- [ ] **AC-13 — Actual tool and Skill traceability.** Sections 1.4 and 1.7, M2-11, M3-08, M4-06. Reuse existing T14 and scoped hosted evidence. The [M2-11 checkpoint](#m2-11-repository-skills-checkpoint) records tool reuse and native discovery of all three M2 Skills. The M3 project Skill and final review remain pending.
 - [ ] **AC-14 — Private contact and repository evidence exclusion.** M0-02, M0-03, M1-03, M1-13, M2-04, M2-09, M2-10, M3-05, M3-07, M4-01, M4-03. Reuse synthetic private-number evidence. Pending changed preview, project, metadata, artifact and diagnostic boundary review.
 
 ## 8. Planning deliverable verification
