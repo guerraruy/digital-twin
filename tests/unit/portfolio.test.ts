@@ -10,6 +10,10 @@ import Markdown from "../../components/cv/Markdown";
 import Contacts from "../../components/cv/Contacts";
 import { validateBundle } from "../../lib/cv/localize";
 import { normalizeCv } from "../../lib/cv/normalize";
+import {
+  formatPrintContactUrl,
+  printTemplateVersion,
+} from "../../lib/cv/print-template";
 import HomePage from "../../app/[locale]/page";
 import CvPage from "../../app/[locale]/cv/page";
 import CvPrintPage, {
@@ -271,7 +275,9 @@ describe("shared approved print routes", () => {
       const props = { params: Promise.resolve({ locale }) };
       const html = renderToStaticMarkup(await CvPrintPage(props));
       const normal = renderToStaticMarkup(await CvPage(props));
-      expect(html).toContain('data-print-template-version="4"');
+      expect(html).toContain(
+        `data-print-template-version="${printTemplateVersion}"`,
+      );
       expect(normal).not.toContain("data-print-template-version");
       expect(html).not.toContain("cv-sidebar");
       expect(normal).toContain("cv-sidebar");
@@ -309,7 +315,10 @@ describe("shared approved print routes", () => {
       }
       expect(html).toContain(`href="mailto:${cv.meta.email}"`);
       for (const link of cv.meta.links) {
-        expect(visible(html)).toContain(`${link.label}: ${link.url}`);
+        expect(html).toContain(`<strong>${link.label}:</strong>`);
+        expect(visible(html)).toContain(
+          `${link.label}: ${formatPrintContactUrl(link.url)}`,
+        );
         expect(html).toContain(`href="${link.url}"`);
       }
       expect(html).not.toMatch(

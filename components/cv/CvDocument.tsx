@@ -5,6 +5,7 @@ import type { PageLabels } from "../portfolio/Portfolio";
 import PdfDownload from "./PdfDownload";
 import CvSectionNav from "./CvSectionNav";
 import Contacts from "./Contacts";
+import PrintContacts from "./PrintContacts";
 import Experience from "./Experience";
 import Markdown from "./Markdown";
 import { Education, Skills } from "./Sections";
@@ -39,13 +40,20 @@ export default function CvDocument({
         <p className="eyebrow">{labels.cv}</p>
         <h1>{cv.meta.name}</h1>
         <p className="cv-headline">{cv.meta.headline}</p>
-        <Contacts
-          meta={cv.meta}
-          label={labels.contact}
-          newTabLabel={labels.newTab}
-          showUrls={variant === "print"}
-          locale={variant === "screen" ? locale : undefined}
-        />
+        {variant === "print" ? (
+          <PrintContacts
+            meta={cv.meta}
+            label={labels.contact}
+            newTabLabel={labels.newTab}
+          />
+        ) : (
+          <Contacts
+            meta={cv.meta}
+            label={labels.contact}
+            newTabLabel={labels.newTab}
+            locale={locale}
+          />
+        )}
         {variant === "screen" && download && (
           <p className="cv-download">
             <PdfDownload

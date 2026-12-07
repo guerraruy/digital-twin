@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { printTemplateVersion } from "../lib/cv/print-template.ts";
 
 const origin = process.env.PRINT_TEST_ORIGIN ?? "http://127.0.0.1:3111";
 const cdp = process.env.PRINT_TEST_CDP ?? "http://127.0.0.1:9239";
@@ -81,7 +82,7 @@ for (const locale of ["en-US", "it-IT", "pt-BR"]) {
         await send("Emulation.setScriptExecutionDisabled", { value: true });
       await send("Page.navigate", { url: `${origin}/${locale}/cv/print` });
       await until(
-        `document.readyState==='complete' && !!document.querySelector('[data-print-template-version="4"]')`,
+        `document.readyState==='complete' && !!document.querySelector('[data-print-template-version="${printTemplateVersion}"]')`,
       );
       if (preference !== "no-js")
         await until(

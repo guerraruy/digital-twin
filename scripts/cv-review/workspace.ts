@@ -20,6 +20,7 @@ import {
   relative,
   resolve,
 } from "node:path";
+import type { PdfEntry, PdfLocale } from "../../lib/cv/pdf.ts";
 import { stopOwnedProcess } from "../lib/pdf-browser.ts";
 import { byteHash, type Candidate } from "./candidate.ts";
 
@@ -53,13 +54,16 @@ const sharedFiles = [
   "scripts/cv-review/view.ts",
   "tsconfig.json",
 ];
+const printRoute = "scripts/cv-review/preview/print/page.tsx";
+const downloadRoute =
+  "scripts/cv-review/preview/download/[candidateId]/route.ts";
 const stagedRoutes = {
   "scripts/cv-review/preview-layout.tsx": "app/[locale]/layout.tsx",
   "scripts/cv-review/preview/page.tsx": "app/[locale]/cv/page.tsx",
   "scripts/cv-review/local-next.config.mjs": "next.config.mjs",
-  "scripts/cv-review/preview/print/page.tsx": "app/[locale]/cv/print/page.tsx",
+  [printRoute]: "app/[locale]/cv/print/page.tsx",
+  [downloadRoute]: "app/[locale]/cv/download/[candidateId]/route.ts",
 };
-const printRoute = "scripts/cv-review/preview/print/page.tsx";
 const courseRoutes = {
   "scripts/course-review/preview/page.tsx": "app/[locale]/courses/page.tsx",
   "scripts/course-review/preview/[slug]/page.tsx":
@@ -176,6 +180,7 @@ async function sourceTree(root: string, directory: string): Promise<string[]> {
 export async function presentationFiles(
   root: string,
   mode: boolean | "courses" = true,
+  includeDownload = mode === true,
 ) {
   const courses = mode === "courses";
   const directoryFiles = (
@@ -190,7 +195,8 @@ export async function presentationFiles(
     ...Object.keys(stagedRoutes).filter((file) =>
       courses
         ? !file.startsWith("scripts/cv-review/preview/")
-        : mode || file !== printRoute,
+        : (mode || file !== printRoute) &&
+          (includeDownload || file !== downloadRoute),
     ),
     ...(courses
       ? [
@@ -258,12 +264,20 @@ export async function servePreview(
   files: Presentation,
   candidate: Candidate,
   port: number,
-  render?: (origin: string) => Promise<void>,
+  options?: {
+    render?: (origin: string) => Promise<void>;
+    pdfs?: ReadonlyMap<PdfLocale, { entry: PdfEntry; bytes: Buffer }>;
+  },
 ) {
+  const runtimeFiles = new Map(files);
+  const pdfs = files.has(downloadRoute) ? options?.pdfs : undefined;
+  for (const { entry, bytes } of pdfs?.values() ?? []) {
+    runtimeFiles.set(`scripts/cv-review/downloads/${entry.filename}`, bytes);
+  }
   return serveEditorialPreview(
     root,
     workspace,
-    files,
+    runtimeFiles,
     port,
     {
       identity: candidate.id,
@@ -272,11 +286,11 @@ export async function servePreview(
       locales: Object.fromEntries(
         candidate.locales.map(({ locale, bundle, fallback }) => [
           locale,
-          { cv: bundle.content, fallback },
+          { cv: bundle.content, fallback, pdf: pdfs?.get(locale)?.entry },
         ]),
       ),
     },
-    render,
+    options?.render,
   );
 }
 

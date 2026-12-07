@@ -3,13 +3,17 @@ import { readFile } from "node:fs/promises";
 import { cache } from "react";
 import type { Locale } from "../../i18n/routing";
 import type { CourseDocument } from "../../lib/courses/schema";
+import type { PdfEntry } from "../../lib/cv/pdf";
 import type { CvContent } from "../../lib/cv/schema";
 
 type Preview = {
   identity: string;
   synthetic: boolean;
   complete: boolean;
-  locales: Record<Locale, { cv: CvContent; fallback: string[] }>;
+  locales: Record<
+    Locale,
+    { cv: CvContent; fallback: string[]; pdf?: PdfEntry }
+  >;
   courses?: CourseDocument[];
 };
 

@@ -265,6 +265,13 @@ macOS `sips` command supplied local pagination evidence. The available
 Skills, plugins and MCP tools offered no additional prerequisite. No new tool,
 installation, connection or credential decision was needed. [Verification](docs/verification/M2-09.md)
 
+December 7, 2026 follow-up. Reused T14, T15, T20 and T21 for the private CV
+download button, byte-for-byte PDF reuse and the production boundary check.
+[Verification](docs/verification/M2-09.md#private-preview-download-follow-up)
+
+The two-row print contact revision reused T14, T20, and T21 with the existing
+Chromium, pypdf, and macOS rasterization tools. [Verification](docs/verification/M2-09.md#two-row-print-contact-layout)
+
 ### M2-08 private course review tooling checkpoint
 
 December 4, 2026. Reused the approved T14 React guidance, T15 bundled Next.js

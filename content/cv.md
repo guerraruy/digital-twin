@@ -10,6 +10,8 @@ email: ruyguerra.dev@gmail.com
 links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/guerra-ruy
+  - label: Professional website
+    url: https://ruyguerra.dev/
 seo:
   title: Ruy Guerra — Senior Software Engineer
   description: Senior Software Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture.

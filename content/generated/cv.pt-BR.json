@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "pt-BR",
-  "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
-  "translationHash": "71aef7267706d7ec893a34f21e0090bdcd9a2ad977caad3e964fa3f7b905e93d",
+  "sourceHash": "8bacec5a2641926abb7fca117691378b48bbc3846188d213ec460c250d9630d6",
+  "translationHash": "21bd5c035eabed7b386dfc69089e7aa6312be982d8abdf55de301f9cbb62d57b",
   "translator": {
     "method": "assistant-draft",
     "version": "m0-06-stage-a-v1",
@@ -49,6 +49,16 @@
         "sourceTextHash": "3e5a1e1951411874952bf63fdbfb2073cf457d4c31629aeeede5e811a32c95e1",
         "textHash": "3e5a1e1951411874952bf63fdbfb2073cf457d4c31629aeeede5e811a32c95e1",
         "evidence": "docs/verification/M0-06.md#owner-editorial-approval"
+      }
+    },
+    "link-0668cf249336812ba93ba8dd57d2dc019b4cc605ab684c035f01b6e2c96ccc38.label": {
+      "sourceTextHash": "8665be0a7a03b0e98703915d673f772829e45311abf9f13a33e6b2ce2d7d3b7e",
+      "text": "Site profissional",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "8665be0a7a03b0e98703915d673f772829e45311abf9f13a33e6b2ce2d7d3b7e",
+        "textHash": "cd554224e26d507292db28247df1829b2f4a21675dda070652cf81671978e997",
+        "evidence": "Owner approved the exact reviewed CV candidate c682b7a5d31dd6a2ba031bde05c415fd7c2d73c3fce4269aba85f07700cd2d3a on 2026-12-07."
       }
     },
     "summary.title": {
@@ -413,7 +423,11 @@
       "sourceLocale": "en-US",
       "updatedAt": "2026-10-19",
       "links": [
-        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/guerra-ruy" }
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/guerra-ruy"
+        },
+        { "label": "Site profissional", "url": "https://ruyguerra.dev/" }
       ],
       "seo": {
         "title": "Ruy Guerra — Engenheiro de Software Sênior",
@@ -642,8 +656,8 @@
   },
   "approval": {
     "reviewer": "owner",
-    "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
-    "translationHash": "71aef7267706d7ec893a34f21e0090bdcd9a2ad977caad3e964fa3f7b905e93d",
-    "evidence": "docs/verification/M0-07-stage-a.md#checkpoint-b-owner-editorial-approval"
+    "sourceHash": "8bacec5a2641926abb7fca117691378b48bbc3846188d213ec460c250d9630d6",
+    "translationHash": "21bd5c035eabed7b386dfc69089e7aa6312be982d8abdf55de301f9cbb62d57b",
+    "evidence": "Owner approved the exact reviewed CV candidate c682b7a5d31dd6a2ba031bde05c415fd7c2d73c3fce4269aba85f07700cd2d3a on 2026-12-07."
   }
 }

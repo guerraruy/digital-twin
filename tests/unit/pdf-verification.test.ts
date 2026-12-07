@@ -30,6 +30,7 @@ import {
   type PdfLocale,
 } from "../../lib/cv/pdf.ts";
 import { parseCv } from "../../lib/cv/parse.ts";
+import { printTemplateVersion } from "../../lib/cv/print-template.ts";
 import {
   editBundle,
   generateBundle,
@@ -307,7 +308,8 @@ describe("standalone read-only PDF verification", () => {
       const entry = manifest.locales["en-US"];
       if (kind === "source") entry.sourceHash = "b".repeat(64);
       if (kind === "translation") entry.translationHash = "b".repeat(64);
-      if (kind === "template") entry.printTemplateVersion = 3;
+      if (kind === "template")
+        entry.printTemplateVersion = printTemplateVersion - 1;
       const input = {
         sourceHash: entry.sourceHash,
         locale: entry.locale,

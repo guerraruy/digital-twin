@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "en-US",
-  "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
-  "translationHash": "b94dadc344f3ac06172ae77decb7c9dfccf68c47b27d9ae3c2d75a66fe90e59c",
+  "sourceHash": "8bacec5a2641926abb7fca117691378b48bbc3846188d213ec460c250d9630d6",
+  "translationHash": "42a44e010ba61633c3fa1d1c1437e1c68b61505026429a801377a38b44652361",
   "translator": { "method": "canonical-copy", "version": "1" },
   "fields": {
     "meta.headline": {
@@ -28,6 +28,12 @@
     "link-ec6268bbe138481d57f312199a3e97053e6417c77491b34bf5b5c374f5f2da88.label": {
       "sourceTextHash": "3e5a1e1951411874952bf63fdbfb2073cf457d4c31629aeeede5e811a32c95e1",
       "text": "LinkedIn",
+      "status": "reviewed",
+      "review": null
+    },
+    "link-0668cf249336812ba93ba8dd57d2dc019b4cc605ab684c035f01b6e2c96ccc38.label": {
+      "sourceTextHash": "8665be0a7a03b0e98703915d673f772829e45311abf9f13a33e6b2ce2d7d3b7e",
+      "text": "Professional website",
       "status": "reviewed",
       "review": null
     },
@@ -253,7 +259,11 @@
       "sourceLocale": "en-US",
       "updatedAt": "2026-10-19",
       "links": [
-        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/guerra-ruy" }
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/guerra-ruy"
+        },
+        { "label": "Professional website", "url": "https://ruyguerra.dev/" }
       ],
       "seo": {
         "title": "Ruy Guerra — Senior Software Engineer",

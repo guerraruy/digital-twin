@@ -150,7 +150,7 @@ def test_original_artifact_provenance_and_real_corpus_parity(fixture_root):
             validate_citations(artifact, normalized)
     real = prepare_corpus(ROOT)
     assert real.release.manifest.counts.model_dump() == dict(sources=2, documents=2, chunks=33, groups=25)
-    assert hashlib.sha256((canonical_json(real.artifact) + '\n').encode()).hexdigest() == 'ef30c3e7987405c149038805ad3a3fb993806992b4d00a58096f51ccf82cfef8'
+    assert hashlib.sha256((canonical_json(real.artifact) + '\n').encode()).hexdigest() == '049d3ec114aac8ced7b6794dcdaea2c06403b3f1ea568335e36526928101b2f1'
 
 
 def test_reversed_provider_mapping_and_idempotent_ready_evidence(fixture_root):

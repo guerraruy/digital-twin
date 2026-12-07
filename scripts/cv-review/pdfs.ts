@@ -7,6 +7,7 @@ import {
   pdfFilename,
   pdfInputHash,
   type PdfEntry,
+  type PdfLocale,
 } from "../../lib/cv/pdf.ts";
 import {
   artifactDigest,
@@ -72,20 +73,23 @@ export async function verifyReviewPdfs(
   candidate: PdfCandidate,
 ) {
   const pdfs = await readReviewPdfs(workspace, candidate);
+  const artifacts = new Map<PdfLocale, { entry: PdfEntry; bytes: Buffer }>();
   for (const { locale } of candidate.locales) {
     try {
-      await readPdfArtifact(
+      const entry = pdfs.manifest.locales[locale];
+      const { bytes } = await readPdfArtifact(
         workspace,
         candidatePdfDirectory,
-        pdfs.manifest.locales[locale],
+        entry,
       );
+      artifacts.set(locale, { entry, bytes });
     } catch {
       throw new Error(
         `Candidate PDF is missing, unsafe or corrupt [${locale}].`,
       );
     }
   }
-  return pdfs;
+  return { ...pdfs, artifacts };
 }
 
 async function copyVerifiedPdf(
@@ -205,38 +209,40 @@ export async function prepareReviewPdfs(
       files,
       candidate,
       await availablePort(),
-      async (origin) => {
-        const { browser, renderer, close } = await launchPdfBrowser(root, {
-          env: { PATH: process.env.PATH, HOME: workspace, TMPDIR: workspace },
-        });
-        try {
-          for (const { input, evidence } of pending) {
-            const bytes = await renderPdf(browser, origin, input, evidence, {
-              candidateId: candidate.id,
-            });
-            const filename = pdfFilename(input);
-            const path = `${candidatePdfDirectory}/${filename}`;
-            await writePrivate(workspace, path, bytes);
-            const { pageCount } = await inspectPdf(
-              root,
-              join(workspace, path),
-              evidence,
-            );
-            entries.push({
-              ...input,
-              inputHash: pdfInputHash(input),
-              filename,
-              url: `/cv/${filename}`,
-              artifactSha256: artifactDigest(bytes),
-              byteLength: bytes.length,
-              pageCount,
-              renderer,
-            });
-            dispositions[input.locale] = "generated";
+      {
+        render: async (origin) => {
+          const { browser, renderer, close } = await launchPdfBrowser(root, {
+            env: { PATH: process.env.PATH, HOME: workspace, TMPDIR: workspace },
+          });
+          try {
+            for (const { input, evidence } of pending) {
+              const bytes = await renderPdf(browser, origin, input, evidence, {
+                candidateId: candidate.id,
+              });
+              const filename = pdfFilename(input);
+              const path = `${candidatePdfDirectory}/${filename}`;
+              await writePrivate(workspace, path, bytes);
+              const { pageCount } = await inspectPdf(
+                root,
+                join(workspace, path),
+                evidence,
+              );
+              entries.push({
+                ...input,
+                inputHash: pdfInputHash(input),
+                filename,
+                url: `/cv/${filename}`,
+                artifactSha256: artifactDigest(bytes),
+                byteLength: bytes.length,
+                pageCount,
+                renderer,
+              });
+              dispositions[input.locale] = "generated";
+            }
+          } finally {
+            await close();
           }
-        } finally {
-          await close();
-        }
+        },
       },
     );
   }
