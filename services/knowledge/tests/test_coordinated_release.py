@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 from types import SimpleNamespace
 from urllib.error import HTTPError
 
@@ -262,6 +263,26 @@ def test_exact_protected_release_and_withdrawal(handoff, coordinator, monkeypatc
     with pytest.raises(IndexingError):
         evaluate(inventory.model_copy(update={"action": "instant-rollback",
                                               "authority_sha256": authority_hash(sources, revisions)}))
+
+
+@pytest.mark.parametrize(("path", "reason"), [
+    ("api/chat.func/.env.example", "a prohibited environment or credential filename"),
+    ("[locale]/404.func/.env.production", "a prohibited environment or credential filename"),
+    ("api/chat.func/cv-review/synthetic-private.json", "a prohibited path component"),
+    ("api/chat.func/indexer.pgpass", "a prohibited path component"),
+    ("api/chat.func/release/publication.json", "a prohibited path component"),
+])
+def test_prebuilt_archive_rejects_prohibited_paths_without_logging_names(coordinator, path, reason):
+    bundle = io.BytesIO()
+    with tarfile.open(fileobj=bundle, mode="w") as archive:
+        archive.addfile(tarfile.TarInfo(f"{coordinator.OUTPUT}/config.json"))
+        member = f"{coordinator.OUTPUT}/functions/{path}"
+        archive.addfile(tarfile.TarInfo(member))
+    bundle.seek(0)
+    with tarfile.open(fileobj=bundle, mode="r") as archive:
+        with pytest.raises(coordinator.VerificationError) as error:
+            coordinator.verify_members(archive, SimpleNamespace(manifest=SimpleNamespace(documents=[])))
+    assert str(error.value) == f"Prebuilt archive member #2 has {reason}"
 
 
 def test_drift_and_artifact_mismatch(handoff, coordinator, monkeypatch, tmp_path):
