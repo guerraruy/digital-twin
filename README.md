@@ -4,8 +4,10 @@ The [public MVP](https://ruyguerra.dev) serves the professional portfolio, CV,
 approved course, downloadable CV PDFs, and evidence-linked Gemini chat in US
 English, Italian, and Brazilian Portuguese. The owner accepted the public
 release on December 2, 2026. See the [public verification record](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
-for the deployed artifact, indexability checks, and unresolved privacy and
-contractual findings.
+for the original deployment, indexability checks, and unresolved privacy,
+contractual and provider-audience findings. The owner accepted the updated
+CV and its production publication on December 7, 2026.
+[Integrated maintenance verification](docs/verification/M2-12.md)
 
 ## Local development
 
@@ -73,7 +75,9 @@ require separate owner authorization.
 Start a fresh Codex session at the repository root and describe the change in
 English, Italian, or Brazilian Portuguese. Use `/skills` in the Codex CLI to
 find the repository Skills, or include the `$skill-name` in your request to
-select it explicitly.
+select it explicitly. In the [real CV maintenance rehearsal](docs/verification/M2-12.md#skill-selection-from-plain-portuguese),
+Codex selected `update-cv` and `publish-content` directly from ordinary
+Brazilian Portuguese requests.
 
 | Skill              | Example request                                                                                                     |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------- |
@@ -91,14 +95,17 @@ bounded admission, protected dispatch and final promotion through the
 
 ## Post-MVP roadmap
 
+M2 is complete. It delivers private CV and course review, localized PDF
+review and reuse, and owner-operated coordinated publishing. The
+[owner-accepted rehearsal](docs/verification/M2-12.md) verified the production
+handoff, retention of the previous release, and publication with zero new
+embedding or LLM usage.
+
 The [revised roadmap](IMPLEMENTATION_PLAN.md#3-epics-milestones-and-dependency-order)
-plans local CV page and PDF review first in M2, followed by course review and
-coordinated publishing. M3 adds curated project pages and citations. M4 covers
-routine maintenance. The three M2 Skills use the existing private page and PDF
-reviews. The project Skill is planned for M3.
-The commands below describe the current MVP implementation. Existing production
-builds continue to require approved sources and reviewed translations. The
-alternative OpenAI provider and online RAG Inspector are optional backlog items.
+plans curated project pages, citations and a project Skill for M3. M4 covers
+routine maintenance. Production builds require approved sources and reviewed
+translations. The alternative OpenAI provider and online RAG Inspector are
+optional backlog items.
 
 ## Verification and production-mode preview
 
