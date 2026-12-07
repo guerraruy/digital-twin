@@ -22,7 +22,7 @@ from knowledge.normalize import canonical_json
 from knowledge.releases import IndexingError, ReleaseManifest, release_schema
 
 ROOT = Path(__file__).resolve().parents[3]
-FINGERPRINT = 'b7a9cf9e46962845816d88c2968dcd7c512bf2c9f3fd09b4a3b4a6da8b72945a'
+FINGERPRINT = '9a10a31115f56a6ec98ab3a178327c64ab15f56e2d897bc576281f3290cf4e4d'
 
 
 def dump(prepared):
@@ -150,7 +150,7 @@ def test_original_artifact_provenance_and_real_corpus_parity(fixture_root, accep
             validate_citations(artifact, normalized)
     real = prepare_corpus(accepted_corpus)
     assert real.release.manifest.counts.model_dump() == dict(sources=2, documents=2, chunks=33, groups=25)
-    assert hashlib.sha256((canonical_json(real.artifact) + '\n').encode()).hexdigest() == '9427f841dc2e17b3b3b32ebf5440c389058dda3cfd7bf4a69b6aa678683fbcd8'
+    assert hashlib.sha256((canonical_json(real.artifact) + '\n').encode()).hexdigest() == '0de4a79c8af31271e48c5be912ee893942e5dccf2756903b5a028fe4bbe4f177'
     current = prepare_corpus(ROOT).release
     active = ReleaseManifest.model_validate_json((ROOT / 'content/generated/corpus-release.json').read_bytes())
     retained = ReleaseManifest.model_validate_json(subprocess.check_output(
