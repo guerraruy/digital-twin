@@ -174,10 +174,52 @@ class CourseDocument(StrictModel):
     exercises: list[Exercise]
 
 
+class ProjectImage(StrictModel):
+    file: Annotated[str, Field(pattern=r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.(?:png|jpg|webp)$")]
+    sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    alt: Text
+
+
+ClaimStatus = Literal["implemented", "documented", "inferred", "planned"]
+
+
+class ProjectTranslation(StrictModel):
+    sourceTextHash: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    text: Text
+
+
+class ProjectMeta(StrictModel):
+    schemaVersion: Version
+    id: StableId
+    slug: StableId
+    title: Text
+    sourceLocale: Locale
+    stack: Annotated[list[Text], Field(min_length=1)]
+    provenance: Text
+    demoUrl: PublicUrl = None
+    sourceCodeUrl: PublicUrl = None
+    screenshots: list[ProjectImage]
+    architecture: Annotated[list[Text], Field(min_length=2)]
+    claims: dict[StableId, ClaimStatus]
+    translations: dict[Locale, dict[str, ProjectTranslation]]
+
+
+class ProjectSection(StrictModel):
+    id: StableId
+    title: Text
+    markdown: Text
+    order: Annotated[int, Field(ge=0)]
+
+
+class ProjectDocument(StrictModel):
+    meta: ProjectMeta
+    sections: Annotated[list[ProjectSection], Field(min_length=6)]
+
+
 class SourceEntry(StrictModel):
     id: StableId
-    source_type: Literal["cv", "course"]
-    path: Annotated[str, Field(pattern=r"^content/(?:cv\.md|courses/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.md)$")]
+    source_type: Literal["cv", "course", "project"]
+    path: Annotated[str, Field(pattern=r"^content/(?:cv\.md|(?:courses|projects)/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.md)$")]
     visibility: Literal["public", "private"]
     status: Literal["draft", "approved", "revoked"]
 
@@ -214,7 +256,7 @@ class NormalizedDocument(StrictModel):
     @model_validator(mode="after")
     def contract_and_hash(self):
         from .normalize import content_hash
-        model = CvDocument if self.source.source_type == "cv" else CourseDocument
+        model = {"cv": CvDocument, "course": CourseDocument, "project": ProjectDocument}[self.source.source_type]
         document = model.model_validate(self.document).model_dump(exclude_unset=True)
         payload = {key: value for key, value in document.items() if key != "contentHash"}
         digest = content_hash(payload)

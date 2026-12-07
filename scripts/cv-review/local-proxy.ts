@@ -6,11 +6,14 @@ const localize = createMiddleware(routing);
 
 export const proxy = reviewProxy("cv");
 
-export function reviewProxy(section: "cv" | "courses") {
+export function reviewProxy(section: "cv" | "courses" | "projects") {
   return (request: NextRequest) => handleReviewRequest(request, section);
 }
 
-function handleReviewRequest(request: NextRequest, section: "cv" | "courses") {
+function handleReviewRequest(
+  request: NextRequest,
+  section: "cv" | "courses" | "projects",
+) {
   const host = `127.0.0.1:${process.env.PORT}`;
   // Let the owner follow a handoff link while denying cross-site embedding and fetches.
   const headers = request.headers;
@@ -26,6 +29,11 @@ function handleReviewRequest(request: NextRequest, section: "cv" | "courses") {
 
   const pathname = request.nextUrl.pathname;
   const locale = pathname.split("/")[1];
+  if (section === "projects") {
+    if (pathname === "/")
+      return NextResponse.redirect(new URL("/en-US", `http://${host}`));
+    return isLocale(locale) ? localize(request) : NextResponse.next();
+  }
   if (pathname === "/" || (isLocale(locale) && pathname === `/${locale}`))
     return NextResponse.redirect(
       new URL(

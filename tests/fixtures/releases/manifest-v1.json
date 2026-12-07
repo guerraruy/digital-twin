@@ -1,12 +1,12 @@
 {
-  "release_id": "c1dca0cb36d0ff8d38a2e1e3848c27cd672bcb42848d5c3d2cd1d869c1321c00",
+  "release_id": "88d7dea1c5100ba3863826530aa727877e3aabfb7f77bb6d84e0dbc23af6f926",
   "manifest": {
     "schema_version": 1,
     "canonical_json_version": 1,
     "publication_policy": "manifest-public-approved-snapshot-v1",
-    "embedding_fingerprint": "107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c",
+    "embedding_fingerprint": "9a10a31115f56a6ec98ab3a178327c64ab15f56e2d897bc576281f3290cf4e4d",
     "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-    "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
+    "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
     "documents": [
       {
         "source": {
@@ -21,10 +21,10 @@
           "source_path": "content/cv.md",
           "source_type": "cv",
           "source_locale": "en-US",
-          "document_revision": "76f77f4c90cb07795fb5bc821d0b46a948ab293a8832cde0eba91bd2fb794417",
+          "document_revision": "45c463521803e800d95a49a23c884d0b73281731718813e9679a3bee9ce32ee5",
           "document_content_hash": "246feccbb28ca9df4f6b18d2f8867d320cdce8590be5bd4bf81922822c63f86c",
           "raw_source_hash": "a242ee33ed17dc6db5a7d4f1b0894d66bbb3a83dbea6dcf4e24d291133f7b936",
-          "parser_fingerprint": "d443b7882de86aeabaed3ab77efde2f0b16bcffb601793cc6af0518e7ce80d5a"
+          "parser_fingerprint": "5bbb9a51cb4cd58f5c689948e99302ae559c179562063d46ebfca26c9992ddbf"
         },
         "chunks": [
           {
@@ -32,9 +32,9 @@
             "group_key": "canonical-cv/cv-section/education",
             "group_position": 0,
             "content_hash": "713e7b3a8d0a009dcfa522e9c4559425cdfb4a7028c50599264c8e8d3c675bf6",
-            "context_group_hash": "20ad021c7cd5c56491fb177cd12560df7105978020b6df0da59b6ecd7e42afe6",
-            "embedding_input_hash": "4e7b8013487b5cd4ae4b9726b62dbbc99d654a54f15644baedef068b842b7562",
-            "descriptor_hash": "f7ffcbb77ff73929547569aad624c9af3f59df10491cc2aebbf640fabf2363e7",
+            "context_group_hash": "321c069a67689771121c3aa746d6e10453a26731a548584f214eacc63d6107fb",
+            "embedding_input_hash": "0648a5e97b84f6821e5536db1f9bb62bfa5be1339192d858091d2a42df60c7ff",
+            "descriptor_hash": "83371c8a17c726c2b6a5190504e3a46a5affe5f0c64f6aaa31e54c4241ffa27a",
             "token_count": 36,
             "citation": {
               "kind": "cv",
@@ -49,9 +49,9 @@
             "group_key": "canonical-cv/cv-section/skills-example",
             "group_position": 0,
             "content_hash": "ff4b94c019842f396aa2c014f6cef4ef345411c9fae07550bb3906bd32b62992",
-            "context_group_hash": "928e665aec57144d2174dfd4b00618bd0b6b351276a5ff26c14f8a51fdd811e0",
-            "embedding_input_hash": "4bf24787b06873e83468ed70d28652311b41d900165d5bef540f9cea265af738",
-            "descriptor_hash": "7bfb3319e53c187c39389d13cb996336fdbabffddf3d37d3c1890de37e70d988",
+            "context_group_hash": "97bfbabbefaf0ff9e97796c6a0d34f37578ab05d9df64badcb5346c02454a45d",
+            "embedding_input_hash": "de17a1f01648a35479f70694c8b71afd56acb78e2b945d3c4150fe2105088e8e",
+            "descriptor_hash": "52b6cdb7f026f7ba95b3520c19508b6f5423c0fd3dd0337e7703a095dd273928",
             "token_count": 41,
             "citation": {
               "kind": "cv",
@@ -66,9 +66,9 @@
             "group_key": "canonical-cv/cv-section/summary",
             "group_position": 0,
             "content_hash": "d6a4a3de3205b58cae7a1edfff9da7a94ad07f4bb471bb64bd12ec6aec0b098e",
-            "context_group_hash": "e930d75e26e9536753ff3ec64f9577d8baf334890316b6767859a868b889b009",
-            "embedding_input_hash": "c9bf65f910809d1297a70da655a8142275196c8b22e689b1459d727bfb2ea9e4",
-            "descriptor_hash": "2332518120155d5eea118d31584324539762e22a7e4ae97cc908e0915eaa7ad9",
+            "context_group_hash": "efe2033dd1858c4a24c4a448f522317bd5d8559fc59ddc2f0b05bb12becdd245",
+            "embedding_input_hash": "3e16d4ea7c5065452b8c466375b39804684aa5234e1b365dd92a51b804d3d26e",
+            "descriptor_hash": "6b757034607cb4ce253ea182dc065235f4a94c2c538b62079ddc3c6c632f0866",
             "token_count": 44,
             "citation": {
               "kind": "cv",
@@ -83,9 +83,9 @@
             "group_key": "canonical-cv/employment/experience-example",
             "group_position": 0,
             "content_hash": "247f106310c557cefa3a8f13b6b2d1fd0097632ef582717c31ae7666f41fbe7e",
-            "context_group_hash": "6980d9360442fee14c85e78378c69e9d6b3240ac4006ccd93b431311d56dd0dd",
-            "embedding_input_hash": "19926e3198059d6d693d871ff24bc7c93775b48a3ccf7485cd58a06b1625b3b8",
-            "descriptor_hash": "60163b34c03fd7a71b3d82acb170621fa8965dfdf81a6dfc54fa07fdcb83f0a7",
+            "context_group_hash": "fefc2410139a3f260252a3ffcdc59848579a9be1f3f100f04b1793e8d21b053f",
+            "embedding_input_hash": "abe05498f6baa495281dc60f62f753a6c7486f6890fe911bcc095abb58a9800d",
+            "descriptor_hash": "9425b27ce8d4b8569eabce8eb87ade0a302330450220884d0f4d110fa02122dd",
             "token_count": 86,
             "citation": {
               "kind": "cv",
@@ -105,8 +105,8 @@
             "grouping_policy_version": "semantic-unit-v1",
             "ordered_chunk_keys": ["canonical-cv/cv-section/education/part/0"],
             "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
-            "context_group_hash": "20ad021c7cd5c56491fb177cd12560df7105978020b6df0da59b6ecd7e42afe6"
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "context_group_hash": "321c069a67689771121c3aa746d6e10453a26731a548584f214eacc63d6107fb"
           },
           {
             "schema_version": 1,
@@ -118,8 +118,8 @@
               "canonical-cv/cv-section/skills-example/part/0"
             ],
             "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
-            "context_group_hash": "928e665aec57144d2174dfd4b00618bd0b6b351276a5ff26c14f8a51fdd811e0"
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "context_group_hash": "97bfbabbefaf0ff9e97796c6a0d34f37578ab05d9df64badcb5346c02454a45d"
           },
           {
             "schema_version": 1,
@@ -129,8 +129,8 @@
             "grouping_policy_version": "semantic-unit-v1",
             "ordered_chunk_keys": ["canonical-cv/cv-section/summary/part/0"],
             "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
-            "context_group_hash": "e930d75e26e9536753ff3ec64f9577d8baf334890316b6767859a868b889b009"
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "context_group_hash": "efe2033dd1858c4a24c4a448f522317bd5d8559fc59ddc2f0b05bb12becdd245"
           },
           {
             "schema_version": 1,
@@ -142,8 +142,8 @@
               "canonical-cv/employment/experience-example/part/0"
             ],
             "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
-            "context_group_hash": "6980d9360442fee14c85e78378c69e9d6b3240ac4006ccd93b431311d56dd0dd"
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "context_group_hash": "fefc2410139a3f260252a3ffcdc59848579a9be1f3f100f04b1793e8d21b053f"
           }
         ]
       },
@@ -160,10 +160,10 @@
           "source_path": "content/courses/synthetic-course.md",
           "source_type": "course",
           "source_locale": "en-US",
-          "document_revision": "b162d67feede696f259e7e6035ad713e9cad25206b5f91169620ae9142ac5be1",
+          "document_revision": "00b2cee608fdd4aec064186a7505887c97af554d469f539baf676aa2427d7b10",
           "document_content_hash": "3c124227e005c559f4da2bf4c9c408d80926f3078952f089db5dcb0b4262f241",
           "raw_source_hash": "0b2038987d9443efbdab19dce84deacdc92c1f837ed3ee1f79bc16d78663b115",
-          "parser_fingerprint": "d443b7882de86aeabaed3ab77efde2f0b16bcffb601793cc6af0518e7ce80d5a"
+          "parser_fingerprint": "5bbb9a51cb4cd58f5c689948e99302ae559c179562063d46ebfca26c9992ddbf"
         },
         "chunks": [
           {
@@ -171,9 +171,9 @@
             "group_key": "course-synthetic/section/notes",
             "group_position": 0,
             "content_hash": "02a59fd0d468ec0a57730a9c2f85ecd5f5a441fc7b9f75f9c263046d367a358a",
-            "context_group_hash": "d40165be3c202c62d855d9e883d81f33f33cc9360398085d0815a321c0670cdc",
-            "embedding_input_hash": "a56799af5d6692a85feade43e1359572b963a81d8e19933eb44673c7d4e287c6",
-            "descriptor_hash": "35b42e6a333fbb3c92db65ece5b6e6cf3943272cecf3e0331225fc2e01a088b1",
+            "context_group_hash": "433035ff21ea35220ac77e47b3c7bf7b904cacb3554a97629eb8f5de0a4b9950",
+            "embedding_input_hash": "fb9d2bce860979f3d1d2152fa5d4e9108e862deb87caf595de4a717891575b2f",
+            "descriptor_hash": "4c193536ad08d4ba54ccee91d4c35c745480d331efd822cea067e2ea479450ac",
             "token_count": 146,
             "citation": {
               "kind": "course",
@@ -189,9 +189,9 @@
             "group_key": "course-synthetic/section/overview",
             "group_position": 0,
             "content_hash": "b46a44763aeb01969e4f721a1bf22822e115cca0b089fe6ac5868194eaba8206",
-            "context_group_hash": "132355492640611d92f50d3ab247e19d679fff45cf3da0d4114922f3e4a0d9b2",
-            "embedding_input_hash": "b05c9884c6b162727beeaebb5aa9e7c18cab23db9942f1c14e8521f22ca45e8f",
-            "descriptor_hash": "a947952c52069e1245bf371b4443713ae4fdd331a05286bc861297bc952a96c3",
+            "context_group_hash": "5bdd1a5b7170091e72329f676318116511f772aa38246445b7b1a21e677195ca",
+            "embedding_input_hash": "4d445afa95ad87144720f434049544e5f43f6e5e3f8fc76b93c4f1220ed4ffa1",
+            "descriptor_hash": "5a66b90abbf697c9428e3fe65245e6909e385cb7efa3c5ac448c3ce0e6cbd8ec",
             "token_count": 148,
             "citation": {
               "kind": "course",
@@ -207,9 +207,9 @@
             "group_key": "course-synthetic/module/module-example",
             "group_position": 1,
             "content_hash": "0323bf9ff9170d2428bd7aee69abadf45e250c8e6b3cedcd33c2a5f5e2ca0789",
-            "context_group_hash": "a26b5c2a77b20fbe140f8437ffc3ee61a65c0cda248e13c388ade4c2f5f685a8",
-            "embedding_input_hash": "6c4d36c35ec713f0644c41d6226c24015a01eb30b9faa4f08895a3f08680a754",
-            "descriptor_hash": "f6ccbd86601d77354453fcc23ca88305a9562c0b54cccef63bfe3b0185b3fd25",
+            "context_group_hash": "a3a0afd2e11c836d60757d37acbf90aea3a55c328c228eff34f274fb4632a478",
+            "embedding_input_hash": "423c6d3e65e1f4f9e1cdd8374c66ecf5aff4af1cc253cf72f47ac43c5d04376d",
+            "descriptor_hash": "481065ac408d3f1a83fb2ae4174f612202303848c0193da49de87d3f4fd2d654",
             "token_count": 161,
             "citation": {
               "kind": "course",
@@ -225,9 +225,9 @@
             "group_key": "course-synthetic/section/progress",
             "group_position": 0,
             "content_hash": "73d5a8f81a1165977fe0173080f654584de95f873e0af7a077afee70dd9f4da2",
-            "context_group_hash": "a6b2f1e2d2dc2fde4918df14135e4837f5432ed1f58f1bcb750afdd4fd0a1cf5",
-            "embedding_input_hash": "df4c0790aea149cc040e192dd6a55de8952f8005ee4a0ff39024d58fb6da6728",
-            "descriptor_hash": "42b95d417710ada6d456eb93c6e2a8f0161531898549639cfefdcb61a2e94fc8",
+            "context_group_hash": "9f45c98d7f0c66964d078c72539b7569ebef2ede205433183f3a4ba71b081cd3",
+            "embedding_input_hash": "9aee6d88012bf47984f4103943e44b2655ff463260cdfabc3d75b9b126228fdd",
+            "descriptor_hash": "43fd6640a8983fc532830d751edffaff008c3fe2d095179e9148ff98ab603dbd",
             "token_count": 113,
             "citation": {
               "kind": "course",
@@ -243,9 +243,9 @@
             "group_key": "course-synthetic/module/module-example",
             "group_position": 0,
             "content_hash": "8cda6d8bea10bb37b64fafd98a5d88b08a5a1d9c78c0780a39945d6a570749de",
-            "context_group_hash": "a26b5c2a77b20fbe140f8437ffc3ee61a65c0cda248e13c388ade4c2f5f685a8",
-            "embedding_input_hash": "7dd08b2324c8e29e14e70f1ba5c0a5d4d9b6fe566e67d8e85f1db71b3a6f9779",
-            "descriptor_hash": "877e51b61ebcdba943b77dab968c67b741d4dff8e7f7ec9a1445a1c7afe87059",
+            "context_group_hash": "a3a0afd2e11c836d60757d37acbf90aea3a55c328c228eff34f274fb4632a478",
+            "embedding_input_hash": "4dd36d9554afe5ff5c765cc279a2ab0ede236de8f13f0f109a4db021cad094b1",
+            "descriptor_hash": "516a212b42b3963f82f01701ef12446599ccb5c8957418a09ec0d33e85b21306",
             "token_count": 148,
             "citation": {
               "kind": "course",
@@ -269,8 +269,8 @@
               "course-synthetic/learning-progress/module-example/part/0"
             ],
             "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
-            "context_group_hash": "a26b5c2a77b20fbe140f8437ffc3ee61a65c0cda248e13c388ade4c2f5f685a8"
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "context_group_hash": "a3a0afd2e11c836d60757d37acbf90aea3a55c328c228eff34f274fb4632a478"
           },
           {
             "schema_version": 1,
@@ -280,8 +280,8 @@
             "grouping_policy_version": "semantic-unit-v1",
             "ordered_chunk_keys": ["course-synthetic/course-note/notes/part/0"],
             "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
-            "context_group_hash": "d40165be3c202c62d855d9e883d81f33f33cc9360398085d0815a321c0670cdc"
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "context_group_hash": "433035ff21ea35220ac77e47b3c7bf7b904cacb3554a97629eb8f5de0a4b9950"
           },
           {
             "schema_version": 1,
@@ -293,8 +293,8 @@
               "course-synthetic/course-overview/overview/part/0"
             ],
             "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
-            "context_group_hash": "132355492640611d92f50d3ab247e19d679fff45cf3da0d4114922f3e4a0d9b2"
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "context_group_hash": "5bdd1a5b7170091e72329f676318116511f772aa38246445b7b1a21e677195ca"
           },
           {
             "schema_version": 1,
@@ -306,8 +306,8 @@
               "course-synthetic/learning-progress/progress/part/0"
             ],
             "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
-            "preprocessing_fingerprint": "bc1a2cee6af241eeec2f60a6cbc2d2222e416a75d1266f4a7c61345323790dcf",
-            "context_group_hash": "a6b2f1e2d2dc2fde4918df14135e4837f5432ed1f58f1bcb750afdd4fd0a1cf5"
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "context_group_hash": "9f45c98d7f0c66964d078c72539b7569ebef2ede205433183f3a4ba71b081cd3"
           }
         ]
       }

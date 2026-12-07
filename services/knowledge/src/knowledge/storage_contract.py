@@ -122,8 +122,15 @@ class StorageFixture(StrictModel):
                         or chunk.attribution.course_id != chunk.source_id
                         or chunk.source_path != f'content/courses/{chunk.attribution.course_slug}.md'):
                     raise ValueError('Invalid course citation')
-            if chunk.source_type == 'cv' and 'course_slug' in chunk.citation.model_fields_set:
-                raise ValueError('Invalid CV citation')
+            if chunk.source_type == 'project' and (
+                    chunk.source_path != f'content/projects/{chunk.attribution.project_slug}.md'
+                    or chunk.citation.project_slug != chunk.attribution.project_slug
+                    or chunk.citation.anchor != chunk.section_id
+                    or not chunk.section_id.startswith('technical-')):
+                raise ValueError('Invalid project citation')
+            if ((chunk.source_type != 'course' and 'course_slug' in chunk.citation.model_fields_set)
+                    or (chunk.source_type != 'project' and 'project_slug' in chunk.citation.model_fields_set)):
+                raise ValueError('Invalid citation slug')
             content_fields = ('content', 'attribution', 'evidence_kind', 'section_id', 'section_title', 'citation')
             payload = chunk.model_dump(exclude_unset=True)
             if materialize(payload['attribution'], chunk.body) != chunk.content:

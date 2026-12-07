@@ -1,6 +1,7 @@
 import { readFile, readdir, lstat, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { resolvePublicSources } from "../lib/rag/manifest.ts";
+import { readProjectMedia } from "../lib/projects/media.ts";
 import type { CourseDocument } from "../lib/courses/schema.ts";
 import { finalizeHtml, transitionStyle } from "./lib/csp.ts";
 
@@ -38,10 +39,40 @@ if (
 // Build-manifest discovery only. Public source discovery remains manifest-owned.
 const expected = new Set<string>();
 const locales = ["en-US", "it-IT", "pt-BR"];
+const sources = await resolvePublicSources(process.cwd());
+const projects = sources.flatMap(({ document }) =>
+  "claims" in document.meta ? [document.meta] : [],
+);
+const media = new Map(
+  projects.flatMap(({ slug, screenshots }) =>
+    screenshots.map(
+      (image) =>
+        [`/project-media/${slug}/${image.file}`, { slug, image }] as const,
+    ),
+  ),
+);
+const seenMedia = new Set<string>();
 for (const [route, raw] of Object.entries(manifest.routes)) {
   const entry = raw as Record<string, unknown>;
+  const asset = media.get(route as `/project-media/${string}/${string}`);
+  if (asset) {
+    const { bytes } = await readProjectMedia(
+      process.cwd(),
+      asset.slug,
+      asset.image,
+    );
+    if (
+      entry.initialRevalidateSeconds !== false ||
+      !(await readFile(join(root, route.slice(1) + ".body"))).equals(bytes)
+    )
+      throw new Error(
+        "CSP: project media must match the approved static input.",
+      );
+    seenMedia.add(route);
+    continue;
+  }
   if (
-    !/^\/(?:_not-found|_global-error|(?:en-US|it-IT|pt-BR)(?:\/404|\/cv(?:\/print)?|\/courses(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?)$/.test(
+    !/^\/(?:_not-found|_global-error|(?:en-US|it-IT|pt-BR)(?:\/404|\/cv(?:\/print)?|\/courses(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|\/projects\/[a-z0-9]+(?:-[a-z0-9]+)*)?)$/.test(
       route,
     )
   )
@@ -54,7 +85,9 @@ for (const [route, raw] of Object.entries(manifest.routes)) {
     throw new Error(`CSP: route must be completely static: ${route}`);
   expected.add(route.slice(1) + ".html");
 }
-const courses = (await resolvePublicSources(process.cwd()))
+if (seenMedia.size !== media.size)
+  throw new Error("CSP: missing approved project media route.");
+const courses = sources
   .filter((source) => source.entry.source_type === "course")
   .map((source) => (source.document as CourseDocument).meta.slug);
 const required = new Set(
@@ -66,6 +99,7 @@ const required = new Set(
       "/404",
       "/courses",
       ...courses.map((slug) => "/courses/" + slug),
+      ...projects.map(({ slug }) => "/projects/" + slug),
     ].map((suffix) => locale + suffix + ".html"),
   ),
 );
@@ -87,6 +121,8 @@ for (const [route, raw] of Object.entries(manifest.dynamicRoutes)) {
       "/[locale]/404",
       "/[locale]/courses",
       "/[locale]/courses/[slug]",
+      "/[locale]/projects/[slug]",
+      "/project-media/[slug]/[file]",
     ].includes(route) ||
     (raw as { fallback: unknown }).fallback !== false
   )

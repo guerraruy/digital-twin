@@ -10,12 +10,16 @@
           "type": "string"
         },
         "source_type": {
-          "enum": ["cv", "course"],
+          "enum": [
+            "cv",
+            "course",
+            "project"
+          ],
           "title": "Source Type",
           "type": "string"
         },
         "path": {
-          "pattern": "^content/(?:cv\\.md|courses/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\\.md)$",
+          "pattern": "^content/(?:cv\\.md|(?:courses|projects)/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\\.md)$",
           "title": "Path",
           "type": "string"
         },
@@ -30,7 +34,13 @@
           "type": "string"
         }
       },
-      "required": ["id", "source_type", "path", "visibility", "status"],
+      "required": [
+        "id",
+        "source_type",
+        "path",
+        "visibility",
+        "status"
+      ],
       "title": "ApprovedSource",
       "type": "object"
     },
@@ -105,7 +115,11 @@
       "additionalProperties": false,
       "properties": {
         "kind": {
-          "enum": ["cv", "course"],
+          "enum": [
+            "cv",
+            "course",
+            "project"
+          ],
           "title": "Kind",
           "type": "string"
         },
@@ -126,9 +140,18 @@
           "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
           "title": "Course Slug",
           "type": "string"
+        },
+        "project_slug": {
+          "default": null,
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Project Slug",
+          "type": "string"
         }
       },
-      "required": ["kind", "anchor"],
+      "required": [
+        "kind",
+        "anchor"
+      ],
       "title": "Citation",
       "type": "object"
     },
@@ -270,12 +293,20 @@
           "type": "string"
         },
         "source_type": {
-          "enum": ["cv", "course"],
+          "enum": [
+            "cv",
+            "course",
+            "project"
+          ],
           "title": "Source Type",
           "type": "string"
         },
         "source_locale": {
-          "enum": ["pt-BR", "it-IT", "en-US"],
+          "enum": [
+            "pt-BR",
+            "it-IT",
+            "en-US"
+          ],
           "title": "Source Locale",
           "type": "string"
         },
@@ -325,7 +356,9 @@
           "type": "array"
         }
       },
-      "required": ["normalized_refs"],
+      "required": [
+        "normalized_refs"
+      ],
       "title": "EvidenceProvenance",
       "type": "object"
     },
@@ -357,7 +390,12 @@
           "type": "integer"
         }
       },
-      "required": ["sources", "documents", "chunks", "groups"],
+      "required": [
+        "sources",
+        "documents",
+        "chunks",
+        "groups"
+      ],
       "title": "ReleaseCounts",
       "type": "object"
     },
@@ -387,7 +425,12 @@
           "type": "array"
         }
       },
-      "required": ["source", "revision", "chunks", "groups"],
+      "required": [
+        "source",
+        "revision",
+        "chunks",
+        "groups"
+      ],
       "title": "ReleaseDocument",
       "type": "object"
     }
@@ -403,7 +446,10 @@
       "$ref": "#/$defs/CorpusManifest"
     }
   },
-  "required": ["release_id", "manifest"],
+  "required": [
+    "release_id",
+    "manifest"
+  ],
   "title": "ReleaseManifest",
   "type": "object"
 }

@@ -30,7 +30,7 @@ function decodeAttribute(value: string) {
 }
 
 const supportedTags = new Set(
-  "a address article aside blockquote body br button code dd details div dl dt em fieldset footer form h1 h2 h3 h4 h5 h6 head header hr html input label li link main meta nav ol option p path pre progress script section select small span strong style summary svg table tbody td textarea th thead time title tr ul".split(
+  "a address article aside blockquote body br button code dd details dialog div dl dt em fieldset figure footer form h1 h2 h3 h4 h5 h6 head header hr html img input label li link main meta nav ol option p path pre progress script section select small span strong style summary svg table tbody td textarea th thead time title tr ul".split(
     " ",
   ),
 );
@@ -116,8 +116,18 @@ export function finalizeHtml(input: string, verifyOnly = false) {
       inSvg = true;
       if (
         [...tag.attributes.keys()].some(
-          (k) => !["width", "height", "viewbox", "fill", "style"].includes(k),
-        )
+          (k) =>
+            ![
+              "width",
+              "height",
+              "viewbox",
+              "fill",
+              "style",
+              "preserveaspectratio",
+            ].includes(k),
+        ) ||
+        (tag.attributes.has("preserveaspectratio") &&
+          tag.attributes.get("preserveaspectratio") !== "none")
       )
         fail("unsupported SVG attribute");
     } else if (
@@ -140,6 +150,14 @@ export function finalizeHtml(input: string, verifyOnly = false) {
       ].includes(tag.name)
     )
       fail(`unsupported ${tag.name} structure`);
+    if (
+      tag.name === "img" &&
+      (tag.attributes.has("srcset") ||
+        !/^\/project-media\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.(?:png|jpg|webp)$/.test(
+          tag.attributes.get("src") ?? "",
+        ))
+    )
+      fail("unsupported image destination");
     if (tag.name === "head") {
       if (++headCount !== 1 || headClosed || bodyCount)
         fail("invalid head structure");

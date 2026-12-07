@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { currentDownloadManifest, pdfHeaders } from "./lib/cv/pdf-download.ts";
 import createNextIntlPlugin from "next-intl/plugin";
 import { securityHeaders } from "./lib/security/headers.ts";
+import { mediaPath } from "./lib/projects/media.ts";
 import { resolvePublicSources } from "./lib/rag/manifest.ts";
 
 const nextConfig: NextConfig = {
@@ -29,6 +30,11 @@ export default async function configureNext() {
       ? [source.document.meta.slug]
       : [],
   );
+  const projectSlugs = sources.flatMap(({ entry, document }) =>
+    entry.source_type === "project" && "slug" in document.meta
+      ? [document.meta.slug]
+      : [],
+  );
   return createNextIntlPlugin("./i18n/request.ts")({
     ...nextConfig,
     outputFileTracingIncludes: {
@@ -36,8 +42,19 @@ export default async function configureNext() {
       "/api/chat": [
         "./content/sources.yaml",
         ...sources.map(({ entry }) => `./${entry.path}`),
+        ...sources.flatMap(({ document }) => {
+          const { meta } = document;
+          return "claims" in meta
+            ? meta.screenshots.map(
+                ({ file }) => `./${mediaPath(meta.slug, file)}`,
+              )
+            : [];
+        }),
       ],
     },
-    env: { STATIC_PUBLIC_COURSE_SLUGS: JSON.stringify(slugs) },
+    env: {
+      STATIC_PUBLIC_COURSE_SLUGS: JSON.stringify(slugs),
+      STATIC_PUBLIC_PROJECT_SLUGS: JSON.stringify(projectSlugs),
+    },
   });
 }

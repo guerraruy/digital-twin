@@ -6,6 +6,7 @@ import { getPdfDownload } from "../../lib/cv/pdf-download";
 import { getPublicCourses } from "../../lib/courses/public";
 import type { HomeLabels } from "../../components/portfolio/Portfolio";
 import { cvMetadata } from "../../lib/cv/metadata";
+import { getLocalizedProjects } from "../../lib/projects/public";
 import Portfolio from "../../components/portfolio/Portfolio";
 import { getMessages } from "next-intl/server";
 import type { ChatLabels } from "../../components/chat/ChatPanel";
@@ -19,13 +20,16 @@ export async function generateMetadata({ params }: Props) {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const [cv, labels, messages, download, courses] = await Promise.all([
-    getPublicCv(locale),
-    getPageLabels(locale),
-    getMessages({ locale }),
-    getPdfDownload(locale),
-    getPublicCourses(),
-  ]);
+  const [cv, labels, messages, download, courses, projects] = await Promise.all(
+    [
+      getPublicCv(locale),
+      getPageLabels(locale),
+      getMessages({ locale }),
+      getPdfDownload(locale),
+      getPublicCourses(),
+      getLocalizedProjects(locale),
+    ],
+  );
   return (
     <Portfolio
       cv={cv}
@@ -35,6 +39,7 @@ export default async function HomePage({ params }: Props) {
       home={messages.Home as HomeLabels}
       download={download}
       courses={courses}
+      projects={projects}
     />
   );
 }

@@ -272,7 +272,7 @@ def routes_for(release):
         for path in ("", "/cv", "/cv/print", "/courses"):
             result[f"/{locale}{path}"] = set()
         for doc in release.manifest.documents:
-            route = "/cv" if doc.source.source_type == "cv" else f"/courses/{Path(doc.source.path).stem}"
+            route = "/cv" if doc.source.source_type == "cv" else "/" + str(Path(doc.source.path).relative_to("content").with_suffix(""))
             result[f"/{locale}{route}"] = {chunk.citation.anchor for chunk in doc.chunks}
     return result
 
@@ -281,7 +281,7 @@ def check_page(path, html, anchors, receipt):
     locale = path.split("/")[1]
     require(len(html) <= 5_000_000 and f'<html lang="{locale}"' in html
             and all(f'id="{anchor}"' in html for anchor in anchors)
-            and "data-cv-editorial-review" not in html and "/cv/download/" not in html,
+            and "data-cv-editorial-review" not in html and "data-project-editorial-review" not in html and "/cv/download/" not in html,
             "The localized page is incomplete or contains private review content")
     if path == f"/{locale}":
         require('id="chat-privacy"' in html, "The public chat entry page is incomplete")

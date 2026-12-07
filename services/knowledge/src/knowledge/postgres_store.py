@@ -123,6 +123,18 @@ class PostgresCorpusStore:
         self.closed = True
         self.connection.close()
 
+    def supports_project_evidence(self):
+        rows = self._rows("""
+            select count(*) = 3 as supported
+            from pg_catalog.pg_constraint
+            where (
+              (conrelid = 'public.sources'::regclass and conname = 'sources_kind_check')
+              or (conrelid = 'public.documents'::regclass and conname = 'documents_source_path_check')
+              or (conrelid = 'public.document_chunks'::regclass and conname = 'document_chunks_evidence_kind_check')
+            ) and position('project' in pg_catalog.pg_get_constraintdef(oid)) > 0
+            """)
+        return len(rows) == 1 and rows[0]['supported']
+
     def _rows(self, statement, parameters=()):
         self.authorization_check()
         with self.connection.cursor() as cursor:

@@ -40,7 +40,8 @@
     "verify:pdf:build": "node --experimental-strip-types scripts/verify-pdf-build.ts",
     "pdf:generate": "node --experimental-strip-types scripts/generate-pdfs.ts",
     "pdf:verify": "node --experimental-strip-types scripts/verify-pdfs.ts",
-    "schema:pdf": "node --experimental-strip-types scripts/generate-pdf-schema.ts"
+    "schema:pdf": "node --experimental-strip-types scripts/generate-pdf-schema.ts",
+    "project:review": "node --experimental-strip-types scripts/project-review.ts"
   },
   "dependencies": {
     "mdast-util-from-markdown": "2.1.0",

@@ -5,12 +5,12 @@ import { digestSchema } from "./types";
 export const citationHrefSchema = z
   .string()
   .regex(
-    /^\/(?:pt-BR|it-IT|en-US)\/(?:cv|courses\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?:#[a-z][a-z0-9]*(?:-[a-z0-9]+)*)?(?![\s\S])/,
+    /^\/(?:pt-BR|it-IT|en-US)\/(?:cv|(?:courses|projects)\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?:#[a-z][a-z0-9]*(?:-[a-z0-9]+)*)?(?![\s\S])/,
   );
 /** Server output only. Structural validity does not confer publication authority. */
 export const citationSchema = z.strictObject({
   sourceId: stableIdSchema,
-  sourceType: z.enum(["cv", "course"]),
+  sourceType: z.enum(["cv", "course", "project"]),
   documentId: z.uuid(),
   documentRevision: digestSchema,
   chunkVersionId: z.uuid(),

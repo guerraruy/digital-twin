@@ -91,16 +91,17 @@ def bind_inputs(publication, candidate_id, release):
     content = publication["candidate"]["content"]
     reviewed_pdf = publication["reviewed_pdf_manifest_sha256"]
     require((content["domain"] == "cv-editorial-candidate-v1" and matches(DIGEST, reviewed_pdf))
-            or (content["domain"] == "course-editorial-candidate-v1" and reviewed_pdf is None),
+            or (content["domain"] in {"course-editorial-candidate-v1", "project-editorial-candidate-v1"} and reviewed_pdf is None),
             "The PDF review reference does not match the candidate type")
-    if content["domain"] == "course-editorial-candidate-v1":
-        path = f'content/courses/{content["slug"]}.md'
+    if content["domain"] in {"course-editorial-candidate-v1", "project-editorial-candidate-v1"}:
+        folder = 'projects' if content['domain'] == 'project-editorial-candidate-v1' else 'courses'
+        path = f'content/{folder}/{content["slug"]}.md'
         entry = next((entry for entry in entries if entry["path"] == path), None)
         require(
             (content["sourceSha256"] is None and (entry is None or entry["status"] == "revoked"))
             or (content["sourceSha256"] is not None and entry is not None
                 and (entry["visibility"], entry["status"]) == ("public", "approved")),
-            "Course publication authority does not match the reviewed change",
+            "Content publication authority does not match the reviewed change",
         )
     return admission
 

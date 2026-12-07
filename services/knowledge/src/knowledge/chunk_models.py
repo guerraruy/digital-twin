@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from .models import (StableId, Text, Locale, Digest, Version, PublicUrl,
-                     Employment, Progress, Exercise, Completion)
+                     Employment, Progress, Exercise, ClaimStatus)
 from .validation import StrictModel
 
 Index = Annotated[int, Field(ge=0, le=9007199254740991)]
@@ -12,9 +12,10 @@ Key = Annotated[str, Field(pattern=r"^[a-z][a-z0-9/-]*$")]
 
 
 class Citation(StrictModel):
-    kind: Literal["cv", "course"]
+    kind: Literal["cv", "course", "project"]
     anchor: StableId | None
     course_slug: StableId = None
+    project_slug: StableId = None
 
 
 class CvAttribution(StrictModel):
@@ -46,6 +47,17 @@ class CourseAttribution(StrictModel):
     exercise: Exercise = None
 
 
+class ProjectAttribution(StrictModel):
+    source_id: StableId
+    source_type: Literal["project"]
+    source_locale: Locale
+    section_title: Text
+    evidence_kind: Literal["project_technical"]
+    project_slug: StableId
+    project_title: Text
+    claim_status: ClaimStatus
+
+
 class EvidenceProvenance(StrictModel):
     normalized_refs: Annotated[list[Text], Field(min_length=1)]
 
@@ -53,9 +65,9 @@ class EvidenceProvenance(StrictModel):
 class Chunk(StrictModel):
     schema_version: Version
     source_id: StableId
-    source_type: Literal["cv", "course"]
+    source_type: Literal["cv", "course", "project"]
     source_locale: Locale
-    source_path: Annotated[str, Field(pattern=r"^content/(?:cv\.md|courses/[a-z][a-z0-9-]*\.md)$")]
+    source_path: Annotated[str, Field(pattern=r"^content/(?:cv\.md|(?:courses|projects)/[a-z][a-z0-9-]*\.md)$")]
     visibility: Literal["public"]
     review_status: Literal["approved"]
     document_revision: Digest
@@ -66,13 +78,13 @@ class Chunk(StrictModel):
     unit_key: Key
     chunk_key: Key
     section_position: Index
-    evidence_kind: Literal["employment", "cv_section", "syllabus", "learning_progress", "exercise", "course_overview", "course_note"]
+    evidence_kind: Literal["employment", "cv_section", "syllabus", "learning_progress", "exercise", "course_overview", "course_note", "project_technical"]
     citation: Citation
     body: Text
     content: Text
     token_count: Annotated[int, Field(ge=1, le=800)]
     tokenizer_fingerprint: Digest
-    attribution: Annotated[CvAttribution | CourseAttribution, Field(discriminator="source_type")]
+    attribution: Annotated[CvAttribution | CourseAttribution | ProjectAttribution, Field(discriminator="source_type")]
     provenance: EvidenceProvenance
     content_hash: Digest
     group_key: Key
@@ -96,7 +108,7 @@ class ContextGroup(StrictModel):
 class DocumentRevision(StrictModel):
     source_id: StableId
     source_path: Text
-    source_type: Literal["cv", "course"]
+    source_type: Literal["cv", "course", "project"]
     source_locale: Locale
     document_revision: Digest
     document_content_hash: Digest

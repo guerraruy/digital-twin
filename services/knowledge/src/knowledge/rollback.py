@@ -104,8 +104,8 @@ def check_surfaces(release, inventory):
     # routes. The owner attests the remaining routes, payloads and public assets
     # for the same archive and current withdrawal snapshot.
     routes = {'', '/cv', '/cv/print', '/courses'}
-    routes.update('/courses/' + doc.source.path.removeprefix('content/courses/').removesuffix('.md')
-                  for doc in release.manifest.documents if doc.source.source_type == 'course')
+    routes.update('/' + doc.source.path.removeprefix('content/').removesuffix('.md')
+                  for doc in release.manifest.documents if doc.source.source_type in {'course', 'project'})
     if not {f'/{locale}{route}' for locale in LOCALES for route in routes} <= set(inventory.html_routes):
         raise IndexingError()
 

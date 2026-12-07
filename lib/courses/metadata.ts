@@ -5,8 +5,9 @@ export function courseMetadata(
   title: string,
   description: string,
   slug?: string,
+  section: "courses" | "projects" = "courses",
 ): Metadata {
-  const path = `/courses${slug ? `/${slug}` : ""}`;
+  const path = `/${section}${slug ? `/${slug}` : ""}`;
   return {
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
     title,

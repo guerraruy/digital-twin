@@ -229,6 +229,25 @@ export function createCitationResolver(
         title = course.meta.title;
         moduleId = course.modules.find((item) => item.id === anchor)?.id;
       } else if (
+        source.entry.source_type === "project" &&
+        "claims" in source.document.meta
+      ) {
+        const { meta, sections } = source.document;
+        if (
+          chunk.citation.kind !== "project" ||
+          chunk.citation.project_slug !== meta.slug ||
+          anchor !== row.section_id ||
+          row.evidence_kind !== "project_technical"
+        ) {
+          reject("invalid_evidence");
+          continue;
+        }
+        anchors = sections
+          .filter(({ id }) => Object.hasOwn(meta.claims, id))
+          .map(({ id }) => id);
+        path = `/${request.data.locale}/projects/${meta.slug}`;
+        title = meta.title;
+      } else if (
         source.entry.source_type === "cv" &&
         "experiences" in source.document
       ) {

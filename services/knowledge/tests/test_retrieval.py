@@ -26,16 +26,18 @@ def deny_integration(monkeypatch):
 
 def test_accepted_migrations_and_dependencies_are_unchanged():
     import subprocess
-    for path in [*(f'supabase/migrations/{name}' for name in cases.MIGRATIONS[:-1]),
-                 'services/knowledge/pyproject.toml', 'services/knowledge/uv.lock']:
-        baseline = subprocess.run(['git', 'show', 'befed0a4b66627edb0befaf12cfcc161a4046f84:' + path],
-            cwd=ROOT, check=True, capture_output=True).stdout
-        assert hashlib.sha256((ROOT / path).read_bytes()).digest() == hashlib.sha256(baseline).digest()
-    expected_migrations = (
+    accepted_migrations = (
         *cases.MIGRATIONS,
         '20261204000100_release_admission.sql',
         '20261204000200_revision_withdrawals.sql',
     )
+    baseline_revision = 'af1acee5222864591892443631f230b7ef4ee2f5'
+    for path in [*(f'supabase/migrations/{name}' for name in accepted_migrations),
+                 'services/knowledge/pyproject.toml', 'services/knowledge/uv.lock']:
+        baseline = subprocess.run(['git', 'show', f'{baseline_revision}:{path}'],
+            cwd=ROOT, check=True, capture_output=True).stdout
+        assert hashlib.sha256((ROOT / path).read_bytes()).digest() == hashlib.sha256(baseline).digest()
+    expected_migrations = (*accepted_migrations, '20261207000100_curated_projects.sql')
     assert tuple(p.name for p in sorted((ROOT / 'supabase/migrations').glob('*.sql'))) == expected_migrations
 
 

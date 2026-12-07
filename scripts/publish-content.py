@@ -33,7 +33,7 @@ CREDENTIALS = ("GH_TOKEN", "SUPABASE_URL", "SUPABASE_RUNTIME_TOKEN", "SUPABASE_P
 PUBLICATION_CODE = (
     "scripts/publish-content.py", "scripts/publication_hosted.py", "scripts/select-publication.ts",
     "scripts/release-editorial.ts", "scripts/stage-mvp-release.py", "scripts/hosted_release.py",
-    "scripts/protected-release-control.py", "scripts/cv-review/snapshot.ts", ".github/workflows/validate.yml",
+    "scripts/protected-release-control.py", "scripts/cv-review/snapshot.ts", "scripts/project-review/snapshot.ts", "scripts/project-review.ts", ".github/workflows/validate.yml",
 )
 
 
@@ -177,11 +177,16 @@ class Publication:
                 "Prepare the bounded handoff before recording the owner decisions")
         if candidate["content"]["domain"] == "course-editorial-candidate-v1":
             node(ROOT, "course-review.ts", "status", self.review)
+        elif candidate["content"]["domain"] == "project-editorial-candidate-v1":
+            node(ROOT, "project-review.ts", "status", self.review)
         self.prepare_checkout(base)
         selection = self.select("review")
         require(selection["candidate"] == candidate["id"], "The selected source does not match the reviewed candidate")
         prepared = prepare_corpus(self.checkout)
         with self.store(self.verify_local_code) as store:
+            if candidate["content"]["domain"] == "project-editorial-candidate-v1":
+                require(store.supports_project_evidence(),
+                        "The selected publication database needs the separately approved M3 migration")
             # Verify the exact recovery target while the apex is still serving it.
             eligible, _ = hosted.eligibility(store, self.previous_archive, "keep-current", observation)
             require(eligible["deployment_id"] == previous, "Supply the archive of the deployment currently serving the apex")

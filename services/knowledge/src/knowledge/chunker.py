@@ -22,7 +22,7 @@ def semantic_units(envelope):
                    or s["id"].startswith("education-")}
         for i, section in enumerate(sections):
             sid = section["id"]
-            if sid in suppressed:
+            if sid in suppressed or sid == "projects" or sid.startswith("projects-"):
                 continue
             attribution = dict(common, section_title=section["title"], evidence_kind="cv_section")
             body, refs = section["markdown"], [f"/document/sections/{i}/markdown"]
@@ -44,6 +44,17 @@ def semantic_units(envelope):
             yield unit, unit, section, body, attribution, {"kind": "cv", "anchor": anchor}, refs
         return
     meta = doc["meta"]
+    if source["source_type"] == "project":
+        for i, section in enumerate(sections):
+            sid = section["id"]
+            if sid not in meta["claims"]:
+                continue
+            key = f"{source['id']}/project-technical/{sid}"
+            attribution = dict(common, section_title=section["title"], evidence_kind="project_technical",
+                               project_slug=meta["slug"], project_title=meta["title"], claim_status=meta["claims"][sid])
+            citation = {"kind": "project", "project_slug": meta["slug"], "anchor": sid}
+            yield key, key, section, section["markdown"], attribution, citation, [f"/document/sections/{i}/markdown"]
+        return
     common.update(course_id=meta["id"], course_slug=meta["slug"], course_title=meta["title"],
                   provider=meta["provider"], instructor=meta["instructor"], source_url=meta["url"], course_status=meta["learningStatus"])
     def unit(section, body, kind, ref, module=None, suffix=None, exercise=None):

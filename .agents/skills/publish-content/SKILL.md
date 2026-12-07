@@ -1,6 +1,6 @@
 ---
 name: publish-content
-description: Coordinate an exact reviewed portfolio CV or course release after one bounded owner approval. Also supports protected rehearsal and explicit withdrawal. Accepts English, Italian, and Brazilian Portuguese requests.
+description: Coordinate an exact reviewed portfolio CV, course or project release after one bounded owner approval. Also supports protected rehearsal and explicit withdrawal. Accepts English, Italian, and Brazilian Portuguese requests.
 ---
 
 # Publish reviewed content

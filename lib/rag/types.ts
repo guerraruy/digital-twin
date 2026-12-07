@@ -19,6 +19,7 @@ export const evidenceKindSchema = z.enum([
   "exercise",
   "course_overview",
   "course_note",
+  "project_technical",
 ]);
 const id = z
   .string()
@@ -91,6 +92,13 @@ const attributionSchema = z.discriminatedUnion("source_type", [
       .enum(["not_started", "in_progress", "completed"])
       .optional(),
   }),
+  z.looseObject({
+    ...attributionBase,
+    source_type: z.literal("project"),
+    project_slug: id,
+    project_title: z.string(),
+    claim_status: z.enum(["implemented", "documented", "inferred", "planned"]),
+  }),
 ]);
 const metadataSchema = z.strictObject({
   chunk: z
@@ -99,7 +107,7 @@ const metadataSchema = z.strictObject({
     .pipe(
       z.looseObject({
         source_id: z.string(),
-        source_type: z.enum(["cv", "course"]),
+        source_type: z.enum(["cv", "course", "project"]),
         source_locale: z.enum(["pt-BR", "it-IT", "en-US"]),
         source_path: z.string(),
         document_revision: digestSchema,
@@ -109,9 +117,10 @@ const metadataSchema = z.strictObject({
         content: z.string(),
         body: z.string(),
         citation: z.strictObject({
-          kind: z.enum(["cv", "course"]),
+          kind: z.enum(["cv", "course", "project"]),
           anchor: z.string().nullable(),
           course_slug: z.string().optional(),
+          project_slug: z.string().optional(),
         }),
         provenance: z.strictObject({
           normalized_refs: z.array(z.string()).min(1),
@@ -145,7 +154,7 @@ export const retrievedRowSchema = z.strictObject({
   content: z.string().min(1),
   source_locale: z.enum(["pt-BR", "it-IT", "en-US"]),
   source_path: z.string(),
-  source_type: z.enum(["cv", "course"]),
+  source_type: z.enum(["cv", "course", "project"]),
   section_id: id,
   evidence_kind: evidenceKindSchema,
   metadata: metadataSchema,

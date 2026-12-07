@@ -11,13 +11,21 @@ for the checks, known gaps and owner acceptance.
 
 ## Routine publication (M2-13)
 
-For an ordinary CV or course edit, the owner requests the change, reviews the
-exact private handoff and says **“I approve this revision. Publish it.”** The
+For an ordinary CV, course or curated project edit, the owner requests the
+change, reviews the exact private handoff and says **“I approve this revision.
+Publish it.”** The
 handoff combines the localized pages, diff, three CV PDFs when applicable,
 candidate ID and publication-review digest. It shows the ready baseline and
 expected corpus, incremental reuse, maximum Voyage requests and tokens,
 conservative estimated cost, preserved chat mode, prior eligible deployment,
 and any remaining operator action.
+
+A project handoff includes the full technical knowledge, localized page
+previews and exact media inventory. The estimate checks that the target
+supports the separately authorized M3 database migration before the owner
+decides. Portfolio-only edits retain the verified CV PDFs. If project
+withdrawal affects a CV entry, the replacement is eligible only after the
+affected CV and PDF surfaces satisfy the existing withdrawal checks.
 
 Run this from the reviewed checkout at protected `main`, using the existing
 pinned Python 3.14.5 environment with the installed `knowledge` package pointing
@@ -122,6 +130,50 @@ existing procedures below for operator recovery, protected-only rehearsal or
 explicit withdrawal. Where tool or credential custody requires owner execution,
 run the same command in the existing authorized owner-local environment.
 
+### First M3 project release prerequisites
+
+The implementation PR uses ordinary validation. It does not change the
+production database, current Vercel deployment or corpus pin. Before any
+project release, request separate authorization for the migration and its
+compatibility read-back.
+
+1. **Capture the baseline read-only.** Use the accepted owner profile to
+   attest the exact hosted target. Record the deployed Git revision, corpus
+   ID, embedding fingerprint, PDF manifest, current routing and receipt-bound
+   rollback archive. Confirm that the current artifact and the intended
+   rollback artifact are eligible against current authority. Confirm the
+   earlier migrations, constraint names, publisher ownership, RPC grants and
+   RLS policies. Establish successful restricted retrieval on both retained
+   corpus pins using the existing release read-back and a deterministic vector.
+   The query requires neither an embedding request nor a model response.
+2. **Apply one forward migration after authorization.** Use the existing
+   owner-controlled migration connection, with the privileges to alter the
+   tables as `digital_twin_owner` and replace the RPC owned by
+   `digital_twin_publisher`. Execute only
+   [`20261207000100_curated_projects.sql`](../supabase/migrations/20261207000100_curated_projects.sql)
+   from the exact merged revision, with stop-on-error and bounded lock and
+   statement timeouts. Its transaction widens existing constraints and the
+   closed RPC filter vocabulary. It does not rewrite corpus rows, rotate
+   credentials or promote an artifact. On error, confirm rollback and
+   investigate before retrying.
+3. **Repeat the read-only compatibility checks.** Confirm the approved
+   constraints and RPC filter, the original owner, grants and RLS, and
+   equivalent restricted retrieval on the same retained pins. Confirm that
+   neither documents nor current authority or routing changed. Keep the
+   existing deployment and rollback artifacts. The additive schema can stay
+   in place for an application rollback. Halt the first project release if
+   any check differs. Recompute rollback eligibility before any later
+   promotion or rollback.
+4. **Start editorial work separately.** The first intended project is Digital
+   Twin. The owner initiates it with a natural-language request authorizing
+   the checkout, pinned revision and disclosure scope. `manage-projects`
+   prepares the project and technical views privately. Before the owner's
+   single exact publication decision, run the M2-13 store-backed assessment
+   for that candidate. The new preprocessing fingerprint may require a
+   broader first reindex. Use the actual workload and spending bound and
+   retain both previous corpus pins. Keep live retrieval quality and the
+   first automatic publication as separate evidence in that genuine workflow.
+
 ## Routine coordinated publishing (M2-10)
 
 The following is the operator fallback and historical M2-10 path.
@@ -130,7 +182,7 @@ Stage A implements the workflow and rehearses it offline. Use the
 any hosted action. The M1 sections below retain the original launch evidence
 and credential procedures. Their launch-specific dispatch options are retired.
 
-1. Prepare and review one exact CV or course candidate in the private
+1. Prepare and review one exact CV, course or project candidate in the private
    workspace. Record editorial approval and permission to publish in the
    existing decision file. One explicit owner message can authorize both
    decisions for the same candidate ID. Apply the reviewed source and manifest

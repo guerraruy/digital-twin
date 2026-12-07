@@ -25,12 +25,12 @@ def digest(domain, payload):
 
 def parser_fingerprint():
     base = Path(__file__).parent
-    names = ["models.py", "normalize.py", "validation.py", "markdown.py", "manifest.py", "sources/cv.py", "sources/courses.py"]
+    names = ["models.py", "normalize.py", "validation.py", "markdown.py", "manifest.py", "sources/cv.py", "sources/courses.py", "sources/projects.py"]
     contracts = base.parents[3] / "contracts"
     return digest("parser-v1", {
         "files": {name: hashlib.sha256((base / name).read_bytes()).hexdigest() for name in names},
         "contracts": {name: hashlib.sha256((contracts / name).read_bytes()).hexdigest()
-                      for name in ("normalized-document.schema.json", "cv.schema.json", "course.schema.json", "sources.schema.json")},
+                      for name in ("normalized-document.schema.json", "cv.schema.json", "course.schema.json", "project.schema.json", "sources.schema.json")},
         "versions": {name: importlib.metadata.version(name) for name in ("pydantic", "pydantic-core", "markdown-it-py", "ruamel.yaml", "mdurl", "annotated-types", "typing-inspection", "typing-extensions")},
         "canonical_json_version": 1, "python_version": platform.python_version(),
         "unicode_version": unicodedata.unidata_version,

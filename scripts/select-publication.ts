@@ -1,4 +1,4 @@
-import { lstat, readFile, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
 import { parseManifest } from "../lib/rag/manifest.ts";
 import { canonicalJson } from "../lib/cv/normalize.ts";
 import { translationDigest, validateBundle } from "../lib/cv/localize.ts";
@@ -8,6 +8,7 @@ import { pdfInputHash, parsePdfManifest } from "../lib/cv/pdf.ts";
 import { readPdfArtifact } from "../lib/cv/pdf-files.ts";
 import { byteHash, validateDecisions } from "./cv-review/candidate.ts";
 import { verifyReviewPdfs } from "./cv-review/pdfs.ts";
+import { loadProjectReview, projectPath } from "./project-review/snapshot.ts";
 import { loadReview, sourcePaths } from "./cv-review/snapshot.ts";
 import {
   openWorkspace,
@@ -40,14 +41,15 @@ async function select(workspace: string, approve: boolean) {
   const manifest = await readPrivate(review, sourcePaths.manifest);
   const files = new Map<string, Buffer>();
   const cv = raw.content.domain === "cv-editorial-candidate-v1";
+  const project = raw.content.domain === "project-editorial-candidate-v1";
   if (
     !cv &&
-    (raw.content.domain !== "course-editorial-candidate-v1" ||
+    ((!project && raw.content.domain !== "course-editorial-candidate-v1") ||
       !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(raw.content.slug) ||
       !raw.content.sourceSha256)
   )
     throw new Error(
-      "Routine publication requires an eligible CV or course edit.",
+      "Routine publication requires an eligible CV, course or project edit.",
     );
   if (
     raw.content.synthetic ||
@@ -61,7 +63,11 @@ async function select(workspace: string, approve: boolean) {
   if (approve && (!records.editorialApproval || !records.releaseAuthorization))
     throw new Error("Both owner decisions are required.");
 
-  const path = cv ? "content/cv.md" : `content/courses/${raw.content.slug}.md`;
+  const path = cv
+    ? "content/cv.md"
+    : project
+      ? projectPath(raw.content.slug)
+      : `content/courses/${raw.content.slug}.md`;
   const sources = parseManifest(manifest.toString()).sources;
   const original = parseManifest(before.toString()).sources;
   if (
@@ -150,10 +156,19 @@ async function select(workspace: string, approve: boolean) {
         await readPrivate(review, sourcePaths.beforeCv),
       )
     )
-      throw new Error("The CV baseline changed since this course review.");
-    const course = await readPrivate(review, `proposed/${path}`);
-    if (byteHash(course) !== raw.content.sourceSha256)
-      throw new Error("Course source differs from the review.");
+      throw new Error("The CV baseline changed since this content review.");
+    const reviewedSource = await readPrivate(review, `proposed/${path}`);
+    if (project) {
+      const candidate = await loadProjectReview(root, review);
+      if (
+        candidate.candidate.id !== raw.id ||
+        !candidate.source?.equals(reviewedSource)
+      )
+        throw new Error("Project review differs from the selected content.");
+      for (const [file, bytes] of candidate.media) files.set(file, bytes);
+    }
+    if (byteHash(reviewedSource) !== raw.content.sourceSha256)
+      throw new Error("Source differs from the review.");
     if (
       !approve &&
       original.some((entry) => entry.path === path) &&
@@ -162,16 +177,16 @@ async function select(workspace: string, approve: boolean) {
       )
     )
       throw new Error(
-        "The course baseline changed since this candidate was prepared.",
+        "The source baseline changed since this candidate was prepared.",
       );
-    files.set(path, course);
+    files.set(path, reviewedSource);
     pdfManifest = await readRegular(root, pdfManifestPath);
     const parsed = parsePdfManifest(JSON.parse(pdfManifest.toString()));
     pdfFingerprints = raw.content.cvPdfFingerprints;
     for (const entry of Object.values(parsed.locales)) {
       if (entry.inputHash !== pdfFingerprints[entry.locale])
         throw new Error(
-          "The retained PDF set does not match the reviewed course baseline.",
+          "The retained PDF set does not match the reviewed content baseline.",
         );
       const { bytes } = await readPdfArtifact(root, pdfDirectory, entry);
       files.set(`${pdfDirectory}/${entry.filename}`, bytes);
@@ -179,6 +194,25 @@ async function select(workspace: string, approve: boolean) {
   }
   files.set("content/sources.yaml", manifest);
   files.set(pdfManifestPath, pdfManifest);
+  if (project) {
+    // All paths here come from the validated slug and approved image inventory.
+    for (const directory of [
+      "content",
+      "content/projects",
+      `content/projects/${raw.content.slug}`,
+    ]) {
+      if (
+        directory.endsWith(`/${raw.content.slug}`) &&
+        ![...files.keys()].some((file) => file.startsWith(directory + "/"))
+      )
+        continue;
+      await mkdir(directory).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "EEXIST") throw error;
+      });
+      if (!(await lstat(directory)).isDirectory())
+        throw new Error("Project publication requires regular directories.");
+    }
+  }
   for (const [file, bytes] of files) {
     const existing = await lstat(file).catch((error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT") throw error;

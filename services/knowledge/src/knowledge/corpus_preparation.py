@@ -9,6 +9,7 @@ from .embedding_models import DocumentGroup
 from .embeddings import embedding_space, space_fingerprint
 from .manifest import normalize_sources
 from .models import Manifest
+from .sources.projects import parse_project
 from .releases import IndexingError, ReleaseManifest, manifest_from_artifact
 from .tokenizer import LocalTokenizer
 from .validation import normalized_source, read_yaml, validate
@@ -38,6 +39,7 @@ def registrations(root):
             or any(e['path'] == 'content/courses/_template.md'
                    or (e['source_type'] == 'cv' and e['path'] != 'content/cv.md')
                    or (e['source_type'] == 'course' and not e['path'].startswith('content/courses/'))
+                   or (e['source_type'] == 'project' and not e['path'].startswith('content/projects/'))
                    for e in entries)):
         raise IndexingError()
     return raw, entries
@@ -47,7 +49,13 @@ def capture(root):
     raw, entries = registrations(root)
     hashes = {'content/sources.yaml': hashlib.sha256(raw).hexdigest()}
     for e in entries:
-        hashes[e['path']] = hashlib.sha256(read_input(root, e['path'])).hexdigest()
+        source = read_input(root, e['path'])
+        hashes[e['path']] = hashlib.sha256(source).hexdigest()
+        if e['source_type'] == 'project' and (e['visibility'], e['status']) == ('public', 'approved'):
+            meta = parse_project(source.decode('utf-8'))['meta']
+            for image in meta['screenshots']:
+                path = f"content/projects/{meta['slug']}/{image['file']}"
+                hashes[path] = hashlib.sha256(read_input(root, path)).hexdigest()
     return entries, hashes
 
 
@@ -76,6 +84,9 @@ def validate_citations(artifact, normalized):
         if c['citation']['anchor'] not in anchors:
             raise IndexingError()
         if c['source_type'] == 'course' and c['citation']['course_slug'] != parsed['meta']['slug']:
+            raise IndexingError()
+        if c['source_type'] == 'project' and (c['citation']['project_slug'] != parsed['meta']['slug']
+                or c['citation']['anchor'] not in parsed['meta']['claims']):
             raise IndexingError()
         for pointer in c['provenance']['normalized_refs']:
             if not pointer.startswith('/document'):

@@ -47,6 +47,7 @@ export function proxy(request: NextRequest) {
     !isPublicPageSuffix(
       pathname.slice(prefix.length + 1),
       JSON.parse(process.env.STATIC_PUBLIC_COURSE_SLUGS ?? "[]") as string[],
+      JSON.parse(process.env.STATIC_PUBLIC_PROJECT_SLUGS ?? "[]") as string[],
     )
   ) {
     const destination = new URL(`/${prefix}/404`, request.url);

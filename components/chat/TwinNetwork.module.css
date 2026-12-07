@@ -57,35 +57,80 @@
   stroke-linecap: round;
   opacity: 0.57;
 }
-.traces path:nth-child(n + 4) {
+.canvas:not([data-projects="true"]) .traces path:nth-child(n + 4) {
   stroke: var(--editorial-accent);
 }
-.canvas:has([data-node="cv"]:is(:hover, :focus-visible, [aria-pressed="true"]))
+.canvas:not([data-projects="true"]):has(
+    [data-node="cv"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
   .traces
   path:nth-child(1),
-.canvas:has(
+.canvas:not([data-projects="true"]):has(
     [data-node="skills"]:is(:hover, :focus-visible, [aria-pressed="true"])
   )
   .traces
   path:nth-child(2),
-.canvas:has(
+.canvas:not([data-projects="true"]):has(
     [data-node="courses"]:is(:hover, :focus-visible, [aria-pressed="true"])
   )
   .traces
   path:nth-child(3),
-.canvas:has(
+.canvas:not([data-projects="true"]):has(
     [data-node="retrieval"]:is(:hover, :focus-visible, [aria-pressed="true"])
   )
   .traces
   path:nth-child(4),
-.canvas:has([data-node="llm"]:is(:hover, :focus-visible, [aria-pressed="true"]))
+.canvas:not([data-projects="true"]):has(
+    [data-node="llm"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
   .traces
   path:nth-child(5),
-.canvas:has(
+.canvas:not([data-projects="true"]):has(
     [data-node="sources"]:is(:hover, :focus-visible, [aria-pressed="true"])
   )
   .traces
   path:nth-child(6) {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+.canvas[data-projects="true"] .traces path:nth-child(n + 5) {
+  stroke: var(--editorial-accent);
+}
+.canvas[data-projects="true"]:has(
+    [data-node="cv"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(1),
+.canvas[data-projects="true"]:has(
+    [data-node="skills"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(2),
+.canvas[data-projects="true"]:has(
+    [data-node="courses"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(3),
+.canvas[data-projects="true"]:has(
+    [data-node="projects"]:is(:hover, :focus-visible)
+  )
+  .traces
+  path:nth-child(4),
+.canvas[data-projects="true"]:has(
+    [data-node="retrieval"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(5),
+.canvas[data-projects="true"]:has(
+    [data-node="llm"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(6),
+.canvas[data-projects="true"]:has(
+    [data-node="sources"]:is(:hover, :focus-visible, [aria-pressed="true"])
+  )
+  .traces
+  path:nth-child(7) {
   stroke-width: 2.5;
   opacity: 1;
 }
@@ -337,5 +382,21 @@
   from {
     opacity: 0.75;
     transform: translateY(2px);
+  }
+}
+
+.canvas[data-projects="true"] {
+  width: 100%;
+  min-height: 13.5rem;
+}
+.canvas[data-projects="true"] .knowledge {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+@container twin-diagram (max-width: 17rem) {
+  .canvas[data-projects="true"] {
+    margin-inline: 0;
+  }
+  .canvas[data-projects="true"] .core > span {
+    display: none;
   }
 }

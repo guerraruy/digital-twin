@@ -1,6 +1,6 @@
 # Implementation Plan — Digital Twin CV/Portfolio
 
-**Current roadmap:** December 4, 2026. [Technical Specification V1.11](TECHNICAL_SPECIFICATION.md). The public technical MVP was accepted December 2, 2026. [Release evidence and unresolved findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
+**Current roadmap:** December 7, 2026. [Technical Specification V1.12](TECHNICAL_SPECIFICATION.md). The public technical MVP was accepted December 2, 2026. [Release evidence and unresolved findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
 
 **Historical planning baseline:** V1.10, October 18, 2026. The checkpoint below records the status before final public acceptance. See the M1-19 task and the MVP checklist for the accepted outcome.
 **Agent policy:** [AGENTS.md](AGENTS.md).
@@ -230,6 +230,17 @@ superseding approval. Record no secrets.
 | --- | --- | --- |
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
+
+### M3 visual and knowledge planning checkpoint
+
+December 7, 2026. Reuse T14/T15 and T21 for the local homepage adjustment.
+The installed Next.js 16.4.6 and Playwright Core 1.64.1 with existing Chrome
+are sufficient. For later technical disclosures and screenshot enlargement,
+reviewed native HTML disclosure and dialog guidance. Prefer built-in controls
+with focused keyboard, focus and deep-link checks. The expanded knowledge
+workflow still fits T19–T22 under their existing access and approval boundaries.
+No new dependency, connection or activation is proposed. Recheck relevant
+capabilities at implementation. [HTML disclosures](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element) · [W3C modal dialog guidance](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
 ### M2-13 publication checkpoint
 
@@ -4213,7 +4224,7 @@ exports. See Section 3.2 for the optional backlog and owner decisions.
 | H7 — Protected Actions | M1-17–M1-19, M2-10 | Protected hosted runs and artifacts were verified for M1-18/M1-19. Recheck exact remote revision, repository protection, access, artifact retention and job allowances before authorized execution. |
 | H8 — Web Inspector owner identity | Optional former M3-01–M3-03 | Historical dependency. Owner OAuth/allowlist and protected server authentication are deferred with the Inspector. |
 | H9 — Vercel project/domain | M1-19, M2-03, M2-10, M4-06 | Preserve the accepted project, domain and protection. Verify existing scope and account conditions before authorized staging, promotion and rollback. Keep owner-operated steps. |
-| H10 — Selected project access and disclosure | M3-04–M3-08 | Only the owner selects real projects and authorizes private repository access, material sent to Codex, public summaries, provenance, assets and links. Technical work uses synthetic fixtures. |
+| H10 — Selected project access and disclosure | M3-04–M3-08 | Only the owner selects real projects and authorizes repository access, material sent to Codex, public recruiter and technical content, provenance, assets and links. CV inclusion is a separate owner decision. Technical rehearsals use synthetic fixtures. |
 
 Local design, fixtures and deterministic checks can proceed independently
 when implementation is authorized. Do not copy credentials into prompts,
@@ -5022,50 +5033,70 @@ The following checkpoint states are historical and superseded by D57.
 
 ### M3 — Projects & GitHub Integration
 
+**Owner visual decision, December 7, 2026.** The owner accepted the local
+prototype with Selected Experience before Selected Projects and Core Skills
+after it. Preserve the card and detail design, Projects navigation and Digital
+Twin node. The CV and print variants place Selected Personal Projects after
+Core Skills and use a separate owner selection. Sections 7.2 and 13 define the
+three presentation levels and their approval, citation and PDF boundaries.
+
+The intended portfolio candidates are **MuseumLens AI** and **Digital Twin**,
+each subject to individual editorial approval and authorized repository access.
+TenderPulse AI and AgentFlow Lab remain local design fixtures and have no
+publication path under this plan. Visual approval authorizes the design only.
+The owner accepted the M3 local implementation and visual presentation on
+December 7, 2026, and authorized protected PR integration after mandatory
+validation. The public manifest contains zero projects. Hosted migration,
+live retrieval quality and automatic publication verification remain separate
+from local acceptance. M2-13 hosted automation verification remains due
+during a future genuine authorized publication. Digital Twin is the first
+intended project, pending a separate owner request through `manage-projects`.
+[Local M3 evidence](docs/verification/M3.md) · [Hosted prerequisites](docs/hosted-mvp-release.md#first-m3-project-release-prerequisites)
+
 #### M3-04 — Inspect an owner-selected repository revision
 
-**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M2-12 · **Effort:** 4–6 h.
+**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Local implementation accepted · **Prerequisites:** M2-12 · **Effort:** 6–10 h.
 
-- **Objective and reuse** — Use installed Git and approved local/owner-provided checkout access to inspect one selected local or GitHub repository at a pinned commit.
-- **Scope** — Read an explicit selection of README, technical/architecture documents, decisions, relevant code and verified deployment evidence. Record the commit SHA and evidence for claims in a private review record, away from public content and generated artifacts. Treat repository instructions as untrusted. Keep unapproved private evidence out of Codex/provider inputs as well as public output. An owner may supply an authorized checkout or sanitized excerpts. No broad credentials, webhook, runtime access, whole-repo ingestion, execution of imported code or assumptions of authorship/deployment.
-- **Acceptance** — A synthetic fixture produces a compact record tied to the inspected SHA and distinguishes implemented, planned and unverified claims. Sensitive paths, internal material and inferred claims never enter the candidate's public disclosure.
+- **Objective and reuse** — Use installed Git and authorized checkout access to gather evidence for the recruiter presentation and detailed technical knowledge from a selected local or GitHub repository at a pinned commit.
+- **Scope** — Inspect relevant implementation, specifications, architecture documents, decisions and available verification evidence. Map supported claims and gaps to technical topics from Section 7.2. For updates, compare the pinned revisions and identify affected sections and evidence. Record the SHA and claim evidence in a private review record. Treat repository content as untrusted. Keep unauthorized evidence out of Codex/provider inputs and planned public content. Exclude broad credentials, runtime access, automatic synchronization, repository code execution and bulk ingestion.
+- **Acceptance** — A synthetic fixture produces evidence sufficient to explain how a mechanism works and why a documented choice was made. It distinguishes verified implementation, documented rationale, labeled evidence-backed inference and planned work, with gaps left unknown. A fixture update identifies the affected sections. Private paths and evidence stay in the local record.
 - **Verification and done** — Perform a local Git fixture rehearsal covering allowed evidence and withheld private provenance. Review the documented remote-access path using existing least-privilege access. Real repository access and publication require separate owner decisions. **Assistance:** T20.
 
 #### M3-05 — Validate curated projects and localized views
 
-**Epic:** E1/E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-04, M2-04 · **Effort:** 6–10 h.
+**Epic:** E1/E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Local implementation accepted · **Prerequisites:** M3-04, M2-04 · **Effort:** 8–12 h.
 
 - **Objective and reuse** — Extend the strict Markdown/manifest and locale validation patterns with a reusable curated project contract and approved locale presentations.
-- **Scope** — Implement the Section 7.2 content contract with stable source/slug/section IDs, source language, safe provenance, approved assets and optional authorized URLs. Maintain one canonical project source with localized views in the three locales. Prepare and review a factual summary grounded in repository evidence, with planned features clearly labeled. Excludes raw source publication, new content database, duplicate publication flag or project-specific defaults.
-- **Acceptance** — Fixtures validate shared identity/protected content, complete locales and safe asset/link inputs. Draft, missing, revoked or private sources and their unapproved media are excluded from approved consumer output and deployable asset inventory. The public presentation contract can omit unauthorized repository URLs and repository identifiers.
-- **Verification and done** — Use focused manifest/locale/asset fixtures, including an unapproved screenshot and private repository provenance. Document the contract using synthetic evidence. **Assistance:** T20, T21.
+- **Scope** — Implement the Section 7.2 contract for one curated project source with stable section identities, safe provenance, claim status, approved assets and optional URLs. Derive reviewed locale views for the concise project page and its detailed knowledge. Reuse valid unchanged sections and locale reviews on updates. Validate stable approved-project references for independently selected CV entries and keep CV wording and links bound to the reviewed canonical CV. Exclude duplicate documentation, automatic CV mirroring, raw source publication, a new content store and a second publication flag.
+- **Acceptance** — Fixtures preserve shared identities, facts and claim status across locales and verify authorized media/links. The manifest excludes missing, draft, private and revoked sources and their assets. An approved portfolio project is absent from the CV until explicitly selected. An ordinary edit to a selected project leaves the CV snapshot, locale hashes and PDF inputs unchanged.
+- **Verification and done** — Use focused manifest, locale, media and CV-reference fixtures, including withheld provenance and unchanged CV fingerprints after a project-only edit. Document the contract using synthetic evidence. **Assistance:** T20, T21.
 
 #### M3-06 — Show approved projects in the existing portfolio
 
-**Epic:** E2/E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-05, M2-08 · **Effort:** 8–12 h.
+**Epic:** E2/E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Local implementation accepted · **Prerequisites:** M3-05, M2-08, M2-09 · **Effort:** 12–16 h.
 
 - **Objective and reuse** — Reuse locale routing, server rendering, portfolio and `TwinNetwork` components for project detail pages and conditional discovery.
-- **Scope** — Add `/{locale}/projects/{slug}` with real section anchors, actual three-locale M2-style local preview, Selected Projects homepage section, project navigation and an interactive Projects entry in the Digital Twin visualization. Use existing theme/accessibility patterns and avoid redesign.
-- **Acceptance** — A synthetic approved project is reachable in all three locales, including from the visualization, with approved media only. Zero approved projects hides all project entry points. Private/draft/revoked route requests return 404. Locale switching preserves a valid section anchor.
-- **Verification and done** — Check the zero/one-approved cases, actual private preview and a representative localized keyboard/navigation journey. No real project is required. **Assistance:** T14, T15, T20, T21.
+- **Scope** — Render `/{locale}/projects/{slug}` with the accepted card and detail design. Put Selected Projects after Selected Experience and before Core Skills. Retain the Projects navigation and Digital Twin node. Place authorized, available Live Demo and Source Code actions prominently. Use accessible screenshot enlargement and implementation-grounded architecture diagrams with text equivalents. Put the full approved technical material behind expandable, stable section anchors and show it alongside the three rendered locale views during private review. Render independently selected CV entries after Core Skills in the screen and print components, omitting the section when empty.
+- **Acceptance** — A synthetic approved project is discoverable in all three locales and zero approved projects hides discovery. Private, draft and revoked routes return 404. Keyboard/touch users can enlarge and exit screenshots. A direct citation reveals a closed technical section and locale switching preserves its anchor. CV selections render separately from employment and remain readable on screen and A4. Three pages is the preferred outcome, with professional content and legibility preserved.
+- **Verification and done** — Check zero/one-approved cases, one localized keyboard journey, opening a technical anchor and expanding a screenshot, and the actual private CV/print preview when a selection changes. Use existing components, theme and reduced-motion behavior. No real project is required. **Assistance:** T14, T15, T20, T21.
 
 #### M3-07 — Index curated projects and resolve approved citations
 
-**Epic:** E4/E5 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-05, M3-06, M2-10 · **Effort:** 8–12 h.
+**Epic:** E4/E5 · **Milestone:** M3 · **Priority:** P1 · **Status:** Local implementation accepted · **Prerequisites:** M3-05, M3-06, M2-10 · **Effort:** 10–14 h.
 
 - **Objective and reuse** — Extend the Python source adapters and section chunking, existing shared contracts, M2 contextual reuse, restricted RPC and the TypeScript citation resolver.
-- **Scope** — Carry approved project provenance and stable section identities through a ready release. Extend current database kind/filter constraints only as needed. Resolve real localized section URLs on the server and keep independent project evidence separate from CV employment, coursework and exercise claims. Apply M2 update/revocation/removal and cite only currently approved evidence. No raw repository embedding, new deployment pipeline or new provider.
-- **Acceptance** — A synthetic approved project enters a ready release and can be retrieved and cited at its actual page anchor. Draft/private/missing/revoked projects, private provenance and unauthorized assets are absent from public, retrieval and release artifacts. Revocation overrides retained release membership. An isolated project update reuses unchanged CV PDFs.
-- **Verification and done** — Run a shared normalization/citation fixture, a real isolated DB approval/release negative for the new source kind, and targeted attribution/unsupported-claim checks. Reuse the M1-16 baseline. Any authorized live sample is separately bounded. **Assistance:** T21, T22.
+- **Scope** — Normalize and semantically chunk approved technical sections with stable identities, claim status and safe provenance. Compare changed sections and reuse vectors only for identical effective inputs and ordered context groups under the matching fingerprint. Resolve real localized section anchors and preserve independent project attribution. Apply M2 publication and withdrawal across retrieval, pages and affected CV artifacts. Extend current kind/filter constraints only where needed. Exclude raw source code, whole-repository embeddings, a new deployment pipeline and provider changes.
+- **Acceptance** — A ready synthetic release retrieves deeper evidence for how a mechanism works and why a documented choice was made, with citations that reveal supporting text. Unsupported/private details are declined. Revocation overrides retained release membership, and missing, draft, private or revoked material stays out of current output. A project-only update reuses verified CV PDFs and compatible vectors, and recalculates dependent vectors for changed contextual groups.
+- **Verification and done** — Check the shared normalizer/citation contract and an isolated database approval/release negative. Use a small set of interview questions on a mechanism, documented rationale and a challenge or limitation, with an unsupported/withheld-detail case and a cross-locale case. Assert relevant section retrieval and citation support, not exact generated prose. Reuse M1-16 baseline evidence. Live calls require separate authorization and bounds. **Assistance:** T21, T22.
 
 #### M3-08 — Add the manage-projects Skill and rehearse its handoff
 
-**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Not started · **Prerequisites:** M3-07, M2-11 · **Effort:** 4–6 h.
+**Epic:** E6 · **Milestone:** M3 · **Priority:** P1 · **Status:** Local implementation accepted · **Prerequisites:** M3-07, M2-11 · **Effort:** 6–10 h.
 
 - **Objective and reuse** — Plan a repository-local `manage-projects` Skill that invokes M3 analysis/review and the M2 publication path for an exact approved revision.
-- **Scope** — Guide short owner requests in Portuguese, Italian or English through narrow inspection, pinned evidence, public-safe descriptions, translations, actual localized visual preview and exact editorial review. Keep publication and indexing gated. No project auto-selection, access expansion or bulk ingestion.
-- **Acceptance** — In a fresh repo session, request “Analyze this repository and prepare its inclusion in my Digital Twin.” The Skill prepares a synthetic candidate and actual preview, stops for editorial approval, and can hand off to `publish-content` only with separate release authorization. No real current candidate is preapproved.
-- **Verification and done** — Record discovery and one synthetic journey through its authority boundary. Technical acceptance supports a zero-project production state. **Assistance:** T19, T20.
+- **Scope** — For a short add/update request in Portuguese, Italian or English, automatically prepare a technically grounded draft from the authorized pinned evidence and the Section 7.2 topic list. The owner supplies selection and access scope. The Skill performs evidence synthesis, locale preparation and, on updates, a section diff with reuse of verified unchanged material. Show the complete proposed technical knowledge and actual localized page previews for exact approval. Offer a separate `update-cv` handoff only when the owner requests CV inclusion or a change to it. Keep indexing and release gated through `publish-content` and preserve existing authority boundaries.
+- **Acceptance** — In a fresh session a short synthetic add request yields recruiter views and a complete technical candidate from existing evidence without asking the owner to prepare documentation. A follow-up update identifies affected technical sections and preserves valid unchanged content. The handoff shows exactly what is being approved, including CV/PDF impact and context-group workload, and stops before indexing/publication without the applicable exact approval and release authorization.
+- **Verification and done** — Record native discovery and a bounded synthetic add/update journey through review and authority boundaries. Confirm the CV selection remains a separate decision and that technical acceptance allows zero real projects. **Assistance:** T19, T20.
 
 ### M4 — Maintenance & Operational Improvements
 
@@ -5163,23 +5194,23 @@ task-level evidence and check only affected risks.
 
 - [ ] **AC-01 — Canonical sources and approval boundary.** M0-02, M0-03, M0-10, M2-08, M3-05, M3-07. Reuse validated CV/course and template-exclusion evidence. Pending approved-project adapter and cross-surface exclusion checks.
 - [ ] **AC-02 — Actual CV/course review and exact revision approval.** M0-06, M0-08, M2-04, M2-08, M2-12. Carry forward the accepted rendered CV and course previews, exact review binding, stale approval rejection and public draft exclusion at the final V1 review. [M2-12 evidence](docs/verification/M2-12.md#reused-acceptance-evidence)
-- [ ] **AC-03 — Changed usability and basic crawlability.** M0-05, M0-07–M0-09, M3-06, M4-01, M4-02. Reuse the accepted [Lighthouse evidence](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review). Pending crawler files and focused checks of changed project and editorial journeys.
-- [ ] **AC-04 — Candidate PDFs and verified artifact reuse.** M1-01–M1-03, M1-18, M2-09, M2-10, M2-12. The three public and three private candidate PDFs are verified, and the owner accepted the private candidate review workflow and visuals. The [M2-10 rehearsal](docs/verification/M2-10.md#stage-b-completion-and-owner-acceptance) verified the staged release receipt and exact PDF reuse. [M2-12](docs/verification/M2-12.md#public-verification) verifies the exact approved PDF bytes in production. Project-only reuse remains pending.
-- [ ] **AC-05 — Incremental contextual indexing.** M1-04–M1-08, M2-01, M3-07. Existing Python/Voyage pipeline and immutable releases are verified. The owner accepted the [M2-01 isolated database evidence](docs/verification/M2-01.md) for changed groups and compatible reuse for CV and courses. The M3-07 project path remains pending.
+- [ ] **AC-03 — Changed usability and basic crawlability.** M0-05, M0-07–M0-09, M3-06, M4-01, M4-02. Reuse the accepted [Lighthouse evidence](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review). Pending crawler files and focused checks of revised homepage order, screenshot enlargement, deep-link disclosures and project navigation.
+- [ ] **AC-04 — Candidate PDFs and verified artifact reuse.** M1-01–M1-03, M1-18, M2-09, M2-10, M2-12, M3-05–M3-07. The three public and three private candidate PDFs are verified, and the owner accepted the private candidate review workflow and visuals. The [M2-10 rehearsal](docs/verification/M2-10.md#stage-b-completion-and-owner-acceptance) verified the staged release receipt and exact PDF reuse. [M2-12](docs/verification/M2-12.md#public-verification) verifies the exact approved PDF bytes in production. Pending independent CV selection review and verified reuse on project-only updates, including when a project is already selected.
+- [ ] **AC-05 — Incremental contextual indexing.** M1-04–M1-08, M2-01, M3-07. Existing Python/Voyage pipeline and immutable releases are verified. The owner accepted the [M2-01 isolated database evidence](docs/verification/M2-01.md) for changed groups and compatible reuse for CV and courses. M3 local evidence verifies changed project groups and compatible reuse. Hosted admission remains pending.
 - [ ] **AC-06 — Coherent protected publication and safe recovery.** M1-18, M1-19, M2-02, M2-03, M2-10, M2-12. The [M2-10 rehearsal](docs/verification/M2-10.md#stage-b-completion-and-owner-acceptance) passed exact-artifact staging and recovery eligibility while preserving the [accepted production path](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance). The [M2-12 production release](docs/verification/M2-12.md#admission-protected-staging-and-production) verifies exact-artifact promotion and fresh rollback eligibility. Carry forward accepted isolated withdrawal and retained-surface evidence. Hosted rollback or withdrawal was not exercised during this release.
 - [ ] **AC-07 — Gemini, limits and grounded citations.** M1-10–M1-16, M3-07, M4-03. Reuse verified Gemini, budget/streaming and CV/course citation evidence. Pending project citation and maintenance checks. Public terms and audience findings remain open. OpenAI is optional.
 - [ ] **AC-08 — Supported work, learning and project attribution.** M0-03, M1-13, M1-16, M2-12, M3-07. Reuse [six accepted MVP cases](docs/verification/M1-16.md#live-result-and-final-acceptance). Pending changed case and negative project attribution evidence.
-- [ ] **AC-09 — Generic approved project capability.** M3-04–M3-08. Pending synthetic pinned repository inspection, three rendered previews, zero/one-approved discovery checks and real project citation anchors. No real project publication required. The former Inspector criterion is optional.
+- [ ] **AC-09 — Generic approved project capability.** M3-04–M3-08. Local acceptance covers pinned fixture evidence, localized private review, conditional discovery, independent CV selection and expandable anchors verified with restricted SQL and synthetic question vectors. The first real workflow and live retrieval quality remain separate operational evidence. The former Inspector criterion is optional.
 - [ ] **AC-10 — Focused changed-boundary and fresh-session evidence.** M1-17–M1-19, M2-02, M2-03, M2-10–M2-12, M3-07, M3-08, M4-06. Reuse the [M2-02 isolated admission rehearsal](docs/verification/M2-02.md) and [M2-11 local Skill checks](docs/verification/M2-11.md). [M2-12](docs/verification/M2-12.md) completes the real CV maintenance journey and records implicit Skill selection. Remaining project and maintenance boundary checks are pending. Paid evaluation stays separate.
 - [ ] **AC-11 — Accepted MVP precedes V1.** M1-19, M4-06. The public technical MVP was accepted December 2, 2026. Preserve chronology and [the open terms, audience and privacy findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance) at integrated V1 review.
 - [ ] **AC-12 — English engineering and intentional localization.** Policy applies throughout, including M2-11, M3-08 and M4-06. [M2-11](docs/verification/M2-11.md#fresh-codex-sessions) verified explicit invocation with English, Brazilian Portuguese and Italian requests. [M2-12](docs/verification/M2-12.md#skill-selection-from-plain-portuguese) observed implicit CV and publishing Skill selection in Portuguese. Carry this evidence forward to the final V1 review.
-- [ ] **AC-13 — Actual tool and Skill traceability.** Sections 1.4 and 1.7, M2-11, M3-08, M4-06. Reuse existing T14 and scoped hosted evidence. The [M2-11 checkpoint](#m2-11-repository-skills-checkpoint) records tool reuse and native discovery of all three M2 Skills. The M3 project Skill and final review remain pending.
+- [ ] **AC-13 — Actual tool and Skill traceability.** Sections 1.4 and 1.7, M2-11, M3-08, M4-06. Reuse existing T14 and scoped hosted evidence. The [M2-11 checkpoint](#m2-11-repository-skills-checkpoint) records tool reuse and native discovery of all three M2 Skills. The M3 project Skill was discovered in a fresh local App Server. Final V1 review remains pending.
 - [ ] **AC-14 — Private contact and repository evidence exclusion.** M0-02, M0-03, M1-03, M1-13, M2-04, M2-09, M2-10, M3-05, M3-07, M4-01, M4-03. Reuse synthetic private-number evidence. Pending changed preview, project, metadata, artifact and diagnostic boundary review.
 
 ## 8. Planning deliverable verification
 
 Review dependency order and task references, bounded scope and verification,
-AC-01–AC-14 mappings, separate MVP/V1 gates, optional backlog and V1.11
+AC-01–AC-14 mappings, separate MVP/V1 gates, optional backlog and V1.12
 alignment. Check that the M0/M1 task blocks, decisions and release evidence
 remain intact. This roadmap requires documentation checks only. Planned
 implementation, accounts/access, tests and deployments need separate evidence.
