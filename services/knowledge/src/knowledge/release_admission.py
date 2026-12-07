@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 
 from .corpus_preparation import EmbeddingWorkload, PreparedCorpus, plan_embeddings, registrations
+from .embedding_models import (PACED_VOYAGE_BATCH_TOKENS, PACED_VOYAGE_BILLABLE_RESERVATION,
+                               PACED_VOYAGE_INTERVAL_SECONDS)
 from .indexer import embed_preparation, persist_preparation
 from .models import Digest, StableId
 from .normalize import content_hash
@@ -77,7 +79,8 @@ def verify_admitted_release(store, release):
     store.verify_ready(release)
 
 
-def plan_admission(prepared, store, provider, *, candidate_id, reviewed_paths, allow_fingerprint_transition=False):
+def plan_admission(prepared, store, provider, *, candidate_id, reviewed_paths, allow_fingerprint_transition=False,
+                   paced_voyage=False):
     """Use the latest admitted corpus as the comparison base, independent of deployment routing."""
     admitted = store.last_admitted_attempt()
     previous = store.find_release(admitted['release_id']) if admitted else store.find_latest_ready_release()
@@ -120,6 +123,16 @@ def plan_admission(prepared, store, provider, *, candidate_id, reviewed_paths, a
         if not workload.reuse_ready and (workload.reused_vectors or workload.summary['recompute_vectors'] != release.manifest.counts.chunks):
             raise IndexingError()
         workload.summary['fingerprint_transition'] = dict(previous=previous_fingerprint, target=fingerprint)
+    if paced_voyage:
+        if provider.config.max_request_tokens != PACED_VOYAGE_BATCH_TOKENS:
+            raise IndexingError()
+        workload.summary['voyage_pacing'] = dict(
+            batch_input_tokens=PACED_VOYAGE_BATCH_TOKENS,
+            billable_reservation_per_request=PACED_VOYAGE_BILLABLE_RESERVATION,
+            interval_seconds=PACED_VOYAGE_INTERVAL_SECONDS,
+        )
+        workload.summary['maximum_billable_tokens'] = (
+            workload.summary['requests'] * PACED_VOYAGE_BILLABLE_RESERVATION)
     prepared.check_current()
     return AdmissionPlan(prepared, workload, AdmissionBinding(
         candidate_id=candidate_id, snapshot_sha256=content_hash(prepared.snapshot), release_id=release.release_id,

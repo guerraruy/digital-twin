@@ -14,6 +14,7 @@ from pydantic import Field, TypeAdapter
 
 from . import database_harness as db, database_ownership as own, hosted_database
 from .corpus_preparation import prepare_corpus, read_input, registrations
+from .embedding_models import EmbeddingConfig, PACED_VOYAGE_BATCH_TOKENS
 from .embeddings import VoyageEmbeddingProvider
 from .indexer import RunBudget
 from .models import Confirmed, Digest, StableId
@@ -72,6 +73,7 @@ class ReviewAccess(Access):
     scope: Literal['M2-02-admission-review']
     candidate_id: Digest
     allow_fingerprint_transition: bool = False
+    paced_voyage: bool = False
 
 
 class ReleaseAuthorization(Access, RunBudget):
@@ -83,6 +85,7 @@ class ReleaseAuthorization(Access, RunBudget):
     provider_processing_approved: Confirmed
     expense_approved: Confirmed
     allow_fingerprint_transition: bool = False
+    paced_voyage: bool = False
 
 
 class ReconciliationAccess(Access):
@@ -145,12 +148,16 @@ class EditorialInputs:
             raise IndexingError()
 
 
+def voyage_config(paced):
+    return EmbeddingConfig(max_request_tokens=PACED_VOYAGE_BATCH_TOKENS) if paced else EmbeddingConfig()
+
+
 def translation_inputs(root):
     # Use the same production checks and PDF input identity as the website.
     node = shutil.which('node')
     if node is None:
         raise IndexingError()
-    result = subprocess.run([node, '--experimental-strip-types', 'scripts/validate-translations.ts', 'scripts/publication-candidate.ts', '--release-inputs'],
+    result = subprocess.run([node, '--experimental-strip-types', 'scripts/validate-translations.ts', '--release-inputs'],
                             cwd=root, env={'PATH': os.defpath, 'LANG': 'C'}, capture_output=True, timeout=30, check=True)
     return json.loads(result.stdout, object_pairs_hook=own.unique)
 
@@ -237,7 +244,10 @@ def run(root, access_file, mode, *, publication_workspace=None, prepared=None,
     if root.resolve() != PROJECT_ROOT and (
             publication_workspace is None or mode not in {'admit', 'reconcile'}):
         raise IndexingError()
-    db.reject_environment(dict(os.environ))
+    if publication_workspace is None:
+        db.reject_environment(dict(os.environ))
+    # The target-bound connector validates the coordinator's environment,
+    # including the segregated gateway-only inputs, before it connects.
     access_file = Path(access_file)
     directory = access_file.parent
     editorial_directory = publication_workspace or directory
@@ -303,8 +313,10 @@ def run(root, access_file, mode, *, publication_workspace=None, prepared=None,
             candidate_id = access.candidate_id if mode == 'admission-review' else access.binding.candidate_id
             inputs = editorial_inputs(root, editorial_directory, candidate_id, approved_for_release=mode == 'admit')
             prepared = prepared or prepare_corpus(root)
-            plan = plan_admission(prepared, store, VoyageEmbeddingProvider(), candidate_id=candidate_id,
-                                  reviewed_paths=inputs.reviewed_paths, allow_fingerprint_transition=access.allow_fingerprint_transition)
+            config = voyage_config(access.paced_voyage)
+            plan = plan_admission(prepared, store, VoyageEmbeddingProvider(config), candidate_id=candidate_id,
+                                  reviewed_paths=inputs.reviewed_paths, allow_fingerprint_transition=access.allow_fingerprint_transition,
+                                  paced_voyage=access.paced_voyage)
             workload = plan.workload.summary
 
             def check_current():
@@ -322,7 +334,7 @@ def run(root, access_file, mode, *, publication_workspace=None, prepared=None,
                     or workload['requests'] > access.max_requests or workload['input_tokens'] > access.max_input_tokens
                     or max_cost > access.max_cost_nanodollars):
                 raise IndexingError()
-            provider = VoyageEmbeddingProvider(transport=ApprovedTransport(credentials, prepared, workload, check_current))
+            provider = VoyageEmbeddingProvider(config, transport=ApprovedTransport(credentials, prepared, workload, check_current))
             return ready_output(admit(
                 plan, store, provider, attempt_id=access.attempt_id, authorization_hash=access_hash,
                 reviewed_paths=inputs.reviewed_paths, check_current=check_current,

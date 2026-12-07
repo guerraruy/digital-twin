@@ -4,6 +4,7 @@ from decimal import Decimal
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -105,11 +106,16 @@ class ApprovedTransport:
     def __init__(self, directory, prepared, plan, guard):
         self.directory, self.prepared, self.plan, self.guard = directory, prepared, plan, guard
         self.sent = 0
+        self.resume_at = None
 
     def __repr__(self):
         return 'ApprovedTransport(credentials=redacted)'
 
     def post(self, body, **limits):
+        pacing = self.plan.get('voyage_pacing')
+        if self.resume_at is not None:
+            while (remaining := self.resume_at - time.monotonic()) > 0:
+                time.sleep(min(remaining, 15))
         self.guard()
         self.prepared.check_current()
         if (self.sent >= len(self.plan['request_sha256'])
@@ -117,7 +123,17 @@ class ApprovedTransport:
             raise IndexingError()
         key = own.read_private(self.directory/'voyage.key').decode().strip()
         self.sent += 1  # No retry even if the provider outcome is uncertain.
-        return StandardHttpsTransport(api_key=key, allow_live=True).post(body, **limits)
+        response = StandardHttpsTransport(api_key=key, allow_live=True).post(body, **limits)
+        if pacing:
+            self.resume_at = time.monotonic() + pacing['interval_seconds']
+            if response.status == 200:
+                try:
+                    billed = json.loads(response.body)['usage']['total_tokens']
+                except (ValueError, KeyError, TypeError):
+                    raise IndexingError() from None
+                if type(billed) is not int or not 1 <= billed <= pacing['billable_reservation_per_request']:
+                    raise IndexingError()
+        return response
 
 
 def publish(root, approval_file):
