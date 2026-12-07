@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "canonicalJsonVersion": 1,
+  "hashAlgorithm": "sha256",
+  "filenameHashLength": 16,
+  "locales": {
+    "en-US": {
+      "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+      "locale": "en-US",
+      "translationHash": "b94dadc344f3ac06172ae77decb7c9dfccf68c47b27d9ae3c2d75a66fe90e59c",
+      "printTemplateVersion": 4,
+      "inputHash": "eb1e625768e77792492fa5bb0c1ea29d0971d2fb43e45111402209b7d2b2be7a",
+      "filename": "ruy-guerra-cv-en-US-eb1e625768e77792.pdf",
+      "url": "/cv/ruy-guerra-cv-en-US-eb1e625768e77792.pdf",
+      "artifactSha256": "cf35c07f173b5f29078d6993c115706b69a927a6fabaed2780568c37a1bc79cd",
+      "byteLength": 51815,
+      "pageCount": 3,
+      "renderer": {
+        "name": "playwright-core",
+        "version": "1.64.1",
+        "browserVersion": "156.0.8078.4",
+        "browserRevision": "1248",
+        "platform": "linux-x64"
+      }
+    },
+    "it-IT": {
+      "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+      "locale": "it-IT",
+      "translationHash": "6ffaf6402bca31fb31b506a5eeb8989cec258cb690f8a1af7287e9b8afe161f7",
+      "printTemplateVersion": 4,
+      "inputHash": "67e46d17abc0946680399b7316f92f3ebb4ceafe4d77bd9523592a4c3c3b6f25",
+      "filename": "ruy-guerra-cv-it-IT-67e46d17abc09466.pdf",
+      "url": "/cv/ruy-guerra-cv-it-IT-67e46d17abc09466.pdf",
+      "artifactSha256": "90a97e953b90f718119af0844bcbd7e61967b4da2d54d408a30304a86707776b",
+      "byteLength": 51743,
+      "pageCount": 3,
+      "renderer": {
+        "name": "playwright-core",
+        "version": "1.64.1",
+        "browserVersion": "156.0.8078.4",
+        "browserRevision": "1248",
+        "platform": "linux-x64"
+      }
+    },
+    "pt-BR": {
+      "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+      "locale": "pt-BR",
+      "translationHash": "71aef7267706d7ec893a34f21e0090bdcd9a2ad977caad3e964fa3f7b905e93d",
+      "printTemplateVersion": 4,
+      "inputHash": "5c6d005c5bad4501de2ad69803eb4d1f64f100e83534cbb5ec037e4fef81467a",
+      "filename": "ruy-guerra-cv-pt-BR-5c6d005c5bad4501.pdf",
+      "url": "/cv/ruy-guerra-cv-pt-BR-5c6d005c5bad4501.pdf",
+      "artifactSha256": "8c3bdcde256b8aef16c7667b9e352a4284df4389289ad09651c5ca07ae222029",
+      "byteLength": 54077,
+      "pageCount": 3,
+      "renderer": {
+        "name": "playwright-core",
+        "version": "1.64.1",
+        "browserVersion": "156.0.8078.4",
+        "browserRevision": "1248",
+        "platform": "linux-x64"
+      }
+    }
+  }
+}
