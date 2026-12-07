@@ -1,8 +1,9 @@
+import { parseCv } from "../lib/cv/parse.ts";
 import { realpath, rm } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { ContentValidationError } from "../lib/content/validation.ts";
 import { TranslationValidationError } from "../lib/cv/localize.ts";
-import { printTemplateVersion } from "../lib/cv/print-template.ts";
+import { cvPrintTemplateVersion } from "../lib/cv/print-template.ts";
 import { readAllBundles } from "../lib/cv/translation-files.ts";
 import { translationReview } from "../lib/cv/translation-review.ts";
 import {
@@ -199,9 +200,10 @@ async function main() {
         (await readAllBundles()).map(({ locale, input }) => [locale, input]),
       ),
     };
+    const cv = values.cv ? await editorInput(root, values.cv) : before.cv;
     const inputs = inputsSchema.parse({
       baseline: before,
-      cv: values.cv ? await editorInput(root, values.cv) : before.cv,
+      cv,
       manifest: values.manifest
         ? await editorInput(root, values.manifest)
         : before.manifest,
@@ -212,7 +214,7 @@ async function main() {
       ),
       summary: values.summary,
       synthetic: values.synthetic,
-      printTemplateVersion,
+      printTemplateVersion: cvPrintTemplateVersion(parseCv(cv)),
     });
     const files = await presentationFiles(root);
     const candidate = prepareCandidate(inputs, presentationIdentity(files));

@@ -208,7 +208,12 @@ prefixed by their root section ID, such as `skills-example` or
 localized; IDs determine structure. A fourth-level display heading may omit its
 ID and remain in the preceding indexed section's body. Levels 5/6 are unsupported.
 Code-fenced heading examples do not create identifiers. Raw HTML is rejected.
-The `projects` section is permitted CV prose, not a project page or source adapter.
+The optional `projects` section is a separate CV selection. Add a level-three
+heading with an ID of `projects-<slug>` for each selected, approved portfolio
+project. Keep each entry's short description, technologies and optional
+authorized links in the canonical CV. The site and print view render the
+section after Core Skills. A project page update alone leaves these résumé
+fields, translations and PDF fingerprints unchanged.
 
 Every employment entry is a level 3 heading under `experience` and starts with
 exactly one explicit data block. The following is **synthetic authoring syntax**,
@@ -678,6 +683,47 @@ separate editorial approval and publication authorization references in
 `decision.json` as for CV review. For a rehearsal use `--synthetic`, which
 marks the preview and disables both decisions. Release execution and durable
 retrieval withdrawal use the coordinated release and withdrawal procedures.
+
+### Private project review (M3)
+
+Use `manage-projects` for owner-selected additions and updates. Inspect only
+authorized files from an existing checkout at a pinned revision. The inspection
+command copies regular text blobs to an owner-only workspace and records exact
+hashes. It neither runs repository code nor fetches from a remote.
+
+```sh
+npm run project:review -- inspect /private/path/to/checkout <ref> README.md path/to/mechanism
+npm run project:review -- fields /private/path/to/project.md
+npm run project:review -- prepare /private/path/to/project.md --summary "Describe the proposed project"
+npm run project:review -- status /private/path/to/review
+npm run project:review -- open /private/path/to/review
+```
+
+The project Markdown uses YAML frontmatter defined by
+[`project.schema.json`](contracts/project.schema.json). Use level-two headings
+with explicit IDs in this order: `overview`, `problem`, `functionality`,
+`decision`, `challenge`, then one or more stable `technical-<topic>`
+sections. Give each technical section a `claims` entry using `implemented`,
+`documented`, `inferred` or `planned`. Use concise Markdown prose and lists.
+Keep screenshot and link destinations in frontmatter. Put exact PNG, JPG or WebP
+assets under `content/projects/<slug>/` relative to the private input file,
+with localized alt text and exact SHA-256 digests. The ordered `architecture`
+steps describe the implementation's primary flow.
+
+Run `fields` with an empty `translations` mapping to print canonical field
+keys, source text and hashes. For each of the two derived locales, supply these
+keys with `{sourceTextHash, text}` entries under `translations`. Let the owner
+review all localized pages and expandable technical content together. Keep the
+pinned evidence record private and separate from the curated source.
+
+Pass `--synthetic` for local verification. For a real owner-selected project
+intended for publication, `--publication-candidate` proposes approval in the
+private manifest snapshot. Use the existing M2-13 assessment and protected
+publication commands for that exact candidate. A project-only release reuses
+matching CV PDFs. An explicit withdrawal uses the existing owner-operated
+procedure. If the CV selects the withdrawn project, review the affected CV
+pages and PDFs through the separate CV correction path before serving an
+eligible replacement.
 
 ## Portfolio and CV visual review (M0-07 Stage A)
 

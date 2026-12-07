@@ -1,0 +1,216 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.card {
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--surface);
+}
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 0.7rem;
+  padding: clamp(1rem, 2.4vw, 1.65rem);
+  padding-block-start: 0.8rem;
+}
+.cardBody h3 {
+  font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+}
+.cardBody p,
+.detailIntro p,
+.detailGrid p,
+.features {
+  color: var(--muted-foreground);
+}
+.cardBody > a {
+  margin-block-start: auto;
+  min-height: 44px;
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+.stack li {
+  border-radius: 0.35rem;
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.52rem;
+  background: var(--surface-tint);
+  color: var(--foreground);
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+.media {
+  margin: 0;
+  min-width: 0;
+}
+.caption {
+  display: block;
+  padding: 0.48rem 0.7rem;
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-tint);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.detail {
+  --content-width: 67rem;
+}
+.detailIntro {
+  padding-block: clamp(1.5rem, 4vw, 3rem) 1.5rem;
+}
+.detailIntro h1 {
+  margin-block: 0.6rem;
+  font-size: clamp(2.5rem, 6vw, 4.65rem);
+}
+.detailIntro p {
+  max-width: 48rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  margin-block-end: 1rem;
+}
+.detail .media {
+  overflow: clip;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+}
+.detail .caption {
+  border: 0;
+}
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 5vw, 3.5rem);
+  padding-block: clamp(1.4rem, 3vw, 2.6rem);
+}
+.detail h2 {
+  font-size: clamp(1.3rem, 2.7vw, 1.9rem);
+  margin-block-end: 0.75rem;
+}
+.features {
+  list-style: disc;
+  padding-inline-start: 1.2rem;
+}
+.features li + li {
+  margin-block-start: 0.32rem;
+}
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 2rem;
+}
+.flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 4.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--technical-rule);
+  border-radius: 0.55rem;
+  background: var(--surface-tint);
+  color: var(--foreground);
+  font-weight: 650;
+}
+.flow li > :first-child {
+  color: var(--primary);
+}
+.connector {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset-inline-end: 100%;
+  width: 2rem;
+}
+@media screen and (max-width: 41rem) {
+  .cards,
+  .detailGrid,
+  .flow {
+    grid-template-columns: 1fr;
+  }
+  .flow {
+    gap: 1.4rem;
+  }
+  .flow li {
+    min-height: 3rem;
+  }
+  .connector {
+    inset-inline-end: auto;
+    inset-block-end: 100%;
+    inset-inline-start: 0.7rem;
+    width: auto;
+    height: 1.4rem;
+    transform: rotate(90deg);
+  }
+}
+
+.thumbnail,
+.enlarge img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--surface-tint);
+}
+.enlarge {
+  display: block;
+  width: 100%;
+  text-align: start;
+  cursor: zoom-in;
+}
+.enlarge:focus-visible {
+  outline-offset: -4px;
+}
+.caption {
+  min-height: 44px;
+  align-content: center;
+}
+.dialog {
+  max-width: min(94vw, 85rem);
+  max-height: 92vh;
+  margin: auto;
+  padding: clamp(0.65rem, 2vw, 1.2rem);
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+.dialog form {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+.dialog img {
+  max-height: 75vh;
+  width: auto;
+  object-fit: contain;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.technical {
+  border-bottom: 1px solid var(--border);
+  padding-block: 0.5rem;
+}
+.technical summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  font-weight: 690;
+}
+.claim,
+.provenance {
+  color: var(--muted-foreground);
+  margin-block: 0.75rem;
+}

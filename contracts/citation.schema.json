@@ -8,7 +8,7 @@
     },
     "sourceType": {
       "type": "string",
-      "enum": ["cv", "course"]
+      "enum": ["cv", "course", "project"]
     },
     "documentId": {
       "type": "string",
@@ -38,7 +38,7 @@
     },
     "href": {
       "type": "string",
-      "pattern": "^\\/(?:pt-BR|it-IT|en-US)\\/(?:cv|courses\\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?:#[a-z][a-z0-9]*(?:-[a-z0-9]+)*)?(?![\\s\\S])"
+      "pattern": "^\\/(?:pt-BR|it-IT|en-US)\\/(?:cv|(?:courses|projects)\\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?:#[a-z][a-z0-9]*(?:-[a-z0-9]+)*)?(?![\\s\\S])"
     },
     "excerpt": {
       "type": "string",

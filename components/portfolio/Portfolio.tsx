@@ -9,6 +9,9 @@ import PdfDownload from "../cv/PdfDownload";
 import { Education, Skills } from "../cv/Sections";
 import ChatEntry from "../chat/ChatEntry";
 import type { ChatLabels, CitationTitles } from "../chat/ChatPanel";
+import { ProjectCards, projectHref } from "../projects/Projects";
+import { projectLabels } from "../../lib/projects/labels";
+import type { LocalizedProject } from "../../lib/projects/parse";
 import Icon from "../Icon";
 
 export type PageLabels = {
@@ -33,6 +36,8 @@ export default function Portfolio({
   chatLabels,
   download,
   courses,
+  projects = [],
+  reviewOnly = false,
 }: {
   cv: CvContent;
   locale: Locale;
@@ -41,6 +46,8 @@ export default function Portfolio({
   chatLabels: ChatLabels;
   download?: { url: string; filename: string };
   courses: CourseDocument[];
+  projects?: LocalizedProject[];
+  reviewOnly?: boolean;
 }) {
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
   const citationTitles: CitationTitles = Object.fromEntries([
@@ -52,6 +59,12 @@ export default function Portfolio({
       [...sections, ...modules].map(({ id, title }) => [
         `/${locale}/courses/${meta.slug}#${id}`,
         { title, lang: meta.sourceLocale },
+      ]),
+    ),
+    ...projects.flatMap(({ meta, sections }) =>
+      sections.map(({ id, title }) => [
+        `${projectHref(locale, meta.slug)}#${id}`,
+        { title, lang: locale },
       ]),
     ),
   ]);
@@ -116,6 +129,10 @@ export default function Portfolio({
           locale={locale}
           labels={chatLabels}
           citationTitles={citationTitles}
+          reviewOnly={reviewOnly}
+          projectsLabel={
+            projects.length ? projectLabels(locale).projects : undefined
+          }
         />
       </div>
       <ul className="portfolio-highlights">
@@ -161,6 +178,7 @@ export default function Portfolio({
         </div>
         <Experience cv={cv} locale={locale} present={labels.present} compact />
       </section>
+      <ProjectCards locale={locale} projects={projects} />
       <section
         id="skills"
         className="content-section competencies"

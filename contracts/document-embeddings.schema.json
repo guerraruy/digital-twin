@@ -15,7 +15,7 @@
           "type": "string"
         },
         "source_type": {
-          "enum": ["cv", "course"],
+          "enum": ["cv", "course", "project"],
           "title": "Source Type",
           "type": "string"
         },
@@ -25,7 +25,7 @@
           "type": "string"
         },
         "source_path": {
-          "pattern": "^content/(?:cv\\.md|courses/[a-z][a-z0-9-]*\\.md)$",
+          "pattern": "^content/(?:cv\\.md|(?:courses|projects)/[a-z][a-z0-9-]*\\.md)$",
           "title": "Source Path",
           "type": "string"
         },
@@ -87,7 +87,8 @@
             "learning_progress",
             "exercise",
             "course_overview",
-            "course_note"
+            "course_note",
+            "project_technical"
           ],
           "title": "Evidence Kind",
           "type": "string"
@@ -118,7 +119,8 @@
           "discriminator": {
             "mapping": {
               "course": "#/$defs/CourseAttribution",
-              "cv": "#/$defs/CvAttribution"
+              "cv": "#/$defs/CvAttribution",
+              "project": "#/$defs/ProjectAttribution"
             },
             "propertyName": "source_type"
           },
@@ -128,6 +130,9 @@
             },
             {
               "$ref": "#/$defs/CourseAttribution"
+            },
+            {
+              "$ref": "#/$defs/ProjectAttribution"
             }
           ],
           "title": "Attribution"
@@ -199,7 +204,7 @@
       "additionalProperties": false,
       "properties": {
         "kind": {
-          "enum": ["cv", "course"],
+          "enum": ["cv", "course", "project"],
           "title": "Kind",
           "type": "string"
         },
@@ -219,6 +224,12 @@
           "default": null,
           "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
           "title": "Course Slug",
+          "type": "string"
+        },
+        "project_slug": {
+          "default": null,
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Project Slug",
           "type": "string"
         }
       },
@@ -553,6 +564,61 @@
       },
       "required": ["moduleId", "status"],
       "title": "Progress",
+      "type": "object"
+    },
+    "ProjectAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "const": "project",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_locale": {
+          "enum": ["pt-BR", "it-IT", "en-US"],
+          "title": "Source Locale",
+          "type": "string"
+        },
+        "section_title": {
+          "title": "Section Title",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "const": "project_technical",
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "project_slug": {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "title": "Project Slug",
+          "type": "string"
+        },
+        "project_title": {
+          "title": "Project Title",
+          "type": "string"
+        },
+        "claim_status": {
+          "enum": ["implemented", "documented", "inferred", "planned"],
+          "title": "Claim Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "source_locale",
+        "section_title",
+        "evidence_kind",
+        "project_slug",
+        "project_title",
+        "claim_status"
+      ],
+      "title": "ProjectAttribution",
       "type": "object"
     },
     "Usage": {

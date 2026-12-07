@@ -1,4 +1,5 @@
 """Private capabilities for review, admission and fresh reconciliation."""
+import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -27,6 +28,7 @@ from .validation import StrictModel
 
 MIGRATION = 'supabase/migrations/20261204000100_release_admission.sql'
 WITHDRAWAL_MIGRATION = 'supabase/migrations/20261204000200_revision_withdrawals.sql'
+PROJECT_MIGRATION = 'supabase/migrations/20261207000100_curated_projects.sql'
 LOCALES = ('en-US', 'it-IT', 'pt-BR')
 PROJECT_ROOT = db.ROOT
 CUTOVER_FENCE = 'routine-cutover.json'
@@ -51,7 +53,7 @@ def private_json(path):
 
 
 def admission_code_hashes():
-    files = (MIGRATION, WITHDRAWAL_MIGRATION, 'scripts/validate-translations.ts',
+    files = (MIGRATION, WITHDRAWAL_MIGRATION, PROJECT_MIGRATION, 'services/knowledge/src/knowledge/sources/projects.py', 'scripts/validate-translations.ts',
              'services/knowledge/src/knowledge/admission_cli.py',
              'services/knowledge/src/knowledge/release_admission.py',
              'services/knowledge/src/knowledge/rollback.py',
@@ -177,9 +179,15 @@ def editorial_inputs(root, directory, candidate_id, *, approved_for_release):
         if (sorted(content['locales'], key=lambda b: b['locale']) != sorted(expected, key=lambda b: b['locale'])
                 or content['printTemplateVersion'] != translations['printTemplateVersion']):
             raise IndexingError()
-    elif content['domain'] == 'course-editorial-candidate-v1':
+    elif content['domain'] in {'course-editorial-candidate-v1', 'project-editorial-candidate-v1'}:
         slug = TypeAdapter(StableId).validate_python(content['slug'], strict=True)
-        reviewed_path = f'content/courses/{slug}.md'
+        folder = 'projects' if content['domain'] == 'project-editorial-candidate-v1' else 'courses'
+        reviewed_path = f'content/{folder}/{slug}.md'
+        if folder == 'projects':
+            for file, digest in content['assets'].items():
+                if not re.fullmatch(rf'content/projects/{slug}/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.(?:png|jpg|webp)', file):
+                    raise IndexingError()
+                hashes[file] = digest
         if content['cvPdfFingerprints'] != {b['locale']: b['pdfFingerprint'] for b in translations['locales']}:
             raise IndexingError()
     else:

@@ -1,5 +1,9 @@
 import type { CvContent } from "../../lib/cv/schema";
-import { printTemplateVersion } from "../../lib/cv/print-template";
+import {
+  cvPrintTemplateVersion,
+  cvProjectPath,
+  printProjectUrl,
+} from "../../lib/cv/print-template";
 import type { Locale } from "../../i18n/routing";
 import type { PageLabels } from "../portfolio/Portfolio";
 import PdfDownload from "./PdfDownload";
@@ -26,13 +30,16 @@ export default function CvDocument({
   download?: { url: string; filename: string };
 }) {
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
-  const groups = cvSectionOrder;
+  const projectsTitle = cv.sections.find(({ id }) => id === "projects")?.title;
+  const groups = cvSectionOrder.flatMap((id) =>
+    id === "skills" && cv.projects.length ? [id, "projects"] : [id],
+  );
   return (
     <main
       id="main"
       tabIndex={-1}
       data-print-template-version={
-        variant === "print" ? printTemplateVersion : undefined
+        variant === "print" ? cvPrintTemplateVersion(cv) : undefined
       }
       className={`site-container ${printStyles.document} ${variant === "print" ? printStyles.printView : "cv-screen"}`}
     >
@@ -94,6 +101,25 @@ export default function CvDocument({
             <h2>{section("skills").title}</h2>
             <Skills cv={cv} />
           </section>
+          {cv.projects.length > 0 && (
+            <section id="projects" className="content-section">
+              <h2>{projectsTitle}</h2>
+              <ul role="list" className={printStyles.projects}>
+                {cv.projects.map(({ id, title, markdown }) => {
+                  const href =
+                    variant === "print"
+                      ? printProjectUrl(cv.meta.siteUrl, locale, id)
+                      : cvProjectPath(locale, id);
+                  return (
+                    <li id={id} key={id}>
+                      <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+                      <Markdown text={markdown} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
           <section id="education" className="content-section">
             <h2>{section("education").title}</h2>
             <Education cv={cv} />

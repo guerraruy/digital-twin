@@ -37,7 +37,7 @@ def test_two_revisions_share_semantic_keys_but_not_version_ids(fixture):
 def test_seed_mapping_preserves_existing_contracts(fixture):
     tables = seed.rows(fixture)
     assert len(tables) == 5
-    assert fixture['corpus_releases'][0]['embedding_fingerprint'] == '107f40b85c64b1a291c8e43b89388e64f259f23fa42475004823f3ba8a860e6c'
+    assert fixture['corpus_releases'][0]['embedding_fingerprint'] == 'b7a9cf9e46962845816d88c2968dcd7c512bf2c9f3fd09b4a3b4a6da8b72945a'
     for stored, row in zip(fixture['document_chunks'], tables['document_chunks']):
         assert row['metadata'] == {'chunk': stored['chunk'], 'context_group': stored['context_group']}
         assert row['embedding'] == stored['vector']

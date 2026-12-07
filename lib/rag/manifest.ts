@@ -6,14 +6,19 @@ import { fail, readYaml } from "../content/validation.ts";
 import { parseCourse } from "../courses/parse.ts";
 import type { CourseDocument } from "../courses/schema.ts";
 import { parseCv } from "../cv/parse.ts";
+import { parseProject } from "../projects/parse.ts";
+import type { ProjectDocument } from "../projects/schema.ts";
+import { readProjectMedia } from "../projects/media.ts";
 import { stableIdSchema, type CvDocument } from "../cv/schema.ts";
 
 export const sourceEntrySchema = z.strictObject({
   id: stableIdSchema,
-  source_type: z.enum(["cv", "course"]),
+  source_type: z.enum(["cv", "course", "project"]),
   path: z
     .string()
-    .regex(/^content\/(?:cv\.md|courses\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.md)$/),
+    .regex(
+      /^content\/(?:cv\.md|(?:courses|projects)\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.md)$/,
+    ),
   visibility: z.enum(["public", "private"]),
   status: z.enum(["draft", "approved", "revoked"]),
 });
@@ -25,6 +30,10 @@ export type SourceManifest = z.infer<typeof manifestSchema>;
 export type PublicSource = { rawSourceHash: string } & (
   | { entry: SourceEntry & { source_type: "course" }; document: CourseDocument }
   | { entry: SourceEntry & { source_type: "cv" }; document: CvDocument }
+  | {
+      entry: SourceEntry & { source_type: "project" };
+      document: ProjectDocument;
+    }
 );
 
 export function parseManifest(input: string): SourceManifest {
@@ -37,7 +46,9 @@ export function parseManifest(input: string): SourceManifest {
     if (
       (entry.source_type === "cv" && entry.path !== "content/cv.md") ||
       (entry.source_type === "course" &&
-        !entry.path.startsWith("content/courses/"))
+        !entry.path.startsWith("content/courses/")) ||
+      (entry.source_type === "project" &&
+        !entry.path.startsWith("content/projects/"))
     )
       fail(
         1,
@@ -66,6 +77,50 @@ export function parseRegisteredCourse(entry: SourceEntry, source: string) {
       "Course source ID, slug and path must match the manifest",
     );
   return document;
+}
+
+export function parseRegisteredProject(entry: SourceEntry, source: string) {
+  const document = parseProject(source);
+  if (
+    document.meta.id !== entry.id ||
+    entry.path !== `content/projects/${document.meta.slug}.md`
+  )
+    fail(
+      1,
+      "manifest.sources",
+      "Project source ID, slug and path must match the manifest",
+    );
+  return document;
+}
+
+export function assertCvProjectSelection(
+  cv: CvDocument,
+  entries: SourceEntry[],
+) {
+  const root = cv.sections.find(({ id }) => id === "projects");
+  if (root && (root.markdown.trim() || !cv.projects.length))
+    fail(
+      1,
+      "cv.projects",
+      "Select projects using individual project headings and reviewed summaries.",
+    );
+  for (const project of cv.projects) {
+    const slug = project.id.slice("projects-".length);
+    if (
+      !project.markdown.trim() ||
+      !entries.some(
+        (source) =>
+          source.source_type === "project" &&
+          source.path === `content/projects/${slug}.md` &&
+          isPublicApproved(source),
+      )
+    )
+      fail(
+        1,
+        "cv.projects",
+        "CV selection must reference an approved portfolio project and include a reviewed summary.",
+      );
+  }
 }
 
 /** No glob discovery or caller-supplied approval; validate the entire registry first. */
@@ -111,6 +166,21 @@ export async function resolvePublicSources(
           document,
           rawSourceHash,
         });
+    } else if (entry.source_type === "project") {
+      // A revoked/draft source is never parsed or used as an asset authority.
+      if (approved) {
+        const document = parseRegisteredProject(entry, source);
+        await Promise.all(
+          document.meta.screenshots.map((media) =>
+            readProjectMedia(base, document.meta.slug, media),
+          ),
+        );
+        eligible.push({
+          entry: { ...entry, source_type: "project" },
+          document,
+          rawSourceHash,
+        });
+      }
     } else {
       // The sole canonical CV has no frontmatter source ID. Its manifest ID owns
       // publication identity; slug remains the separate CV presentation identity.
@@ -123,6 +193,13 @@ export async function resolvePublicSources(
         });
     }
   }
+  for (const { document } of eligible) {
+    if ("experiences" in document)
+      assertCvProjectSelection(
+        document,
+        eligible.map(({ entry }) => entry),
+      );
+  }
   return eligible;
 }
 
@@ -132,6 +209,6 @@ export function sourceJsonSchema() {
     $id: "urn:digital-twin:sources:1",
     title: "Source publication manifest v1",
     description:
-      "Only explicit public/approved sources qualify. Semantic validation additionally enforces unique identities/paths, matching course IDs/slugs, canonical CV path, existing non-symlink files and template exclusion. No future source types are activated.",
+      "Only explicit public/approved sources qualify. Semantic validation additionally enforces unique identities/paths, matching course and project IDs/slugs, canonical CV path, existing non-symlink files and template exclusion.",
   };
 }

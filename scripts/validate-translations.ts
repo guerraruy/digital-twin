@@ -1,6 +1,6 @@
 import { approvedCv, readAllBundles } from "../lib/cv/translation-files.ts";
 import { pdfInputHash } from "../lib/cv/pdf.ts";
-import { printTemplateVersion } from "../lib/cv/print-template.ts";
+import { cvPrintTemplateVersion } from "../lib/cv/print-template.ts";
 import {
   validateBundle,
   TranslationValidationError,
@@ -16,6 +16,7 @@ try {
   const draft = args[0] === "--draft";
   const releaseInputs = args[0] === "--release-inputs";
   const cv = await approvedCv();
+  const printTemplateVersion = cvPrintTemplateVersion(cv);
   const identities = [];
   for (const { locale, input } of await readAllBundles()) {
     try {

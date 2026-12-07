@@ -20,6 +20,8 @@ import {
   relative,
   resolve,
 } from "node:path";
+import type { LocalizedProject } from "../../lib/projects/parse.ts";
+import type { CourseDocument } from "../../lib/courses/schema.ts";
 import type { PdfEntry, PdfLocale } from "../../lib/cv/pdf.ts";
 import { stopOwnedProcess } from "../lib/pdf-browser.ts";
 import { byteHash, type Candidate } from "./candidate.ts";
@@ -69,6 +71,16 @@ const courseRoutes = {
   "scripts/course-review/preview/[slug]/page.tsx":
     "app/[locale]/courses/[slug]/page.tsx",
 };
+const projectRoutes = {
+  "scripts/project-review/home.tsx": "app/[locale]/page.tsx",
+  "scripts/project-review/preview/[slug]/page.tsx":
+    "app/[locale]/projects/[slug]/page.tsx",
+};
+const projectReleaseInputs = [
+  "app/[locale]/page.tsx",
+  "app/[locale]/projects/[slug]/page.tsx",
+  "app/project-media/[slug]/[file]/route.ts",
+];
 const courseReleaseInputs = [
   "app/[locale]/courses/page.tsx",
   "app/[locale]/courses/[slug]/page.tsx",
@@ -179,15 +191,26 @@ async function sourceTree(root: string, directory: string): Promise<string[]> {
 
 export async function presentationFiles(
   root: string,
-  mode: boolean | "courses" = true,
+  mode: boolean | "courses" | "projects" = true,
   includeDownload = mode === true,
 ) {
   const courses = mode === "courses";
+  const projects = mode === "projects";
   const directoryFiles = (
     await Promise.all(
-      [...sharedDirectories, ...(courses ? ["components/courses"] : [])].map(
-        (directory) => sourceTree(root, directory),
-      ),
+      [
+        ...sharedDirectories,
+        ...(courses ? ["components/courses"] : []),
+        ...(projects
+          ? [
+              "components/projects",
+              "components/portfolio",
+              "components/chat",
+              "lib/projects",
+              "lib/chat",
+            ]
+          : []),
+      ].map((directory) => sourceTree(root, directory)),
     )
   ).flat();
   const files = [
@@ -206,6 +229,20 @@ export async function presentationFiles(
           ...courseReleaseInputs,
           "app/[locale]/not-found.tsx",
           "app/[locale]/404/page.tsx",
+        ]
+      : []),
+    ...(projects
+      ? [
+          ...Object.keys(projectRoutes),
+          ...projectReleaseInputs,
+          "lib/courses/schema.ts",
+          "lib/courses/parse.ts",
+          "lib/rag/answer-schema.ts",
+          "lib/rag/citation-schema.ts",
+          "lib/rag/types.ts",
+          "app/[locale]/not-found.tsx",
+          "contracts/chunk.schema.json",
+          "contracts/context-group.schema.json",
         ]
       : []),
     ...releaseInputs,
@@ -304,7 +341,9 @@ export async function serveEditorialPreview(
     synthetic: boolean;
     complete?: boolean;
     locales: object;
-    courses?: { meta: { slug: string } }[];
+    courses?: CourseDocument[];
+    projects?: Record<PdfLocale, LocalizedProject[]>;
+    projectCourses?: CourseDocument[];
   },
   render?: (origin: string) => Promise<void>,
 ) {
@@ -321,10 +360,15 @@ export async function serveEditorialPreview(
         "Reopen from a checkout with the same locked dependencies.",
       );
     for (const [file, content] of files) {
-      if (!releaseInputs.includes(file) && !courseReleaseInputs.includes(file))
+      if (
+        !releaseInputs.includes(file) &&
+        !courseReleaseInputs.includes(file) &&
+        !projectReleaseInputs.includes(file)
+      )
         await writePrivate(
           runtime,
-          courseRoutes[file as keyof typeof courseRoutes] ??
+          projectRoutes[file as keyof typeof projectRoutes] ??
+            courseRoutes[file as keyof typeof courseRoutes] ??
             stagedRoutes[file as keyof typeof stagedRoutes] ??
             file,
           content,
@@ -333,9 +377,11 @@ export async function serveEditorialPreview(
     await writePrivate(
       runtime,
       "proxy.ts",
-      files.has("scripts/course-review/preview/page.tsx")
-        ? 'import { reviewProxy } from "./scripts/cv-review/local-proxy";\nexport const proxy = reviewProxy("courses");\n'
-        : 'export { proxy } from "./scripts/cv-review/local-proxy";\n',
+      input.projects
+        ? 'import { reviewProxy } from "./scripts/cv-review/local-proxy";\nexport const proxy = reviewProxy("projects");\n'
+        : files.has("scripts/course-review/preview/page.tsx")
+          ? 'import { reviewProxy } from "./scripts/cv-review/local-proxy";\nexport const proxy = reviewProxy("courses");\n'
+          : 'export { proxy } from "./scripts/cv-review/local-proxy";\n',
     );
     await writePrivate(
       runtime,

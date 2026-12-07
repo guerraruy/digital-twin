@@ -1,4 +1,10 @@
 import { readFile } from "node:fs/promises";
+import {
+  projectPath,
+  projectReviewContent,
+} from "./project-review/snapshot.ts";
+import { parseProject } from "../lib/projects/parse.ts";
+import { mediaPath, readProjectMedia } from "../lib/projects/media.ts";
 import { z } from "zod";
 import { canonicalJson } from "../lib/cv/normalize.ts";
 import { currentPdfBundles } from "../lib/cv/pdf-current.ts";
@@ -47,6 +53,7 @@ const candidateSchema = z.strictObject({
       baselineSha256: hashSchema,
       cvPdfFingerprints: z.record(z.enum(cvLocales), hashSchema),
     }),
+    projectReviewContent.extend({ synthetic: z.literal(false) }),
   ]),
   baselineSha256: hashSchema.optional(),
 });
@@ -56,11 +63,35 @@ async function verifyCandidate(candidate: CandidateReceipt) {
   const root = process.cwd();
   const content = candidate.content;
   const course = content.domain === "course-editorial-candidate-v1";
+  const project = content.domain === "project-editorial-candidate-v1";
   // Compare the entire path set as well as file bytes, including new presentation files.
   const presentation = presentationIdentity(
-    await presentationFiles(root, course ? "courses" : true),
+    await presentationFiles(
+      root,
+      project ? "projects" : course ? "courses" : true,
+    ),
   );
-  const path = course ? `content/courses/${content.slug}.md` : "content/cv.md";
+  const path = project
+    ? projectPath(content.slug)
+    : course
+      ? `content/courses/${content.slug}.md`
+      : "content/cv.md";
+  if (project) {
+    const source =
+      content.sourceSha256 === null
+        ? null
+        : parseProject((await readRegular(root, path)).toString());
+    const assets = Object.fromEntries(
+      (source?.meta.screenshots ?? []).map(({ file, sha256 }) => [
+        mediaPath(content.slug, file),
+        sha256,
+      ]),
+    );
+    if (canonicalJson(assets) !== canonicalJson(content.assets))
+      throw new Error("Project media inventory differs from the review.");
+    for (const image of source?.meta.screenshots ?? [])
+      await readProjectMedia(root, content.slug, image);
+  }
   const bundles = await currentPdfBundles(root);
   const translations = bundles
     .map(({ input }) => ({
@@ -79,7 +110,7 @@ async function verifyCandidate(candidate: CandidateReceipt) {
       content.manifestSha256 ||
     (content.sourceSha256 !== null &&
       byteHash(await readRegular(root, path)) !== content.sourceSha256) ||
-    (course
+    (course || project
       ? canonicalJson(content.cvPdfFingerprints) !== canonicalJson(currentPdfs)
       : content.sourceSha256 === null ||
         content.printTemplateVersion !==

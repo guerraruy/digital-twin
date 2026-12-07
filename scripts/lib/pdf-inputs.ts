@@ -2,7 +2,10 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { currentPdfBundles } from "../../lib/cv/pdf-current.ts";
 import type { PdfLocale } from "../../lib/cv/pdf.ts";
-import { formatPrintContactUrl } from "../../lib/cv/print-template.ts";
+import {
+  formatPrintContactUrl,
+  printProjectUrl,
+} from "../../lib/cv/print-template.ts";
 import type { CvContent } from "../../lib/cv/schema.ts";
 import { pdfEvidence } from "./pdf-inspection.ts";
 
@@ -32,6 +35,13 @@ export function localizedPdfEvidence(
 ) {
   if (typeof present !== "string") throw new Error("Invalid print date label");
   const evidence = pdfEvidence(content);
+  for (const { id } of content.projects) {
+    const url = printProjectUrl(content.meta.siteUrl, locale, id);
+    if (url) {
+      if (!evidence.allowedUris.includes(url)) evidence.allowedUris.push(url);
+      if (!evidence.requiredUris.includes(url)) evidence.requiredUris.push(url);
+    }
+  }
   // Independent evidence expectations for both print routes.
   const date = new Intl.DateTimeFormat(locale, {
     month: "short",
@@ -47,6 +57,7 @@ export function localizedPdfEvidence(
     ...content.meta.links.map(
       ({ label, url }) => `${label}: ${formatPrintContactUrl(url)}`,
     ),
+    ...content.projects.map(({ title }) => title),
     ...content.experiences.flatMap((job) => [
       format(job.start),
       job.end === "Present" ? present : format(job.end),

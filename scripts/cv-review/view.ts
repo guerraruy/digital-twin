@@ -6,6 +6,8 @@ import type { CourseDocument } from "../../lib/courses/schema";
 import type { PdfEntry } from "../../lib/cv/pdf";
 import type { CvContent } from "../../lib/cv/schema";
 
+import type { LocalizedProject } from "../../lib/projects/parse";
+
 type Preview = {
   identity: string;
   synthetic: boolean;
@@ -15,6 +17,8 @@ type Preview = {
     { cv: CvContent; fallback: string[]; pdf?: PdfEntry }
   >;
   courses?: CourseDocument[];
+  projects?: Record<Locale, LocalizedProject[]>;
+  projectCourses?: CourseDocument[];
 };
 
 // The launcher validates the snapshot and writes these render-only props before
@@ -33,6 +37,7 @@ export async function readPreview(locale: Locale) {
     synthetic: data.synthetic,
     complete: data.complete,
     courseReview: data.courses !== undefined,
+    projectReview: data.projects !== undefined,
     ...data.locales[locale],
   };
 }
@@ -41,4 +46,9 @@ export async function readCoursePreview() {
   const { identity, synthetic, courses } = await readRenderInput();
   if (!courses) throw new Error("Missing course preview inputs.");
   return { identity, synthetic, courses };
+}
+
+export async function readProjectPreview(locale: Locale) {
+  const { projects, projectCourses } = await readRenderInput();
+  return { projects: projects?.[locale] ?? [], courses: projectCourses ?? [] };
 }

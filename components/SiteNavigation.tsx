@@ -10,6 +10,7 @@ export type NavigationLabels = {
   home: string;
   cv: string;
   courses: string;
+  projects?: string;
   navigation: string;
 };
 
@@ -23,12 +24,19 @@ export default function SiteNavigation({
   mobile?: boolean;
 }) {
   const pathname = usePathname();
-  const links = (["", "/cv", "/courses"] as const).map((suffix) => {
+  const links = [
+    "",
+    ...(labels.projects ? ["#projects"] : []),
+    "/cv",
+    "/courses",
+  ].map((suffix) => {
     const href = `/${locale}${suffix}`;
     const current =
       pathname === href
         ? "page"
-        : suffix && pathname?.startsWith(href + "/")
+        : (suffix === "#projects" &&
+              pathname?.startsWith(`/${locale}/projects/`)) ||
+            (suffix && pathname?.startsWith(href + "/"))
           ? "location"
           : undefined;
     return (
@@ -37,7 +45,9 @@ export default function SiteNavigation({
           ? labels.cv
           : suffix === "/courses"
             ? labels.courses
-            : labels.home}
+            : suffix === "#projects"
+              ? labels.projects
+              : labels.home}
       </Link>
     );
   });

@@ -47,7 +47,8 @@ class ReleaseDocument(StrictModel):
                 or (s.id, s.path, s.source_type) != (r.source_id, r.source_path, r.source_type)
                 or s.path == 'content/courses/_template.md'
                 or (s.source_type == 'cv' and s.path != 'content/cv.md')
-                or (s.source_type == 'course' and not s.path.startswith('content/courses/'))):
+                or (s.source_type == 'course' and not s.path.startswith('content/courses/'))
+                or (s.source_type == 'project' and not s.path.startswith('content/projects/'))):
             raise ValueError('Invalid release source')
         if digest('document-revision-v1', r.model_dump(exclude={'document_revision'})) != r.document_revision:
             raise ValueError('Invalid document revision')
@@ -74,8 +75,11 @@ class ReleaseDocument(StrictModel):
                 raise ValueError('Invalid release citation')
             if s.source_type == 'course' and s.path != f'content/courses/{c.citation.course_slug}.md':
                 raise ValueError('Invalid course citation')
-            if s.source_type == 'cv' and 'course_slug' in c.citation.model_fields_set:
-                raise ValueError('Invalid CV citation')
+            if s.source_type == 'project' and s.path != f'content/projects/{c.citation.project_slug}.md':
+                raise ValueError('Invalid project citation')
+            if ((s.source_type != 'course' and 'course_slug' in c.citation.model_fields_set)
+                    or (s.source_type != 'project' and 'project_slug' in c.citation.model_fields_set)):
+                raise ValueError('Invalid citation slug')
         return self
 
 

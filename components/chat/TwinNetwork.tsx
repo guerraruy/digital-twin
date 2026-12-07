@@ -43,12 +43,13 @@ const intelligence = [
 ] as const;
 
 type IntelligenceNode = (typeof intelligence)[number];
-const groups = [
-  { label: "networkKnowledge", nodes: knowledge, style: "knowledge" },
-  { label: "networkIntelligence", nodes: intelligence, style: "intelligence" },
-] as const;
-
-const widePaths = [
+const projects = {
+  id: "projects",
+  label: "projects",
+  path: "#projects",
+  icon: "layers",
+} as const;
+const baseWidePaths = [
   "M160 40h10c31 0 28 65 61 77",
   "M160 120h71",
   "M160 200h10c31 0 28-65 61-77",
@@ -56,7 +57,7 @@ const widePaths = [
   "M309 120h71",
   "M309 123c33 12 30 77 61 77h10",
 ];
-const narrowPaths = [
+const baseNarrowPaths = [
   "M104 35h5c13 0 6 54 19 67",
   "M104 105h24",
   "M104 175h5c13 0 6-54 19-67",
@@ -65,12 +66,38 @@ const narrowPaths = [
   "M192 108c13 13 6 67 19 67h5",
 ];
 
+const groups = [
+  { label: "networkKnowledge", nodes: knowledge, style: "knowledge" },
+  { label: "networkIntelligence", nodes: intelligence, style: "intelligence" },
+] as const;
+
+const widePaths = [
+  "M160 30h10c31 0 28 75 61 87",
+  "M160 90h10c31 0 28 23 61 29",
+  "M160 150h10c31 0 28-23 61-29",
+  "M160 210h10c31 0 28-75 61-87",
+  "M309 117c33-12 30-77 61-77h10",
+  "M309 120h71",
+  "M309 123c33 12 30 77 61 77h10",
+];
+const narrowPaths = [
+  "M104 26.25h5c13 0 6 62.75 19 75.75",
+  "M104 78.75h5c13 0 6 18 19 25",
+  "M104 131.25h5c13 0 6-18 19-25",
+  "M104 183.75h5c13 0 6-62.75 19-75.75",
+  "M192 102c13-13 6-67 19-67h5",
+  "M192 105h24",
+  "M192 108c13 13 6 67 19 67h5",
+];
+
 export default function TwinNetwork({
   labels,
   locale,
+  projectsLabel,
 }: {
   labels: ChatLabels;
   locale: Locale;
+  projectsLabel?: string;
 }) {
   const [selected, setSelected] = useState<IntelligenceNode | null>(null);
   return (
@@ -80,15 +107,27 @@ export default function TwinNetwork({
           <span>{labels.networkKnowledge}</span>
           <span>{labels.networkIntelligence}</span>
         </div>
-        <div className={styles.canvas}>
+        <div className={styles.canvas} data-projects={!!projectsLabel}>
           <div className={styles.traces} aria-hidden="true">
-            <svg width="540" height="240" viewBox="0 0 540 240" fill="none">
-              {widePaths.map((path) => (
+            <svg
+              width="540"
+              height="240"
+              viewBox="0 0 540 240"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              {(projectsLabel ? widePaths : baseWidePaths).map((path) => (
                 <path key={path} d={path} />
               ))}
             </svg>
-            <svg width="320" height="210" viewBox="0 0 320 210" fill="none">
-              {narrowPaths.map((path) => (
+            <svg
+              width="320"
+              height="210"
+              viewBox="0 0 320 210"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              {(projectsLabel ? narrowPaths : baseNarrowPaths).map((path) => (
                 <path key={path} d={path} />
               ))}
             </svg>
@@ -103,19 +142,26 @@ export default function TwinNetwork({
               aria-label={labels[group.label]}
               key={group.style}
             >
-              {group.nodes.map((node) => (
+              {(group.style === "knowledge" && projectsLabel
+                ? [...group.nodes, projects]
+                : group.nodes
+              ).map((node) => (
                 <li key={node.id}>
                   {"path" in node ? (
                     <a
                       href={
-                        node.path === "#skills"
+                        node.path.startsWith("#")
                           ? node.path
                           : `/${locale}${node.path}`
                       }
                       data-node={node.id}
                     >
                       <Icon name={node.icon} />
-                      <span className={styles.label}>{labels[node.label]}</span>
+                      <span className={styles.label}>
+                        {node.label === "projects"
+                          ? projectsLabel
+                          : labels[node.label]}
+                      </span>
                       <span className={styles.indicator}>
                         <Icon name="arrow" />
                       </span>
@@ -147,7 +193,10 @@ export default function TwinNetwork({
             <p className={styles.infoTitle}>
               {labels[selected?.label ?? "networkIntroTitle"]}
             </p>
-            <p>{labels[selected?.detail ?? "networkDescription"]}</p>
+            <p>
+              {labels[selected?.detail ?? "networkDescription"]}{" "}
+              {projectsLabel && !selected ? ` · ${projectsLabel}` : ""}
+            </p>
           </div>
         </div>
       </div>

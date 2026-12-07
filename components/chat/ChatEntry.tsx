@@ -14,10 +14,14 @@ export default function ChatEntry({
   locale,
   labels,
   citationTitles,
+  projectsLabel,
+  reviewOnly = false,
 }: {
   locale: Locale;
   labels: ChatLabels;
   citationTitles: CitationTitles;
+  projectsLabel?: string;
+  reviewOnly?: boolean;
 }) {
   const [question, setQuestion] = useState("");
   const [started, setStarted] = useState(false);
@@ -56,16 +60,22 @@ export default function ChatEntry({
       </div>
       <div className="chat-entry-body chat-network-view" hidden={open}>
         <div className="chat-idle-content">
-          <TwinNetwork labels={labels} locale={locale} />
-          <ChatSuggestions
+          <TwinNetwork
             labels={labels}
-            onChoose={(value) => {
-              setQuestion(value);
-              openChat();
-            }}
+            locale={locale}
+            projectsLabel={projectsLabel}
           />
+          {!reviewOnly && (
+            <ChatSuggestions
+              labels={labels}
+              onChoose={(value) => {
+                setQuestion(value);
+                openChat();
+              }}
+            />
+          )}
         </div>
-        {!started && (
+        {!reviewOnly && !started && (
           <div className="chat-entry-actions">
             <button
               type="button"

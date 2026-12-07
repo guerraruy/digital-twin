@@ -262,3 +262,17 @@
     padding: 0;
   }
 }
+
+.projects li {
+  break-inside: avoid;
+}
+.projects li + li {
+  margin-block-start: 0.6em;
+}
+.projects h3 {
+  margin-bottom: 0.15em;
+}
+.projects a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

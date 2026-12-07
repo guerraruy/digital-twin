@@ -1,10 +1,11 @@
+import { parseCv } from "../lib/cv/parse.ts";
 import { realpath, rm } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { ContentValidationError } from "../lib/content/validation.ts";
 import { parseCourse } from "../lib/courses/parse.ts";
 import { TranslationValidationError } from "../lib/cv/localize.ts";
 import { canonicalJson } from "../lib/cv/normalize.ts";
-import { printTemplateVersion } from "../lib/cv/print-template.ts";
+import { cvPrintTemplateVersion } from "../lib/cv/print-template.ts";
 import { stableIdSchema } from "../lib/cv/schema.ts";
 import { readAllBundles } from "../lib/cv/translation-files.ts";
 import {
@@ -161,7 +162,7 @@ async function prepare(root: string, args: string[]) {
     synthetic: values.synthetic,
     port: values.port ? reviewPort(values.port) : undefined,
     summary: values.summary,
-    printTemplateVersion,
+    printTemplateVersion: cvPrintTemplateVersion(parseCv(cv)),
     bundles: Object.fromEntries(
       bundles.map(({ locale, input }) => [locale, input]),
     ),

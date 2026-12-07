@@ -1,15 +1,12 @@
 import { approvedCv, readBundle } from "./translation-files.ts";
 import { validateBundle } from "./localize.ts";
-import { printTemplateVersion } from "./print-template.ts";
+import { cvPrintTemplateVersion } from "./print-template.ts";
 import { pdfInputHash, pdfLocales, type PdfManifest } from "./pdf.ts";
 
 /** Shared publication/review gate. No inspector or browser is imported by pages. */
 export async function currentPdfBundles(root: string) {
   const cv = await approvedCv(root);
-  if (printTemplateVersion !== 5)
-    throw new Error(
-      "Review generator configuration before changing the approved print template",
-    );
+  const printTemplateVersion = cvPrintTemplateVersion(cv);
   return Promise.all(
     pdfLocales.map(async (locale) => {
       const bundle = validateBundle(cv, await readBundle(locale));

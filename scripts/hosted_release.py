@@ -208,6 +208,12 @@ def verify_artifact(release, pdf_fingerprints):
             "Expected a prebuilt production candidate")
     paths = [RELEASE_PATH, Path("content/sources.yaml")]
     paths.extend(Path(item.source.path) for item in release.manifest.documents)
+    for item in release.manifest.documents:
+        if item.source.source_type == "project":
+            from knowledge.sources.projects import parse_project
+            meta = parse_project(Path(item.source.path).read_text())["meta"]
+            for image in meta["screenshots"]:
+                paths.append(Path("content/projects") / meta["slug"] / image["file"])
     pdf_path = Path("content/generated/pdf-manifest.json")
     pdf = json.loads(pdf_path.read_bytes())
     require({locale: entry["inputHash"] for locale, entry in pdf["locales"].items()} == pdf_fingerprints,
@@ -221,7 +227,7 @@ def verify_artifact(release, pdf_fingerprints):
         require(sha(output / "static/cv" / entry["filename"]) == entry["artifactSha256"],
                 "Prebuilt output PDF differs from the verified PDF")
         for item in release.manifest.documents:
-            route = "cv" if item.source.source_type == "cv" else f"courses/{Path(item.source.path).stem}"
+            route = "cv" if item.source.source_type == "cv" else str(Path(item.source.path).relative_to("content").with_suffix(""))
             html = (Path(".next/server/app") / locale / f"{route}.html").read_text()
             require(all(f'id="{chunk.citation.anchor}"' in html for chunk in item.chunks),
                     "A localized release citation anchor is missing")

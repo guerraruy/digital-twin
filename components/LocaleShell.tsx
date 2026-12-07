@@ -27,10 +27,12 @@ export default async function LocaleShell({
   children,
   locale,
   meta,
+  projectsLabel,
 }: {
   children: ReactNode;
   locale: Locale;
   meta: CvContent["meta"];
+  projectsLabel?: string;
 }) {
   const [t, portfolio] = await Promise.all([
     getTranslations({ locale, namespace: "Shell" }),
@@ -40,6 +42,7 @@ export default async function LocaleShell({
     home: t("home"),
     cv: t("cv"),
     courses: t("courses"),
+    projects: projectsLabel,
     navigation: t("navigation"),
   };
   const theme = {
@@ -95,6 +98,9 @@ export default async function LocaleShell({
             </div>
             <nav aria-label={t("footerNavigation")} className="footer-links">
               <a href={`/${locale}/cv`}>{t("cv")}</a>
+              {projectsLabel && (
+                <a href={`/${locale}#projects`}>{projectsLabel}</a>
+              )}
               <a href={`/${locale}/courses`}>{t("courses")}</a>
               <a href={`/${locale}#chat-privacy`}>{t("privacy")}</a>
             </nav>

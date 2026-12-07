@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:digital-twin:normalized-document:1",
   "title": "Normalized approved source document v1",
-  "description": "Offline adapter output only, not a published corpus release. Content hashes identify normalized CV/course payloads; rawSourceHash identifies exact input bytes. Current manifest approval must be rechecked by later publication/retrieval.",
+  "description": "Offline adapter output only, not a published corpus release. Content hashes identify normalized CV/course/project payloads; rawSourceHash identifies exact input bytes. Current manifest approval must be rechecked by later publication/retrieval.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -30,7 +30,11 @@
       ]
     },
     "sourceLocale": {
-      "enum": ["pt-BR", "it-IT", "en-US"]
+      "enum": [
+        "pt-BR",
+        "it-IT",
+        "en-US"
+      ]
     },
     "provenance": {
       "type": "object",
@@ -41,7 +45,9 @@
           "pattern": "^[a-f0-9]{64}$"
         }
       },
-      "required": ["rawSourceHash"]
+      "required": [
+        "rawSourceHash"
+      ]
     },
     "contentHash": {
       "type": "string",
@@ -81,9 +87,29 @@
         }
       },
       "else": {
-        "properties": {
-          "document": {
-            "$ref": "course.schema.json"
+        "if": {
+          "properties": {
+            "source": {
+              "properties": {
+                "source_type": {
+                  "const": "course"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "document": {
+              "$ref": "course.schema.json"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "document": {
+              "$ref": "project.schema.json"
+            }
           }
         }
       }

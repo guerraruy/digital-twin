@@ -17,7 +17,10 @@ import {
   hashSchema,
   translationEditsSchema,
 } from "../../lib/cv/translation-schema.ts";
-import { parseManifest } from "../../lib/rag/manifest.ts";
+import {
+  assertCvProjectSelection,
+  parseManifest,
+} from "../../lib/rag/manifest.ts";
 
 export const inputsSchema = z.strictObject({
   baseline: z.strictObject({
@@ -101,6 +104,7 @@ export function prepareCandidate(
 
   const original = parseCv(baseline.cv);
   const cv = parseCv(inputs.cv);
+  assertCvProjectSelection(cv, proposedSources);
   const anchors = new Set(["main", ...cvAnchorIds(cv)]);
   function checkAnchor(node: { url?: string; children?: unknown[] }) {
     if (node.url?.startsWith("#") && !anchors.has(node.url.slice(1)))
