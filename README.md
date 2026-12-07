@@ -565,10 +565,15 @@ npm run cv:review -- status "/path/from/the/printed/handoff"
 `open` starts the existing Next.js tooling against a private copy of the exact
 presentation inputs. It serves only the local review on `127.0.0.1:3414`.
 Follow the three locale links in the handoff. The first request compiles the
-page. Use `--port 3415` if another process owns the default port. Stop with
-Ctrl+C. `status` rederives the identity and shows the current review state.
-Both commands check the candidate receipt, manifest and PDF bytes before
-displaying the handoff. Older website-only snapshots can still be opened.
+page. Each complete review prepared with the download button serves the
+verified candidate PDF for the current locale. The download is bound to the
+candidate ID and uses the private, non-cacheable preview server. Use
+`--port 3415` if another process owns the default port. Stop with Ctrl+C.
+`status` rederives the identity and shows the current review state. Both
+commands check the candidate receipt, manifest and PDF bytes before displaying
+the handoff. Earlier snapshots retain their original presentation and can
+still be opened. Prepare a new snapshot with `--reuse` to add the button and
+keep the verified PDFs when their inputs match.
 The directory starts in the OS temporary area. Keep it in owner-only storage
 outside the checkout if the review needs to survive temporary-file cleanup.
 Copy the whole review directory with restrictive permissions intact and reopen
@@ -770,7 +775,7 @@ print-view layout. `styles/globals.css` retains the existing A4 portrait / 15 mm
 print-view class to be mounted, including on client navigation. No theme or
 language cookie selects the printed appearance.
 
-`lib/cv/print-template.ts` defines `printTemplateVersion = 4`. Bump this version
+`lib/cv/print-template.ts` defines the current print template version. Bump it
 when print layout CSS, typography/fonts, structural print markup, or relevant
 rendering/generation configuration changes affect output identity. Include shared
 styles/tokens that affect the printed result in that review. M1-02 Stage A now
@@ -796,7 +801,7 @@ browser access; syntax checks alone do not validate those assertions.
 
 M1-01 is **Done following explicit final owner visual/technical approval**. The
 owner reviewed three A4 pages in each locale, including the corrected English
-Help Lightning entry on page 2. Final template version is 4; generated artifacts are covered separately by M1-02
+Help Lightning entry on page 2. That accepted baseline used template version 4. Generated artifacts are covered separately by M1-02
 below, and public downloads remain M1-03. Automated browser rechecks
 remain limited by unavailable browser access; see [final verification](docs/verification/M1-01.md)
 and historical [Stage A](docs/verification/M1-01-stage-a.md) / [Stage B](docs/verification/M1-01-stage-b.md) evidence.

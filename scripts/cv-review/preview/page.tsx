@@ -38,7 +38,7 @@ export default async function ReviewCvPage({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const [{ cv, fallback, complete, synthetic, identity }, labels] =
+  const [{ cv, fallback, complete, synthetic, identity, pdf }, labels] =
     await Promise.all([readPreview(locale), getPageLabels(locale)]);
   const text = messages[locale];
   return (
@@ -59,7 +59,17 @@ export default async function ReviewCvPage({
           </p>
         )}
       </aside>
-      <CvDocument cv={cv} locale={locale} labels={labels} />
+      <CvDocument
+        cv={cv}
+        locale={locale}
+        labels={labels}
+        download={
+          pdf && {
+            url: `/${locale}/cv/download/${identity}`,
+            filename: pdf.filename,
+          }
+        }
+      />
     </>
   );
 }

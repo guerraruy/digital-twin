@@ -56,7 +56,10 @@ function handoff(
   summary: string,
   records: ReturnType<typeof decisionsSchema.parse>,
   port: number,
-  pdfs?: Awaited<ReturnType<typeof verifyReviewPdfs>>,
+  pdfs?: Pick<
+    Awaited<ReturnType<typeof verifyReviewPdfs>>,
+    "manifest" | "receipt"
+  >,
 ) {
   const { synthetic } = candidate.content;
   const sourceDiff = [
@@ -198,7 +201,11 @@ async function loadReview(root: string, path: string) {
     printTemplateVersion: stored.printTemplateVersion,
   });
   const withPdfs = stored.pdfReview === true;
-  const files = await presentationFiles(`${workspace}/presentation`, withPdfs);
+  const files = await presentationFiles(
+    `${workspace}/presentation`,
+    withPdfs,
+    stored.pdfDownload === true,
+  );
   const candidate = prepareCandidate(inputs, presentationIdentity(files));
   const receipt = await readPrivateJson(workspace, "candidate.json");
   if (canonicalJson(receipt) !== canonicalJson(filesReceipt(candidate)))
@@ -283,6 +290,7 @@ async function main() {
           synthetic: inputs.synthetic,
           printTemplateVersion: inputs.printTemplateVersion,
           pdfReview: true,
+          pdfDownload: true,
         }),
       );
       await writePrivate(
@@ -354,7 +362,9 @@ async function main() {
     handoff(workspace, candidate, inputs.summary, records, port, pdfs),
   );
   if (command === "open")
-    await servePreview(root, workspace, files, candidate, port);
+    await servePreview(root, workspace, files, candidate, port, {
+      pdfs: pdfs?.artifacts,
+    });
 }
 
 try {

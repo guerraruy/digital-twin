@@ -5,60 +5,60 @@
   "filenameHashLength": 16,
   "locales": {
     "en-US": {
-      "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+      "sourceHash": "8bacec5a2641926abb7fca117691378b48bbc3846188d213ec460c250d9630d6",
       "locale": "en-US",
-      "translationHash": "b94dadc344f3ac06172ae77decb7c9dfccf68c47b27d9ae3c2d75a66fe90e59c",
-      "printTemplateVersion": 4,
-      "inputHash": "eb1e625768e77792492fa5bb0c1ea29d0971d2fb43e45111402209b7d2b2be7a",
-      "filename": "ruy-guerra-cv-en-US-eb1e625768e77792.pdf",
-      "url": "/cv/ruy-guerra-cv-en-US-eb1e625768e77792.pdf",
-      "artifactSha256": "cf35c07f173b5f29078d6993c115706b69a927a6fabaed2780568c37a1bc79cd",
-      "byteLength": 51815,
+      "translationHash": "42a44e010ba61633c3fa1d1c1437e1c68b61505026429a801377a38b44652361",
+      "printTemplateVersion": 5,
+      "inputHash": "54e8764066b73aa83d8e5acfef72931276bdcdb624589afc44995fc0a087f5e1",
+      "filename": "ruy-guerra-cv-en-US-54e8764066b73aa8.pdf",
+      "url": "/cv/ruy-guerra-cv-en-US-54e8764066b73aa8.pdf",
+      "artifactSha256": "2dcb3a82f6bf4fff584b7f780c162ba0fecbfe7a687edc3273d044fd4dc68660",
+      "byteLength": 229381,
       "pageCount": 3,
       "renderer": {
         "name": "playwright-core",
         "version": "1.64.1",
         "browserVersion": "156.0.8078.4",
         "browserRevision": "1248",
-        "platform": "linux-x64"
+        "platform": "darwin-x64"
       }
     },
     "it-IT": {
-      "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+      "sourceHash": "8bacec5a2641926abb7fca117691378b48bbc3846188d213ec460c250d9630d6",
       "locale": "it-IT",
-      "translationHash": "6ffaf6402bca31fb31b506a5eeb8989cec258cb690f8a1af7287e9b8afe161f7",
-      "printTemplateVersion": 4,
-      "inputHash": "67e46d17abc0946680399b7316f92f3ebb4ceafe4d77bd9523592a4c3c3b6f25",
-      "filename": "ruy-guerra-cv-it-IT-67e46d17abc09466.pdf",
-      "url": "/cv/ruy-guerra-cv-it-IT-67e46d17abc09466.pdf",
-      "artifactSha256": "90a97e953b90f718119af0844bcbd7e61967b4da2d54d408a30304a86707776b",
-      "byteLength": 51743,
+      "translationHash": "06ac196fdc208e71e85ecef66914944e7d331d9cfd29265c0250a0fce3694de7",
+      "printTemplateVersion": 5,
+      "inputHash": "97dd23a3e0b357a4e5b9187a1cc71d725769f5cd069cbdd6c285282abf73fcb9",
+      "filename": "ruy-guerra-cv-it-IT-97dd23a3e0b357a4.pdf",
+      "url": "/cv/ruy-guerra-cv-it-IT-97dd23a3e0b357a4.pdf",
+      "artifactSha256": "890c1f15e61cca747382dd691c8249d499cd222863464befb330f8162d0bf780",
+      "byteLength": 225171,
       "pageCount": 3,
       "renderer": {
         "name": "playwright-core",
         "version": "1.64.1",
         "browserVersion": "156.0.8078.4",
         "browserRevision": "1248",
-        "platform": "linux-x64"
+        "platform": "darwin-x64"
       }
     },
     "pt-BR": {
-      "sourceHash": "b903200ab18f32a1fbdb989f36209e55ee11c117e7e2c9c99c0eab44b3d1204f",
+      "sourceHash": "8bacec5a2641926abb7fca117691378b48bbc3846188d213ec460c250d9630d6",
       "locale": "pt-BR",
-      "translationHash": "71aef7267706d7ec893a34f21e0090bdcd9a2ad977caad3e964fa3f7b905e93d",
-      "printTemplateVersion": 4,
-      "inputHash": "5c6d005c5bad4501de2ad69803eb4d1f64f100e83534cbb5ec037e4fef81467a",
-      "filename": "ruy-guerra-cv-pt-BR-5c6d005c5bad4501.pdf",
-      "url": "/cv/ruy-guerra-cv-pt-BR-5c6d005c5bad4501.pdf",
-      "artifactSha256": "8c3bdcde256b8aef16c7667b9e352a4284df4389289ad09651c5ca07ae222029",
-      "byteLength": 54077,
+      "translationHash": "21bd5c035eabed7b386dfc69089e7aa6312be982d8abdf55de301f9cbb62d57b",
+      "printTemplateVersion": 5,
+      "inputHash": "dc61955ed6fafd90700a2cb970993cf00b07b27a6154c4ffae59c0fe9f876d52",
+      "filename": "ruy-guerra-cv-pt-BR-dc61955ed6fafd90.pdf",
+      "url": "/cv/ruy-guerra-cv-pt-BR-dc61955ed6fafd90.pdf",
+      "artifactSha256": "fc9f45317eb09d6a9879f171e88136a70395eee934e918149070f8fea197f9a8",
+      "byteLength": 244323,
       "pageCount": 3,
       "renderer": {
         "name": "playwright-core",
         "version": "1.64.1",
         "browserVersion": "156.0.8078.4",
         "browserRevision": "1248",
-        "platform": "linux-x64"
+        "platform": "darwin-x64"
       }
     }
   }

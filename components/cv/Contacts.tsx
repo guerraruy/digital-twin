@@ -7,7 +7,6 @@ export default function Contacts({
   meta,
   label,
   newTabLabel,
-  showUrls = false,
   showLocation = true,
   emailLabel,
   locale,
@@ -15,7 +14,6 @@ export default function Contacts({
   meta: CvMeta;
   label: string;
   newTabLabel: string;
-  showUrls?: boolean;
   showLocation?: boolean;
   emailLabel?: string;
   locale?: Locale;
@@ -48,9 +46,8 @@ export default function Contacts({
           rel="noopener noreferrer"
         >
           {link.label}
-          {showUrls ? `: ${link.url}` : ""}
           <span className="sr-only"> ({newTabLabel})</span>
-          {!showUrls && <span aria-hidden="true"> ↗</span>}
+          <span aria-hidden="true"> ↗</span>
         </a>
       ))}
     </address>

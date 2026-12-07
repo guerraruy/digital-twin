@@ -123,15 +123,17 @@
   margin-block: 2mm;
   font-size: 13pt;
 }
-.printView :global(.contacts) {
-  gap: 1mm 4mm;
+.printContacts {
+  display: grid;
+  row-gap: 1mm;
   font-size: 10pt;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
-.printView :global(.contacts a),
-.printView :global(.contacts > span) {
-  display: inline;
-  min-height: 0;
+.contactRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 4mm;
 }
 .printView :global(.content-section) {
   padding-block: 4mm;

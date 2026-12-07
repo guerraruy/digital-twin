@@ -2,6 +2,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fromMarkdown } from "mdast-util-from-markdown";
+import {
+  formatPrintContactUrl,
+  printTemplateVersion,
+} from "../lib/cv/print-template.ts";
 
 const origin = process.env.PRINT_TEST_ORIGIN ?? "http://127.0.0.1:3111";
 if (!["localhost", "127.0.0.1"].includes(new URL(origin).hostname))
@@ -37,7 +41,9 @@ for (const locale of ["en-US", "it-IT", "pt-BR"]) {
   );
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
-  assert.match(main, /data-print-template-version="4"/);
+  assert.ok(
+    main.includes(`data-print-template-version="${printTemplateVersion}"`),
+  );
   assert.ok(!main.includes("cv-sidebar"));
   assert.ok(
     !/tel:|sourceHash|translationHash|reviewer|needs-review|privateContact/.test(
@@ -79,7 +85,11 @@ for (const locale of ["en-US", "it-IT", "pt-BR"]) {
   const actual = [...main.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(actual, allowed);
   for (const link of cv.meta.links)
-    assert.ok(visible(main).includes(`${link.label}: ${link.url}`));
+    assert.ok(
+      visible(main).includes(
+        `${link.label}: ${formatPrintContactUrl(link.url)}`,
+      ),
+    );
   cases++;
   for (const cookie of [
     "NEXT_LOCALE=it-IT; theme=dark",
@@ -101,7 +111,7 @@ for (const locale of ["en-US", "it-IT", "pt-BR"]) {
   assert.equal(normal.status, 200);
   const normalHtml = await normal.text();
   assert.ok(normalHtml.includes('class="cv-sidebar"'));
-  assert.ok(!normalHtml.includes('data-print-template-version="4"'));
+  assert.ok(!normalHtml.includes("data-print-template-version="));
   assert.ok(!normalHtml.includes('name="robots" content="noindex'));
   cases++;
   const cssPaths = [

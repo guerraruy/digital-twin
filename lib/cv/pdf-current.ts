@@ -6,7 +6,7 @@ import { pdfInputHash, pdfLocales, type PdfManifest } from "./pdf.ts";
 /** Shared publication/review gate. No inspector or browser is imported by pages. */
 export async function currentPdfBundles(root: string) {
   const cv = await approvedCv(root);
-  if (printTemplateVersion !== 4)
+  if (printTemplateVersion !== 5)
     throw new Error(
       "Review generator configuration before changing the approved print template",
     );
