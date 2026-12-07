@@ -27,6 +27,17 @@ decides. Portfolio-only edits retain the verified CV PDFs. If project
 withdrawal affects a CV entry, the replacement is eligible only after the
 affected CV and PDF surfaces satisfy the existing withdrawal checks.
 
+For changes that belong in the same release, combine their exact private
+reviews in the reviewed checkout. Use absolute paths to the existing review
+directories. The selector checks each baseline and presentation, combines only
+the selected manifest entries, and records the exact final PDF manifest. The
+component decision files stay untouched. Review and approve the combined ID.
+
+```sh
+node --experimental-strip-types scripts/select-publication.ts combine \
+  "$PROJECT_REVIEW_DIR" "$CV_REVIEW_DIR"
+```
+
 Run this from the reviewed checkout at protected `main`, using the existing
 pinned Python 3.14.5 environment with the installed `knowledge` package pointing
 to that checkout. Keep the approved Node modules, pinned local tokenizer and
@@ -44,6 +55,22 @@ storage because new archives are retained under `release-archives/` there.
 Select the existing recovery archive once with `--previous-archive`. After a
 verified publication, the coordinator records the new archive for subsequent
 reviews. A continuation uses the archive bound to its original review.
+
+If the exact approved vector profile changes, add
+`--allow-fingerprint-transition` to `review`. The report records both
+fingerprints, the previous ready release and the estimated cost. The plan
+reuses no vectors from the incompatible space. If the exact target is already
+ready and fully verified it can be reused. Otherwise the bounded workload
+includes every target group. Existing ready corpora and deployment pins remain
+intact, and the next ordinary review can reuse vectors in the new space.
+The `publish` command derives scope from the approved report.
+
+The first M3 transition changes the hashed inputs for the approved adapter.
+The project parser and schema changed `chunking.py`, and project evidence
+changed `chunker.py` and `chunk_models.py`. Those digests contribute to the
+preprocessing fingerprint even when the approved Python 3.14.5 interpreter
+and tokenizer are unchanged. Python 3.14.10 produces another fingerprint
+because the interpreter version is also an input. Use 3.14.5 for admission.
 
 The review selects the exact snapshot in a private checkout, reads the scoped
 store and records `publication-review.json`. Its owner-dispatched inspection
@@ -173,6 +200,32 @@ compatibility read-back.
    broader first reindex. Use the actual workload and spending bound and
    retain both previous corpus pins. Keep live retrieval quality and the
    first automatic publication as separate evidence in that genuine workflow.
+
+### Owner-local command for the authorized M3 migration
+
+After the baseline checks above, use the existing owner-controlled PostgreSQL
+service with verified TLS, a restricted local password file, and the previously
+approved schema-owner and function-owner access. Set `M3_MIGRATION_SERVICE_FILE`
+to the absolute service-file path and `M3_MIGRATION_SERVICE` to the existing
+service name. The service uses `sslmode=verify-full`, the verified project CA,
+and an owner-local `passfile` with mode 0600. Keep credentials out of the
+command line, chat and repository.
+
+```sh
+M3_REVISION=517cd28d6d58d37ff8926e5f6693d487eaebd734
+M3_SQL=supabase/migrations/20261207000100_curated_projects.sql
+git diff --exit-code "$M3_REVISION" -- "$M3_SQL" &&
+  PGSERVICEFILE="$M3_MIGRATION_SERVICE_FILE" PGSERVICE="$M3_MIGRATION_SERVICE" \
+  psql --no-psqlrc --set ON_ERROR_STOP=1 \
+    --command "set lock_timeout = '3s'" \
+    --command "set statement_timeout = '30s'" --file "$M3_SQL"
+```
+
+Use the existing session pooler settings if needed, with the same target and
+timeouts. Verify the migration outcomes on both retained pins before running
+the combined publication review. Preserve the current production and rollback
+receipts. If the migration errors, verify that its transaction rolled back
+before resuming.
 
 ## Routine coordinated publishing (M2-10)
 

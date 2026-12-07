@@ -369,6 +369,19 @@ def test_hosted_connector_binds_tls_and_checks_role(tmp_path, monkeypatch, poole
 
     monkeypatch.setattr(hosted.platform, "python_version", lambda: "3.14.5")
     monkeypatch.setattr(hosted.psycopg, "connect", connect)
+    monkeypatch.setenv("SUPABASE_URL", receipt.origin)
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", "fixture-publishable-key")
+    monkeypatch.setenv("SUPABASE_RUNTIME_TOKEN", "fixture-restricted-token")
+    with monkeypatch.context() as environment:
+        environment.setenv("SUPABASE_URL", "https://other.invalid")
+        with pytest.raises(hosted.IsolationError):
+            with hosted.connect(receipt, directory, lambda: None, require_admission=True):
+                pytest.fail("A runtime origin for a different project must fail")
+    with monkeypatch.context() as environment:
+        environment.setenv("PGHOST", "other.invalid")
+        with pytest.raises(hosted.IsolationError):
+            with hosted.connect(receipt, directory, lambda: None, require_admission=True):
+                pytest.fail("An ambient SQL connection override must fail")
     with hosted.connect(receipt, directory, lambda: None, require_admission=True) as observed:
         assert observed is connection
     assert queries == [hosted.SESSION_TIMEOUTS, hosted.local.IDENTITY,

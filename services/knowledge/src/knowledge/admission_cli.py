@@ -53,7 +53,7 @@ def private_json(path):
 
 
 def admission_code_hashes():
-    files = (MIGRATION, WITHDRAWAL_MIGRATION, PROJECT_MIGRATION, 'services/knowledge/src/knowledge/sources/projects.py', 'scripts/validate-translations.ts',
+    files = (MIGRATION, WITHDRAWAL_MIGRATION, PROJECT_MIGRATION, 'services/knowledge/src/knowledge/sources/projects.py', 'scripts/validate-translations.ts', 'scripts/publication-candidate.ts',
              'services/knowledge/src/knowledge/admission_cli.py',
              'services/knowledge/src/knowledge/release_admission.py',
              'services/knowledge/src/knowledge/rollback.py',
@@ -71,6 +71,7 @@ class Access(StrictModel):
 class ReviewAccess(Access):
     scope: Literal['M2-02-admission-review']
     candidate_id: Digest
+    allow_fingerprint_transition: bool = False
 
 
 class ReleaseAuthorization(Access, RunBudget):
@@ -81,6 +82,7 @@ class ReleaseAuthorization(Access, RunBudget):
     max_cost_nanodollars: Annotated[int, Field(ge=0, le=1000000000)]
     provider_processing_approved: Confirmed
     expense_approved: Confirmed
+    allow_fingerprint_transition: bool = False
 
 
 class ReconciliationAccess(Access):
@@ -133,7 +135,7 @@ class EditorialInputs:
     directory: Path
     candidate_sha256: str
     decision_sha256: str
-    reviewed_path: str
+    reviewed_paths: tuple[str, ...]
     file_hashes: dict[str, str]
 
     def check_current(self):
@@ -148,7 +150,7 @@ def translation_inputs(root):
     node = shutil.which('node')
     if node is None:
         raise IndexingError()
-    result = subprocess.run([node, '--experimental-strip-types', 'scripts/validate-translations.ts', '--release-inputs'],
+    result = subprocess.run([node, '--experimental-strip-types', 'scripts/validate-translations.ts', 'scripts/publication-candidate.ts', '--release-inputs'],
                             cwd=root, env={'PATH': os.defpath, 'LANG': 'C'}, capture_output=True, timeout=30, check=True)
     return json.loads(result.stdout, object_pairs_hook=own.unique)
 
@@ -167,37 +169,65 @@ def editorial_inputs(root, directory, candidate_id, *, approved_for_release):
                                                   or not records.releaseAuthorization.evidence.strip()))):
         raise IndexingError()
 
-    hashes = {**content['presentation'], 'content/sources.yaml': content['manifestSha256']}
+    hashes = {'content/sources.yaml': content['manifestSha256']}
     for locale in LOCALES:
         path = f'content/generated/cv.{locale}.json'
         hashes[path] = sha256(read_input(root, path))
     translations = translation_inputs(root)
-    if content['domain'] == 'cv-editorial-candidate-v1':
-        reviewed_path = 'content/cv.md'
-        expected = [dict(locale=b['locale'], translationHash=b['translationHash'], fallback=[])
-                    for b in translations['locales']]
-        if (sorted(content['locales'], key=lambda b: b['locale']) != sorted(expected, key=lambda b: b['locale'])
-                or content['printTemplateVersion'] != translations['printTemplateVersion']):
+    combined = content['domain'] == 'combined-editorial-candidate-v1'
+    members = content['members'] if combined else [candidate]
+    if combined:
+        if len(members) < 2 or content['cvPdfFingerprints'] != {b['locale']: b['pdfFingerprint'] for b in translations['locales']}:
             raise IndexingError()
-    elif content['domain'] in {'course-editorial-candidate-v1', 'project-editorial-candidate-v1'}:
-        slug = TypeAdapter(StableId).validate_python(content['slug'], strict=True)
-        folder = 'projects' if content['domain'] == 'project-editorial-candidate-v1' else 'courses'
-        reviewed_path = f'content/{folder}/{slug}.md'
-        if folder == 'projects':
-            for file, digest in content['assets'].items():
-                if not re.fullmatch(rf'content/projects/{slug}/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.(?:png|jpg|webp)', file):
-                    raise IndexingError()
-                hashes[file] = digest
-        if content['cvPdfFingerprints'] != {b['locale']: b['pdfFingerprint'] for b in translations['locales']}:
+        pdf_manifest = 'release/pdfs/pdf-manifest.json'
+        hashes[pdf_manifest] = content['pdfManifestSha256']
+        pdfs = json.loads(read_input(root, pdf_manifest), object_pairs_hook=own.unique)
+        if set(pdfs['locales']) != set(LOCALES):
             raise IndexingError()
-    else:
-        raise IndexingError()
-    if content['sourceSha256'] is not None:
-        hashes[reviewed_path] = content['sourceSha256']
-    elif (reviewed_path == 'content/cv.md' or any(e['path'] == reviewed_path and e['status'] != 'revoked'
-                                                 for e in registrations(root)[1])):
-        raise IndexingError()
-    inputs = EditorialInputs(root, directory, candidate_hash, decision_hash, reviewed_path, hashes)
+        for pdf in pdfs['locales'].values():
+            name = pdf['filename']
+            if not re.fullmatch(r'[A-Za-z0-9-]+\.pdf', name):
+                raise IndexingError()
+            hashes['release/pdfs/' + name] = pdf['artifactSha256']
+    reviewed_paths = []
+    for member in members:
+        source = member['content']
+        if content_hash(source) != member['id'] or source['synthetic'] is not False:
+            raise IndexingError()
+        for path, digest in source['presentation'].items():
+            if path in hashes and hashes[path] != digest:
+                raise IndexingError()
+            hashes[path] = digest
+        if source['domain'] == 'cv-editorial-candidate-v1':
+            reviewed_path = 'content/cv.md'
+            expected = [dict(locale=b['locale'], translationHash=b['translationHash'], fallback=[])
+                        for b in translations['locales']]
+            if (sorted(source['locales'], key=lambda b: b['locale']) != sorted(expected, key=lambda b: b['locale'])
+                    or source['printTemplateVersion'] != translations['printTemplateVersion']):
+                raise IndexingError()
+        elif source['domain'] in {'course-editorial-candidate-v1', 'project-editorial-candidate-v1'}:
+            slug = TypeAdapter(StableId).validate_python(source['slug'], strict=True)
+            folder = 'projects' if source['domain'] == 'project-editorial-candidate-v1' else 'courses'
+            reviewed_path = f'content/{folder}/{slug}.md'
+            if folder == 'projects':
+                for file, digest in source['assets'].items():
+                    if not re.fullmatch(rf'content/projects/{slug}/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.(?:png|jpg|webp)', file):
+                        raise IndexingError()
+                    hashes[file] = digest
+            if (not combined and source['cvPdfFingerprints'] !=
+                    {b['locale']: b['pdfFingerprint'] for b in translations['locales']}):
+                raise IndexingError()
+        else:
+            raise IndexingError()
+        if reviewed_path in reviewed_paths:
+            raise IndexingError()
+        reviewed_paths.append(reviewed_path)
+        if source['sourceSha256'] is not None:
+            hashes[reviewed_path] = source['sourceSha256']
+        elif (combined or reviewed_path == 'content/cv.md'
+              or any(e['path'] == reviewed_path and e['status'] != 'revoked' for e in registrations(root)[1])):
+            raise IndexingError()
+    inputs = EditorialInputs(root, directory, candidate_hash, decision_hash, tuple(reviewed_paths), hashes)
     inputs.check_current()
     return inputs
 
@@ -274,7 +304,7 @@ def run(root, access_file, mode, *, publication_workspace=None, prepared=None,
             inputs = editorial_inputs(root, editorial_directory, candidate_id, approved_for_release=mode == 'admit')
             prepared = prepared or prepare_corpus(root)
             plan = plan_admission(prepared, store, VoyageEmbeddingProvider(), candidate_id=candidate_id,
-                                  reviewed_path=inputs.reviewed_path)
+                                  reviewed_paths=inputs.reviewed_paths, allow_fingerprint_transition=access.allow_fingerprint_transition)
             workload = plan.workload.summary
 
             def check_current():
@@ -295,7 +325,7 @@ def run(root, access_file, mode, *, publication_workspace=None, prepared=None,
             provider = VoyageEmbeddingProvider(transport=ApprovedTransport(credentials, prepared, workload, check_current))
             return ready_output(admit(
                 plan, store, provider, attempt_id=access.attempt_id, authorization_hash=access_hash,
-                reviewed_path=inputs.reviewed_path, check_current=check_current,
+                reviewed_paths=inputs.reviewed_paths, check_current=check_current,
             ), inputs.decision_sha256)
 
 

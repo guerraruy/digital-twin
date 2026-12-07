@@ -242,6 +242,15 @@ workflow still fits T19–T22 under their existing access and approval boundarie
 No new dependency, connection or activation is proposed. Recheck relevant
 capabilities at implementation. [HTML disclosures](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element) · [W3C modal dialog guidance](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
+### M3 Digital Twin case study review checkpoint
+
+December 7, 2026. Reused T14/T15 for the existing React presentation,
+T19 for the project Skill update, T20 for pinned evidence, and T21 for local
+preview, browser checks, and offline workload planning (M3-04 through M3-08).
+The illustration uses the existing icons and theme tokens. The owner requested
+no AI provider calls, hosted migration, or publication during review.
+No new tool, connection, credential, or activation was needed.
+
 ### M2-13 publication checkpoint
 
 December 7, 2026. Reuse T19–T22 and the installed Git, Node 22.23.3,

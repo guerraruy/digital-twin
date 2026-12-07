@@ -13,3 +13,5 @@ Read the repository [instructions](../../../AGENTS.md) and [routine publication 
 4. Report the verified candidate, corpus, PR, revision, staging run, deployment, actual usage if known, and recovery archive. Follow the [operator fallback](../../../docs/hosted-mvp-release.md#routine-coordinated-publishing-m2-10) for a protected rehearsal or uncertain outcome requiring an operator. Use the [urgent withdrawal procedure](../../../docs/hosted-mvp-release.md#owner-operated-urgent-withdrawal) for explicit withdrawal.
 
 This Skill carries no approval, credential or hosted execution authority.
+
+When multiple content edits belong in one release, combine their exact private reviews with `select-publication.ts combine` and present the combined ID. If an intentional embedding-space change is needed, include it in that review with `--allow-fingerprint-transition` so its old and new fingerprints and full workload are bound to the same decision.

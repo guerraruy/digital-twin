@@ -710,6 +710,12 @@ assets under `content/projects/<slug>/` relative to the private input file,
 with localized alt text and exact SHA-256 digests. The ordered `architecture`
 steps describe the implementation's primary flow.
 
+The `digital-twin` case study uses the site illustration on its card and
+links to the localized assistant on the homepage. Author its seven architecture
+steps as three offline indexing steps, the ready corpus, and three online
+retrieval and response steps. Other projects use the standard media and link
+rendering.
+
 Run `fields` with an empty `translations` mapping to print canonical field
 keys, source text and hashes. For each of the two derived locales, supply these
 keys with `{sourceTextHash, text}` entries under `translations`. Let the owner

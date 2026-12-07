@@ -68,7 +68,13 @@ def connect(receipt, directory, guard, *, require_admission):
         return
 
     guard()
-    db.reject_environment(dict(os.environ))
+    environment = dict(os.environ)
+    if environment.get('SUPABASE_URL', '').rstrip('/') == receipt.origin:
+        # The coordinator also performs restricted HTTPS read-back on this
+        # target. Its public gateway inputs never configure this SQL connection.
+        for key in ('SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'SUPABASE_RUNTIME_TOKEN'):
+            environment.pop(key, None)
+    db.reject_environment(environment)
     if (not require_admission or platform.python_version() != '3.14.5'
             or importlib.metadata.version('psycopg') != '3.3.6'):
         raise IsolationError()

@@ -91,7 +91,9 @@ def bind_inputs(publication, candidate_id, release):
     content = publication["candidate"]["content"]
     reviewed_pdf = publication["reviewed_pdf_manifest_sha256"]
     require((content["domain"] == "cv-editorial-candidate-v1" and matches(DIGEST, reviewed_pdf))
-            or (content["domain"] in {"course-editorial-candidate-v1", "project-editorial-candidate-v1"} and reviewed_pdf is None),
+            or (content["domain"] in {"course-editorial-candidate-v1", "project-editorial-candidate-v1"} and reviewed_pdf is None)
+            or (content["domain"] == "combined-editorial-candidate-v1" and matches(DIGEST, reviewed_pdf)
+                and reviewed_pdf == content["pdfManifestSha256"]),
             "The PDF review reference does not match the candidate type")
     if content["domain"] in {"course-editorial-candidate-v1", "project-editorial-candidate-v1"}:
         folder = 'projects' if content['domain'] == 'project-editorial-candidate-v1' else 'courses'

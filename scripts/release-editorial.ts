@@ -1,15 +1,17 @@
 import { readFile } from "node:fs/promises";
 import {
-  projectPath,
-  projectReviewContent,
-} from "./project-review/snapshot.ts";
+  candidatePath,
+  candidateSchema,
+  type IndividualCandidate,
+  type CandidateReceipt,
+} from "./publication-candidate.ts";
+import { isPublicApproved, parseManifest } from "../lib/rag/manifest.ts";
 import { parseProject } from "../lib/projects/parse.ts";
 import { mediaPath, readProjectMedia } from "../lib/projects/media.ts";
 import { z } from "zod";
 import { canonicalJson } from "../lib/cv/normalize.ts";
 import { currentPdfBundles } from "../lib/cv/pdf-current.ts";
 import { pdfInputHash } from "../lib/cv/pdf.ts";
-import { cvLocales, hashSchema } from "../lib/cv/translation-schema.ts";
 import { mvpPricing } from "../lib/security/pricing-policy.ts";
 import { byteHash, validateDecisions } from "./cv-review/candidate.ts";
 import { verifyReviewPdfs } from "./cv-review/pdfs.ts";
@@ -21,45 +23,7 @@ import {
   readRegular,
 } from "./cv-review/workspace.ts";
 
-const common = {
-  canonicalJsonVersion: z.literal(1),
-  synthetic: z.literal(false),
-  manifestSha256: hashSchema,
-  presentation: z.record(z.string(), hashSchema),
-};
-const candidateSchema = z.strictObject({
-  id: hashSchema,
-  content: z.discriminatedUnion("domain", [
-    z.strictObject({
-      ...common,
-      domain: z.literal("cv-editorial-candidate-v1"),
-      sourceSha256: hashSchema,
-      printTemplateVersion: z.number().int().positive(),
-      locales: z
-        .array(
-          z.strictObject({
-            locale: z.enum(cvLocales),
-            translationHash: hashSchema,
-            fallback: z.tuple([]),
-          }),
-        )
-        .length(3),
-    }),
-    z.strictObject({
-      ...common,
-      domain: z.literal("course-editorial-candidate-v1"),
-      slug: z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/),
-      sourceSha256: hashSchema.nullable(),
-      baselineSha256: hashSchema,
-      cvPdfFingerprints: z.record(z.enum(cvLocales), hashSchema),
-    }),
-    projectReviewContent.extend({ synthetic: z.literal(false) }),
-  ]),
-  baselineSha256: hashSchema.optional(),
-});
-type CandidateReceipt = z.infer<typeof candidateSchema>;
-
-async function verifyCandidate(candidate: CandidateReceipt) {
+async function verifyMember(candidate: IndividualCandidate, combined: boolean) {
   const root = process.cwd();
   const content = candidate.content;
   const course = content.domain === "course-editorial-candidate-v1";
@@ -71,11 +35,7 @@ async function verifyCandidate(candidate: CandidateReceipt) {
       project ? "projects" : course ? "courses" : true,
     ),
   );
-  const path = project
-    ? projectPath(content.slug)
-    : course
-      ? `content/courses/${content.slug}.md`
-      : "content/cv.md";
+  const path = candidatePath(candidate);
   if (project) {
     const source =
       content.sourceSha256 === null
@@ -106,12 +66,14 @@ async function verifyCandidate(candidate: CandidateReceipt) {
   if (
     byteHash(canonicalJson(content)) !== candidate.id ||
     canonicalJson(presentation) !== canonicalJson(content.presentation) ||
-    byteHash(await readRegular(root, "content/sources.yaml")) !==
-      content.manifestSha256 ||
+    (!combined &&
+      byteHash(await readRegular(root, "content/sources.yaml")) !==
+        content.manifestSha256) ||
     (content.sourceSha256 !== null &&
       byteHash(await readRegular(root, path)) !== content.sourceSha256) ||
     (course || project
-      ? canonicalJson(content.cvPdfFingerprints) !== canonicalJson(currentPdfs)
+      ? !combined &&
+        canonicalJson(content.cvPdfFingerprints) !== canonicalJson(currentPdfs)
       : content.sourceSha256 === null ||
         content.printTemplateVersion !==
           bundles[0].input.printTemplateVersion ||
@@ -121,6 +83,44 @@ async function verifyCandidate(candidate: CandidateReceipt) {
   )
     throw new Error("The selected inputs differ from the editorial candidate.");
   return currentPdfs;
+}
+
+async function verifyCandidate(candidate: CandidateReceipt) {
+  if ("members" in candidate.content) {
+    const { content } = candidate;
+    const root = process.cwd();
+    const manifest = await readRegular(root, "content/sources.yaml");
+    const approved = new Set(
+      parseManifest(manifest.toString())
+        .sources.filter(isPublicApproved)
+        .map(({ path }) => path),
+    );
+    const paths = content.members.map(candidatePath);
+    if (
+      paths.length !== new Set(paths).size ||
+      content.members.some(
+        ({ content }, index) =>
+          !content.sourceSha256 || !approved.has(paths[index]),
+      ) ||
+      byteHash(canonicalJson(content)) !== candidate.id ||
+      byteHash(manifest) !== content.manifestSha256 ||
+      byteHash(await readRegular(root, "release/pdfs/pdf-manifest.json")) !==
+        content.pdfManifestSha256
+    )
+      throw new Error("The combined publication inputs changed.");
+    const fingerprints = await Promise.all(
+      content.members.map((member) => verifyMember(member, true)),
+    );
+    if (
+      fingerprints.some(
+        (current) =>
+          canonicalJson(current) !== canonicalJson(content.cvPdfFingerprints),
+      )
+    )
+      throw new Error("The combined PDF inputs changed.");
+    return content.cvPdfFingerprints;
+  }
+  return verifyMember(candidate as IndividualCandidate, false);
 }
 
 async function main() {
@@ -153,7 +153,10 @@ async function main() {
         : undefined;
     return {
       candidate,
-      reviewed_pdf_manifest_sha256: pdfReview?.receipt.manifestSha256 ?? null,
+      reviewed_pdf_manifest_sha256:
+        "members" in candidate.content
+          ? candidate.content.pdfManifestSha256
+          : (pdfReview?.receipt.manifestSha256 ?? null),
       editorialApproval: {
         candidateId: candidate.id,
         sha256: byteHash(canonicalJson(records.editorialApproval)),

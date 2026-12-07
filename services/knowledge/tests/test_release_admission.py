@@ -306,3 +306,101 @@ def exercise_isolated(root, harness, workspace, initial):
                               added_documents=len(added_snapshot[1]), provider_requests=fake.request_count,
                               preserved_ready_snapshots=2, rolled_back_attempts=2, reconciled_commits=1,
                               zero_request_ready_reuse=True, durable_withdrawal=True)), flush=True)
+
+
+def test_combined_decisions_and_pdf_bytes_are_bound(fixture_root, tmp_path, monkeypatch):
+    editorial_files(fixture_root)
+    monkeypatch.setattr(cli, 'translation_inputs', lambda root: TRANSLATIONS)
+    paths = ('content/cv.md', 'content/courses/synthetic-course.md')
+    members = []
+    for index, path in enumerate(paths):
+        member = tmp_path / f'member-{index}'
+        editorial(fixture_root, member, path)
+        members.append(cli.private_json(member / 'candidate.json')[0])
+    directory = tmp_path / 'combined'
+    directory.mkdir(mode=0o700)
+    pdf_root = fixture_root / 'release/pdfs'
+    pdf_root.mkdir(parents=True)
+    pdfs = {}
+    for locale in cli.LOCALES:
+        name = f'cv-{locale}.pdf'
+        (pdf_root / name).write_bytes(locale.encode())
+        pdfs[locale] = dict(filename=name, artifactSha256=cli.sha256(locale.encode()))
+    pdf = pdf_root / 'pdf-manifest.json'
+    pdf.write_text(json.dumps(dict(locales=pdfs)))
+    content = dict(domain='combined-editorial-candidate-v1', synthetic=False, canonicalJsonVersion=1,
+                   members=members, manifestSha256=members[0]['content']['manifestSha256'],
+                   cvPdfFingerprints={locale: 'c'*64 for locale in cli.LOCALES},
+                   pdfManifestSha256=cli.sha256(pdf.read_bytes()))
+    candidate = content_hash(content)
+    private(directory / 'candidate.json', dict(id=candidate, content=content))
+    decisions = dict(editorialApproval=dict(candidateId=candidate, evidence='Combined review'),
+                     releaseAuthorization=dict(candidateId=members[0]['id'], evidence='Single source only'))
+    private(directory / 'decision.json', decisions)
+    with pytest.raises(IndexingError):
+        cli.editorial_inputs(fixture_root, directory, candidate, approved_for_release=True)
+    decisions['releaseAuthorization']['candidateId'] = candidate
+    private(directory / 'decision.json', decisions)
+    inputs = cli.editorial_inputs(fixture_root, directory, candidate, approved_for_release=True)
+    assert inputs.reviewed_paths == paths
+    (pdf_root / pdfs['it-IT']['filename']).write_bytes(b'different bytes')
+    with pytest.raises(IndexingError):
+        inputs.check_current()
+
+
+def test_explicit_transition_keeps_old_release_and_restores_incremental_reuse(fixture_root, monkeypatch):
+    from copy import deepcopy
+    from knowledge import chunker, embeddings
+    from knowledge.corpus_store import MemoryCorpusStore
+    from knowledge.fake_embeddings import FakeEmbeddingProvider
+    from knowledge.indexer import embed_preparation, persist_preparation, rehearse_index
+    from knowledge.release_admission import plan_admission
+
+    store = MemoryCorpusStore()
+    monkeypatch.setattr(store, 'last_admitted_attempt', lambda: None, raising=False)
+    monkeypatch.setattr(store, 'source_authority', lambda: {
+        key: dict(source_path=value['path'], kind=value['source_type'], status=value['status'], visibility=value['visibility'])
+        for key, value in store.sources.items()
+    }, raising=False)
+    monkeypatch.setattr(store, 'revision_authority', lambda: {}, raising=False)
+    original = rehearse_index(fixture_root, store, FakeEmbeddingProvider())
+    old_release = deepcopy(store.find_release(original['release_id']))
+    old_members = deepcopy(store.find_members(original['release_id']))
+    old_vectors = deepcopy(store.document_chunks)
+
+    cv = fixture_root / 'content/cv.md'
+    course = fixture_root / 'content/courses/synthetic-course.md'
+    cv.write_text(cv.read_text().replace('Café.', 'Synthetic CV correction. Café.'))
+    course.write_text(course.read_text().replace('## Syllabus', '## Revised syllabus'))
+    monkeypatch.setattr(embeddings, 'preprocessing_fingerprint', lambda: 'a'*64)
+    monkeypatch.setattr(chunker, 'preprocessing_fingerprint', lambda: 'a'*64)
+    changed = prepare_corpus(fixture_root)
+    provider = FakeEmbeddingProvider()
+    paths = ('content/cv.md', 'content/courses/synthetic-course.md')
+    with pytest.raises(IndexingError):
+        plan_admission(changed, store, provider, candidate_id='b'*64, reviewed_paths=paths)
+    with pytest.raises(IndexingError):
+        plan_admission(changed, store, provider, candidate_id='b'*64, reviewed_paths=paths[:1],
+                       allow_fingerprint_transition=True)
+    plan = plan_admission(changed, store, provider, candidate_id='b'*64, reviewed_paths=paths,
+                          allow_fingerprint_transition=True)
+    assert plan.workload.summary['fingerprint_transition'] == {
+        'previous': old_release['embedding_fingerprint'], 'target': provider.fingerprint,
+    }
+    assert plan.workload.summary['recompute_vectors'] == changed.release.manifest.counts.chunks
+    assert not plan.workload.reused_vectors
+    vectors, _ = embed_preparation(changed, provider, plan.workload)
+    store.begin_release(changed.release)
+    with store.preparation():
+        persist_preparation(changed, store, vectors)
+    from knowledge.releases import ReleaseManifest
+    store.validate_complete(ReleaseManifest(release_id=old_release['id'], manifest=old_release['manifest']))
+    assert store.find_release(original['release_id']) == old_release
+    assert store.find_members(original['release_id']) == old_members
+    assert all(store.document_chunks[key] == row for key, row in old_vectors.items())
+    cv.write_text(cv.read_text().replace('Synthetic CV correction.', 'Second CV correction.'))
+    subsequent = plan_admission(prepare_corpus(fixture_root), store, FakeEmbeddingProvider(),
+                                candidate_id='c'*64, reviewed_paths=paths[:1])
+    assert subsequent.workload.summary['recompute_vectors'] == 1
+    assert subsequent.workload.summary['reusable_vectors'] > 0
+    assert 'fingerprint_transition' not in subsequent.workload.summary

@@ -175,9 +175,13 @@ class MemoryCorpusStore:
             documents.append(document)
             chunks.extend(actual)
         # Reuse existing full hash/provenance/group/vector relational validation.
-        from .embeddings import embedding_space
-        from .tokenizer import LocalTokenizer
-        validate_storage_fixture(dict(space=embedding_space(LocalTokenizer()).model_dump(), sources=sources,
+        from .embedding_models import EmbeddingSpace
+        # A retained corpus is validated in its recorded space, including during
+        # rollback after a preprocessing transition. The fixed adapter profile
+        # must still reproduce its exact fingerprint.
+        space = EmbeddingSpace(tokenizer_fingerprint=release.manifest.tokenizer_fingerprint,
+                               preprocessing_fingerprint=release.manifest.preprocessing_fingerprint)
+        validate_storage_fixture(dict(space=space.model_dump(), sources=sources,
             documents=documents, document_chunks=chunks, corpus_releases=[stored], corpus_release_documents=members))
 
     def mark_ready(self, release):
