@@ -30,7 +30,7 @@ import { printTemplateVersion } from "../../lib/cv/print-template.ts";
 // This suite isolates orchestration and publication using synthetic approved-input
 // boundaries. Real validators, parser tests and real-browser smokes remain separate.
 vi.mock("../../lib/cv/translation-files.ts", () => ({
-  approvedCv: async () => ({ contentHash: "a".repeat(64) }),
+  approvedCv: async () => ({ contentHash: "a".repeat(64), projects: [] }),
   readBundle: async (locale: string) => ({
     locale,
     translationHash: "b".repeat(64),
@@ -38,6 +38,7 @@ vi.mock("../../lib/cv/translation-files.ts", () => ({
       meta: { name: "Synthetic", headline: "Synthetic", links: [] },
       sections: [],
       experiences: [],
+      projects: [],
     },
   }),
 }));
