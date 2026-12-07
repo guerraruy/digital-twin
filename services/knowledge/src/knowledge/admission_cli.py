@@ -29,6 +29,16 @@ MIGRATION = 'supabase/migrations/20261204000100_release_admission.sql'
 WITHDRAWAL_MIGRATION = 'supabase/migrations/20261204000200_revision_withdrawals.sql'
 LOCALES = ('en-US', 'it-IT', 'pt-BR')
 PROJECT_ROOT = db.ROOT
+CUTOVER_FENCE = 'routine-cutover.json'
+
+
+def check_cutover_fence(directory, mode):
+    """Keep local writer operations serialized even if the polling process exits."""
+    path = directory / CUTOVER_FENCE
+    if path.exists():
+        permit, _ = private_json(path)
+        if mode == 'admit' or datetime.now(timezone.utc).timestamp() < permit['expires_at']:
+            raise IndexingError()
 
 
 def sha256(data):
@@ -184,19 +194,25 @@ def editorial_inputs(root, directory, candidate_id, *, approved_for_release):
     return inputs
 
 
-def run(root, access_file, mode):
-    if root.resolve() != PROJECT_ROOT:
+def run(root, access_file, mode, *, publication_workspace=None, prepared=None,
+        credential_directory=None, publication_guard=None):
+    if root.resolve() != PROJECT_ROOT and (
+            publication_workspace is None or mode not in {'admit', 'reconcile'}):
         raise IndexingError()
     db.reject_environment(dict(os.environ))
     access_file = Path(access_file)
     directory = access_file.parent
+    editorial_directory = publication_workspace or directory
+    credentials = credential_directory or directory
     schema = {'admission-review': ReviewAccess, 'admit': ReleaseAuthorization, 'reconcile': ReconciliationAccess,
               'withdraw': WithdrawalAccess, 'rollback-check': RollbackAccess}[mode]
     access, access_hash = read_access(access_file, schema)
-    receipt_file = directory/'database-receipt.json'
+    receipt_file = credentials/'database-receipt.json'
     receipt, receipt_hash = hosted_database.read_receipt(receipt_file)
 
     def guard():
+        if publication_guard is not None:
+            publication_guard()
         if (read_access(access_file, schema)[1] != access_hash or access.target_receipt_sha256 != receipt_hash
                 or hosted_database.read_receipt(receipt_file)[1] != receipt_hash or access.code_sha256 != admission_code_hashes()):
             raise IndexingError()
@@ -216,9 +232,11 @@ def run(root, access_file, mode):
                 'supabase_url': getattr(receipt, 'origin', None),
                 'authority_sha256': authority_hash(store.source_authority(), store.revision_authority())}
 
-    with hosted_database.connect(receipt, directory, guard, require_admission=True) as connection:
+    with hosted_database.connect(receipt, credentials, guard, require_admission=True) as connection:
         store = PostgresCorpusStore(connection, authorization_check=guard)
         with store.admission_lock():
+            if mode in {'admit', 'withdraw'}:
+                check_cutover_fence(credentials, mode)
             if mode == 'withdraw':
                 return withdraw(store, source_id=access.source_id, kind=access.kind,
                                 expected_withdrawal_id=access.expected_withdrawal_id,
@@ -228,25 +246,25 @@ def run(root, access_file, mode):
                                       supabase_url=getattr(receipt, 'origin', None))
             if mode == 'reconcile':
                 def verified_release():
-                    inputs = editorial_inputs(root, directory, original.binding.candidate_id, approved_for_release=True)
-                    prepared = prepare_corpus(root)
+                    inputs = editorial_inputs(root, editorial_directory, original.binding.candidate_id, approved_for_release=True)
+                    selected = prepared or prepare_corpus(root)
                     if (inputs.decision_sha256 != original.decision_sha256
-                            or content_hash(prepared.snapshot) != original.binding.snapshot_sha256):
+                            or content_hash(selected.snapshot) != original.binding.snapshot_sha256):
                         raise IndexingError()
 
                     def check_current():
                         guard()
                         inputs.check_current()
-                        prepared.check_current()
+                        selected.check_current()
 
-                    return prepared.release, check_current
+                    return selected.release, check_current
 
                 return ready_output(reconcile(store, original.binding, attempt_id=access.attempt_id,
                                  authorization_hash=original_hash, verified_release=verified_release), original.decision_sha256)
 
             candidate_id = access.candidate_id if mode == 'admission-review' else access.binding.candidate_id
-            inputs = editorial_inputs(root, directory, candidate_id, approved_for_release=mode == 'admit')
-            prepared = prepare_corpus(root)
+            inputs = editorial_inputs(root, editorial_directory, candidate_id, approved_for_release=mode == 'admit')
+            prepared = prepared or prepare_corpus(root)
             plan = plan_admission(prepared, store, VoyageEmbeddingProvider(), candidate_id=candidate_id,
                                   reviewed_path=inputs.reviewed_path)
             workload = plan.workload.summary
@@ -266,7 +284,7 @@ def run(root, access_file, mode):
                     or workload['requests'] > access.max_requests or workload['input_tokens'] > access.max_input_tokens
                     or max_cost > access.max_cost_nanodollars):
                 raise IndexingError()
-            provider = VoyageEmbeddingProvider(transport=ApprovedTransport(directory, prepared, workload, check_current))
+            provider = VoyageEmbeddingProvider(transport=ApprovedTransport(credentials, prepared, workload, check_current))
             return ready_output(admit(
                 plan, store, provider, attempt_id=access.attempt_id, authorization_hash=access_hash,
                 reviewed_path=inputs.reviewed_path, check_current=check_current,

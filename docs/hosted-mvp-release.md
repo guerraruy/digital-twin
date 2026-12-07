@@ -9,8 +9,122 @@ authentication. The corrected chat-disabled fallback
 See the [public verification record](verification/M1-19.md#public-release-verification-and-owner-acceptance)
 for the checks, known gaps and owner acceptance.
 
+## Routine publication (M2-13)
+
+For an ordinary CV or course edit, the owner requests the change, reviews the
+exact private handoff and says **“I approve this revision. Publish it.”** The
+handoff combines the localized pages, diff, three CV PDFs when applicable,
+candidate ID and publication-review digest. It shows the ready baseline and
+expected corpus, incremental reuse, maximum Voyage requests and tokens,
+conservative estimated cost, preserved chat mode, prior eligible deployment,
+and any remaining operator action.
+
+Run this from the reviewed checkout at protected `main`, using the existing
+pinned Python 3.14.5 environment with the installed `knowledge` package pointing
+to that checkout. Keep the approved Node modules, pinned local tokenizer and
+PDF inspection environment available. Use canonical absolute paths to owner-only
+directories. The profile contains the existing hosted database receipt, CA and
+scoped writer passfile. The previous archive must be the receipt-bound M2
+deployment currently serving the apex. Store the profile on durable owner
+storage because new archives are retained under `release-archives/` there.
+
+```sh
+"$RAG_PY" -B scripts/publish-content.py review "$REVIEW_DIR" \
+  --profile "$OWNER_PROFILE" --previous-archive "$PREVIOUS_ARCHIVE"
+```
+
+Select the existing recovery archive once with `--previous-archive`. After a
+verified publication, the coordinator records the new archive for subsequent
+reviews. A continuation uses the archive bound to its original review.
+
+The review selects the exact snapshot in a private checkout, reads the scoped
+store and records `publication-review.json`. Its owner-dispatched inspection
+records only release evidence from read-only Vercel operations. Use an existing
+permitted owner GitHub identity with the equivalent of repository Contents write,
+Pull requests write and Actions write. Supply `GH_TOKEN`, `SUPABASE_URL`,
+`SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_RUNTIME_TOKEN` through the authorized
+owner environment. Keep them out of shell history, chat, Git and the review folder.
+Keep `VERCEL_TOKEN` in the protected `mvp-release` environment for inspection,
+staging and cutover. The database writer and its target receipt stay owner-local.
+Use the same profile when admitting or withdrawing through the standalone
+operator commands. Set up access once through the existing credential mechanisms
+and maintain it under the normal renewal policy. The profile and environment
+grant no authority to broaden scopes or transfer credentials.
+
+When the reviewed workload needs Voyage, the owner profile also needs the
+existing `voyage.key` and a private `voyage-readiness.json` with
+`model: "voyage-context-4"`, `nanodollars_per_token: 120`,
+`valid_until` (ISO timestamp) and `terms_quota_and_price_evidence` (a concise
+reference to current, account-specific checks). Use the existing decision on
+provider processing and the approved account. The estimate uses its bounded
+billable-token ceiling at the reviewed rate. Keep contractual, privacy and
+audience findings open. A zero-request plan needs neither provider file.
+
+After the owner approves, update both existing decision entries in the private
+`decision.json`. Set each `candidateId` to the reviewed ID and each `evidence`
+to the actual approval message reference followed by
+` | publication-review-sha256:<review digest>`. One message can supply both
+references. Keep the text private. Run the same command with `publish` instead
+of `review`. Approved publication covers the bounded provider work, guarded
+admission, release-safe Git branch and PR, protected merge, exact main dispatch,
+staging and eligible cutover. Generated commit and deployment IDs are verified
+against the handoff automatically.
+
+The coordinator retains the ready admission, protected build and staging
+receipts, prebuilt archive and three packaged PDF files. It checks the current
+apex and the previous eligible recovery target before routing. The fresh
+withdrawal check and the existing archive eligibility gate precede promotion.
+Public read-back checks the exact deployment, localized pages, citation
+anchors, actual PDF digests and private route denial. It makes no chat request.
+
+**Automatic cutover.** Immediately after staged artifact and withdrawal checks,
+the coordinator dispatches `promote` using the existing protected environment.
+The short-lived dispatch binds the reviewed candidate, exact main revision,
+successful staging attempt, staging and release evidence, previous deployment,
+and eligible authority. The runner rechecks the old and new eligible corpora
+using the restricted RPC and verifies the unchanged staging and protection
+settings before requesting promotion of the exact production deployment. The
+workflow rejects expired write authorization and reruns of a promotion job.
+
+If Vercel flips automatic domain assignment from false to true, the protected
+runner can restore that field alone. It first verifies Vercel's successful
+promotion status for the exact authorized deployment and the expected previous
+deployment. The apex and Vercel production target must agree, and the
+other release-relevant configuration matches the protected staging baseline.
+It reads back project settings, routing and generated-host protection. The
+owner-local coordinator then verifies the live pages and PDFs. The protected
+token supported inspection and staging in M2-12. Verify its promotion permission
+and any required project-update permission during the next genuine approved
+publication. There is no separate per-release dashboard step when those
+capabilities work. An actual platform reviewer gate, if added, still applies.
+[Vercel promotion](https://vercel.com/docs/rest-api/projects/point-production-traffic-to-a-given-deployment) ·
+[Project update](https://vercel.com/docs/rest-api/projects/update-an-existing-project) ·
+[Reported API behavior](https://github.com/vercel/vercel/issues/15095)
+
+**Continuation.** Keep the original review directory and run the same
+`publish` command after an interruption. It reuses the admitted corpus and
+verified staged archive. It observes the original cutover run or uses protected
+read-only reconciliation after failure. The original promotion request and a
+failed settings repair are never blindly replayed. An unresolved attempt retains
+`routine-cutover.json` in the owner profile. Before clearing it in recovery,
+resolve the exact Actions attempt and Vercel outcome, including any queued
+provider operation, and verify that the current deployment and settings are
+eligible. A confirmed terminal permission failure, a flag that remains changed,
+or ambiguous routing needs operator intervention. A live authorization also
+fences writer work if the owner-local process is interrupted. For urgent
+withdrawal, stop the pending cutover and coordinate the exact Vercel state
+through the existing urgent procedure. The writer can revoke after the short
+authorization expires.
+
+Withdrawals, changed reviewed material, exceeded bounds and drift in protected
+main, permissions or publication authority stop the affected operation. Use the
+existing procedures below for operator recovery, protected-only rehearsal or
+explicit withdrawal. Where tool or credential custody requires owner execution,
+run the same command in the existing authorized owner-local environment.
+
 ## Routine coordinated publishing (M2-10)
 
+The following is the operator fallback and historical M2-10 path.
 Stage A implements the workflow and rehearses it offline. Use the
 [Stage B readiness checklist](verification/M2-10.md#stage-b-readiness) before
 any hosted action. The M1 sections below retain the original launch evidence

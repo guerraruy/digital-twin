@@ -35,6 +35,19 @@ See the [isolated verification](verification/M2-01.md).
 
 ## Guarded release admission (M2-02)
 
+For [routine M2-13 publication](hosted-mvp-release.md#routine-publication-m2-13),
+the owner-local coordinator uses the existing store, advisory lock and exact
+admission capabilities. It computes the bounded workload before editorial
+approval and re-plans under the lock before provider work. Keep the writer and
+any provider key in the owner profile. Continue to use the commands below for
+explicit withdrawal, manual fallback and uncertain outcomes that need operator
+reconciliation.
+Use the same owner database profile for writes. During protected cutover the
+local coordinator holds the advisory lock and retains a short-lived routing
+authorization in that profile. An interrupted or uncertain cutover blocks
+a subsequent admission until reconciled. Follow the urgent withdrawal
+procedure for coordinated recovery if a cutover is pending.
+
 The operator reviews one CV or course candidate per admission. Keep the
 private `candidate.json` and `decision.json` from the editorial workflow and
 select the exact reviewed inputs in the checkout. The indexer rederives the

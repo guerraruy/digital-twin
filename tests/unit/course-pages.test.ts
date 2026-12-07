@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { execFileSync } from "node:child_process";
 import { createTranslator } from "next-intl";
 import { CourseDetail } from "../../components/courses/CoursePages";
 import { getCourseLabels } from "../../lib/courses/labels";
@@ -49,8 +50,30 @@ afterEach(async () => {
   );
 });
 const slug = "ai-engineer-core-track-llm-engineering";
+const acceptedCourseRevision = "121720cbfd2b1b79956f2b3fc641b5ef26565518";
+
+async function useAcceptedCourse() {
+  const root = await mkdtemp(join(tmpdir(), "digital-twin-course-baseline-"));
+  roots.push(root);
+  await mkdir(join(root, "content/courses"), { recursive: true });
+  for (const path of [
+    "content/sources.yaml",
+    "content/cv.md",
+    `content/courses/${slug}.md`,
+  ])
+    await writeFile(
+      join(root, path),
+      execFileSync("git", ["show", `${acceptedCourseRevision}:${path}`]),
+    );
+  const resolve = manifest.resolvePublicSources;
+  vi.spyOn(manifest, "resolvePublicSources").mockImplementation(() =>
+    resolve(root),
+  );
+}
+
 for (const locale of locales)
   it(`${locale}: approved listing/detail, eight ordered stable anchors, source facts and honest empty states`, async () => {
+    await useAcceptedCourse();
     const [course] = await getPublicCourses();
     const list = renderToStaticMarkup(
       await Listing({ params: Promise.resolve({ locale }) }),
@@ -119,6 +142,11 @@ for (const locale of locales)
     ).toBe(`/${locale}/courses/${slug}`);
     expect(await generateStaticParams()).toEqual([{ slug }]);
   });
+it("the current static route inventory matches every approved course", async () => {
+  expect(await generateStaticParams()).toEqual(
+    (await getPublicCourses()).map(({ meta }) => ({ slug: meta.slug })),
+  );
+});
 for (const slug of [
   "missing",
   "_template",

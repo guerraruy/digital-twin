@@ -111,11 +111,11 @@ def test_new_schemas_and_result_validation(provider, fixture_root):
                            vector=[value] * 1024, usage=Usage(request_count=1, total_tokens=1, local_input_tokens=1))
 
 
-def test_current_corpus_exact_mapping_and_preservation(provider):
-    before = chunk_sources(ROOT)
+def test_accepted_corpus_exact_mapping_and_preservation(provider, accepted_corpus):
+    before = chunk_sources(accepted_corpus)
     raw = canonical_json(before) + '\n'
     assert hashlib.sha256(raw.encode()).hexdigest() == '049d3ec114aac8ced7b6794dcdaea2c06403b3f1ea568335e36526928101b2f1'
-    artifact, result = embed_approved_sources(ROOT, provider)
+    artifact, result = embed_approved_sources(accepted_corpus, provider)
     assert artifact == before
     assert len(artifact['chunks']) == len(result.chunks) == 33
     assert len(artifact['groups']) == 25
@@ -135,7 +135,7 @@ def test_current_corpus_exact_mapping_and_preservation(provider):
     assert payload == {'inputs': [['Quali argomenti offre il corso?']], 'model': 'voyage-context-4',
                        'input_type': 'query', 'output_dimension': 1024, 'output_dtype': 'float', 'enable_auto_chunking': False}
     assert limits == {'timeout': 20, 'max_bytes': 8388608}
-    assert canonical_json(chunk_sources(ROOT)) + '\n' == raw
+    assert canonical_json(chunk_sources(accepted_corpus)) + '\n' == raw
 
 
 def test_batching_never_splits_group(tokenizer, fixture_root):

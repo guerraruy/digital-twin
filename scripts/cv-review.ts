@@ -2,7 +2,6 @@ import { realpath, rm } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { ContentValidationError } from "../lib/content/validation.ts";
 import { TranslationValidationError } from "../lib/cv/localize.ts";
-import { canonicalJson } from "../lib/cv/normalize.ts";
 import { printTemplateVersion } from "../lib/cv/print-template.ts";
 import { readAllBundles } from "../lib/cv/translation-files.ts";
 import { translationReview } from "../lib/cv/translation-review.ts";
@@ -22,7 +21,6 @@ import {
 import {
   editorInput,
   makeWorkspace,
-  openWorkspace,
   presentationFiles,
   presentationIdentity,
   readPrivateJson,
@@ -32,18 +30,9 @@ import {
   writePrivate,
 } from "./cv-review/workspace.ts";
 
-const sourcePaths = {
-  beforeCv: "before/cv.md",
-  beforeManifest: "before/sources.yaml",
-  cv: "proposed/cv.md",
-  manifest: "proposed/sources.yaml",
-};
+import { filesReceipt, loadReview, sourcePaths } from "./cv-review/snapshot.ts";
+
 const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
-const filesReceipt = ({ id, content, baselineSha256 }: Candidate) => ({
-  id,
-  content,
-  baselineSha256,
-});
 const indent = (value: string) =>
   value
     .split("\n")
@@ -177,42 +166,6 @@ function handoff(
     `Reopen: npm run cv:review -- open "${workspace}" --port ${port}`,
     "",
   ].join("\n");
-}
-
-async function loadReview(root: string, path: string) {
-  const workspace = await openWorkspace(root, path);
-  const stored = (await readPrivateJson(workspace, "inputs.json")) as Record<
-    string,
-    unknown
-  >;
-  const source = async (path: string) =>
-    (await readRegular(workspace, path)).toString("utf8");
-  const inputs = inputsSchema.parse({
-    baseline: {
-      cv: await source(sourcePaths.beforeCv),
-      manifest: await source(sourcePaths.beforeManifest),
-      bundles: stored.bundles,
-    },
-    cv: await source(sourcePaths.cv),
-    manifest: await source(sourcePaths.manifest),
-    edits: stored.edits,
-    summary: stored.summary,
-    synthetic: stored.synthetic,
-    printTemplateVersion: stored.printTemplateVersion,
-  });
-  const withPdfs = stored.pdfReview === true;
-  const files = await presentationFiles(
-    `${workspace}/presentation`,
-    withPdfs,
-    stored.pdfDownload === true,
-  );
-  const candidate = prepareCandidate(inputs, presentationIdentity(files));
-  const receipt = await readPrivateJson(workspace, "candidate.json");
-  if (canonicalJson(receipt) !== canonicalJson(filesReceipt(candidate)))
-    throw new Error(
-      "Review snapshot changed. Prepare and review a new candidate.",
-    );
-  return { workspace, inputs, files, candidate, withPdfs };
 }
 
 async function main() {

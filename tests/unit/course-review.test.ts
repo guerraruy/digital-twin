@@ -6,6 +6,7 @@ import { printTemplateVersion } from "../../lib/cv/print-template.ts";
 import { readAllBundles } from "../../lib/cv/translation-files.ts";
 import { parseManifest } from "../../lib/rag/manifest.ts";
 import {
+  baselineCoursePaths,
   coursePath,
   courseReviewSettings,
   defaultCourseManifest,
@@ -33,9 +34,14 @@ const simulatedPublicManifest = draftManifest.replace(
 const baseline = {
   cv: await readFile("content/cv.md", "utf8"),
   beforeManifest: originalManifest,
-  beforeCourses: {
-    [originalCourse.path]: await readFile(originalCourse.path, "utf8"),
-  },
+  beforeCourses: Object.fromEntries(
+    await Promise.all(
+      baselineCoursePaths(originalManifest, slug).map(async (path) => [
+        path,
+        await readFile(path, "utf8"),
+      ]),
+    ),
+  ),
 };
 const settings = courseReviewSettings.parse({
   slug,
@@ -60,7 +66,7 @@ describe("private course review", () => {
       visibility: "private",
       status: "draft",
     });
-    expect(candidate.courses.at(-1)?.meta.slug).toBe(slug);
+    expect(candidate.courses.some(({ meta }) => meta.slug === slug)).toBe(true);
     expect(candidate.content.cvPdfFingerprints).toEqual(
       Object.fromEntries(
         pdfs.map(({ input }) => [input.locale, pdfInputHash(input)]),
@@ -135,7 +141,13 @@ describe("private course review", () => {
     };
     const manifests = [
       defaultCourseManifest(originalManifest, originalCourse.path, null),
-      originalManifest.replace(/status: approved\s*$/, "status: revoked\n"),
+      JSON.stringify({
+        sources: parseManifest(originalManifest).sources.map((entry) =>
+          entry.id === originalCourse.id
+            ? { ...entry, status: "revoked" }
+            : entry,
+        ),
+      }),
     ];
     for (const manifest of manifests) {
       const candidate = prepareCourseCandidate(
