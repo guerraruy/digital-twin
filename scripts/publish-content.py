@@ -349,7 +349,12 @@ class Publication:
             require(merged["merged"], "GitHub refused the protected merge")
             pr = hosted.pr_for(branch, commit)
         require(pr and pr["merged"], "GitHub has not confirmed the exact merge")
-        revision = pr["merge_commit_sha"]
+        revision = pr.get("merge_commit_sha")
+        if revision is None:
+            revision = hosted.main_head()
+            associated = hosted.github(f"/commits/{revision}/pulls")
+            require(any(item["number"] == pr["number"] for item in associated),
+                    "GitHub has not associated the current main revision with the exact pull request")
         observed = hosted.github(f"/git/commits/{revision}")
         require(hosted.main_head() == revision and observed["tree"]["sha"] == self.state["tree"]
                 and [parent["sha"] for parent in observed["parents"]] == [report["base"], commit],
