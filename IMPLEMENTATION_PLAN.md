@@ -231,6 +231,17 @@ superseding approval. Record no secrets.
 | D10 — October 19, 2026 M0-02 dependency approval/setup | **Explicitly approved by owner** after D09: project-local `zod@4.6.7`, `yaml@2.9.1`, `mdast-util-from-markdown@2.1.0`, `vitest@5.0.5`, `vite@8.3.4` and their ordinary required transitive/platform dependencies; lifecycle scripts disabled, pinned Node 22.23.3/npm 10.9.9. No additional dependency, external account, paid API or publication approval. | Installed exact runtime parser/schema dependencies and development-only Vitest/Vite; strict-engine clean locked install passed (409 packages). Full dependency-tree check passed; no existing locked versions/integrities/resolved URLs changed. The resolved graph adds 85 package paths including platform variants, with only dependency-classification changes to four existing entries. Reviewed scripts; lifecycle scripts remained disabled. Production audit: exit 0, zero findings. Full audit: exit 1, same five D08 development-only entries; **no new findings**, no waiver or expanded D08 scope. Existing lint/Next configuration unchanged. Actual minimal parser/CLI and 72 tests pass; type/lint/format/build and schema generation pass. See [M0-02 verification](docs/verification/M0-02.md) for exact commands, versions, review and limitations. T07/T08 reused; T15 bundled testing guidance consulted; no applicable Skill execution or new MCP/plugin. |
 | D11 — October 19, 2026 M0-03 checkpoint | Owner authorizes M0-03 implementation only. Existing D07/D10-approved tools suffice within unchanged scope; no new setup or approval required. | T01/T07/T08 reused; T15 Next 16.4.2 bundled testing guidance consulted, T14 not applicable to non-React code. Runtime/direct versions verified; dependency lock and lint/Next configuration unchanged. Course/source contracts, template, schemas and CLI implemented and verified; [report](docs/verification/M0-03.md) and checkpoint below. Deferred tools remain inactive. |
 
+### M2-10 Session Pooler and public repository checkpoint
+
+The owner selected Supabase Session Pooler for IPv4 and accepted the local
+implementation, public-repository review and recovery archive retention on
+December 7, 2026. Reused T21 and T22, the
+existing Psycopg and pytest installation, Git, and read-only GitHub access
+for the connector tests, repository review and authorized archive retention.
+No new tool setup is required. Hosted writer validation, database changes,
+repository visibility, protections and release execution have separate owner
+approval gates. [Stage B checkpoint](docs/verification/M2-10.md#stage-b-operational-blocker-follow-up)
+
 ### M2-09 private PDF review tooling checkpoint
 
 December 4, 2026. Reused the approved T14 React guidance, T15 bundled Next.js
@@ -4914,6 +4925,7 @@ The following checkpoint states are historical and superseded by D57.
 
 - **Stage A evidence and tooling checkpoint** — Reused T21 and T22, the locked Node/npm and retained Python 3.14.5 environment, the existing owner capabilities, protected Actions job and pinned Vercel CLI. Reviewed the documented deploy metadata, alias API and Supabase direct TLS connection against the changed boundary. No new tool or connection was proposed or activated. The local rehearsal exercises exact bindings, PDF reuse, staging denials and continued withdrawal enforcement. The required hosted gates and operational rehearsal remain pending. [Verification and Stage B checklist](docs/verification/M2-10.md)
 - **Stage A owner acceptance** — On December 4, 2026, the owner accepted the local implementation and offline verification and authorized the scoped commit and ordinary validation push. This accepts the technical checkpoint only. Preserve the 20-row filtered read-back limit and check exact partition coverage in the separately authorized Stage B preflight. All hosted prerequisites and M2-10 release acceptance remain open. [Acceptance and pre-push review](docs/verification/M2-10.md#owner-acceptance-and-pre-push-review)
+- **Stage B local checkpoint acceptance** — On December 7, 2026, the owner accepted the Session Pooler implementation, the focused public-repository review and the retained release archives. Public repository configuration and the exact-revision PR handoff are documented for future owner action. Hosted writer verification and the protected release rehearsal remain pending. [Stage B checkpoint](docs/verification/M2-10.md#stage-b-operational-blocker-follow-up)
 
 #### M2-11 — Integrate and verify the CV, course and publishing Skills
 

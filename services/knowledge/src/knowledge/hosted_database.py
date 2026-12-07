@@ -17,6 +17,12 @@ from .models import Digest
 from .validation import StrictModel
 
 
+SESSION_TIMEOUTS = """select
+    pg_catalog.set_config('statement_timeout', '30s', false),
+    pg_catalog.set_config('lock_timeout', '3s', false),
+    pg_catalog.set_config('idle_in_transaction_session_timeout', '30s', false)"""
+
+
 class HostedReceipt(StrictModel):
     version: Literal[1]
     scope: Literal['M2-hosted-corpus']
@@ -25,10 +31,19 @@ class HostedReceipt(StrictModel):
     ca_sha256: Digest
     server_version_num: str = Field(pattern=r'^1[6-9][0-9]{4}$')
     vector_version: str = Field(pattern=r'^0\.[0-9]+\.[0-9]+$')
+    session_pooler_host: str | None = Field(
+        default=None, pattern=r'^aws-[0-9]+-[a-z0-9-]+\.pooler\.supabase\.com$', max_length=100
+    )
 
     @property
     def host(self):
-        return f'db.{self.project_ref}.supabase.co'
+        return self.session_pooler_host or f'db.{self.project_ref}.supabase.co'
+
+    @property
+    def connection_user(self):
+        if self.session_pooler_host is not None:
+            return f'{self.login}.{self.project_ref}'
+        return self.login
 
     @property
     def origin(self):
@@ -61,18 +76,21 @@ def connect(receipt, directory, guard, *, require_admission):
     if hashlib.sha256(own.read_private(ca)).hexdigest() != receipt.ca_sha256:
         raise IsolationError()
     passfile = directory/'indexer.pgpass'
-    prefix = f'{receipt.host}:5432:postgres:{receipt.login}:'
+    prefix = f'{receipt.host}:5432:postgres:{receipt.connection_user}:'
     secret = own.read_private(passfile).decode('ascii').removesuffix('\n')
     if not secret.startswith(prefix) or not re.fullmatch('[a-f0-9]{64}', secret[len(prefix):]):
         raise IsolationError()
 
-    with psycopg.connect(host=receipt.host, port=5432, dbname='postgres', user=receipt.login,
+    with psycopg.connect(host=receipt.host, port=5432, dbname='postgres', user=receipt.connection_user,
                          passfile=str(passfile), sslrootcert=str(ca), sslmode='verify-full',
                          gssencmode='disable', require_auth='scram-sha-256', connect_timeout=5,
                          autocommit=True, prepare_threshold=None,
-                         application_name='digital-twin-owner-publication',
-                         options='-c statement_timeout=30000 -c lock_timeout=3000 -c idle_in_transaction_session_timeout=30000') as connection:
+                         application_name='digital-twin-owner-publication') as connection:
         with connection.cursor() as cursor:
+            # Apply the limits to the backend session without relying on pooler startup options.
+            cursor.execute(SESSION_TIMEOUTS)
+            if cursor.fetchone() != ('30s', '3s', '30s'):
+                raise IsolationError()
             cursor.execute(local.IDENTITY)
             database, login, server, vector, _, restricted = cursor.fetchone()
             if (database, login, server, vector, restricted) != (

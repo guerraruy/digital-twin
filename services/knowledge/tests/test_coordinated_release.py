@@ -305,7 +305,8 @@ def test_drift_and_artifact_mismatch(handoff, coordinator, monkeypatch, tmp_path
         coordinator.select_release(args)
 
 
-def test_hosted_connector_binds_tls_and_checks_role(tmp_path, monkeypatch):
+@pytest.mark.parametrize("pooler_host", [None, "aws-0-eu-central-1.pooler.supabase.com"])
+def test_hosted_connector_binds_tls_and_checks_role(tmp_path, monkeypatch, pooler_host):
     from contextlib import nullcontext
     from knowledge import hosted_database as hosted
 
@@ -314,15 +315,27 @@ def test_hosted_connector_binds_tls_and_checks_role(tmp_path, monkeypatch):
     ca = directory / "database-ca.pem"
     ca.touch(mode=0o600)
     ca.write_bytes(b"synthetic project CA")
-    receipt = hosted.HostedReceipt(
+    payload = dict(
         version=1, scope="M2-hosted-corpus", project_ref="abcdefghijklmnopqrst",
         login="digital_twin_fixture", ca_sha256=hosted.hashlib.sha256(ca.read_bytes()).hexdigest(),
         server_version_num="170011", vector_version="0.8.7",
     )
+    if pooler_host is not None:
+        payload["session_pooler_host"] = pooler_host
+    receipt_path = directory / "database-receipt.json"
+    receipt_path.touch(mode=0o600)
+    receipt_path.write_text(json.dumps(payload))
+    receipt, receipt_hash = hosted.read_receipt(receipt_path)
+    assert receipt_hash == hosted.hashlib.sha256(receipt_path.read_bytes()).hexdigest()
+    if pooler_host is None:
+        host, user = "db.abcdefghijklmnopqrst.supabase.co", "digital_twin_fixture"
+    else:
+        host, user = pooler_host, "digital_twin_fixture.abcdefghijklmnopqrst"
     passfile = directory / "indexer.pgpass"
     passfile.touch(mode=0o600)
-    passfile.write_text(f"{receipt.host}:5432:postgres:{receipt.login}:{'a'*64}\n")
-    answers = iter([("postgres", receipt.login, "170011", "0.8.7", None, True),
+    passfile.write_text(f"{host}:5432:postgres:{user}:{'a'*64}\n")
+    backend_login = "digital_twin_fixture"
+    answers = iter([("30s", "3s", "30s"), ("postgres", backend_login, "170011", "0.8.7", None, True),
                     (True,), (True,), (True,)])
     queries = []
     cursor = SimpleNamespace(execute=queries.append, fetchone=lambda: next(answers))
@@ -333,15 +346,54 @@ def test_hosted_connector_binds_tls_and_checks_role(tmp_path, monkeypatch):
         calls.append(kwargs)
         return nullcontext(connection)
 
+    monkeypatch.setattr(hosted.platform, "python_version", lambda: "3.14.5")
     monkeypatch.setattr(hosted.psycopg, "connect", connect)
     with hosted.connect(receipt, directory, lambda: None, require_admission=True) as observed:
         assert observed is connection
-    assert queries == [hosted.local.IDENTITY, "set role digital_twin_indexer", hosted.local.PERMISSIONS,
+    assert queries == [hosted.SESSION_TIMEOUTS, hosted.local.IDENTITY,
+                       "set role digital_twin_indexer", hosted.local.PERMISSIONS,
                        hosted.local.ADMISSION_SCHEMA, hosted.local.REVISION_AUTHORITY_SCHEMA]
-    assert calls[0]["host"] == receipt.host and calls[0]["sslmode"] == "verify-full"
+    assert (calls[0]["host"], calls[0]["port"], calls[0]["user"]) == (host, 5432, user)
+    assert calls[0]["sslmode"] == "verify-full" and calls[0]["gssencmode"] == "disable"
     assert calls[0]["sslrootcert"] == str(ca) and calls[0]["require_auth"] == "scram-sha-256"
+    assert calls[0]["autocommit"] and calls[0]["prepare_threshold"] is None
+
+    queries.clear()
+    answers = iter([("30s", "3s", "30s"), ("postgres", "another_login", "170011", "0.8.7", None, True)])
+    with pytest.raises(hosted.IsolationError):
+        with hosted.connect(receipt, directory, lambda: None, require_admission=True):
+            pytest.fail("A different backend login must fail before SET ROLE")
+    assert queries == [hosted.SESSION_TIMEOUTS, hosted.local.IDENTITY]
+
+    passfile.write_text(f"{host}:6543:postgres:{user}:{'a'*64}\n")
+    with pytest.raises(hosted.IsolationError):
+        with hosted.connect(receipt, directory, lambda: None, require_admission=True):
+            pytest.fail("A transaction-pooler passfile must fail before connection")
+
+    passfile.write_text(f"{host}:5432:postgres:{user}.other:{'a'*64}\n")
+    with pytest.raises(hosted.IsolationError):
+        with hosted.connect(receipt, directory, lambda: None, require_admission=True):
+            pytest.fail("A mismatched passfile login must fail before connection")
+
+    passfile.write_text(f"{host}:5432:postgres:{user}:{'a'*64}\n")
     ca.write_bytes(b"unexpected CA")
     with pytest.raises(hosted.IsolationError):
         with hosted.connect(receipt, directory, lambda: None, require_admission=True):
             pytest.fail("A different CA must fail before connection")
-    assert len(calls) == 1
+    assert len(calls) == 2
+
+
+@pytest.mark.parametrize("host", [
+    "aws-0-eu-central-1.pooler.supabase.com:6543",
+    "aws-0-eu-central-1.pooler.supabase.com.example.org",
+])
+def test_hosted_connector_rejects_non_session_endpoint(host):
+    from pydantic import ValidationError
+    from knowledge.hosted_database import HostedReceipt
+
+    with pytest.raises(ValidationError):
+        HostedReceipt(
+            version=1, scope="M2-hosted-corpus", project_ref="abcdefghijklmnopqrst",
+            login="digital_twin_fixture", ca_sha256="a"*64, server_version_num="170011",
+            vector_version="0.8.7", session_pooler_host=host,
+        )

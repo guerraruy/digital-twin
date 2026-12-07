@@ -70,15 +70,32 @@ Save a private `database-receipt.json` with `version: 1`,
 `login`, exact string `server_version_num`, `vector_version` and
 `ca_sha256` for the project CA. Save the original dashboard CA as
 `database-ca.pem` and one scoped credential in `indexer.pgpass`
-in the same directory. The passfile uses
-`db.<project_ref>.supabase.co:5432:postgres:<login>:<64 lowercase hex characters>`.
-Store these files as mode 0600 in the owner-only directory. Use an egress path
-that can reach the authorized direct endpoint. The connector uses direct
-project DNS, TLS `verify-full` with the pinned CA, SCRAM and live
-server/role/schema checks. A different connection profile needs separate
-verification. Keep PostgreSQL writer credentials local. Actions uses its
-restricted runtime JWT only for HTTPS read-back.
-[Supabase direct connections and TLS](https://supabase.com/docs/guides/database/connecting-to-postgres)
+in the same directory. Store these files as mode 0600 in the owner-only
+directory.
+
+- For IPv4, choose **Connect → Session pooler** in the verified Supabase
+  project. Set `session_pooler_host` to the exact host from the dashboard.
+  Keep the bare PostgreSQL role in `login`. The passfile line is
+  `<pooler-host>:5432:postgres:<login>.<project_ref>:<64 lowercase hex characters>`.
+- For a direct connection, omit `session_pooler_host`. The passfile line is
+  `db.<project_ref>.supabase.co:5432:postgres:<login>:<64 lowercase hex characters>`.
+
+The connector fixes the port at 5432, uses TLS `verify-full` with the pinned
+CA and requires SCRAM. It sets session timeouts, checks the backend role,
+PostgreSQL and pgvector versions and verifies the effective grants and both
+M2 schema guards. The same connection holds `SET ROLE`, the session advisory
+lock and all admission transactions. Keep the existing fresh-session
+reconciliation procedure if a commit outcome is uncertain.
+
+Before admitting through the pooler, the owner should verify the scoped
+login against the hosted project. Check the effective role and timeouts in
+one connection, confirm the same backend across a read-only transaction,
+and verify that a second scoped connection cannot acquire the same advisory
+lock until the first releases it. Use a short window with no concurrent
+publication and rerun the restricted HTTPS read-back. Keep writer credentials
+local. Actions uses its restricted runtime JWT for HTTPS read-back.
+[Supabase connection modes](https://supabase.com/docs/guides/database/connecting-to-postgres) ·
+[Session timeout behavior](https://supabase.com/docs/guides/database/postgres/timeouts)
 
 ### Owner-operated commands
 
