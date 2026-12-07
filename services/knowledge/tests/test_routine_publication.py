@@ -223,7 +223,8 @@ def test_failed_routing_eligibility_preserves_the_previous_release(routine, appr
     assert current == [report["previous"]] and publication.previous_archive.is_dir()
 
 
-def test_merged_main_must_match_checked_head_and_tree(routine, approved, monkeypatch):
+@pytest.mark.parametrize("legacy_merge_sha", [False, True])
+def test_merged_main_must_match_checked_head_and_tree(routine, approved, monkeypatch, legacy_merge_sha):
     publication, report, _ = approved
     revision, commit, tree = "2" * 40, "3" * 40, "4" * 40
     publication.state["tree"] = tree
@@ -233,16 +234,26 @@ def test_merged_main_must_match_checked_head_and_tree(routine, approved, monkeyp
     monkeypatch.setattr(routine.hosted, "main_head", lambda: revision if pr["merged"] else report["base"])
     monkeypatch.setattr(routine.hosted, "validate_ci", lambda sha, **_: checks.append(sha) or 20)
     observed = {"tree": {"sha": "5" * 40}, "parents": [{"sha": report["base"]}, {"sha": commit}]}
+    associated = [{"number": 7}]
 
     def github(path, *, method=None, data=None):
         if path == "/pulls/5/merge":
             assert checks == [commit] and method == "PUT" and data["sha"] == commit
-            pr.update(merged=True, merge_commit_sha=revision)
+            pr["merged"] = True
+            if legacy_merge_sha:
+                pr["merge_commit_sha"] = revision
             return {"merged": True}
+        if path == f"/commits/{revision}/pulls":
+            return associated
         assert path == f"/git/commits/{revision}"
         return observed
 
     monkeypatch.setattr(routine.hosted, "github", github)
+    if not legacy_merge_sha:
+        with pytest.raises(routine.VerificationError, match="associated"):
+            publication.merge(report, commit, lambda: None)
+        assert checks == [commit] and not publication.state.get("revision")
+        associated[0]["number"] = 5
     with pytest.raises(routine.VerificationError, match="exact approved release tree"):
         publication.merge(report, commit, lambda: None)
     assert checks == [commit] and not publication.state.get("revision")
