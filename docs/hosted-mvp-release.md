@@ -65,6 +65,16 @@ includes every target group. Existing ready corpora and deployment pins remain
 intact, and the next ordinary review can reuse vectors in the new space.
 The `publish` command derives scope from the approved report.
 
+For an account with the accepted free-trial rate limits, add
+`--paced-voyage` to `review`. It keeps each ordered context group intact,
+limits each batch to 4,000 locally counted input tokens, and waits 65 seconds
+after a response before sending the next batch. It reserves 10,000 billable
+tokens per request and stops on a rejection or an unexpected usage value.
+The review binds the batch identities, pacing and total reserve. A previously
+rejected attempt needs reconciliation and a fresh bounded authorization.
+Record any uncertain prior usage separately at the original conservative
+ceiling. The coordinator does not retry provider calls automatically.
+
 The first M3 transition changes the hashed inputs for the approved adapter.
 The project parser and schema changed `chunking.py`, and project evidence
 changed `chunker.py` and `chunk_models.py`. Those digests contribute to the

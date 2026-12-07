@@ -6,6 +6,11 @@ from pydantic import BeforeValidator, ConfigDict, Field, field_serializer, model
 from .chunk_models import Chunk, Digest, Key
 from .validation import StrictModel
 
+PACED_VOYAGE_BATCH_TOKENS = 4_000
+PACED_VOYAGE_BILLABLE_RESERVATION = 10_000
+PACED_VOYAGE_INTERVAL_SECONDS = 65
+
+
 Count = Annotated[int, Field(ge=0, le=9007199254740991)]
 
 

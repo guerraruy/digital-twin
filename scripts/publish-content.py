@@ -168,7 +168,7 @@ class Publication:
                 "The retained deployment is not the verified current production target")
         return observed
 
-    def estimate(self, *, allow_fingerprint_transition=False):
+    def estimate(self, *, allow_fingerprint_transition=False, paced_voyage=False):
         require(not (self.review / REPORT).exists(), "Reuse the existing review handoff for this candidate")
         self.verify_local_code()
         hosted.readiness()
@@ -200,9 +200,11 @@ class Publication:
                 baseline = store.find_release(admitted["release_id"]) if admitted else store.find_latest_ready_release()
                 require(baseline and baseline["embedding_fingerprint"] == prepared.release.manifest.embedding_fingerprint,
                         "Review the fingerprint change explicitly with --allow-fingerprint-transition")
-            plan = plan_admission(prepared, store, VoyageEmbeddingProvider(), candidate_id=candidate["id"],
+            provider = VoyageEmbeddingProvider(admission.voyage_config(paced_voyage))
+            plan = plan_admission(prepared, store, provider, candidate_id=candidate["id"],
                                   reviewed_paths=selection_paths(selection),
-                                  allow_fingerprint_transition=allow_fingerprint_transition)
+                                  allow_fingerprint_transition=allow_fingerprint_transition,
+                                  paced_voyage=paced_voyage)
         bounds = workload_bounds(plan.workload.summary)
         require(not plan.binding.withdrawals, "Use the owner-operated withdrawal procedure")
         provider = None
@@ -230,6 +232,9 @@ class Publication:
         dollars = Decimal(bounds["max_cost_nanodollars"]) / Decimal(1_000_000_000)
         print(f"Candidate {candidate['id']}  |  Publication review {report_sha}")
         print(f"Corpus {plan.binding.previous_release_id} → {plan.binding.release_id}")
+        if pacing := report["workload"].get("voyage_pacing"):
+            print(f"Voyage request spacing: {pacing['interval_seconds']}s; "
+                  f"up to {pacing['batch_input_tokens']} local input tokens per batch.")
         if transition := report["workload"].get("fingerprint_transition"):
             print(f"Embedding space {transition['previous']} → {transition['target']}")
         print(f"{report['workload']['reusable_vectors']} reusable vectors, "
@@ -275,6 +280,7 @@ class Publication:
         save(access_file, dict(**common, scope="M2-02-admit", attempt_id=attempt,
                               binding=report["binding"], decision_sha256=decision_sha, **report["bounds"],
                               allow_fingerprint_transition="fingerprint_transition" in report["workload"],
+                              paced_voyage="voyage_pacing" in report["workload"],
                               provider_processing_approved=True, expense_approved=True))
         self.checkpoint(admission_requested=True)
         result = run(access_file, "admit")
@@ -618,8 +624,10 @@ def main():
     parser.add_argument("--previous-archive", type=Path)
     parser.add_argument("--allow-fingerprint-transition", action="store_true",
                         help="Include an incompatible baseline and bounded reindex in the review")
+    parser.add_argument("--paced-voyage", action="store_true",
+                        help="Bind smaller Voyage batches and spaced, single-attempt requests to the review")
     args = parser.parse_args()
-    require(args.mode == "review" or not args.allow_fingerprint_transition,
+    require(args.mode == "review" or not (args.allow_fingerprint_transition or args.paced_voyage),
             "The reviewed workload determines publication scope")
     require(Path.cwd().resolve() == ROOT, "Run from the root of the reviewed checkout")
     require(admission.PROJECT_ROOT == ROOT, "Use the pinned Python environment installed for this checkout")
@@ -639,7 +647,8 @@ def main():
                 previous = Path(retained["directory"])
         publication = Publication(args.review_directory, args.profile, previous)
         if args.mode == "review":
-            publication.estimate(allow_fingerprint_transition=args.allow_fingerprint_transition)
+            publication.estimate(allow_fingerprint_transition=args.allow_fingerprint_transition,
+                                 paced_voyage=args.paced_voyage)
         else:
             publication.publish()
 

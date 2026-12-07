@@ -404,3 +404,58 @@ def test_explicit_transition_keeps_old_release_and_restores_incremental_reuse(fi
     assert subsequent.workload.summary['recompute_vectors'] == 1
     assert subsequent.workload.summary['reusable_vectors'] > 0
     assert 'fingerprint_transition' not in subsequent.workload.summary
+
+
+def test_paced_voyage_preserves_groups_and_checks_each_billable_reservation(monkeypatch, tmp_path):
+    import hashlib
+    import json
+    from types import SimpleNamespace
+    from knowledge import real_publication
+    from knowledge.admission_cli import voyage_config
+    from knowledge.embedding_http import HttpResponse
+    from knowledge.embeddings import VoyageEmbeddingProvider
+
+    default = VoyageEmbeddingProvider(voyage_config(False))
+    paced = VoyageEmbeddingProvider(voyage_config(True))
+    assert paced.fingerprint == default.fingerprint
+    # Lower the fixture's test budget to a few words without changing the model.
+    paced.config = paced.config.model_copy(update={'max_request_tokens': 8})
+    groups = [('first', ['one two three', 'four five']), ('second', ['six seven eight nine'])]
+    batches = paced._plan(groups)
+    assert batches == [[groups[0]], [groups[1]]]
+    bodies = [paced._request_body(batch, 'document') for batch in batches]
+
+    current_time = [0]
+    sent_at = []
+    observed_guard = []
+    monkeypatch.setattr(real_publication.time, 'monotonic', lambda: current_time[0])
+
+    def advance(seconds):
+        current_time[0] += seconds
+
+    class Transport:
+        def __init__(self, *, api_key, allow_live):
+            assert allow_live is True and api_key == 'fixture'
+
+        def post(self, body, **limits):
+            sent_at.append(current_time[0])
+            tokens = 5 if body == bodies[0] else 10_001
+            return HttpResponse(200, json.dumps({'usage': {'total_tokens': tokens}}).encode())
+
+    monkeypatch.setattr(real_publication.time, 'sleep', advance)
+    monkeypatch.setattr(real_publication, 'StandardHttpsTransport', Transport)
+    monkeypatch.setattr(real_publication.own, 'read_private', lambda path: b'fixture')
+    transport = real_publication.ApprovedTransport(
+        tmp_path, SimpleNamespace(check_current=lambda: None),
+        dict(request_sha256=[hashlib.sha256(body).hexdigest() for body in bodies],
+             voyage_pacing=dict(interval_seconds=65, billable_reservation_per_request=10_000)),
+        lambda: observed_guard.append(current_time[0]),
+    )
+
+    transport.post(bodies[0])
+    with pytest.raises(IndexingError):
+        transport.post(bodies[1])
+    with pytest.raises(IndexingError):
+        transport.post(bodies[1])
+    assert sent_at == [0, 65]
+    assert observed_guard[:2] == sent_at
