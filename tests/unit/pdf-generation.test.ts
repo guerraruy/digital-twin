@@ -25,6 +25,7 @@ import {
   pdfLocales,
   type PdfEntry,
 } from "../../lib/cv/pdf.ts";
+import { printTemplateVersion } from "../../lib/cv/print-template.ts";
 
 // This suite isolates orchestration and publication using synthetic approved-input
 // boundaries. Real validators, parser tests and real-browser smokes remain separate.
@@ -104,7 +105,7 @@ beforeEach(async () => {
       sourceHash: "a".repeat(64),
       translationHash: "b".repeat(64),
       locale,
-      printTemplateVersion: 4,
+      printTemplateVersion,
     };
     const filename = pdfFilename(input);
     return {
