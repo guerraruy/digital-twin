@@ -286,23 +286,28 @@ def verify_members(archive, release):
     seen = set()
     names = {member.name for member in archive.getmembers()}
     public_sources = {document.source.path for document in release.manifest.documents}
-    for member in archive:
+    for index, member in enumerate(archive, 1):
+        # An archive position and fixed reason identify the rejection without logging a filename.
+        entry = f"Prebuilt archive member #{index}"
         parts = member.name.split("/")
-        require(len(parts) >= 3 and parts[:2] == [".vercel", "output"] and parts[2] in OUTPUT_MEMBERS
-                and not (set(parts) & {"", ".", "..", ".git", ".agents", ".aws", "cv-review", "course-review",
-                                      "candidate-pdfs", "decision.json", "candidate.json", "indexer.pgpass",
-                                      "database-ca.pem", "release"})
-                and not any(part.startswith(".env") or part.endswith((".key", ".pem", ".pfx", ".p12"))
-                            for part in parts)
-                and member.name not in seen and (member.isfile() or member.isdir() or member.issym()),
-                "Unexpected or private path in the prebuilt archive")
+        require(len(parts) >= 3 and parts[:2] == [".vercel", "output"] and parts[2] in OUTPUT_MEMBERS,
+                f"{entry} is outside the expected output layout")
+        require(not (set(parts) & {"", ".", "..", ".git", ".agents", ".aws", "cv-review", "course-review",
+                                  "candidate-pdfs", "decision.json", "candidate.json", "indexer.pgpass",
+                                  "database-ca.pem", "release"}),
+                f"{entry} has a prohibited path component")
+        require(not any(part.startswith(".env") or part.endswith((".key", ".pem", ".pfx", ".p12"))
+                        for part in parts),
+                f"{entry} has a prohibited environment or credential filename")
+        require(member.name not in seen and (member.isfile() or member.isdir() or member.issym()),
+                f"{entry} is duplicated or has an unsupported file type")
         source = re.search(r"/(content/(?:cv\.md|courses/[^/]+\.md))$", member.name)
         if source:
-            require(source[1] in public_sources, "The prebuilt archive contains an ineligible source")
+            require(source[1] in public_sources, f"{entry} contains an ineligible source")
         if member.issym():
             target = posixpath.normpath(posixpath.join(posixpath.dirname(member.name), member.linkname))
             require(target.startswith(OUTPUT + "/") and target in names,
-                    "Unsafe prebuilt symbolic link")
+                    f"{entry} has an unsafe symbolic link")
         seen.add(member.name)
 
 

@@ -144,7 +144,13 @@ jobs:
             orgId, projectId, settings: { framework: "nextjs", nodeVersion: "22.x" },
           }), { flag: "wx" });
           JS
-          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" build --prod --standalone
+          # Vercel copies root .env.* files into functions, including this documentation template.
+          (
+            env_example="$(mktemp "$RUNNER_TEMP/digital-twin-env-example.XXXXXX")"
+            mv .env.example "$env_example"
+            trap 'mv "$env_example" .env.example' EXIT
+            "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" build --prod --standalone
+          )
           node --input-type=module <<'JS'
           import { readFileSync } from "node:fs";
           if (readFileSync(".vercel/output/builds.json", "utf8").includes(process.env.VERCEL_TOKEN))
