@@ -6,6 +6,7 @@ import type en from "../../messages/en-US.json";
 import Contacts from "../cv/Contacts";
 import Experience from "../cv/Experience";
 import PdfDownload from "../cv/PdfDownload";
+import ProfilePhotoZoom from "../cv/ProfilePhotoZoom";
 import { Education, Skills } from "../cv/Sections";
 import ChatEntry from "../chat/ChatEntry";
 import type { ChatLabels, CitationTitles } from "../chat/ChatPanel";
@@ -25,6 +26,8 @@ export type PageLabels = {
   backHome: string;
   newTab: string;
   downloadPdf: string;
+  enlargePhoto: string;
+  closePhoto: string;
 };
 export type HomeLabels = typeof en.Home;
 
@@ -76,13 +79,23 @@ export default function Portfolio({
             <span aria-hidden="true" />
             {home.specialization}
           </p>
-          <h1 id="hero-name">
-            {cv.meta.name}
-            <span className="name-period" aria-hidden="true">
-              .
-            </span>
-          </h1>
-          <p className="hero-role">{cv.meta.headline}</p>
+          <div className="hero-identity">
+            <ProfilePhotoZoom
+              className="hero-photo"
+              name={cv.meta.name}
+              enlarge={labels.enlargePhoto}
+              close={labels.closePhoto}
+            />
+            <div>
+              <h1 id="hero-name">
+                {cv.meta.name}
+                <span className="name-period" aria-hidden="true">
+                  .
+                </span>
+              </h1>
+              <p className="hero-role">{cv.meta.headline}</p>
+            </div>
+          </div>
           <div className="hero-summary">
             <p>{home.intro}</p>
           </div>

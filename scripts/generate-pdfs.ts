@@ -9,6 +9,7 @@ import {
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { canonicalJson } from "../lib/cv/normalize.ts";
+import { profilePhotoPath } from "../lib/cv/profile-photo.ts";
 import {
   makePdfManifest,
   pdfFilename,
@@ -41,6 +42,7 @@ async function preparationSnapshot(root: string) {
     "package.json",
     "package-lock.json",
     "next.config.ts",
+    profilePhotoPath,
     ...pdfLocales.map((locale) => `content/generated/cv.${locale}.json`),
   ];
   async function walk(directory: string) {

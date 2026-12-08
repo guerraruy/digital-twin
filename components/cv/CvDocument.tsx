@@ -7,6 +7,8 @@ import {
 import type { Locale } from "../../i18n/routing";
 import type { PageLabels } from "../portfolio/Portfolio";
 import PdfDownload from "./PdfDownload";
+import ProfilePhoto from "./ProfilePhoto";
+import ProfilePhotoZoom from "./ProfilePhotoZoom";
 import CvSectionNav from "./CvSectionNav";
 import Contacts from "./Contacts";
 import PrintContacts from "./PrintContacts";
@@ -44,6 +46,16 @@ export default function CvDocument({
       className={`site-container ${printStyles.document} ${variant === "print" ? printStyles.printView : "cv-screen"}`}
     >
       <div className="cv-intro">
+        {variant === "print" ? (
+          <ProfilePhoto className={printStyles.profilePhoto} />
+        ) : (
+          <ProfilePhotoZoom
+            className="cv-photo"
+            name={cv.meta.name}
+            enlarge={labels.enlargePhoto}
+            close={labels.closePhoto}
+          />
+        )}
         <p className="eyebrow">{labels.cv}</p>
         <h1>{cv.meta.name}</h1>
         <p className="cv-headline">{cv.meta.headline}</p>

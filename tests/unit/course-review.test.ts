@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { currentPdfBundles } from "../../lib/cv/pdf-current.ts";
 import { pdfInputHash } from "../../lib/cv/pdf.ts";
 import { cvPrintTemplateVersion } from "../../lib/cv/print-template.ts";
+import { profilePhotoPath } from "../../lib/cv/profile-photo.ts";
 import { approvedCv, readAllBundles } from "../../lib/cv/translation-files.ts";
 import { parseManifest } from "../../lib/rag/manifest.ts";
 import {
@@ -55,6 +56,7 @@ const settings = courseReviewSettings.parse({
 });
 const presentation = {
   "components/courses/CoursePages.tsx": "presentation fixture",
+  [profilePhotoPath]: "portrait fixture",
 };
 const draft = { ...baseline, manifest: draftManifest, course: fixture };
 

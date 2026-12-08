@@ -26,6 +26,7 @@ import {
   type PdfEntry,
 } from "../../lib/cv/pdf.ts";
 import { printTemplateVersion } from "../../lib/cv/print-template.ts";
+import { profilePhotoPath } from "../../lib/cv/profile-photo.ts";
 
 // This suite isolates orchestration and publication using synthetic approved-input
 // boundaries. Real validators, parser tests and real-browser smokes remain separate.
@@ -81,6 +82,7 @@ beforeEach(async () => {
     "lib",
     "scripts",
     "content/generated",
+    "public/images",
   ])
     await mkdir(join(root, path), { recursive: true });
   for (const path of [
@@ -89,6 +91,7 @@ beforeEach(async () => {
     "package.json",
     "package-lock.json",
     "next.config.ts",
+    profilePhotoPath,
   ])
     await writeFile(join(root, path), "synthetic input");
   for (const locale of pdfLocales) {

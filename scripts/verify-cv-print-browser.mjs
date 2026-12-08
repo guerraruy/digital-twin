@@ -1,9 +1,9 @@
 // Reuses an existing isolated Chrome CDP session, as the theme harness does.
 // Never launches/installs a browser or generates PDFs. Native preview is manual.
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { printTemplateVersion } from "../lib/cv/print-template.ts";
+import { cvPrintTemplateVersion } from "../lib/cv/print-template.ts";
 
 const origin = process.env.PRINT_TEST_ORIGIN ?? "http://127.0.0.1:3111";
 const cdp = process.env.PRINT_TEST_CDP ?? "http://127.0.0.1:9239";
@@ -18,6 +18,10 @@ const version = await (await fetch(`${cdp}/json/version`)).json();
 const results = [];
 await mkdir(output, { recursive: true });
 for (const locale of ["en-US", "it-IT", "pt-BR"]) {
+  const { content: cv } = JSON.parse(
+    await readFile(`content/generated/cv.${locale}.json`, "utf8"),
+  );
+  const printTemplateVersion = cvPrintTemplateVersion(cv);
   for (const preference of ["light", "dark", "system", "no-js"]) {
     const target = await (
       await fetch(`${cdp}/json/new?about:blank`, { method: "PUT" })

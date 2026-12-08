@@ -1,0 +1,42 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  max-width: min(calc(100vw - 2rem), 85rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  overflow: clip;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+
+.dialog img {
+  display: block;
+  width: auto;
+  max-height: calc(100dvh - 2rem - 2px);
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--surface-tint);
+}

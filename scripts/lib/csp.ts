@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { profilePhotoUrl } from "../../lib/cv/profile-photo.ts";
 
 // Exact runtime style emitted by the pinned next-themes@0.4.6 package.
 export const transitionStyle =
@@ -153,9 +154,10 @@ export function finalizeHtml(input: string, verifyOnly = false) {
     if (
       tag.name === "img" &&
       (tag.attributes.has("srcset") ||
-        !/^\/project-media\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.(?:png|jpg|webp)$/.test(
-          tag.attributes.get("src") ?? "",
-        ))
+        (tag.attributes.get("src") !== profilePhotoUrl &&
+          !/^\/project-media\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.(?:png|jpg|webp)$/.test(
+            tag.attributes.get("src") ?? "",
+          )))
     )
       fail("unsupported image destination");
     if (tag.name === "head") {

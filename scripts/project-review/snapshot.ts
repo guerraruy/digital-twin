@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { canonicalJson } from "../../lib/cv/normalize.ts";
 import { pdfInputHash } from "../../lib/cv/pdf.ts";
+import { reviewPrintTemplateVersion } from "../../lib/cv/print-template.ts";
 import { stableIdSchema } from "../../lib/cv/schema.ts";
 import { cvLocales, hashSchema } from "../../lib/cv/translation-schema.ts";
 import {
@@ -114,6 +115,7 @@ export async function deriveProjectReview(
   );
   if (bundles.some((bundle, i) => bundle.locale !== cvLocales[i]))
     throw new Error("The review CV locale does not match its bundle.");
+  const presentationHashes = presentationIdentity(presentation);
   const content = projectReviewContent.parse({
     domain: "project-editorial-candidate-v1",
     canonicalJsonVersion: 1,
@@ -129,11 +131,15 @@ export async function deriveProjectReview(
           sourceHash: cv.contentHash,
           translationHash: bundle.translationHash,
           locale: bundle.locale,
-          printTemplateVersion: options.printTemplateVersion,
+          printTemplateVersion: reviewPrintTemplateVersion(
+            options.printTemplateVersion,
+            bundle.locale,
+            presentationHashes,
+          ),
         }),
       ]),
     ),
-    presentation: presentationIdentity(presentation),
+    presentation: presentationHashes,
     assets: Object.fromEntries(
       [...media].map(([file, bytes]) => [file, byteHash(bytes)]),
     ),

@@ -119,7 +119,7 @@ describe("curated project boundaries", () => {
     );
     const cv = parseCv(before);
     assertCvProjectSelection(cv, []);
-    expect(cvPrintTemplateVersion(cv)).toBe(5);
+    expect(cvPrintTemplateVersion(cv)).toBe(9);
     const selected = parseCv(
       before +
         "\n## Selected Personal Projects {#projects}\n\n### Synthetic fixture {#projects-fixture}\n\nA synthetic project summary. TypeScript.\n",
@@ -129,7 +129,7 @@ describe("curated project boundaries", () => {
       selected,
       parseManifest(stringify({ sources: [registration] })).sources,
     );
-    expect(cvPrintTemplateVersion(selected)).toBe(6);
+    expect(cvPrintTemplateVersion(selected)).toBe(10);
     expect(selected.contentHash).not.toBe(cv.contentHash);
   });
 });

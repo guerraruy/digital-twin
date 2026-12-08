@@ -5,6 +5,7 @@ import { validateBundle, translationDigest } from "../../lib/cv/localize.ts";
 import { canonicalJson } from "../../lib/cv/normalize.ts";
 import { parseCv } from "../../lib/cv/parse.ts";
 import { pdfInputHash } from "../../lib/cv/pdf.ts";
+import { reviewPrintTemplateVersion } from "../../lib/cv/print-template.ts";
 import { stableIdSchema } from "../../lib/cv/schema.ts";
 import { cvLocales } from "../../lib/cv/translation-schema.ts";
 import {
@@ -183,7 +184,11 @@ export function prepareCourseCandidate(
         sourceHash: cvDocument.contentHash,
         locale,
         translationHash: bundle.translationHash,
-        printTemplateVersion,
+        printTemplateVersion: reviewPrintTemplateVersion(
+          printTemplateVersion,
+          locale,
+          presentation,
+        ),
       }),
     };
   });

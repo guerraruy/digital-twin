@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { z } from "zod";
 import { canonicalJson } from "../../lib/cv/normalize.ts";
 import { pdfLocales, type PdfManifest } from "../../lib/cv/pdf.ts";
+import { profilePhotoPath } from "../../lib/cv/profile-photo.ts";
 import {
   currentDownloadManifest,
   pdfHeaders,
@@ -28,6 +29,7 @@ export async function deliveryState(root: string) {
     "package-lock.json",
     "next.config.ts",
     manifestPath,
+    profilePhotoPath,
   ];
   async function walk(directory: string) {
     for (const entry of await readdir(resolve(root, directory), {
