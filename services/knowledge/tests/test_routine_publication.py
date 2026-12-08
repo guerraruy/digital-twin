@@ -343,3 +343,27 @@ def test_failed_protected_worker_uses_read_only_reconciliation(routine, approved
     monkeypatch.setattr(routine.hosted, "control_result", result)
     assert publication.promotion_readback(permit)["target"] == "dpl_Candidate"
     assert operations == ["promote", "reconcile"]
+
+
+def test_dispatched_run_waits_for_exact_metadata(routine, monkeypatch):
+    hosted = routine.hosted
+    revision = "a" * 40
+    title = "inspect " + "b" * 64
+    exact = {
+        "display_title": title, "head_sha": revision, "head_branch": "main",
+        "event": "workflow_dispatch", "path": ".github/workflows/validate.yml",
+        "actor": {"login": hosted.stage.OWNER},
+        "triggering_actor": {"login": hosted.stage.OWNER}, "status": "in_progress",
+    }
+    reads = iter([{**exact, "display_title": "Pending metadata", "status": "queued"}, exact])
+    sleeps = []
+    monkeypatch.setattr(hosted, "github", lambda path: next(reads))
+    monkeypatch.setattr(hosted.time, "sleep", sleeps.append)
+    assert hosted.dispatched_run(revision, title, run_id=7) == exact
+    assert sleeps == [10]
+
+    monkeypatch.setattr(hosted, "github", lambda path: {
+        **exact, "head_sha": "c" * 40, "status": "completed",
+    })
+    with pytest.raises(routine.VerificationError, match="authorized main revision and owner"):
+        hosted.dispatched_run(revision, title, run_id=7)

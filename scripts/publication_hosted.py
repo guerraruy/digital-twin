@@ -130,13 +130,21 @@ def dispatched_run(revision, title, run_id=None):
         if not rows:
             return None
         run_id = rows[0]["id"]
-    run = github(f"/actions/runs/{run_id}")
-    require(run["display_title"] == title and run["head_sha"] == revision
-            and run["head_branch"] == "main" and run["event"] == "workflow_dispatch"
-            and run["path"] == f".github/workflows/{WORKFLOW}"
-            and run["actor"]["login"] == run["triggering_actor"]["login"] == stage.OWNER,
-            "The workflow run does not match the authorized main revision and owner")
-    return run
+
+    def verified():
+        run = github(f"/actions/runs/{run_id}")
+        if (run["display_title"] == title and run["head_sha"] == revision
+                and run["head_branch"] == "main" and run["event"] == "workflow_dispatch"
+                and run["path"] == f".github/workflows/{WORKFLOW}"
+                and (run.get("actor") or {}).get("login") == stage.OWNER
+                and (run.get("triggering_actor") or {}).get("login") == stage.OWNER):
+            return run
+        # The dispatch endpoint can return a run ID before its metadata settles.
+        require(run["status"] != "completed",
+                "The workflow run does not match the authorized main revision and owner")
+        return None
+
+    return wait_for(verified, "the exact authorized workflow metadata", seconds=30)
 
 
 def staging_run(revision, inputs, run_id=None):
