@@ -4297,7 +4297,7 @@ and authorized hosted rehearsal. These ranges are estimates for planning.
 | M1 — Functional MVP | Public website, PDFs and grounded Gemini chat accepted December 2, 2026. Preserve the MVP checklist and unresolved findings. | Technically completed |
 | M2 — Content Management & Publishing | Original scope and [integrated rehearsal](docs/verification/M2-12.md) accepted. The owner accepted [M2-13 routine operations](docs/verification/M2-13.md#operational-acceptance-for-routine-publication). | Completed |
 | M3 — Projects & GitHub Integration | Pinned review, curated localized projects, project publication and maintenance, and verified multilingual citations. [Owner acceptance](docs/verification/M3.md#owner-acceptance-and-m3-completion). | Completed |
-| M4 — Maintenance & Operational Improvements | [Remaining scope review](#remaining-v1-scope-review) recommends basic crawler routes and consolidated operating guidance with integrated V1 acceptance. | Implementation not started |
+| M4 — Maintenance & Operational Improvements | Basic crawler routes and the [owner guide](docs/owner-guide.md) implement the accepted [remaining scope](#remaining-v1-scope-review). | Scoped implementation complete. Production cutover and owner V1 acceptance pending. |
 
 Recommended order:
 
@@ -5132,7 +5132,7 @@ findings stay open.
 
 #### M4-01 — Provide basic sitemap and robots support
 
-**Epic:** E2 · **Milestone:** M4 · **Priority:** P1 · **Status:** Still necessary for V1; not started · **Prerequisites:** M3-06, M1-19 · **Effort:** 3–5 h.
+**Epic:** E2 · **Milestone:** M4 · **Priority:** P1 · **Status:** Implemented and locally verified · **Prerequisites:** M3-06, M1-19 · **Effort:** 3–5 h.
 
 - **Objective and reuse** — Use existing localized canonicals, source filtering and Next metadata routes to provide the crawler files missing in the accepted MVP.
 - **Scope and acceptance** — `sitemap.xml` lists localized public home, CV, course and approved project URLs, with the established production origin. Exclude draft/private/revoked or absent sources, print and preview URLs. `robots.txt` references the sitemap and preserves the current public crawl behavior. No general SEO program, analytics or new marketing content.
@@ -5164,7 +5164,7 @@ findings stay open.
 
 #### M4-06 — Document credential renewal and close the scoped V1 review
 
-**Epic:** E7 · **Milestone:** M4 · **Priority:** P1 · **Status:** Still necessary for V1; not started · **Prerequisites:** M3-08, M4-01, M4-02, M4-03, M4-05 · **Effort:** 4–7 h.
+**Epic:** E7 · **Milestone:** M4 · **Priority:** P1 · **Status:** Owner guide and technical evidence review complete · **Prerequisites:** M3-08, M4-01, M4-02, M4-03, M4-05 · **Effort:** 4–7 h.
 
 - **Objective and reuse** — Consolidate the existing restricted JWT renewal, hosted recovery/fallback and new M2/M3 workflow instructions into concise routine operating documentation.
 - **Scope and acceptance** — Consolidate the M2 readiness and renewal steps for the restricted Supabase JWT, protected Actions/Vercel access and applicable provider/Redis credentials into routine guidance. Include minimal access checks, staged verification, rollback, ledger preservation and safe old-credential revocation. Use test or expiring dummy credentials if a changed renewal step needs rehearsal. Live rotation requires authorization. Resolve only changed operational gaps. Complete the V1 checklist from existing and new evidence, preserving open legal/contractual and audience findings.
@@ -5172,8 +5172,9 @@ findings stay open.
 
 #### Remaining V1 scope review
 
-This review classifies remaining work from accepted evidence. M4 implementation
-has not started. The integrated Section 21 checklist stays open for M4-06.
+This review records the baseline used to authorize M4. The resulting
+implementation and evidence disposition are recorded in the [M4 verification
+report](docs/verification/M4.md) and the [V1 checklist](#7-v1-release-acceptance-checklist).
 
 | Task | Classification | Evidence and remaining work |
 | --- | --- | --- |
@@ -5228,7 +5229,7 @@ Derived from the specification and D144. Reuse accepted task evidence and
 leave each checkbox pending until its remaining integrated requirement is
 verified. The online Inspector and OpenAI alternative are optional backlog items.
 
-- [x] **Localized usable portfolio/CV, themes, navigation and basic SEO.** Tasks: M0-05, M0-06, M0-07, M0-09, M1-15, M1-19. Reuse accepted M0 and D163 evidence. On the definitive domain all three homepages returned 200 with matching language and canonicals and no indexing directive blocking them. Sitemap and robots coverage remain open in M4-01. [Public checks](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
+- [x] **Localized usable portfolio/CV, themes, navigation and basic SEO.** Tasks: M0-05, M0-06, M0-07, M0-09, M1-15, M1-19. Reuse accepted M0 and D163 evidence. On the definitive domain all three homepages returned 200 with matching language and canonicals and no indexing directive blocking them. The V1 crawler implementation is verified separately in [M4-01](docs/verification/M4.md). [Public checks](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
 - [x] **At least one real manifest-approved course with accurate progress and a reachable module link.** Tasks: M0-03, M0-04, M0-08, M1-19. Editorial and browser evidence matched the deployed approved course and Week 5 link. [Hosted verification](docs/verification/M1-19.md#project-scoped-deployment-and-hosted-checks)
 - [x] **Three current downloadable A4 PDFs with immutable URLs and matching manifest in the same deployment.** Tasks: M1-01, M1-02, M1-03, M1-18, M1-19. The three authenticated hosted downloads matched their accepted M1-18 receipt hashes. [Hosted verification](docs/verification/M1-19.md#project-scoped-deployment-and-hosted-checks)
 - [x] **Real CV/course ingestion and semantic retrieval with consistent embedding fingerprint.** Tasks: M0-10, M1-04–M1-09, M1-18, M1-19. M1-18 verified the hosted ready release and restricted retrieval path. The protected owner smoke used the pinned release and retrieved Week 5 evidence through the restricted RPC.
@@ -5241,25 +5242,29 @@ verified. The online Inspector and OpenAI alternative are optional backlog items
 
 ## 7. V1 Release Acceptance Checklist
 
-The updated [specification Section 21](TECHNICAL_SPECIFICATION.md#21-full-v1-acceptance-criteria-distinct-from-mvp)
-defines AC-01–AC-14. Existing MVP evidence remains valid within its scope.
-Keep these V1 items open until the combined behavior is verified. Reuse
-task-level evidence and check only affected risks.
+[Specification Section 21](TECHNICAL_SPECIFICATION.md#21-full-v1-acceptance-criteria-distinct-from-mvp)
+defines these criteria. The checklist records integrated technical evidence
+and identifies the remaining public-chat and release decisions.
 
-- [ ] **AC-01 — Canonical sources and approval boundary.** M0-02, M0-03, M0-10, M2-08, M3-05, M3-07. Reuse validated CV/course and template-exclusion evidence. Pending approved-project adapter and cross-surface exclusion checks.
-- [ ] **AC-02 — Actual CV/course review and exact revision approval.** M0-06, M0-08, M2-04, M2-08, M2-12. Carry forward the accepted rendered CV and course previews, exact review binding, stale approval rejection and public draft exclusion at the final V1 review. [M2-12 evidence](docs/verification/M2-12.md#reused-acceptance-evidence)
-- [ ] **AC-03 — Changed usability and basic crawlability.** M0-05, M0-07–M0-09, M3-06, M4-01, M4-02. Reuse the accepted [Lighthouse evidence](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review) and [M3 changed-flow checks](docs/verification/M3.md#review-and-extraction). Basic crawler files remain pending.
-- [ ] **AC-04 — Candidate PDFs and verified artifact reuse.** M1-01–M1-03, M1-18, M2-09, M2-10, M2-12, M3-05–M3-07. The three public and three private candidate PDFs are verified, and the owner accepted the private candidate review workflow and visuals. The [M2-10 rehearsal](docs/verification/M2-10.md#stage-b-completion-and-owner-acceptance) verified the staged release receipt and exact PDF reuse. [M2-12](docs/verification/M2-12.md#public-verification) verifies the exact approved PDF bytes in production. Pending independent CV selection review and verified reuse on project-only updates, including when a project is already selected.
-- [ ] **AC-05 — Incremental contextual indexing.** M1-04–M1-08, M2-01, M3-07. Existing Python/Voyage pipeline and immutable releases are verified. The owner accepted the [M2-01 isolated database evidence](docs/verification/M2-01.md) for changed groups and compatible reuse for CV and courses. Hosted M3 admission verified changed project groups and compatible reuse during the [accepted corrective release](docs/verification/M2-13.md#accepted-combined-corrective-publication).
-- [ ] **AC-06 — Coherent protected publication and safe recovery.** M1-18, M1-19, M2-02, M2-03, M2-10, M2-12. The [M2-10 rehearsal](docs/verification/M2-10.md#stage-b-completion-and-owner-acceptance) passed exact-artifact staging and recovery eligibility while preserving the [accepted production path](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance). The [M2-12 production release](docs/verification/M2-12.md#admission-protected-staging-and-production) verifies exact-artifact promotion and fresh rollback eligibility. Carry forward accepted isolated withdrawal and retained-surface evidence. Hosted rollback or withdrawal was not exercised during this release.
-- [ ] **AC-07 — Gemini, limits and grounded citations.** M1-10–M1-16, M3-07, M4-03. Reuse verified Gemini, budget/streaming and CV/course citation evidence. Project citation validation and browser navigation are verified. The owner accepted the observed English answer-completeness limitation. Carry provider and spending readiness into the V1 review. Public terms and audience findings remain open. OpenAI is optional.
-- [ ] **AC-08 — Supported work, learning and project attribution.** M0-03, M1-13, M1-16, M2-12, M3-07. Reuse [six accepted MVP cases](docs/verification/M1-16.md#live-result-and-final-acceptance). Pending changed case and negative project attribution evidence.
-- [ ] **AC-09 — Generic approved project capability.** M3-04–M3-08. Local acceptance covers pinned fixture evidence, localized private review, conditional discovery, independent CV selection and expandable anchors verified with restricted SQL and synthetic question vectors. The owner accepted hosted publication, maintenance and focused multilingual citation evidence, including the English completeness limitation. The former Inspector criterion is optional.
-- [ ] **AC-10 — Focused changed-boundary and fresh-session evidence.** M1-17–M1-19, M2-02, M2-03, M2-10–M2-12, M3-07, M3-08, M4-06. Reuse the [M2-02 isolated admission rehearsal](docs/verification/M2-02.md) and [M2-11 local Skill checks](docs/verification/M2-11.md). [M2-12](docs/verification/M2-12.md) completes the real CV maintenance journey and records implicit Skill selection. Remaining project and maintenance boundary checks are pending. Paid evaluation stays separate.
-- [ ] **AC-11 — Accepted MVP precedes V1.** M1-19, M4-06. The public technical MVP was accepted December 2, 2026. Preserve chronology and [the open terms, audience and privacy findings](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance) at integrated V1 review.
-- [ ] **AC-12 — English engineering and intentional localization.** Policy applies throughout, including M2-11, M3-08 and M4-06. [M2-11](docs/verification/M2-11.md#fresh-codex-sessions) verified explicit invocation with English, Brazilian Portuguese and Italian requests. [M2-12](docs/verification/M2-12.md#skill-selection-from-plain-portuguese) observed implicit CV and publishing Skill selection in Portuguese. Carry this evidence forward to the final V1 review.
-- [ ] **AC-13 — Actual tool and Skill traceability.** Sections 1.4 and 1.7, M2-11, M3-08, M4-06. Reuse existing T14 and scoped hosted evidence. The [M2-11 checkpoint](#m2-11-repository-skills-checkpoint) records tool reuse and native discovery of all three M2 Skills. The M3 project Skill was discovered in a fresh local App Server. Final V1 review remains pending.
-- [ ] **AC-14 — Private contact and repository evidence exclusion.** M0-02, M0-03, M1-03, M1-13, M2-04, M2-09, M2-10, M3-05, M3-07, M4-01, M4-03. Reuse synthetic private-number evidence. Pending changed preview, project, metadata, artifact and diagnostic boundary review.
+- [x] **AC-01 — Canonical sources and approval boundary.** M0-02, M0-03, M0-10, M2-08, M3-05, M3-07, M4-01. Approved CV and courses, template exclusion, approved project publication, withdrawn retrieval and manifest-driven crawler coverage. [M3 boundaries](docs/verification/M3.md#retrieval-and-release-boundaries) · [M4](docs/verification/M4.md)
+- [x] **AC-02 — Actual CV/course review and exact revision approval.** M0-06, M0-08, M2-04, M2-08, M2-12. Rendered localized previews, review binding, stale approval rejection, private drafts and exact production CV read-back. [M2-12](docs/verification/M2-12.md#reused-acceptance-evidence)
+- [x] **AC-03 — Changed usability and basic crawlability.** M0-05, M0-07–M0-09, M3-06, M4-01, M4-02. Accepted locale, mobile and keyboard evidence plus production-mode checks of both new metadata routes. [Lighthouse](docs/verification/M1-19.md#owner-acceptance-and-focused-lighthouse-review) · [M3 changed flows](docs/verification/M3.md#review-and-extraction) · [M4](docs/verification/M4.md)
+- [x] **AC-04 — Candidate PDFs and verified artifact reuse.** M1-01–M1-03, M1-18, M2-09, M2-10, M2-12, M3-05–M3-07. Independent localized CV project selection, verified three-locale A4 review, unchanged course/project PDF inputs, and exact file reuse through protected delivery. The M4 build reused all three. [M3 selection and reuse](docs/verification/M3.md#review-and-extraction) · [Protected production reuse](docs/verification/M2-13.md#accepted-employment-validator-publication)
+- [x] **AC-05 — Incremental contextual indexing.** M1-04–M1-08, M2-01, M3-07. Ordered group invalidation and compatible reuse verified in isolation and in M3 admission, followed by exact ready-corpus reuse. [M2-01](docs/verification/M2-01.md) · [M2-13](docs/verification/M2-13.md#accepted-combined-corrective-publication)
+- [x] **AC-06 — Coherent protected publication and safe recovery.** M1-18, M1-19, M2-02, M2-03, M2-10, M2-12, M2-13. Exact production promotion, current rollback eligibility and isolated withdrawal/retained-surface behavior are accepted. Hosted rollback, urgent withdrawal and conditional settings repair remain unexercised. [M2-03](docs/verification/M2-03.md#owner-acceptance-and-final-review) · [M2-13](docs/verification/M2-13.md#operational-acceptance-for-routine-publication)
+- [ ] **AC-07 — Gemini, limits and grounded citations.** M1-10–M1-16, M3-07, M4-03, M4-06. Technical Gemini, budget/streaming, safe failure and multilingual citation evidence is accepted. The recorded public-chat processing, terms and audience requirements remain open. [M3 acceptance](docs/verification/M3.md#owner-acceptance-and-m3-completion) · [Owner guide](docs/owner-guide.md#v1-acceptance-and-open-findings)
+- [x] **AC-08 — Supported work, learning and project attribution.** M0-03, M1-13, M1-16, M2-12, M3-07. Reuse the six accepted MVP cases and the focused project/employment attribution regression and production evidence, including the accepted English completeness limitation. [M1-16](docs/verification/M1-16.md#live-result-and-final-acceptance) · [M3 correction](docs/verification/M3.md#focused-english-verification-after-the-employment-correction)
+- [x] **AC-09 — Generic approved project capability.** M3-04–M3-08. Pinned private evidence, localized presentation, conditional discovery, anchored citations, separate CV selection, PDF reuse and real protected maintenance are accepted. [M3](docs/verification/M3.md#owner-acceptance-and-m3-completion)
+- [x] **AC-10 — Focused changed-boundary and fresh-session evidence.** M1-17–M1-19, M2-02, M2-03, M2-10–M2-13, M3-07, M3-08, M4-06. Reuse isolated database and safe stopping evidence, fresh-session Skill evidence, the real CV rehearsal and scoped project operations. [M2-11](docs/verification/M2-11.md#fresh-codex-sessions) · [M2-12](docs/verification/M2-12.md) · [M3](docs/verification/M3.md#review-and-extraction) · [M4](docs/verification/M4.md)
+- [x] **AC-11 — Accepted MVP precedes V1.** M1-19, M4-06. Public technical MVP accepted December 2, 2026. Preserve the open terms, audience and privacy findings. [M1-19](docs/verification/M1-19.md#public-release-verification-and-owner-acceptance)
+- [x] **AC-12 — English engineering and intentional localization.** M2-11, M2-12, M3-08, M4-06. English engineering artifacts and Skills, localized presentation, and accepted English, Brazilian Portuguese and Italian requests. [M2-11](docs/verification/M2-11.md#fresh-codex-sessions) · [M2-12](docs/verification/M2-12.md#skill-selection-from-plain-portuguese)
+- [x] **AC-13 — Actual tool and Skill traceability.** Sections 1.4 and 1.7, M2-11, M3-08, M4-06. Approved tool register, M2 native Skill discovery and fresh App Server discovery of the project Skill. M4 uses the pinned Next.js metadata documentation, installed React Skill, existing commands and protected CI. [M2-11 checkpoint](#m2-11-repository-skills-checkpoint) · [M3](docs/verification/M3.md#review-and-extraction)
+- [x] **AC-14 — Private contact and repository evidence exclusion.** M0-02, M0-03, M1-03, M1-13, M2-04, M2-09, M2-10, M3-05, M3-07, M4-01, M4-03. Reuse synthetic private-number tests, project provenance and preview boundaries, diagnostics redaction and exact PDF evidence. M4 emits only authorized route identifiers and the configured origin. [M2-12](docs/verification/M2-12.md#public-verification) · [M3 diagnostics](docs/verification/M3.md#adaptive-evidence-packing-and-output-diagnostics) · [M4](docs/verification/M4.md)
+
+**Final production cutover and owner V1 acceptance remain pending.** Use the
+exact M2-13 handoff for the integrated application revision. Public
+crawler read-back follows promotion under the owner approval. This release gate
+is tracked separately from the open public-chat requirements under AC-07.
 
 ## 8. Planning deliverable verification
 

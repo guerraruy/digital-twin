@@ -9,6 +9,9 @@ authentication. The corrected chat-disabled fallback
 See the [public verification record](verification/M1-19.md#public-release-verification-and-owner-acceptance)
 for the checks, known gaps and owner acceptance.
 
+Use the [owner guide](owner-guide.md) for routine maintenance, credential
+renewal and recovery decisions.
+
 ## Routine publication (M2-13)
 
 For an ordinary CV, course or curated project edit, the owner requests the
@@ -292,6 +295,7 @@ and credential procedures. Their launch-specific dispatch options are retired.
    files render from the exact selected inputs. Mismatching supplied bytes
    fail the job. Inspect rerendered print layout during protected review if
    equivalence to reviewed bytes cannot be established.
+
 4. After authorization to make the revision available on protected `main`,
    dispatch **Actions → MVP validation → Run workflow → main** as the owner.
    Supply the exact main revision, candidate ID, current apex deployment ID,
@@ -1062,9 +1066,9 @@ the evidence limits recorded in the report.
    Expect a redirect for plain HTTP, successful HTTPS, a localized
    effective URL, all three matching canonicals and no public
    `noindex` directive. Check robots meta in the page source as well
-   as response headers. The current build returns 404 for both
-   crawler files. Once M4-01 provides them, verify sitemap locale
-   coverage and robots policy. Confirm that the generated deployment URL
+   as response headers. For a build that includes M4-01, expect both
+   crawler files to return 200. Verify the localized sitemap entries and the
+   matching sitemap reference in robots.txt. Confirm that the generated deployment URL
    and Vercel project alias still require authentication. Record the
    Current ID, TLS/canonicals and direct ingress. These checks use GET
    requests only.
