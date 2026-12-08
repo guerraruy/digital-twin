@@ -8,6 +8,7 @@ import { encodeChatEvent } from "../../lib/chat/events";
 import { createChatPost } from "../../lib/chat/transport";
 import { BoundaryError } from "../../lib/security/rate-limit";
 import type { ChatResponse } from "../../lib/rag/answer-schema";
+import projectProductionReplies from "../fixtures/chat/project-production-replies.json";
 
 const id = "00000000-0000-4000-8000-000000000015";
 const answer: ChatResponse = {
@@ -192,6 +193,59 @@ describe("browser SSE consumer", () => {
         "en-US",
       ),
     ).toThrow();
+  });
+  it.each(projectProductionReplies)(
+    "$locale accepts the recorded project reply and preserves its resolved links",
+    async (response) => {
+      const encoded = encodeChatEvent({
+        event: "response",
+        data: validatePublicResponse(
+          response,
+          response.locale as ChatResponse["locale"],
+        ),
+      });
+      const reply = await consumeChatStream(
+        stream(status + new TextDecoder().decode(encoded)),
+        response.locale as ChatResponse["locale"],
+        new AbortController().signal,
+        vi.fn(),
+      );
+      expect(reply).toEqual(response);
+    },
+  );
+  it.each([
+    { href: "/en-US/projects/digital-twin#technical-delivery" },
+    { href: "/pt-BR/courses/digital-twin#technical-indexing" },
+    { href: "/pt-BR/projects/digital-twin" },
+    { href: "/pt-BR/projects/digital-twin#technical-delivery" },
+    { href: "/pt-BR/projects/digital-twin#overview", sectionId: "overview" },
+    { moduleId: "technical-indexing" },
+  ])("rejects a project citation with mismatched association %j", (change) => {
+    const response = projectProductionReplies[0];
+    const citation = { ...response.citations[0], ...change };
+    expect(() =>
+      validatePublicResponse({ ...response, citations: [citation] }, "pt-BR"),
+    ).toThrow();
+  });
+  it("still accepts a localized course module and a course detail fallback", () => {
+    const course = {
+      ...answer.citations[0],
+      sourceType: "course",
+      href: "/en-US/courses/example",
+    };
+    const response = {
+      ...answer,
+      citations: [
+        course,
+        {
+          ...course,
+          href: `${course.href}#module-one`,
+          moduleId: "module-one",
+          sectionId: "module-one",
+        },
+      ],
+    };
+    expect(validatePublicResponse(response, "en-US")).toEqual(response);
   });
   it("rejects mismatched course module and wrong response locale", () => {
     expect(() =>

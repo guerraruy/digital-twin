@@ -43,13 +43,25 @@ export function validatePublicResponse(
     response.locale !== locale ||
     response.citations.some((citation) => {
       const url = new URL(citation.href, "https://portfolio.invalid");
-      return (
-        !citation.href.startsWith(`/${locale}/`) ||
-        (citation.sourceType === "cv"
-          ? url.pathname !== `/${locale}/cv` || !url.hash || !!citation.moduleId
-          : !url.pathname.startsWith(`/${locale}/courses/`) ||
-            (!!citation.moduleId && url.hash !== `#${citation.moduleId}`))
-      );
+      if (!citation.href.startsWith(`/${locale}/`)) return true;
+      switch (citation.sourceType) {
+        case "cv":
+          return (
+            url.pathname !== `/${locale}/cv` || !url.hash || !!citation.moduleId
+          );
+        case "course":
+          return (
+            !url.pathname.startsWith(`/${locale}/courses/`) ||
+            (!!citation.moduleId && url.hash !== `#${citation.moduleId}`)
+          );
+        case "project":
+          return (
+            !url.pathname.startsWith(`/${locale}/projects/`) ||
+            !citation.sectionId.startsWith("technical-") ||
+            url.hash !== `#${citation.sectionId}` ||
+            !!citation.moduleId
+          );
+      }
     })
   )
     throw new ChatClientError("protocol");

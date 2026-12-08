@@ -1,0 +1,74 @@
+[
+  {
+    "answer": "A alteração de ordem altera a identidade do grupo ordenado e o hash do grupo, impedindo a reutilização dos vetores contextuais antigos mesmo que o texto do fragmento permaneça inalterado. As fontes publicadas não documentam melhorias de ranqueamento com o uso dessa API contextual.",
+    "locale": "pt-BR",
+    "citations": [
+      {
+        "sourceId": "project-digital-twin",
+        "sourceType": "project",
+        "documentId": "10000000-0000-4000-8000-000000000001",
+        "documentRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "chunkVersionId": "20000000-0000-4000-8000-000000000011",
+        "title": "Digital Twin",
+        "sectionId": "technical-indexing",
+        "href": "/pt-BR/projects/digital-twin#technical-indexing",
+        "excerpt": "The workload planner compares the candidate with a ready corpus. It checks the embedding fingerprint, ordered group identity and effective chunk inputs, then verifies stored descriptors and membership before reusing vectors. If a neighboring chunk changes or group order changes, the group can no longer reuse the old contextual vectors even for a fragment whose own text stayed the same. A fingerprint change requires recomputation across the affected vector space.\n\nIn an isolated PostgreSQL rehearsal with synthetic vectors, editing only the CV summary recomputed one group and one vector, while seven groups and ten vectors were reused. The reused values for the changed document were copied to new versioned rows with current metadata. Reordering two exercises in a course module kept their individual content hashes but recomputed all four vectors in the module group. An unchanged ready input required zero requests. The workload decision and actual planned request bodies were compared in the rehearsal. These results verify invalidation and reuse behavior, without measuring model quality.\n\nCorpus identity is derived from the canonical release manifest, including approved source revisions, group membership, chunk descriptors and embedding configuration. Admission compares the reviewed filesystem snapshot, previous database authority, and workload digest. Under a serialized writer, the pipeline journals the attempt, prepares vectors, and commits the new membership and ready transition in a transaction after checking completeness. Historical ready versions remain independently addressable. A new vector space calls for a compatible ready baseline before the routine single-source admission path can be used.",
+        "sourceLocale": "en-US"
+      },
+      {
+        "sourceId": "project-digital-twin",
+        "sourceType": "project",
+        "documentId": "10000000-0000-4000-8000-000000000001",
+        "documentRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "chunkVersionId": "20000000-0000-4000-8000-000000000012",
+        "title": "Digital Twin",
+        "sectionId": "technical-embeddings",
+        "href": "/pt-BR/projects/digital-twin#technical-embeddings",
+        "excerpt": "The indexer starts from semantic units such as a CV role, course module or project technical section. The vector space uses 1,024 dimensions.\n\nOne course module can contribute its syllabus, progress and an exercise as separate evidence units in one ordered group. The adapter sends a nested list of complete groups and asks Voyage for one finite float vector per chunk, with automatic chunking disabled. It validates model, dimensions, and the response's group and member positions before mapping vectors back to chunks. A visitor question is a singleton group in query mode. The same vector-space fingerprint is required even though the document and query payload modes differ. This is the documented reason to use the contextual API contract instead of treating a list of independent embeddings as equivalent. The early provider smoke verified the two modes and their response structure with synthetic text. It did not establish a ranking improvement over independent embeddings.\n\nEach materialized input includes a normalized attribution header and the body. The splitter counts both, first tries Markdown block or list boundaries, then paragraphs, sentences and safe text boundaries. It recounts candidates and does not overlap or discard the original text. The chunk key names the semantic unit and fragment position, the content hash binds text and metadata, and the group hash binds the ordered member keys, text and preprocessing identities. The embedding-input hash adds group identity, position and the requested profile. The separate space fingerprint covers compatibility across adapters. Two vectors having the same length is insufficient to mix them.",
+        "sourceLocale": "en-US"
+      }
+    ],
+    "corpusReleaseId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "requestId": "00000000-0000-4000-8000-000000000001"
+  },
+  {
+    "answer": "Una citazione valida nel Digital Twin identifica una versione di chunk recuperata, e il risolutore verifica l'appartenenza alla release, l'approvazione attuale della fonte e l'esistenza dell'ancora di destinazione, costruendo l'URL e prelevando l'estratto citato da prove convalidate. Le fonti pubblicate non documentano quali garanzie specifiche non vengano offerte.",
+    "locale": "it-IT",
+    "citations": [
+      {
+        "sourceId": "project-digital-twin",
+        "sourceType": "project",
+        "documentId": "10000000-0000-4000-8000-000000000001",
+        "documentRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "chunkVersionId": "20000000-0000-4000-8000-000000000021",
+        "title": "Digital Twin",
+        "sectionId": "technical-retrieval",
+        "href": "/it-IT/projects/digital-twin#technical-retrieval",
+        "excerpt": "The TypeScript retriever checks the query embedding against the configured vector space and sends it to the restricted database function. The function limits candidate rows to the pinned ready release and sources whose current authority still permits retrieval. It ranks eligible vectors by Euclidean distance. The server validates returned shapes, identities, ranking order and context-group membership before they become answer context.\n\nThe database search is exact on the eligible subset. Ties are resolved by source and chunk identity with deterministic ordering. There is no locale filter, lexical branch, reranker or minimum relevance threshold in the ranking path. Distance is a ranking signal rather than a probability. The server verifies that the returned order, metadata and group membership agree with the requested release and the row descriptors. This avoids passing a well-formed vector result to generation when its source or version is wrong.\n\nThe answer policy selects a smaller prefix of ranked evidence, with at most two chunks. For recognized employment questions it keeps the best CV evidence or declines when no such evidence was retrieved. The first request candidate tries to preserve recent history if it fits a serialized-byte guard. If the official input count overflows, the boundary can try one reduced request with the best eligible chunk and the full current question. Generation uses the exact successfully counted body. A byte estimate, token-count failure or exhausted context budget does not justify a provider retry with an unverified payload.\n\nAn evidence reference identifies a retrieved chunk version. The citation resolver rechecks release membership, current source approval and whether the destination anchor exists. It builds the URL under the visitor’s locale and takes the quoted excerpt from validated evidence. A project citation points to an expandable technical section. Opening the link reveals the text, and the language selector preserves the same section anchor when the destination supports it.",
+        "sourceLocale": "en-US"
+      }
+    ],
+    "corpusReleaseId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "requestId": "00000000-0000-4000-8000-000000000002"
+  },
+  {
+    "answer": "The Digital Twin uses shared schemas and cross-runtime fixtures to maintain consistency, binding canonical sources, manifests, PDFs, and assets. When a database commit acknowledgment is lost, the admission journal binds the attempt to the authorization and exact release, and recovery reads the persisted attempt and ready manifest before proceeding. The published sources do not document other recovery mechanisms.",
+    "locale": "en-US",
+    "citations": [
+      {
+        "sourceId": "project-digital-twin",
+        "sourceType": "project",
+        "documentId": "10000000-0000-4000-8000-000000000001",
+        "documentRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "chunkVersionId": "20000000-0000-4000-8000-000000000031",
+        "title": "Digital Twin",
+        "sectionId": "technical-delivery",
+        "href": "/en-US/projects/digital-twin#technical-delivery",
+        "excerpt": "Shared schemas and cross-runtime fixtures exercise the agreement between source parsing, normalized evidence and citations. Isolated PostgreSQL checks cover publication filtering, ready-release selection and revocation. Browser checks cover locale navigation, opening a deep-linked section and the shared CV print path. The earlier multilingual baseline included supported answers, unsupported claims and private-contact refusals.\n\nReview binds the exact canonical source bytes, proposed publication manifest, translated fields, presentation inputs and declared assets. CV review also binds locale PDF inputs and checks the resulting files by digest. Editorial approval and authority to publish that revision are recorded separately. The coordinator derives the reviewed workload, checks the existing eligible release and carries exact identities through corpus admission, a protected source revision, validation, an exact staged artifact and public read-back. Reusing verified PDF bytes does not bypass the checks on the assembled artifact.\n\nAn interrupted commit is treated as an uncertain result. The admission journal binds the attempt to the authorization and exact release, and recovery reads the persisted attempt and ready manifest before doing any more provider work. In a PostgreSQL test the commit succeeded and its acknowledgement was lost. A second attempt was blocked and reconciliation found the committed ready release without another embedding request. The deployment coordinator likewise records intent and reconciles the observed result before repeating a remote operation. A staged artifact does not imply public routing changed.\n\nOrdinary correction failure can preserve the previous eligible website, PDFs and ready corpus. A withdrawal changes current authority independently from a replacement build. In isolated testing, a failed replacement after withdrawal left the historical corpus intact but suppressed the withdrawn evidence, and a retained static artifact containing it failed eligibility even with chat disabled. These checks cover both retrieval and retained pages or downloads.",
+        "sourceLocale": "en-US"
+      }
+    ],
+    "corpusReleaseId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "requestId": "00000000-0000-4000-8000-000000000003"
+  }
+]
