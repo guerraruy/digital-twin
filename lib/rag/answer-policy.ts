@@ -31,6 +31,26 @@ export function employmentQuestion(question: string) {
     question,
   );
 }
+// Questions can use broad topic words. Drafts need an employment term or a
+// relationship to an employer, role or experience before requiring a CV citation.
+const employmentClaim =
+  /\b(?:employ(?:ed|ment|ers?|ees?)|hired|careers?|empreg(?:os?|ad[oa]s?)|contratad[oa]s?|carreiras?|assunt[oaie]|carriera|(?:professional|work) (?:experience|history|background|skills?|qualifications?|achievements?)|(?:experiência|histórico) profissional|(?:esperienza|percorso) professionale|experiência (?:de trabalho|laboral)|esperienza (?:di lavoro|lavorativa)|mastery|expert\w*|qualifica\w*|dom[ií]ni\w*)\b/iu;
+const experienceRelationship =
+  /\b(?:(?:has|have|had|tem|possui|tinha|ha|aveva) |\d+ (?:years? of|anos? de|anni? di) )(?:experience|experiência|esperienza)\b/iu;
+const employerRelationship =
+  /\b(?:[Ww]ork(?:s|ed)? (?:at|for)|[Tt]rabalh(?:a|ou|ava) (?:na|no|para)|(?:[Hh]a lavorato|[Ll]avor(?:a|ava|ò)) (?:presso|per)) (?:\p{Lu}[\p{L}\d’'-]*|(?:a|an|the|um|uma|un|una) (?:[\p{Ll}-]+ ){0,2}(?:company|employer|agency|startup|empresa|agência|azienda|società|agenzia)\b)/u;
+const roleRelationship =
+  /\b(?:work(?:s|ed)? as|trabalh(?:a|ou|ava) como|(?:ha lavorato|lavor(?:a|ava|ò)) come) (?:(?:an?|um|uma|un|una) )?(?:[\p{L}-]+ ){0,4}(?:engineer|developer|manager|analyst|designer|architect|consultant|engenheir[oa]|desenvolvedor[ae]?|gerente|analista|arquit[eé]t[oa]|consultor[ae]?|ingegner[ei]|sviluppat(?:ore|rice)|architett[oa]|consulente)\b/iu;
+
+function hasEmploymentClaim(answer: string) {
+  return (
+    employmentClaim.test(answer) ||
+    experienceRelationship.test(answer) ||
+    employerRelationship.test(answer) ||
+    roleRelationship.test(answer)
+  );
+}
+
 export function prompt(
   payload: ChatPayload,
   evidence: readonly RetrievedEvidence[],
@@ -131,7 +151,7 @@ export function answerSupportFailure(
     return "missing_project_support";
 
   if (
-    employmentQuestion(answer) &&
+    hasEmploymentClaim(answer) &&
     !citedEvidence.some(
       (row) =>
         row.source_type === "cv" &&

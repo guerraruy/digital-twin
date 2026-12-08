@@ -5007,7 +5007,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M2-13 — Automate approved content publication
 
-**Epic** E1/E7 · **Milestone** M2 extension · **Priority** P1 · **Status** First automatic hosted publication verified and publication accepted. Conditional operational acceptance open. · **Prerequisites** M2-12 · **Effort** 8–14 h.
+**Epic** E1/E7 · **Milestone** M2 extension · **Priority** P1 · **Status** Automatic hosted publication demonstrated and its releases accepted. The remaining M3 answer-validation issue is tracked independently. · **Prerequisites** M2-12 · **Effort** 8–14 h.
 
 - **Objective** — Reduce routine maintenance to a content request and one exact
   visual approval with bounded operational work. Reuse the accepted protected
@@ -5044,8 +5044,10 @@ The following checkpoint states are historical and superseded by D57.
   The owner accepted the publication. Routine pacing, bounded retry reserve,
   actual token permissions, 429 reconciliation and final Vercel state are
   recorded in the [hosted evidence](docs/verification/M2-13.md#first-successful-protected-promotion).
-  The condition for formal operational acceptance remains open based on the
-  [focused chat evidence](docs/verification/M3.md#focused-production-chat-evaluation).
+  Later corrective publications also completed exact admission, protected
+  promotion and public read-back. The accepted publication route and the
+  remaining M3 answer-validation issue have separate evidence.
+  [Operational record](docs/verification/M2-13.md#accepted-combined-corrective-publication)
 
 ### M3 — Projects & GitHub Integration
 
@@ -5065,10 +5067,13 @@ December 7, 2026, and authorized protected PR integration after mandatory
 validation. At that checkpoint, the public manifest contained zero projects.
 On December 8 the owner accepted the first combined Digital Twin and CV
 publication. The additive migration, retained corpora, published project,
-CV and exact PDFs have hosted evidence. The focused chatbot evaluation
-found a project-citation regression in the browser and an incomplete answer
-about citation guarantees, so M3 live acceptance remains open.
-[Local M3 evidence](docs/verification/M3.md) · [Focused production evaluation](docs/verification/M3.md#focused-production-chat-evaluation)
+CV and exact PDFs have hosted evidence. The accepted follow-up verified the
+Italian citation answer and its browser anchor with adaptive three-chunk
+vector retrieval. Retain the current ranking and reconsider reranking only
+if future corpus growth or retrieval-quality evidence justifies it. M3 live
+answer-validation acceptance remains open for the English employment-evidence
+false positive.
+[Local M3 evidence](docs/verification/M3.md) · [Focused retrieval and reranking decision](docs/verification/M3.md#accepted-retrieval-and-reranking-evaluation)
 
 #### M3-04 — Inspect an owner-selected repository revision
 
