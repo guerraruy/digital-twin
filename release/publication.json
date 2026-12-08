@@ -1,20 +1,20 @@
 {
   "admission": {
-    "attempt_id": "b1dc1a0bd37b9e16bbc90dfb3634b11d516ae5e24bb33bf3d8df710b52872fea",
+    "attempt_id": "f957a594e79275ac856e5c3372fa8bd831c08040c5583c4ea4557cda92b8117f",
     "authority_sha256": "307764a467205338b80907237b21c45dd3394aaab9b3e17361eaf8bb222c33ed",
     "binding": {
-      "candidate_id": "25f4c8aaf51b9daa5d4150f2ff7c3f16eefc30cfa5635924e71a18e533a66727",
+      "candidate_id": "b06b85cc56c7069fbace76d0aba50323f3a2ae999019d81dff059884dfbb77b1",
       "embedding_fingerprint": "9a10a31115f56a6ec98ab3a178327c64ab15f56e2d897bc576281f3290cf4e4d",
-      "previous_attempt_id": "13c4df5fae2176aec3428d580e4c8b58dd4c408075e425e8091bc18368a39763",
+      "previous_attempt_id": "b1dc1a0bd37b9e16bbc90dfb3634b11d516ae5e24bb33bf3d8df710b52872fea",
       "previous_authority_sha256": "307764a467205338b80907237b21c45dd3394aaab9b3e17361eaf8bb222c33ed",
       "previous_release_id": "037359b6d4546f6f90802a3aef484a4268a9f9e3eb52ba0f162e50ace84c7da1",
-      "release_id": "037359b6d4546f6f90802a3aef484a4268a9f9e3eb52ba0f162e50ace84c7da1",
-      "reuse_ready": true,
-      "snapshot_sha256": "6922fe3eb8476cb8c1ded0624d14b0d2691bf47e80ba9bf23523a7ca74ab5989",
+      "release_id": "fecf5fcf2a665a433599007ee56ebb9b9a7fce214df5178b94d9b8704ac1ff7d",
+      "reuse_ready": false,
+      "snapshot_sha256": "6a5c2b11acc923e145c68e0f0f1c6f6ed6ed7ebb19d001b0988158c34c17c666",
       "withdrawals": [],
-      "workload_sha256": "e8e8f953540f4090d8696ca9b1e82f5f7f743bea913970d98e433b9620900786"
+      "workload_sha256": "d102a9e8ab85d1266897f5580b45867b90daba9d0bbb0d458f8f6e59f59547ad"
     },
-    "decision_sha256": "62b7442e15929978e48731138dd4c64fc20ef8ca31ef5e613f7843481120f607",
+    "decision_sha256": "e657b72865a54e4491e90bcf46c07f361416e833e5fe460c2e45a6d2123791f5",
     "supabase_url": "https://xggvevrstmswhfihfiis.supabase.co",
     "target_receipt_sha256": "5dceed9c86c31f74fbcc997ba3ac0a692ac901f4ddd64be7bd50ccec3495afaa"
   },
@@ -106,10 +106,16 @@
         "lib/projects/parse.ts": "6b3b41bf2503c47168dd4c237afec21841dffcb97fac2950230adaa4e9e45878",
         "lib/projects/public.ts": "536aa61bc9c54ef1c5f54c515a49cc5bff07222d8bbfeacdfd3ea3e7fea42a97",
         "lib/projects/schema.ts": "6c5d688efa7afa29dad4d1f285684c6112bf523daa2be3ae557878ba6104727e",
+        "lib/rag/answer-policy.ts": "3cbc45034aa85037aaaa00263bd9fc2fda70297418ebeeddcbb9a1ba15b5d8ea",
         "lib/rag/answer-schema.ts": "975fffbd2b8fb87c5ddf8ba48892f37b84d2a4f04db620c2d919f7321b8c57a9",
+        "lib/rag/answers.ts": "1758ba472cc74212eb6675e7d73f25d7574462888edb25434e16833338e58590",
         "lib/rag/citation-schema.ts": "b635e44f009c57f054a061885059e52cbe8fcd7d349cae827ee1138280a02c8e",
         "lib/rag/manifest.ts": "526730fd59a39a40e0374779e20f284aff4d0fdbbc4bfc39806bbeed63b34806",
         "lib/rag/types.ts": "804d952b7ebe1a8c0670748116072362fff530b0dad2f74257fa6f0e656087c5",
+        "lib/security/chat-boundary.ts": "c5e1416f6f2da683f68d72b6428bf654b4ef3de49f93fbea1b43896b85ef3af5",
+        "lib/security/privacy.ts": "afce05f803d5aa859fec27cd54566137f1b609cb7fdfdfa2558162903d53bf77",
+        "lib/security/production.ts": "cedf3909c3eb1218339318a97cd3e93e603780a2b7c88ea22bf01d8e4c5f52d7",
+        "lib/security/rate-limit.ts": "0a29ccba07daf3c48c81aaa94d70a4f1401eac0bcd300688d4855060a729fed4",
         "lib/theme/bootstrap.ts": "4a533194bd0b2081e843c8cfdb33a5ba059e15aedc92974439465785dca25e37",
         "messages/en-US.json": "e9749d02ef3533aab63c7684020384787bdb21212cc099952fe9b0da684bc7b6",
         "messages/it-IT.json": "e6e881afa128bd934bf826320e393d148913f7f307454cdcae39a41dfa1a50b9",
@@ -139,18 +145,18 @@
         "tsconfig.json": "669d73c2e5cc7dcf948f9c8150b8717a38551f61f87a86d37d107876fd5b8a7e"
       },
       "slug": "digital-twin",
-      "sourceSha256": "307381978193ff965ca218bb5b631fc7bfd0fda00d0b0d76b49452fe8d6c8599",
+      "sourceSha256": "c67aecf0b61e8d643bbb029e49fe26ca75df6e6faab55ca5a07b3dcaa2e53e84",
       "synthetic": false
     },
-    "id": "25f4c8aaf51b9daa5d4150f2ff7c3f16eefc30cfa5635924e71a18e533a66727"
+    "id": "b06b85cc56c7069fbace76d0aba50323f3a2ae999019d81dff059884dfbb77b1"
   },
   "editorialApproval": {
-    "candidateId": "25f4c8aaf51b9daa5d4150f2ff7c3f16eefc30cfa5635924e71a18e533a66727",
-    "sha256": "5088a4897e3e08886c3953e97871c8d5985ed1c689e1aa38cb5b580877cee8a2"
+    "candidateId": "b06b85cc56c7069fbace76d0aba50323f3a2ae999019d81dff059884dfbb77b1",
+    "sha256": "2d82740ded0aebba60a94aaeb84bcbd6b024a4371a66445fa7f6a65a4e39c1e7"
   },
   "releaseAuthorization": {
-    "candidateId": "25f4c8aaf51b9daa5d4150f2ff7c3f16eefc30cfa5635924e71a18e533a66727",
-    "sha256": "5088a4897e3e08886c3953e97871c8d5985ed1c689e1aa38cb5b580877cee8a2"
+    "candidateId": "b06b85cc56c7069fbace76d0aba50323f3a2ae999019d81dff059884dfbb77b1",
+    "sha256": "2d82740ded0aebba60a94aaeb84bcbd6b024a4371a66445fa7f6a65a4e39c1e7"
   },
   "reviewed_pdf_manifest_sha256": null,
   "version": 1
