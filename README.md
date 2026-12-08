@@ -46,10 +46,13 @@ bash scripts/validate-ci.sh
 
 The script installs from the npm and uv locks, audits npm, and provisions the
 pinned Python, tokenizer and Chromium. It validates the CV and source manifest,
-runs TypeScript, lint and offline tests, then generates and verifies the three
-PDFs through the normal production build. Dependency and tool preparation uses
-public registries. The build uses a loopback print server and local approved
-content. It does not prepare a corpus, use provider services or deploy.
+runs TypeScript, lint and offline tests, and verifies all three PDFs through
+the normal production build. With matching print inputs and approved PDF
+artifacts, CI verifies the existing bytes. It renders PDFs when the applicable
+inputs change or reusable artifacts are unavailable. Dependency and tool
+preparation uses public registries. The build uses a loopback print server and
+local approved content. It does not prepare a corpus, use provider services or
+deploy.
 
 The workflow retains no build artifact. The script labels the local build as
 validation-only and removes its PDF delivery receipt so the supported start and
@@ -63,11 +66,12 @@ and the Vercel prebuilt artifact to one revision. The [operator runbook](docs/ho
 records the live deployment, protected chat-disabled fallback, and release
 and rollback procedures.
 
-For routine CV or course publishing, follow the
+For routine CV, course and project publishing, follow the
 [routine M2-13 release procedure](docs/hosted-mvp-release.md#routine-publication-m2-13).
 It pairs one exact owner-approved review and bounded workload with a ready
-corpus, verified three-locale PDFs and a protected prebuilt deployment. See
-the [operational capability checks](docs/verification/M2-13.md) before live use.
+corpus, verified three-locale PDFs and a protected prebuilt deployment. The
+[hosted release record](docs/verification/M2-13.md#accepted-employment-validator-publication)
+records successful automatic promotion, public read-back and rollback eligibility.
 
 ## Maintain content with Codex
 
@@ -78,11 +82,12 @@ select it explicitly. In the [real CV maintenance rehearsal](docs/verification/M
 Codex selected `update-cv` and `publish-content` directly from ordinary
 Brazilian Portuguese requests.
 
-| Skill              | Example request                                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `$update-cv`       | “Update my CV with the facts below and prepare it for review.”                                                      |
-| `$manage-courses`  | “Marque a semana 5 do curso [título] como concluída.” or “Aggiungi questo corso al mio portfolio.”                  |
-| `$publish-content` | “I approve this revision. Publish it.” |
+| Skill              | Example request                                                                                    |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| `$update-cv`       | “Update my CV with the facts below and prepare it for review.”                                     |
+| `$manage-courses`  | “Marque a semana 5 do curso [título] como concluída.” or “Aggiungi questo corso al mio portfolio.” |
+| `$manage-projects` | “Prepare a curated project review from this approved repository revision.”                         |
+| `$publish-content` | “I approve this revision. Publish it.”                                                             |
 
 Review the diff, exact candidate ID, localized pages, candidate PDFs for a CV
 change, store-backed corpus estimate and maximum provider workload in the
@@ -99,14 +104,23 @@ review and reuse, and owner-operated coordinated publishing. The
 [owner-accepted rehearsal](docs/verification/M2-12.md) verified the production
 handoff, retention of the previous release, and publication with zero new
 embedding or LLM usage.
-The [M2-13 extension](docs/verification/M2-13.md) adds routine publication
-coordination for technical review before M3.
+The [M2-13 extension](docs/verification/M2-13.md) has demonstrated routine
+automatic publication, including combined releases. Formal operational acceptance
+remains tied to the focused M3 result.
 
-The [revised roadmap](IMPLEMENTATION_PLAN.md#3-epics-milestones-and-dependency-order)
-plans curated project pages, citations and a project Skill for M3. M4 covers
-routine maintenance. Production builds require approved sources and reviewed
-translations. The alternative OpenAI provider and online RAG Inspector are
-optional backlog items.
+M3 has shipped curated project pages and citations, with private review through
+`manage-projects`. The [focused English follow-up](docs/verification/M3.md#focused-english-verification-after-the-employment-correction)
+confirmed that the corrected validator accepts a grounded project answer and
+that the citation opens the localized evidence. M3 closeout remains open because
+the answer omitted deployment binding. Adaptive three-chunk vector retrieval
+remains in use. Reconsider reranking only if corpus growth or retrieval-quality
+evidence warrants it. The privacy, contractual and provider-audience findings
+remain open.
+
+The [remaining M4 scope](IMPLEMENTATION_PLAN.md#m4--maintenance--operational-improvements)
+covers routine maintenance. Production builds require approved sources and
+reviewed translations. The alternative OpenAI provider and online RAG Inspector
+remain optional backlog items.
 
 ## Verification and production-mode preview
 
@@ -342,12 +356,14 @@ sources:
     status: draft
 ```
 
-The current MVP supports `cv` and `course` source types. Curated project sources
-are planned for M3. Entries require unique IDs and paths, `visibility: public|private`, and publication `status: draft|approved|revoked`.
+The source registry supports `cv`, `course` and curated `project` entries. Entries
+require unique IDs and paths, `visibility: public|private`, and publication
+`status: draft|approved|revoked`.
 Every registered course must match its frontmatter ID and slug-derived path.
-This also guarantees unique course slugs. Paths are restricted to the canonical CV
-or a kebab-case course filename, with no traversal, absolute paths, encoded names,
-or symlinked source files/directories. Validation fails as a whole on contradictions;
+This also guarantees unique course slugs. Paths are restricted to the canonical
+CV or a slug-matched course or project filename. The loader rejects traversal,
+absolute paths, encoded names and symlinked source files or directories.
+Validation fails as a whole on contradictions;
 no partial eligible list is returned. Draft/private/revoked entries are validated
 for editorial consistency but never returned. Unregistered files are never read.
 
