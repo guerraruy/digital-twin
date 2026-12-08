@@ -119,9 +119,10 @@ binding. Adaptive three-chunk vector retrieval remains in use, with reranking
 deferred unless future corpus growth or retrieval-quality evidence warrants
 it. Privacy, contractual and provider-audience findings remain open.
 
-M4 adds the two crawler routes and the [owner guide](docs/owner-guide.md).
-The [V1 checklist](IMPLEMENTATION_PLAN.md#7-v1-release-acceptance-checklist)
-records the evidence and the remaining production and public-chat requirements.
+[M4 is complete and V1 is technically verified in production](docs/verification/M4.md#production-publication-and-v1-technical-completion).
+The [owner guide](docs/owner-guide.md) covers maintenance and recovery. The
+[V1 checklist](IMPLEMENTATION_PLAN.md#7-v1-release-acceptance-checklist) keeps
+the outstanding public-chat requirements open.
 
 ## Verification and production-mode preview
 
