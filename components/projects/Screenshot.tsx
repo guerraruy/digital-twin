@@ -23,7 +23,7 @@ export default function Screenshot({
       >
         {/* Locally stored, exact approved raster bytes. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} loading="lazy" decoding="async" />
+        <img src={src} alt={alt} loading="eager" />
         <span className={styles.caption}>{enlarge}</span>
       </ImageZoom>
     </figure>
