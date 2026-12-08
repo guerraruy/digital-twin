@@ -37,6 +37,20 @@ def _unique_object(pairs):
     return result
 
 
+def provider_failure(response):
+    category = {401: 'authentication', 403: 'authorization', 402: 'quota',
+                429: 'rate_limit', 408: 'timeout', 504: 'timeout'}.get(response.status, 'transport')
+    # Only an exact allowlisted machine code can refine a quota failure.
+    if response.status == 429:
+        try:
+            error = json.loads(response.body)['detail']
+            if isinstance(error, dict) and error.get('code') in ('insufficient_quota', 'quota_exceeded'):
+                return 'quota'
+        except (ValueError, KeyError, TypeError):
+            pass
+    return category
+
+
 class VoyageEmbeddingProvider:
     """One vector space for both modes; injected transport is mandatory offline."""
     def __init__(self, config=None, *, transport=None, tokenizer=None):
@@ -105,18 +119,7 @@ class VoyageEmbeddingProvider:
         if len(response.body) > self.config.max_response_bytes:
             raise EmbeddingError('response_too_large')
         if response.status != 200:
-            category = {401: 'authentication', 403: 'authorization', 402: 'quota',
-                        429: 'rate_limit', 408: 'timeout', 504: 'timeout'}.get(response.status, 'transport')
-            # Only an exact allowlisted machine code can refine a quota failure.
-            # No arbitrary messages or values cross the diagnostic boundary.
-            if response.status == 429:
-                try:
-                    error = json.loads(response.body)['detail']
-                    if isinstance(error, dict) and error.get('code') in ('insufficient_quota', 'quota_exceeded'):
-                        category = 'quota'
-                except (ValueError, KeyError, TypeError):
-                    pass
-            raise EmbeddingError(category)
+            raise EmbeddingError(provider_failure(response))
         try:
             raw = json.loads(response.body, parse_constant=_invalid_json_constant, object_pairs_hook=_unique_object)
             if type(raw) is not dict or raw.get('model') != self.config.model:

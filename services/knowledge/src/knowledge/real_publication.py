@@ -13,7 +13,7 @@ from pydantic import Field
 from . import database_harness as db, database_ownership as own, persistent_database as persistent
 from .corpus_preparation import plan_embeddings, prepare_corpus
 from .embedding_http import StandardHttpsTransport
-from .embeddings import VoyageEmbeddingProvider
+from .embeddings import VoyageEmbeddingProvider, provider_failure
 from .indexer import RunBudget, index_corpus
 from .postgres_store import CommitOutcomeUnknown, PostgresCorpusStore, vector_text
 from .releases import IndexingError
@@ -105,24 +105,20 @@ def write_attempt(path, value, *, create=False):
 class ApprovedTransport:
     def __init__(self, directory, prepared, plan, guard):
         self.directory, self.prepared, self.plan, self.guard = directory, prepared, plan, guard
-        self.sent = 0
+        self.sent = self.next_batch = self.retried = 0
         self.resume_at = None
 
     def __repr__(self):
         return 'ApprovedTransport(credentials=redacted)'
 
-    def post(self, body, **limits):
-        pacing = self.plan.get('voyage_pacing')
+    def _send(self, body, limits, pacing):
         if self.resume_at is not None:
             while (remaining := self.resume_at - time.monotonic()) > 0:
                 time.sleep(min(remaining, 15))
         self.guard()
         self.prepared.check_current()
-        if (self.sent >= len(self.plan['request_sha256'])
-                or hashlib.sha256(body).hexdigest() != self.plan['request_sha256'][self.sent]):
-            raise IndexingError()
         key = own.read_private(self.directory/'voyage.key').decode().strip()
-        self.sent += 1  # No retry even if the provider outcome is uncertain.
+        self.sent += 1
         response = StandardHttpsTransport(api_key=key, allow_live=True).post(body, **limits)
         if pacing:
             self.resume_at = time.monotonic() + pacing['interval_seconds']
@@ -135,6 +131,24 @@ class ApprovedTransport:
                     raise IndexingError()
         return response
 
+    def post(self, body, **limits):
+        pacing = self.plan.get('voyage_pacing', {})
+        if (self.next_batch >= len(self.plan['request_sha256'])
+                or hashlib.sha256(body).hexdigest() != self.plan['request_sha256'][self.next_batch]):
+            self.guard()
+            self.prepared.check_current()
+            raise IndexingError()
+        self.next_batch += 1  # An uncertain send cannot be replayed by another call to post().
+        response = self._send(body, limits, pacing)
+        if (response.status == 429 and self.retried < pacing.get('retry_requests', 0)
+                and provider_failure(response) == 'rate_limit'):
+            delay = response.retry_after_seconds
+            if delay is None or 0 <= delay <= 120:
+                if delay is not None:
+                    self.resume_at = max(self.resume_at, time.monotonic() + delay)
+                self.retried += 1  # Consume the reviewed reservation before the retry.
+                response = self._send(body, limits, pacing)
+        return response
 
 def publish(root, approval_file):
     # No alternate corpus root, environment DSN, implicit key loading or SQL surface.

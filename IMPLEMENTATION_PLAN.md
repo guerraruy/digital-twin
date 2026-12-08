@@ -4295,7 +4295,7 @@ and authorized hosted rehearsal. These ranges are estimates for planning.
 | --- | --- | --- |
 | M0 — Usable foundation | Accepted localized portfolio/CV, real course and anchors, themes and offline normalization. Evidence remains on M0 tasks. | Completed |
 | M1 — Functional MVP | Public website, PDFs and grounded Gemini chat accepted December 2, 2026. Preserve the MVP checklist and unresolved findings. | Technically completed |
-| M2 — Content Management & Publishing | Original scope and [integrated rehearsal](docs/verification/M2-12.md) accepted. The owner technically accepted the M2-13 extension. | Original scope complete. M2-13 hosted verification pending. |
+| M2 — Content Management & Publishing | Original scope and [integrated rehearsal](docs/verification/M2-12.md) accepted. The owner technically accepted the M2-13 extension. | Original scope complete. First M2-13 hosted promotion verified; conditional acceptance open. |
 | M3 — Projects & GitHub Integration | Generic pinned repository review, curated localized project pages and evidence with citations, conditional discovery, and the fourth Skill. Synthetic evidence is sufficient, with zero real published projects allowed. | 30–46 h |
 | M4 — Maintenance & Operational Improvements | Credential/recovery runbook, practical diagnostics and provider budgets, crawler routes, affected accessibility fixes and integrated V1 evidence. | 16–29 h |
 
@@ -5007,7 +5007,7 @@ The following checkpoint states are historical and superseded by D57.
 
 #### M2-13 — Automate approved content publication
 
-**Epic** E1/E7 · **Milestone** M2 extension · **Priority** P1 · **Status** Technically accepted December 7, 2026. Hosted end-to-end verification pending. · **Prerequisites** M2-12 · **Effort** 8–14 h.
+**Epic** E1/E7 · **Milestone** M2 extension · **Priority** P1 · **Status** First automatic hosted publication verified and publication accepted. Conditional operational acceptance open. · **Prerequisites** M2-12 · **Effort** 8–14 h.
 
 - **Objective** — Reduce routine maintenance to a content request and one exact
   visual approval with bounded operational work. Reuse the accepted protected
@@ -5039,6 +5039,13 @@ The following checkpoint states are historical and superseded by D57.
   merge after passing checks, and read-only operational inspection. End-to-end
   hosted acceptance remains pending the next genuine approved publication.
   [Acceptance record](docs/verification/M2-13.md#technical-acceptance-and-integration)
+- **First hosted promotion** — On December 8, 2026, the coordinator promoted
+  the exact approved Digital Twin/CV artifact and verified public read-back.
+  The owner accepted the publication. Routine pacing, bounded retry reserve,
+  actual token permissions, 429 reconciliation and final Vercel state are
+  recorded in the [hosted evidence](docs/verification/M2-13.md#first-successful-protected-promotion).
+  The condition for formal operational acceptance remains open based on the
+  [focused chat evidence](docs/verification/M3.md#focused-production-chat-evaluation).
 
 ### M3 — Projects & GitHub Integration
 
@@ -5055,12 +5062,13 @@ TenderPulse AI and AgentFlow Lab remain local design fixtures and have no
 publication path under this plan. Visual approval authorizes the design only.
 The owner accepted the M3 local implementation and visual presentation on
 December 7, 2026, and authorized protected PR integration after mandatory
-validation. The public manifest contains zero projects. Hosted migration,
-live retrieval quality and automatic publication verification remain separate
-from local acceptance. M2-13 hosted automation verification remains due
-during a future genuine authorized publication. Digital Twin is the first
-intended project, pending a separate owner request through `manage-projects`.
-[Local M3 evidence](docs/verification/M3.md) · [Hosted prerequisites](docs/hosted-mvp-release.md#first-m3-project-release-prerequisites)
+validation. At that checkpoint, the public manifest contained zero projects.
+On December 8 the owner accepted the first combined Digital Twin and CV
+publication. The additive migration, retained corpora, published project,
+CV and exact PDFs have hosted evidence. The focused chatbot evaluation
+found a project-citation regression in the browser and an incomplete answer
+about citation guarantees, so M3 live acceptance remains open.
+[Local M3 evidence](docs/verification/M3.md) · [Focused production evaluation](docs/verification/M3.md#focused-production-chat-evaluation)
 
 #### M3-04 — Inspect an owner-selected repository revision
 
@@ -5091,7 +5099,7 @@ intended project, pending a separate owner request through `manage-projects`.
 
 #### M3-07 — Index curated projects and resolve approved citations
 
-**Epic:** E4/E5 · **Milestone:** M3 · **Priority:** P1 · **Status:** Local implementation accepted · **Prerequisites:** M3-05, M3-06, M2-10 · **Effort:** 10–14 h.
+**Epic:** E4/E5 · **Milestone:** M3 · **Priority:** P1 · **Status:** Hosted corpus verified; live chat acceptance open · **Prerequisites:** M3-05, M3-06, M2-10 · **Effort:** 10–14 h.
 
 - **Objective and reuse** — Extend the Python source adapters and section chunking, existing shared contracts, M2 contextual reuse, restricted RPC and the TypeScript citation resolver.
 - **Scope** — Normalize and semantically chunk approved technical sections with stable identities, claim status and safe provenance. Compare changed sections and reuse vectors only for identical effective inputs and ordered context groups under the matching fingerprint. Resolve real localized section anchors and preserve independent project attribution. Apply M2 publication and withdrawal across retrieval, pages and affected CV artifacts. Extend current kind/filter constraints only where needed. Exclude raw source code, whole-repository embeddings, a new deployment pipeline and provider changes.

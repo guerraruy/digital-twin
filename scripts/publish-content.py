@@ -20,7 +20,7 @@ from knowledge.indexer import RunBudget
 from knowledge.normalize import content_hash
 from knowledge.postgres_store import PostgresCorpusStore
 from knowledge.real_publication import NANODOLLARS_PER_TOKEN
-from knowledge.release_admission import plan_admission
+from knowledge.release_admission import plan_admission, workload_request_limits
 
 import publication_hosted as hosted
 from hosted_release import VerificationError, require
@@ -81,7 +81,8 @@ def selection_paths(selection):
 
 
 def workload_bounds(summary):
-    bounds = dict(max_requests=summary["requests"], max_input_tokens=summary["input_tokens"],
+    requests, tokens = workload_request_limits(summary)
+    bounds = dict(max_requests=requests, max_input_tokens=tokens,
                   max_cost_nanodollars=summary["maximum_billable_tokens"] * NANODOLLARS_PER_TOKEN)
     RunBudget.model_validate({key: value for key, value in bounds.items() if key != "max_cost_nanodollars"})
     require(bounds["max_cost_nanodollars"] <= 1_000_000_000, "The workload exceeds the existing admission ceiling")
@@ -168,7 +169,7 @@ class Publication:
                 "The retained deployment is not the verified current production target")
         return observed
 
-    def estimate(self, *, allow_fingerprint_transition=False, paced_voyage=False):
+    def estimate(self, *, allow_fingerprint_transition=False):
         require(not (self.review / REPORT).exists(), "Reuse the existing review handoff for this candidate")
         self.verify_local_code()
         hosted.readiness()
@@ -200,11 +201,11 @@ class Publication:
                 baseline = store.find_release(admitted["release_id"]) if admitted else store.find_latest_ready_release()
                 require(baseline and baseline["embedding_fingerprint"] == prepared.release.manifest.embedding_fingerprint,
                         "Review the fingerprint change explicitly with --allow-fingerprint-transition")
-            provider = VoyageEmbeddingProvider(admission.voyage_config(paced_voyage))
+            provider = VoyageEmbeddingProvider(admission.voyage_config(True))
             plan = plan_admission(prepared, store, provider, candidate_id=candidate["id"],
                                   reviewed_paths=selection_paths(selection),
                                   allow_fingerprint_transition=allow_fingerprint_transition,
-                                  paced_voyage=paced_voyage)
+                                  paced_voyage=True, allow_paced_retry=True)
         bounds = workload_bounds(plan.workload.summary)
         require(not plan.binding.withdrawals, "Use the owner-operated withdrawal procedure")
         provider = None
@@ -234,7 +235,8 @@ class Publication:
         print(f"Corpus {plan.binding.previous_release_id} → {plan.binding.release_id}")
         if pacing := report["workload"].get("voyage_pacing"):
             print(f"Voyage request spacing: {pacing['interval_seconds']}s; "
-                  f"up to {pacing['batch_input_tokens']} local input tokens per batch.")
+                  f"up to {pacing['batch_input_tokens']} local input tokens per batch; "
+                  f"{pacing['retry_requests']} reserved retries.")
         if transition := report["workload"].get("fingerprint_transition"):
             print(f"Embedding space {transition['previous']} → {transition['target']}")
         print(f"{report['workload']['reusable_vectors']} reusable vectors, "
@@ -281,6 +283,7 @@ class Publication:
                               binding=report["binding"], decision_sha256=decision_sha, **report["bounds"],
                               allow_fingerprint_transition="fingerprint_transition" in report["workload"],
                               paced_voyage="voyage_pacing" in report["workload"],
+                              allow_paced_retry="retry_requests" in report["workload"].get("voyage_pacing", {}),
                               provider_processing_approved=True, expense_approved=True))
         self.checkpoint(admission_requested=True)
         result = run(access_file, "admit")
@@ -625,7 +628,7 @@ def main():
     parser.add_argument("--allow-fingerprint-transition", action="store_true",
                         help="Include an incompatible baseline and bounded reindex in the review")
     parser.add_argument("--paced-voyage", action="store_true",
-                        help="Bind smaller Voyage batches and spaced, single-attempt requests to the review")
+                        help="Compatibility alias; Voyage requests are paced by default")
     args = parser.parse_args()
     require(args.mode == "review" or not (args.allow_fingerprint_transition or args.paced_voyage),
             "The reviewed workload determines publication scope")
@@ -647,8 +650,7 @@ def main():
                 previous = Path(retained["directory"])
         publication = Publication(args.review_directory, args.profile, previous)
         if args.mode == "review":
-            publication.estimate(allow_fingerprint_transition=args.allow_fingerprint_transition,
-                                 paced_voyage=args.paced_voyage)
+            publication.estimate(allow_fingerprint_transition=args.allow_fingerprint_transition)
         else:
             publication.publish()
 

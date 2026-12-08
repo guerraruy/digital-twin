@@ -80,7 +80,7 @@ def verify_admitted_release(store, release):
 
 
 def plan_admission(prepared, store, provider, *, candidate_id, reviewed_paths, allow_fingerprint_transition=False,
-                   paced_voyage=False):
+                   paced_voyage=False, allow_paced_retry=False):
     """Use the latest admitted corpus as the comparison base, independent of deployment routing."""
     admitted = store.last_admitted_attempt()
     previous = store.find_release(admitted['release_id']) if admitted else store.find_latest_ready_release()
@@ -127,14 +127,18 @@ def plan_admission(prepared, store, provider, *, candidate_id, reviewed_paths, a
         if (provider.config.max_request_tokens, provider.config.timeout_seconds) != (
                 PACED_VOYAGE_BATCH_TOKENS, PACED_VOYAGE_TIMEOUT_SECONDS):
             raise IndexingError()
+        requests = workload.summary['requests']
+        retry_requests = int(allow_paced_retry and 0 < requests < 3)
         workload.summary['voyage_pacing'] = dict(
             batch_input_tokens=PACED_VOYAGE_BATCH_TOKENS,
             billable_reservation_per_request=PACED_VOYAGE_BILLABLE_RESERVATION,
             interval_seconds=PACED_VOYAGE_INTERVAL_SECONDS,
             timeout_seconds=PACED_VOYAGE_TIMEOUT_SECONDS,
         )
+        if allow_paced_retry:
+            workload.summary['voyage_pacing']['retry_requests'] = retry_requests
         workload.summary['maximum_billable_tokens'] = (
-            workload.summary['requests'] * PACED_VOYAGE_BILLABLE_RESERVATION)
+            (requests + retry_requests) * PACED_VOYAGE_BILLABLE_RESERVATION)
     prepared.check_current()
     return AdmissionPlan(prepared, workload, AdmissionBinding(
         candidate_id=candidate_id, snapshot_sha256=content_hash(prepared.snapshot), release_id=release.release_id,
@@ -142,6 +146,13 @@ def plan_admission(prepared, store, provider, *, candidate_id, reviewed_paths, a
         previous_attempt_id=admitted['id'] if admitted else None,
         previous_authority_sha256=authority_hash(authority, revisions), workload_sha256=content_hash(workload.summary),
         withdrawals=sorted(withdrawals), reuse_ready=workload.reuse_ready))
+
+
+def workload_request_limits(workload):
+    pacing = workload.get('voyage_pacing', {})
+    retries = pacing.get('retry_requests', 0)
+    return (workload['requests'] + retries,
+            workload['input_tokens'] + retries * pacing.get('batch_input_tokens', 0))
 
 
 def handoff(binding, attempt_id):
