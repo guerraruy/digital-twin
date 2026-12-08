@@ -65,16 +65,19 @@ includes every target group. Existing ready corpora and deployment pins remain
 intact, and the next ordinary review can reuse vectors in the new space.
 The `publish` command derives scope from the approved report.
 
-For an account with the accepted free-trial rate limits, add
-`--paced-voyage` to `review`. It keeps each ordered context group intact,
-limits each batch to 5,200 locally counted input tokens, uses the transport’s
-30-second timeout, and waits 65 seconds after a response before sending the
-next batch. It reserves 10,000 billable
-tokens per request and stops on a rejection or an unexpected usage value.
-The review binds the batch identities, pacing and total reserve. A previously
-rejected attempt needs reconciliation and a fresh bounded authorization.
-Record any uncertain prior usage separately at the original conservative
-ceiling. The coordinator does not retry provider calls automatically.
+Routine M2-13 review uses the accepted free-trial pacing by default.
+It preserves each ordered context group, caps a batch at 5,200 locally counted
+input tokens, uses a 30-second transport timeout, and waits at least 65 seconds
+after a response. Each possible submission reserves 10,000 billable tokens.
+When the exact plan has one or two batches, it reserves one optional retry
+within three attempts and 30,000 reserved tokens. The review binds every
+payload digest, the pacing and the complete reservation. The retry can repeat
+the same batch only after a confirmed HTTP 429 rate-limit response. It respects
+a bounded numeric `Retry-After` delay. Quota errors, unresolved transport
+outcomes and unexpected usage stop the operation. Read back the attempted
+admission before permitting a new attempt and retain the original conservative
+reservation for uncertain charges. Standalone M2-02 admission retains its
+single-attempt behavior.
 
 The first M3 transition changes the hashed inputs for the approved adapter.
 The project parser and schema changed `chunking.py`, and project evidence

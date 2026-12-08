@@ -459,3 +459,54 @@ def test_paced_voyage_preserves_groups_and_checks_each_billable_reservation(monk
         transport.post(bodies[1])
     assert sent_at == [0, 65]
     assert observed_guard[:2] == sent_at
+
+
+@pytest.mark.parametrize('status,delay,body,margin,expected_sends', [
+    (429, 75, b'{}', 1, [0, 75]),
+    (429, None, b'{}', 0, [0]),
+    (429, 121, b'{}', 1, [0]),
+    (429, -1, b'{}', 1, [0]),
+    (429, None, b'{"detail":{"code":"quota_exceeded"}}', 1, [0]),
+    (504, None, b'{}', 1, [0]),
+])
+def test_paced_voyage_retry_requires_a_reviewed_margin_and_rate_limit(
+        monkeypatch, tmp_path, status, delay, body, margin, expected_sends):
+    from hashlib import sha256
+    from types import SimpleNamespace
+    from knowledge import real_publication
+    from knowledge.embedding_http import HttpResponse
+    from knowledge.release_admission import workload_request_limits
+
+    request = b'approved batch'
+    clock = [0]
+    sent = []
+    guarded = []
+
+    def advance(seconds):
+        clock[0] += seconds
+
+    class Transport:
+        def __init__(self, *, api_key, allow_live):
+            assert allow_live and api_key == 'fixture'
+
+        def post(self, payload, **limits):
+            assert payload == request
+            sent.append(clock[0])
+            return HttpResponse(status, body, delay)
+
+    monkeypatch.setattr(real_publication.time, 'monotonic', lambda: clock[0])
+    monkeypatch.setattr(real_publication.time, 'sleep', advance)
+    monkeypatch.setattr(real_publication, 'StandardHttpsTransport', Transport)
+    monkeypatch.setattr(real_publication.own, 'read_private', lambda path: b'fixture')
+    plan = dict(requests=1, input_tokens=3, request_sha256=[sha256(request).hexdigest()],
+                voyage_pacing=dict(interval_seconds=65, retry_requests=margin, batch_input_tokens=5200,
+                                   billable_reservation_per_request=10000))
+    assert workload_request_limits(plan) == (1 + margin, 3 + margin * 5200)
+    transport = real_publication.ApprovedTransport(
+        tmp_path, SimpleNamespace(check_current=lambda: None), plan, lambda: guarded.append(clock[0]))
+    assert transport.post(request).status == status
+    with pytest.raises(IndexingError):
+        transport.post(request)
+    assert sent == guarded == expected_sends
+    assert transport.sent == len(expected_sends)
+    assert transport.retried == len(expected_sends) - 1

@@ -21,7 +21,8 @@ from .models import Confirmed, Digest, StableId
 from .normalize import content_hash
 from .postgres_store import PostgresCorpusStore
 from .real_publication import ApprovedTransport, NANODOLLARS_PER_TOKEN, code_hashes
-from .release_admission import AdmissionBinding, admit, authority_hash, plan_admission, reconcile, withdraw
+from .release_admission import (AdmissionBinding, admit, authority_hash, plan_admission, reconcile,
+                                withdraw, workload_request_limits)
 from .releases import IndexingError
 from .rollback import RollbackInventory, assess_rollback
 from .validation import StrictModel
@@ -86,6 +87,7 @@ class ReleaseAuthorization(Access, RunBudget):
     expense_approved: Confirmed
     allow_fingerprint_transition: bool = False
     paced_voyage: bool = False
+    allow_paced_retry: bool = False
 
 
 class ReconciliationAccess(Access):
@@ -319,7 +321,9 @@ def run(root, access_file, mode, *, publication_workspace=None, prepared=None,
             config = voyage_config(access.paced_voyage)
             plan = plan_admission(prepared, store, VoyageEmbeddingProvider(config), candidate_id=candidate_id,
                                   reviewed_paths=inputs.reviewed_paths, allow_fingerprint_transition=access.allow_fingerprint_transition,
-                                  paced_voyage=access.paced_voyage)
+                                  paced_voyage=access.paced_voyage,
+                                  allow_paced_retry=(mode == 'admit' and access.allow_paced_retry
+                                                     and publication_workspace is not None))
             workload = plan.workload.summary
 
             def check_current():
@@ -333,15 +337,23 @@ def run(root, access_file, mode, *, publication_workspace=None, prepared=None,
                 return dict(binding=plan.binding.model_dump(), workload=workload,
                             maximum_cost_nanodollars=max_cost, target_receipt_sha256=receipt_hash,
                             code_sha256=access.code_sha256)
+            requests, input_tokens = workload_request_limits(workload)
             if (plan.binding != access.binding or inputs.decision_sha256 != access.decision_sha256
-                    or workload['requests'] > access.max_requests or workload['input_tokens'] > access.max_input_tokens
+                    or requests > access.max_requests or input_tokens > access.max_input_tokens
                     or max_cost > access.max_cost_nanodollars):
                 raise IndexingError()
-            provider = VoyageEmbeddingProvider(config, transport=ApprovedTransport(credentials, prepared, workload, check_current))
-            return ready_output(admit(
+            transport = ApprovedTransport(credentials, prepared, workload, check_current)
+            provider = VoyageEmbeddingProvider(config, transport=transport)
+            result = admit(
                 plan, store, provider, attempt_id=access.attempt_id, authorization_hash=access_hash,
                 reviewed_paths=inputs.reviewed_paths, check_current=check_current,
-            ), inputs.decision_sha256)
+            )
+            if transport.retried:
+                result['provider_usage'].update(
+                    request_count=transport.sent, retry_requests=transport.retried,
+                    uncertain_billable_tokens=transport.retried * workload['voyage_pacing']['billable_reservation_per_request'],
+                )
+            return ready_output(result, inputs.decision_sha256)
 
 
 def rollback_check(store, directory, inventory_sha256, guard, *, supabase_url=None):

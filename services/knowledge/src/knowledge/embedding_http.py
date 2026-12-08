@@ -19,6 +19,7 @@ ENDPOINT = '/v1/contextualizedembeddings'
 class HttpResponse:
     status: int
     body: bytes
+    retry_after_seconds: int | None = None
 
 
 class HttpTransport(Protocol):
@@ -39,7 +40,12 @@ def _exchange(request):
         body = response.read(request['max_bytes'] + 1)
         if len(body) > request['max_bytes']:
             return {'error': 'response_too_large'}
-        return {'status': response.status, 'body': base64.b64encode(body).decode('ascii')}
+        retry_after = response.getheader('Retry-After') if response.status == 429 else None
+        delay = None if retry_after is None else (
+            int(retry_after) if retry_after.isascii() and retry_after.isdecimal()
+            and len(retry_after) <= 3 else -1)
+        return {'status': response.status, 'body': base64.b64encode(body).decode('ascii'),
+                'retry_after_seconds': delay}
     except (TimeoutError, socket.timeout):
         return {'error': 'timeout'}
     except Exception:
@@ -84,7 +90,8 @@ class StandardHttpsTransport:
             if 'error' in result:
                 category = result['error']
                 raise EmbeddingError(category if category in {'timeout', 'transport', 'response_too_large'} else 'transport')
-            return HttpResponse(result['status'], base64.b64decode(result['body'], validate=True))
+            return HttpResponse(result['status'], base64.b64decode(result['body'], validate=True),
+                                result.get('retry_after_seconds'))
         except subprocess.TimeoutExpired:
             process.kill()
             process.communicate()
