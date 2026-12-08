@@ -2,8 +2,8 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import { currentPdfBundles } from "../../lib/cv/pdf-current.ts";
 import { pdfInputHash } from "../../lib/cv/pdf.ts";
-import { printTemplateVersion } from "../../lib/cv/print-template.ts";
-import { readAllBundles } from "../../lib/cv/translation-files.ts";
+import { cvPrintTemplateVersion } from "../../lib/cv/print-template.ts";
+import { approvedCv, readAllBundles } from "../../lib/cv/translation-files.ts";
 import { parseManifest } from "../../lib/rag/manifest.ts";
 import {
   baselineCoursePaths,
@@ -48,7 +48,7 @@ const settings = courseReviewSettings.parse({
   synthetic: true,
   summary: "Synthetic review fixture",
   remove: false,
-  printTemplateVersion,
+  printTemplateVersion: cvPrintTemplateVersion(await approvedCv()),
   bundles: Object.fromEntries(
     (await readAllBundles()).map(({ locale, input }) => [locale, input]),
   ),

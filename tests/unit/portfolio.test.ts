@@ -14,7 +14,7 @@ import { normalizeCv } from "../../lib/cv/normalize";
 import { parseCv } from "../../lib/cv/parse";
 import {
   formatPrintContactUrl,
-  printTemplateVersion,
+  cvPrintTemplateVersion,
 } from "../../lib/cv/print-template";
 import HomePage from "../../app/[locale]/page";
 import CvPage from "../../app/[locale]/cv/page";
@@ -286,7 +286,7 @@ describe("shared approved print routes", () => {
       const html = renderToStaticMarkup(await CvPrintPage(props));
       const normal = renderToStaticMarkup(await CvPage(props));
       expect(html).toContain(
-        `data-print-template-version="${printTemplateVersion}"`,
+        `data-print-template-version="${cvPrintTemplateVersion(cv)}"`,
       );
       expect(normal).not.toContain("data-print-template-version");
       expect(html).not.toContain("cv-sidebar");

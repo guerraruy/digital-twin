@@ -22,6 +22,8 @@ import { createRetriever } from "../../lib/rag/retriever";
 import { type RetrievedEvidence } from "../../lib/rag/types";
 import { CourseDetail } from "../../components/courses/CoursePages";
 import CvDocument from "../../components/cv/CvDocument";
+import { ProjectDetail } from "../../components/projects/Projects";
+import { getLocalizedProjects } from "../../lib/projects/public";
 import { courseAnchorIds, cvAnchorIds } from "../../lib/content/anchors";
 import { getCourseLabels } from "../../lib/courses/labels";
 import { getPublicCv } from "../../lib/cv/public";
@@ -236,7 +238,7 @@ it("shares the output JSON Schema with no generated drift", async () => {
   ).toEqual(citationJsonSchema());
 });
 it.each(locales)(
-  "%s: resolves every actual local CV/course chunk to a rendered HTML anchor and literal excerpt",
+  "%s: resolves every actual local corpus chunk to a rendered HTML anchor and literal excerpt",
   async (locale) => {
     const publicSources = await resolvePublicSources(process.cwd());
     const resolve = resolver(actual, async () => publicSources);
@@ -257,15 +259,32 @@ it.each(locales)(
         labels: await getCourseLabels(locale),
       }),
     );
+    const projects = new Map(
+      (await getLocalizedProjects(locale)).map((project) => [
+        project.meta.id,
+        {
+          path: `projects/${project.meta.slug}`,
+          html: renderToStaticMarkup(
+            createElement(ProjectDetail, { locale, project }),
+          ),
+        },
+      ]),
+    );
     for (const row of rows(actual)) {
       const result = await resolve(request(row, locale), [row]);
       expect(result.errors).toEqual([]);
       const citation = result.citations[0];
+      const page =
+        row.source_type === "cv"
+          ? { path: "cv", html: cvHtml }
+          : row.source_type === "course"
+            ? { path: `courses/${course.meta.slug}`, html: courseHtml }
+            : projects.get(row.source_id);
+      if (!page) throw new Error("Missing rendered page for corpus evidence");
       expect(citation.href).toBe(
-        `/${locale}/${row.source_type === "cv" ? "cv" : `courses/${course.meta.slug}`}#${row.metadata.chunk.citation.anchor}`,
+        `/${locale}/${page.path}#${row.metadata.chunk.citation.anchor}`,
       );
-      const html = row.source_type === "cv" ? cvHtml : courseHtml;
-      expect(html).toContain(`id="${citation.href.split("#")[1]}"`);
+      expect(page.html).toContain(`id="${citation.href.split("#")[1]}"`);
       expect(citation.excerpt).toBe(row.content);
       expect(citation.chunkVersionId).toBe(row.chunk_version_id);
       expect(citation.documentId).toBe(row.document_id);
