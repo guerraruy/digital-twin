@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import type { Locale } from "../../i18n/routing";
 import { projectLabels } from "../../lib/projects/labels";
 import type { LocalizedProject } from "../../lib/projects/parse";
@@ -168,7 +169,34 @@ function DigitalTwinArchitecture({
   );
 }
 
-export function ProjectDetail({
+function ExternalProjectLink({
+  href,
+  className,
+  label,
+  icon,
+  newTab,
+}: {
+  href: string;
+  className: string;
+  label: string;
+  icon: "arrow" | "code";
+  newTab: string;
+}) {
+  return (
+    <a
+      className={className}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {label}
+      <Icon name={icon} />
+      <span className="sr-only"> ({newTab})</span>
+    </a>
+  );
+}
+
+export async function ProjectDetail({
   locale,
   project,
 }: {
@@ -176,6 +204,7 @@ export function ProjectDetail({
   project: LocalizedProject;
 }) {
   const text = projectLabels(locale);
+  const portfolio = await getTranslations({ locale, namespace: "Portfolio" });
   const { meta, sections } = project;
   const digitalTwin = isDigitalTwin(meta.slug);
   const [overview, problem, functionality, decision, challenge, ...technical] =
@@ -224,17 +253,23 @@ export function ProjectDetail({
               </a>
             ) : (
               meta.demoUrl && (
-                <a className="button-primary" href={meta.demoUrl}>
-                  {text.demo}
-                  <Icon name="arrow" />
-                </a>
+                <ExternalProjectLink
+                  className="button-primary"
+                  href={meta.demoUrl}
+                  label={text.demo}
+                  icon="arrow"
+                  newTab={portfolio("newTab")}
+                />
               )
             )}
             {meta.sourceCodeUrl && (
-              <a className="button-secondary" href={meta.sourceCodeUrl}>
-                {text.source}
-                <Icon name="code" />
-              </a>
+              <ExternalProjectLink
+                className="button-secondary"
+                href={meta.sourceCodeUrl}
+                label={text.source}
+                icon="code"
+                newTab={portfolio("newTab")}
+              />
             )}
           </div>
         )}
