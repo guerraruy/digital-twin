@@ -59,6 +59,12 @@ React Testing Library, Unit Testing, Clean Architecture.
 
 Git, GitHub, VS Code, Cursor, Claude Code.
 
+## Selected Personal Projects {#projects}
+
+### Digital Twin {#projects-digital-twin}
+
+Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.
+
 ## Professional Experience {#experience}
 
 ### Chegg {#experience-chegg}
