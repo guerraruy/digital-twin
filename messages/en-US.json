@@ -23,6 +23,8 @@
     "present": "Present",
     "backHome": "Back to overview",
     "downloadPdf": "Download CV (PDF)",
+    "enlargePhoto": "Enlarge profile photo",
+    "closePhoto": "Close profile photo",
     "newTab": "Opens in a new tab"
   },
   "Courses": {

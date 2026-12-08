@@ -23,6 +23,7 @@ import {
 import type { LocalizedProject } from "../../lib/projects/parse.ts";
 import type { CourseDocument } from "../../lib/courses/schema.ts";
 import type { PdfEntry, PdfLocale } from "../../lib/cv/pdf.ts";
+import { profilePhotoPath } from "../../lib/cv/profile-photo.ts";
 import { stopOwnedProcess } from "../lib/pdf-browser.ts";
 import { byteHash, type Candidate } from "./candidate.ts";
 
@@ -221,6 +222,12 @@ export async function presentationFiles(
   ).flat();
   const files = [
     ...sharedFiles,
+    ...(directoryFiles.includes("components/cv/ProfilePhoto.tsx")
+      ? [profilePhotoPath]
+      : []),
+    ...(directoryFiles.includes("components/cv/ProfilePhotoZoom.tsx")
+      ? ["components/ImageZoom.tsx", "components/ImageZoom.module.css"]
+      : []),
     ...Object.keys(stagedRoutes).filter((file) =>
       courses
         ? !file.startsWith("scripts/cv-review/preview/")

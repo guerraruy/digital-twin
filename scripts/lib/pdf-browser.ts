@@ -14,6 +14,7 @@ import {
   type PdfInput,
   type PdfRenderer,
 } from "../../lib/cv/pdf.ts";
+import { profilePhotoUrl } from "../../lib/cv/profile-photo.ts";
 import { safePdfPath } from "./pdf-files.ts";
 import type { PdfEvidence } from "./pdf-inspection.ts";
 
@@ -231,6 +232,7 @@ async function inspectPrintPage(
       requestAnimationFrame(() => requestAnimationFrame(() => accept())),
     );
     const main = document.querySelector("main")!;
+    const photo = main.querySelector<HTMLImageElement>("img.profile-photo");
     return {
       locale: document.documentElement.lang,
       text: main.textContent,
@@ -242,11 +244,14 @@ async function inspectPrintPage(
         .length,
       background: getComputedStyle(main).backgroundColor,
       padding: getComputedStyle(main).padding,
+      photoLoaded: !!photo && photo.complete && photo.naturalWidth > 0,
     };
   });
   const normalize = (text: string) =>
     text.normalize("NFKC").replace(/\s+/g, " ").trim();
   if (actual.fontErrors) throw new Error("Print font loading failed");
+  if (!actual.photoLoaded)
+    throw new Error("Print portrait missing or unreadable");
   if (
     actual.locale !== input.locale ||
     actual.fontStatus !== "loaded" ||
@@ -352,6 +357,7 @@ export async function renderPdf(
             url.origin !== origin ||
             !(
               url.pathname === `/${input.locale}/cv/print` ||
+              url.pathname === profilePhotoUrl ||
               url.pathname.startsWith("/_next/static/")
             )
           ) {

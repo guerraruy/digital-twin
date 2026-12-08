@@ -151,7 +151,7 @@ function handoff(
     ),
     "## Expected downstream impact",
     "",
-    `- PDF input fingerprints change for: ${
+    `- CV text or translation changes PDF inputs for: ${
       candidate.locales
         .filter(({ pdfChanged }) => pdfChanged)
         .map(({ locale }) => locale)

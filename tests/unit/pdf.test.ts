@@ -400,6 +400,7 @@ describe("browser failure boundaries", () => {
     fontErrors: 0,
     background: "rgb(255, 255, 255)",
     padding: "0px",
+    photoLoaded: true,
     text: "Synthetic",
     uris: [],
   };
@@ -569,10 +570,8 @@ describe("browser failure boundaries", () => {
     const page = {
       waitForSelector: async () => {},
       evaluate: async () => ({
+        ...readyState,
         locale: "it-IT",
-        fontStatus: "loaded",
-        background: "rgb(255, 255, 255)",
-        padding: "0px",
       }),
     } as unknown as Page;
     await expect(

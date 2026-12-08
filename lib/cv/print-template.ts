@@ -1,12 +1,32 @@
+import type { PdfLocale } from "./pdf.ts";
+import { profilePhotoPath } from "./profile-photo.ts";
+
 /** Bump for layout CSS, fonts/typography, structural print markup, or relevant
  * rendering/generation configuration changes. M1-02 consumes this in its input
  * fingerprint; never derive template identity from generated PDF bytes.
  */
-export const printTemplateVersion = 5;
+export const printTemplateVersion = 9;
+const projectPrintTemplateVersion = 10;
 
-/** Only documents that render the new section consume its template revision. */
 export function cvPrintTemplateVersion(cv: { projects: readonly unknown[] }) {
-  return cv.projects.length ? 6 : printTemplateVersion;
+  return cv.projects.length
+    ? projectPrintTemplateVersion
+    : printTemplateVersion;
+}
+
+/** Older snapshots retain the print inputs they were prepared with. */
+export function reviewPrintTemplateVersion(
+  version: number,
+  locale: PdfLocale,
+  presentation: Record<string, string>,
+) {
+  // The earlier portrait snapshot stored versions 5 and 6 as its base and
+  // applied versions 7 and 8 only to the Italian PDF.
+  if (locale === "it-IT" && Object.hasOwn(presentation, profilePhotoPath)) {
+    if (version === 5) return 7;
+    if (version === 6) return 8;
+  }
+  return version;
 }
 
 /** Abbreviate visible contact text while leaving the link destination intact. */

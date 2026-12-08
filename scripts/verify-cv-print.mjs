@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import {
   formatPrintContactUrl,
-  printTemplateVersion,
+  cvPrintTemplateVersion,
 } from "../lib/cv/print-template.ts";
 
 const origin = process.env.PRINT_TEST_ORIGIN ?? "http://127.0.0.1:3111";
@@ -42,7 +42,9 @@ for (const locale of ["en-US", "it-IT", "pt-BR"]) {
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
   assert.ok(
-    main.includes(`data-print-template-version="${printTemplateVersion}"`),
+    main.includes(
+      `data-print-template-version="${cvPrintTemplateVersion(cv)}"`,
+    ),
   );
   assert.ok(!main.includes("cv-sidebar"));
   assert.ok(

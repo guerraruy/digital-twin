@@ -105,6 +105,11 @@
   padding: 0 0 5mm;
   break-inside: avoid;
 }
+.profilePhoto {
+  float: right;
+  width: 28.75mm;
+  margin-inline-start: 5mm;
+}
 .printView :global(.eyebrow) {
   margin-bottom: 1mm;
   font-size: 10.5pt;

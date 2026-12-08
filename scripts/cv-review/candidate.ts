@@ -12,6 +12,7 @@ import {
 import { canonicalJson } from "../../lib/cv/normalize.ts";
 import { parseCv } from "../../lib/cv/parse.ts";
 import { pdfInputHash } from "../../lib/cv/pdf.ts";
+import { reviewPrintTemplateVersion } from "../../lib/cv/print-template.ts";
 import {
   cvLocales,
   hashSchema,
@@ -158,7 +159,11 @@ export function prepareCandidate(
       sourceHash: bundle.sourceHash,
       locale,
       translationHash: bundle.translationHash,
-      printTemplateVersion: inputs.printTemplateVersion,
+      printTemplateVersion: reviewPrintTemplateVersion(
+        inputs.printTemplateVersion,
+        locale,
+        presentation,
+      ),
     };
     return {
       locale,

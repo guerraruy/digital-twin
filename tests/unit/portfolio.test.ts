@@ -289,6 +289,9 @@ describe("shared approved print routes", () => {
         `data-print-template-version="${cvPrintTemplateVersion(cv)}"`,
       );
       expect(normal).not.toContain("data-print-template-version");
+      expect(normal).toContain('class="profile-photo-trigger cv-photo"');
+      expect(normal).toContain('aria-haspopup="dialog"');
+      expect(html).toContain('class="profile-photo ');
       expect(html).not.toContain("cv-sidebar");
       expect(normal).toContain("cv-sidebar");
       for (const section of cv.sections) {

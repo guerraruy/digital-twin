@@ -2,6 +2,10 @@ const paths = {
   info: <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-8h.01" />,
   document: <path d="M6 3h7l5 5v13H6V3Zm7 0v5h5m-9 5h6m-6 4h6" />,
   search: <path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1.6 4.4L20 20" />,
+  zoomIn: (
+    <path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1.6 4.4L20 20M7 10h6m-3-3v6" />
+  ),
+  close: <path d="m6 6 12 12M18 6 6 18" />,
   certificate: <path d="M5 4h14v11H5V4Zm3 4h8m-8 3h6m-3 4v5l2-1 2 1v-5" />,
 
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,

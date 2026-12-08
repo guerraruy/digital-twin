@@ -23,6 +23,7 @@ import {
   pdfLocales,
 } from "../../lib/cv/pdf.ts";
 import { artifactDigest } from "../../lib/cv/pdf-files.ts";
+import { profilePhotoPath } from "../../lib/cv/profile-photo.ts";
 import * as current from "../../lib/cv/pdf-current.ts";
 import * as verification from "../../scripts/verify-pdfs.ts";
 import * as childProcess from "node:child_process";
@@ -110,6 +111,7 @@ beforeEach(async () => {
   for (const path of ["package.json", "package-lock.json", "next.config.ts"])
     await put(path, "{}");
   await put("content/generated/pdf-manifest.json", JSON.stringify(manifest));
+  await put(profilePhotoPath, "synthetic portrait");
   for (const entry of Object.values(manifest.locales))
     await put(`public/cv/${entry.filename}`, bytes);
   for (const locale of pdfLocales)

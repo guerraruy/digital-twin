@@ -266,7 +266,9 @@
   font-weight: 700;
 }
 @media screen and (max-width: 41rem) {
-  .cards,
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .detailGrid,
   .flow {
     grid-template-columns: 1fr;
@@ -310,29 +312,6 @@
 .caption {
   min-height: 44px;
   align-content: center;
-}
-.dialog {
-  max-width: min(94vw, 85rem);
-  max-height: 92vh;
-  margin: auto;
-  padding: clamp(0.65rem, 2vw, 1.2rem);
-  background: var(--surface);
-  color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-}
-.dialog::backdrop {
-  background: rgb(0 0 0 / 72%);
-}
-.dialog form {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 0.5rem;
-}
-.dialog img {
-  max-height: 75vh;
-  width: auto;
-  object-fit: contain;
 }
 .actions {
   display: flex;
