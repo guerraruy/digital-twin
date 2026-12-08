@@ -40,6 +40,12 @@ def uv_command(*python_arguments):
     )
 
 
+def approved_manifest_sources():
+    manifest = YAML(typ="safe").load((ROOT / "content/sources.yaml").read_text())
+    return [entry for entry in manifest["sources"]
+            if entry["visibility"] == "public" and entry["status"] == "approved"]
+
+
 def snapshot(root):
     return {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in root.rglob("*") if path.is_file()}
@@ -83,10 +89,7 @@ def test_documented_uv_cli_real_sources_without_pythonpath(tmp_path, monkeypatch
     assert first.stdout == second.stdout
     assert "AMBIENT-PATH-SENTINEL" not in first.stderr + second.stderr
     documents = json.loads(first.stdout)
-    manifest = YAML(typ="safe").load((ROOT / "content/sources.yaml").read_text())
-    expected = [entry for entry in manifest["sources"]
-                if entry["visibility"] == "public" and entry["status"] == "approved"]
-    assert [document["source"] for document in documents] == expected
+    assert [document["source"] for document in documents] == approved_manifest_sources()
     assert snapshot(ROOT / "content") == before
 
 
@@ -129,5 +132,5 @@ sys.argv = ['knowledge.cli', 'normalize']
 runpy.run_module('knowledge.cli', run_name='__main__')
 """)
     assert result.returncode == 0, "Installed normalization attempted network access or failed"
-    assert len(json.loads(result.stdout)) == 2
+    assert [document["source"] for document in json.loads(result.stdout)] == approved_manifest_sources()
     assert "NETWORK-ACCESS-FORBIDDEN" not in result.stderr

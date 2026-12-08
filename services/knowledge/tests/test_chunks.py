@@ -338,18 +338,22 @@ def test_citations_match_real_rendering_contract():
                 | {entry['id'] for entry in document['experiences'] + document['skills']}
                 | {section['id'] for section in document['sections'] if section['id'].startswith('education-')}
             )
-        else:
+        elif 'modules' in document:
             routes = {'overview', 'syllabus', 'progress'} | {module['id'] for module in document['modules']}
             if document['exercises']:
                 routes.add('exercises')
             if any(section['id'] == 'notes' and section['markdown'].strip() for section in document['sections']):
                 routes.add('notes')
             anchors[source_id] = routes
+        else:
+            anchors[source_id] = {section['id'] for section in document['sections']
+                                  if section['id'] in document['meta']['claims']}
     for c in x['chunks']:
         assert c['citation']['anchor'] in anchors[c['source_id']]
     # Assert known renderers still establish these IDs without adding React work.
     assert 'id={item.id}' in (ROOT/'components/cv/Experience.tsx').read_text()
     assert 'id={module.id}' in (ROOT/'components/courses/CoursePages.tsx').read_text()
+    assert 'id={section.id}' in (ROOT/'components/projects/Projects.tsx').read_text()
 
 
 def test_group_budget_fails_visible(monkeypatch, documents, tokenizer):

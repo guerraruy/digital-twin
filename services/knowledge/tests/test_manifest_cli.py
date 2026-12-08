@@ -24,7 +24,8 @@ def test_complete_registry(fixture_root, ts_reference, root_kind):
     documents = normalize_sources(root)
     reference = ts_reference([dict(kind="manifest", path=str(root))])[0]
     assert reference["ok"]
-    assert len(documents) == 2
+    if root_kind == "synthetic":
+        assert len(documents) == 2
     assert [d["document"] for d in documents] == [s["document"] for s in reference["value"]]
     assert [d["source"] for d in documents] == [s["entry"] for s in reference["value"]]
     assert canonical_json(documents) == canonical_json(normalize_sources(root))
