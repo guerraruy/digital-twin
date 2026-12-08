@@ -1,0 +1,4 @@
+{
+  "answer": "The Digital Twin uses shared schemas and cross-runtime fixtures to maintain consistency between source parsing, normalized evidence, and citations, while also binding canonical source bytes, localized PDF inputs, and translation fields during review. When a database commit acknowledgement is lost, the admission journal binds the attempt and recovery reads the persisted attempt and ready manifest before performing further provider work.",
+  "evidenceIds": ["e1"]
+}
