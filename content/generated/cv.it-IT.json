@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "it-IT",
-  "sourceHash": "8bacec5a2641926abb7fca117691378b48bbc3846188d213ec460c250d9630d6",
-  "translationHash": "06ac196fdc208e71e85ecef66914944e7d331d9cfd29265c0250a0fce3694de7",
+  "sourceHash": "8227aaa670fa528b260f96990a706da2e5e899d6b0cedbf4eb8d50113c2e772d",
+  "translationHash": "a109c5911d92e8b9136902382db50139ade220af80c77fd6310afc7da55eb038",
   "translator": {
     "method": "assistant-draft",
     "version": "m0-06-stage-a-v1",
@@ -209,6 +209,36 @@
         "sourceTextHash": "de4c810d40a60685a2b717f676f140d1addd0bfd1432b7aaca9d637ae5739364",
         "textHash": "de4c810d40a60685a2b717f676f140d1addd0bfd1432b7aaca9d637ae5739364",
         "evidence": "docs/verification/M0-06.md#owner-editorial-approval"
+      }
+    },
+    "projects.title": {
+      "sourceTextHash": "6793029e935662aef288809f4670571738ae8fe1a3dd0d925512d8f677e423f6",
+      "text": "Progetti personali selezionati",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "6793029e935662aef288809f4670571738ae8fe1a3dd0d925512d8f677e423f6",
+        "textHash": "b903a54c7844a7ebc71a13abc8df3b24f1dd011ed5d7b4ae90696b864deaa23c",
+        "evidence": "Owner editorial approval for candidate e01cf2d8985398a1040a09d278282d5025fd62e299e776ca2a67bea4de37145e"
+      }
+    },
+    "projects-digital-twin.title": {
+      "sourceTextHash": "0be459d50560e7bbab7395dbca6e688345917a1ecb1cbf9300dc85cf66d33908",
+      "text": "Digital Twin",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "0be459d50560e7bbab7395dbca6e688345917a1ecb1cbf9300dc85cf66d33908",
+        "textHash": "0be459d50560e7bbab7395dbca6e688345917a1ecb1cbf9300dc85cf66d33908",
+        "evidence": "Owner editorial approval for candidate e01cf2d8985398a1040a09d278282d5025fd62e299e776ca2a67bea4de37145e"
+      }
+    },
+    "projects-digital-twin.body": {
+      "sourceTextHash": "0e44e59abc6a3632d4e62a110c476b0000a42101e82b4b59bfa5b3fa47569e74",
+      "text": "Portfolio multilingue con curriculum, PDF A4 e assistente IA basato sul recupero di informazioni con citazioni delle fonti. Realizzato con Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "0e44e59abc6a3632d4e62a110c476b0000a42101e82b4b59bfa5b3fa47569e74",
+        "textHash": "e17df765158144148775ba879ccef711bf77403c589b7de99547e9b1361ef0de",
+        "evidence": "Owner editorial approval for candidate e01cf2d8985398a1040a09d278282d5025fd62e299e776ca2a67bea4de37145e"
       }
     },
     "experience.title": {
@@ -427,7 +457,10 @@
           "label": "LinkedIn",
           "url": "https://www.linkedin.com/in/guerra-ruy"
         },
-        { "label": "Sito professionale", "url": "https://ruyguerra.dev/" }
+        {
+          "label": "Sito professionale",
+          "url": "https://ruyguerra.dev/"
+        }
       ],
       "seo": {
         "title": "Ruy Guerra — Ingegnere del software senior",
@@ -500,12 +533,28 @@
         "order": 7
       },
       {
+        "id": "projects",
+        "title": "Progetti personali selezionati",
+        "level": 2,
+        "markdown": "",
+        "plainText": "",
+        "order": 8
+      },
+      {
+        "id": "projects-digital-twin",
+        "title": "Digital Twin",
+        "level": 3,
+        "markdown": "Portfolio multilingue con curriculum, PDF A4 e assistente IA basato sul recupero di informazioni con citazioni delle fonti. Realizzato con Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
+        "plainText": "Portfolio multilingue con curriculum, PDF A4 e assistente IA basato sul recupero di informazioni con citazioni delle fonti. Realizzato con Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
+        "order": 9
+      },
+      {
         "id": "experience",
         "title": "Esperienza professionale",
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 8
+        "order": 10
       },
       {
         "id": "experience-chegg",
@@ -513,7 +562,7 @@
         "level": 3,
         "markdown": "Ho contribuito allo sviluppo frontend di una piattaforma educativa su larga scala al servizio di studenti in tutto il mondo.\n\n#### Responsabilità e contributi\n\n- Ho sviluppato e mantenuto interfacce per flussi di valutazione basati sull'IA, con attenzione all'usabilità e a esperienze di apprendimento adattabili.\n- Ho partecipato a revisioni del codice, iniziative di refactoring e miglioramenti architetturali per rafforzare la qualità del codice e la manutenibilità.\n- Ho modernizzato componenti frontend legacy utilizzando pattern e pratiche di sviluppo React attuali.\n- Ho collaborato con product manager, designer e ingegneri backend per realizzare funzionalità scalabili rivolte agli utenti.\n- Ho contribuito all'adozione e al miglioramento degli standard e delle buone pratiche di ingegneria frontend all'interno del team.\n\n**Tecnologie:** React, TypeScript, Redux, Next.js, Testing Library.",
         "plainText": "Ho contribuito allo sviluppo frontend di una piattaforma educativa su larga scala al servizio di studenti in tutto il mondo.\nResponsabilità e contributi\nHo sviluppato e mantenuto interfacce per flussi di valutazione basati sull'IA, con attenzione all'usabilità e a esperienze di apprendimento adattabili.\nHo partecipato a revisioni del codice, iniziative di refactoring e miglioramenti architetturali per rafforzare la qualità del codice e la manutenibilità.\nHo modernizzato componenti frontend legacy utilizzando pattern e pratiche di sviluppo React attuali.\nHo collaborato con product manager, designer e ingegneri backend per realizzare funzionalità scalabili rivolte agli utenti.\nHo contribuito all'adozione e al miglioramento degli standard e delle buone pratiche di ingegneria frontend all'interno del team.\nTecnologie: React, TypeScript, Redux, Next.js, Testing Library.",
-        "order": 9
+        "order": 11
       },
       {
         "id": "experience-help-lightning",
@@ -521,7 +570,7 @@
         "level": 3,
         "markdown": "Ho sviluppato soluzioni frontend per una piattaforma aziendale di realtà aumentata che consente assistenza remota e supporto tecnico in tempo reale.\n\n#### Responsabilità e contributi\n\n- Ho implementato funzionalità frontend a supporto dei flussi di assistenza remota e dell'usabilità dell'applicazione aziendale.\n- Ho effettuato il refactoring e l'ottimizzazione di componenti esistenti, concentrandomi su prestazioni, manutenibilità e qualità del codice.\n- Ho affiancato sviluppatori junior, fornendo indicazioni tecniche e sostenendo la loro crescita professionale.\n- Ho svolto revisioni del codice per promuovere standard di programmazione coerenti e un'architettura frontend manutenibile.\n- Ho collaborato con designer, ingegneri backend e product manager in un contesto Agile Scrum.\n\n**Tecnologie:** React, Redux, TypeScript, API REST, SCSS.",
         "plainText": "Ho sviluppato soluzioni frontend per una piattaforma aziendale di realtà aumentata che consente assistenza remota e supporto tecnico in tempo reale.\nResponsabilità e contributi\nHo implementato funzionalità frontend a supporto dei flussi di assistenza remota e dell'usabilità dell'applicazione aziendale.\nHo effettuato il refactoring e l'ottimizzazione di componenti esistenti, concentrandomi su prestazioni, manutenibilità e qualità del codice.\nHo affiancato sviluppatori junior, fornendo indicazioni tecniche e sostenendo la loro crescita professionale.\nHo svolto revisioni del codice per promuovere standard di programmazione coerenti e un'architettura frontend manutenibile.\nHo collaborato con designer, ingegneri backend e product manager in un contesto Agile Scrum.\nTecnologie: React, Redux, TypeScript, API REST, SCSS.",
-        "order": 10
+        "order": 12
       },
       {
         "id": "experience-avatria",
@@ -529,7 +578,7 @@
         "level": 3,
         "markdown": "Ho lavorato allo sviluppo frontend dell'e-commerce di Discount Tire, un importante rivenditore di pneumatici negli Stati Uniti.\n\n#### Responsabilità e contributi\n\n- Ho sviluppato funzionalità e-commerce rivolte ai clienti, tra cui Accessories e Staggered Wheels.\n- Ho contribuito a migliorare la presentazione dei prodotti e l'esperienza di acquisto online.\n- Ho lavorato su prestazioni, affidabilità e manutenibilità del frontend in un contesto e-commerce ad alto traffico.\n\n**Tecnologie:** React, Redux, JavaScript, API REST.",
         "plainText": "Ho lavorato allo sviluppo frontend dell'e-commerce di Discount Tire, un importante rivenditore di pneumatici negli Stati Uniti.\nResponsabilità e contributi\nHo sviluppato funzionalità e-commerce rivolte ai clienti, tra cui Accessories e Staggered Wheels.\nHo contribuito a migliorare la presentazione dei prodotti e l'esperienza di acquisto online.\nHo lavorato su prestazioni, affidabilità e manutenibilità del frontend in un contesto e-commerce ad alto traffico.\nTecnologie: React, Redux, JavaScript, API REST.",
-        "order": 11
+        "order": 13
       },
       {
         "id": "experience-rsp-technology-do-brasil",
@@ -537,7 +586,7 @@
         "level": 3,
         "markdown": "#### S2 System — Architetto e sviluppatore responsabile\n\n- Ho progettato e sviluppato una piattaforma aziendale per il monitoraggio e la diagnostica delle apparecchiature delle stazioni di servizio.\n- Ho guidato l'architettura del sistema, la selezione delle tecnologie e la progettazione dei servizi.\n- Ho sviluppato interfacce frontend responsive utilizzando React, Redux e Material UI.\n- Ho realizzato servizi backend utilizzando Node.js, Express, Socket.io e MongoDB.\n- Ho progettato stored procedure SQL Server e implementato logiche di business complesse.\n- Ho realizzato e consegnato sistemi software adottati da clienti aziendali.",
         "plainText": "S2 System — Architetto e sviluppatore responsabile\nHo progettato e sviluppato una piattaforma aziendale per il monitoraggio e la diagnostica delle apparecchiature delle stazioni di servizio.\nHo guidato l'architettura del sistema, la selezione delle tecnologie e la progettazione dei servizi.\nHo sviluppato interfacce frontend responsive utilizzando React, Redux e Material UI.\nHo realizzato servizi backend utilizzando Node.js, Express, Socket.io e MongoDB.\nHo progettato stored procedure SQL Server e implementato logiche di business complesse.\nHo realizzato e consegnato sistemi software adottati da clienti aziendali.",
-        "order": 12
+        "order": 14
       },
       {
         "id": "languages",
@@ -545,7 +594,7 @@
         "level": 2,
         "markdown": "- Portoghese: Madrelingua.\n- Inglese: Competenza professionale.\n- Italiano: Competenza intermedia.",
         "plainText": "Portoghese: Madrelingua.\nInglese: Competenza professionale.\nItaliano: Competenza intermedia.",
-        "order": 13
+        "order": 15
       },
       {
         "id": "education",
@@ -553,7 +602,7 @@
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 14
+        "order": 16
       },
       {
         "id": "education-master-physics",
@@ -561,7 +610,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 15
+        "order": 17
       },
       {
         "id": "education-bachelor-physics",
@@ -569,7 +618,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 16
+        "order": 18
       }
     ],
     "experiences": [
@@ -652,12 +701,19 @@
         "plainText": "Git, GitHub, VS Code, Cursor, Claude Code."
       }
     ],
-    "projects": []
+    "projects": [
+      {
+        "id": "projects-digital-twin",
+        "title": "Digital Twin",
+        "markdown": "Portfolio multilingue con curriculum, PDF A4 e assistente IA basato sul recupero di informazioni con citazioni delle fonti. Realizzato con Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
+        "plainText": "Portfolio multilingue con curriculum, PDF A4 e assistente IA basato sul recupero di informazioni con citazioni delle fonti. Realizzato con Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini."
+      }
+    ]
   },
   "approval": {
     "reviewer": "owner",
-    "sourceHash": "8bacec5a2641926abb7fca117691378b48bbc3846188d213ec460c250d9630d6",
-    "translationHash": "06ac196fdc208e71e85ecef66914944e7d331d9cfd29265c0250a0fce3694de7",
-    "evidence": "Owner approved the exact reviewed CV candidate c682b7a5d31dd6a2ba031bde05c415fd7c2d73c3fce4269aba85f07700cd2d3a on 2026-12-07."
+    "sourceHash": "8227aaa670fa528b260f96990a706da2e5e899d6b0cedbf4eb8d50113c2e772d",
+    "translationHash": "a109c5911d92e8b9136902382db50139ade220af80c77fd6310afc7da55eb038",
+    "evidence": "Owner editorial approval for candidate e01cf2d8985398a1040a09d278282d5025fd62e299e776ca2a67bea4de37145e"
   }
 }
