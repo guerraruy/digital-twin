@@ -161,8 +161,8 @@ describe("production configuration is an explicit server contract", () => {
     expect(d.fetcher).not.toHaveBeenCalled();
   });
   it.each([
-    { CHAT_MAX_INPUT_TOKENS: "2347" },
-    { CHAT_MAX_CONTEXT_TOKENS: "2347" },
+    { CHAT_MAX_INPUT_TOKENS: "4097" },
+    { CHAT_MAX_CONTEXT_TOKENS: "4097" },
     { LLM_MAX_OUTPUT_TOKENS: "1025" },
     { LLM_MAX_OUTPUT_TOKENS: "0" },
     { CHAT_MAX_INPUT_TOKENS: "NaN" },
@@ -303,8 +303,8 @@ describe("money proof and safe usage provenance", () => {
     expect(voyageQueryReservationTokens).toBe(120000);
     expect(affordableInputTokens()).toBe(10133);
     const config = mvpBoundaryConfig({
-      maxInputTokens: 2346,
-      maxContextTokens: 2346,
+      maxInputTokens: 4096,
+      maxContextTokens: 4096,
     });
     expect(() =>
       assertCostEnvelope(config, voyageQueryReservationTokens, now),
@@ -312,15 +312,15 @@ describe("money proof and safe usage provenance", () => {
     expect(
       estimatedCost(
         {
-          inputTokens: 2346,
+          inputTokens: 4096,
           outputTokens: 1,
           thinkingTokens: 1023,
-          totalTokens: 3370,
+          totalTokens: 5120,
         },
         120000,
         now,
       ).costMicrousd,
-    ).toBe(17664);
+    ).toBe(18189);
     expect(() =>
       assertCostEnvelope({ ...config, maxInputTokens: 10133 }, 120000, now),
     ).not.toThrow();

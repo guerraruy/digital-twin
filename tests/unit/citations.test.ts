@@ -364,7 +364,7 @@ it.each(["en-US", "it-IT", "pt-BR"] as const)(
       );
       expect(
         Buffer.byteLength(serializeGeminiRequest(request, 1024, 16384)),
-      ).toBeLessThanOrEqual(8192);
+      ).toBeLessThanOrEqual(12288);
       expect(
         preparedRequestBytes({ request, context: selected.map((d) => d.text) }),
       ).toBeLessThanOrEqual(16384);
@@ -401,8 +401,8 @@ it.each(["en-US", "it-IT", "pt-BR"] as const)(
       boundary: {
         environment: "test",
         config: mvpBoundaryConfig({
-          maxInputTokens: 2346,
-          maxContextTokens: 2346,
+          maxInputTokens: 4096,
+          maxContextTokens: 4096,
         }),
         identitySecret: "synthetic-offline-counting-secret-at-least-32",
         limiter: createDevelopmentLimiter("test"),
@@ -416,10 +416,10 @@ it.each(["en-US", "it-IT", "pt-BR"] as const)(
     });
     expect(count).toHaveBeenCalledOnce();
     expect(stream).not.toHaveBeenCalled();
-    expect(selected).toHaveLength(3);
-    expect(selected.map((d) => d.id)).toEqual(["e1", "e2", "e3"]);
+    expect(selected).toHaveLength(4);
+    expect(selected.map((d) => d.id)).toEqual(["e1", "e2", "e3", "e4"]);
     expect(selected.map((d) => d.text)).toEqual(
-      evidence.slice(0, 3).map((r) => r.metadata.chunk.body),
+      evidence.map((r) => r.metadata.chunk.body),
     );
   },
 );

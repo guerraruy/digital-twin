@@ -16,7 +16,7 @@ import {
 } from "./gemini-diagnostics";
 
 export const GEMINI_MODEL = "gemini-3.5-flash-lite";
-export const GEMINI_MAX_COUNTED_INPUT_TOKENS = 2346;
+export const GEMINI_MAX_COUNTED_INPUT_TOKENS = 4096;
 const configSchema = z.strictObject({
   model: z.literal(GEMINI_MODEL).default(GEMINI_MODEL),
   apiKey: z.string().regex(/^[\x21-\x7e]{1,4096}$/),
