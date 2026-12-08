@@ -67,8 +67,9 @@ The `publish` command derives scope from the approved report.
 
 For an account with the accepted free-trial rate limits, add
 `--paced-voyage` to `review`. It keeps each ordered context group intact,
-limits each batch to 4,000 locally counted input tokens, and waits 65 seconds
-after a response before sending the next batch. It reserves 10,000 billable
+limits each batch to 5,200 locally counted input tokens, uses the transport’s
+30-second timeout, and waits 65 seconds after a response before sending the
+next batch. It reserves 10,000 billable
 tokens per request and stops on a rejection or an unexpected usage value.
 The review binds the batch identities, pacing and total reserve. A previously
 rejected attempt needs reconciliation and a fresh bounded authorization.

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from .corpus_preparation import EmbeddingWorkload, PreparedCorpus, plan_embeddings, registrations
 from .embedding_models import (PACED_VOYAGE_BATCH_TOKENS, PACED_VOYAGE_BILLABLE_RESERVATION,
-                               PACED_VOYAGE_INTERVAL_SECONDS)
+                               PACED_VOYAGE_INTERVAL_SECONDS, PACED_VOYAGE_TIMEOUT_SECONDS)
 from .indexer import embed_preparation, persist_preparation
 from .models import Digest, StableId
 from .normalize import content_hash
@@ -124,12 +124,14 @@ def plan_admission(prepared, store, provider, *, candidate_id, reviewed_paths, a
             raise IndexingError()
         workload.summary['fingerprint_transition'] = dict(previous=previous_fingerprint, target=fingerprint)
     if paced_voyage:
-        if provider.config.max_request_tokens != PACED_VOYAGE_BATCH_TOKENS:
+        if (provider.config.max_request_tokens, provider.config.timeout_seconds) != (
+                PACED_VOYAGE_BATCH_TOKENS, PACED_VOYAGE_TIMEOUT_SECONDS):
             raise IndexingError()
         workload.summary['voyage_pacing'] = dict(
             batch_input_tokens=PACED_VOYAGE_BATCH_TOKENS,
             billable_reservation_per_request=PACED_VOYAGE_BILLABLE_RESERVATION,
             interval_seconds=PACED_VOYAGE_INTERVAL_SECONDS,
+            timeout_seconds=PACED_VOYAGE_TIMEOUT_SECONDS,
         )
         workload.summary['maximum_billable_tokens'] = (
             workload.summary['requests'] * PACED_VOYAGE_BILLABLE_RESERVATION)
