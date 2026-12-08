@@ -10,7 +10,7 @@ sources:
     visibility: public
     status: approved
   - id: project-digital-twin
-    source_type: project
     path: content/projects/digital-twin.md
+    source_type: project
     visibility: public
     status: approved
