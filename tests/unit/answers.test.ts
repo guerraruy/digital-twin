@@ -204,8 +204,8 @@ type SetupOptions = {
 };
 function setup(options: SetupOptions = {}) {
   const config = mvpBoundaryConfig({
-    maxInputTokens: 2346,
-    maxContextTokens: 2346,
+    maxInputTokens: 4096,
+    maxContextTokens: 4096,
   });
   config.timeoutMs = options.timeoutMs ?? 20000;
   config.maxRequestBytes = options.maxRequestBytes ?? 16384;
@@ -394,18 +394,11 @@ describe("prepared evidence byte budget regression", () => {
   it("keeps complete ranked evidence under the byte guard and builds its citations", async () => {
     const evidence = candidates();
     expect(evidence).toHaveLength(8);
-    const all = prompt(
-      { ...input(), conversation: [] },
-      evidence.map((r, i) => ({ ...r, rank: i + 1 })),
-    );
-    expect(
-      Buffer.byteLength(serializeGeminiRequest(all, 1024, 16384)),
-    ).toBeGreaterThan(answerContextBudget.maxSerializedRequestBytes);
     const s = setup({ evidence });
     const result = await s.run(input(), ip);
     const sent = countedEvidence(s);
     expect(sent).toHaveLength(answerContextBudget.maxChunks);
-    expect(sent.map((d) => d.id)).toEqual(["e1", "e2", "e3"]);
+    expect(sent.map((d) => d.id)).toEqual(["e1", "e2", "e3", "e4"]);
     const selected = evidence.slice(0, sent.length);
     expect(sent.map((d) => d.text)).toEqual(
       selected.map((r) => r.metadata.chunk.body),
@@ -470,7 +463,7 @@ describe("prepared evidence byte budget regression", () => {
   });
   it("keeps ranked evidence when history exceeds the byte packing target", async () => {
     const evidence = candidates();
-    const conversation = Array.from({ length: 8 }, (_, i) => ({
+    const conversation = Array.from({ length: 12 }, (_, i) => ({
       role: i % 2 ? ("assistant" as const) : ("user" as const),
       text: "h".repeat(650),
     }));
@@ -496,7 +489,7 @@ describe("prepared evidence byte budget regression", () => {
     const evidence = selected("learning_progress", "syllabus");
     const s = setup({
       evidence,
-      count: (attempt) => (attempt === 1 ? 2500 : 500),
+      count: (attempt) => (attempt === 1 ? 4097 : 500),
     });
     const response = await s.run(input("pt-BR"), ip);
     expect(response.citations.map((c) => c.chunkVersionId)).toEqual([
@@ -520,28 +513,38 @@ describe("prepared evidence byte budget regression", () => {
     expect(s.embed).toHaveBeenCalledOnce();
     expect(s.rpc.retrieveChunks).toHaveBeenCalledOnce();
   });
-  it("retains two complete chunks on overflow and keeps mandatory CV evidence", async () => {
+  it("reduces four chunks to three on overflow and keeps mandatory CV evidence", async () => {
     const evidence = [
       ...candidates().slice(0, 3),
       ...selected("employment"),
     ].map((row, i) => ({ ...row, distance: i / 100 }));
     const s = setup({
       evidence,
-      count: (attempt) => (attempt === 1 ? 2500 : 500),
+      count: (attempt) => (attempt === 1 ? 4097 : 500),
     });
-    const answer = await s.run(
-      input("en-US", "What professional experience is recorded?"),
-      ip,
-    );
+    const payload = {
+      ...input("en-US", "What professional experience is recorded?"),
+      conversation: [
+        { role: "user", text: "What evidence is published?" },
+        { role: "assistant", text: "The portfolio contains approved sources." },
+      ],
+    };
+    const answer = await s.run(payload, ip);
     const [initial, smaller, generation] = s.fetcher.mock.calls.map((call) =>
       JSON.parse(call[1]!.body as string),
     );
     expect(
       initial.generateContentRequest.contents.at(-1).parts[0].text,
-    ).toContain('"id":"e3"');
+    ).toContain('"id":"e4"');
+    expect(initial.generateContentRequest.contents).toHaveLength(3);
+    expect(smaller.generateContentRequest.contents).toHaveLength(1);
+    expect(smaller.generateContentRequest.contents[0].parts[0].text).toContain(
+      JSON.stringify(payload.message),
+    );
     expect(countedEvidence(s).map((row) => row.text)).toEqual([
       evidence[3].metadata.chunk.body,
       evidence[0].metadata.chunk.body,
+      evidence[1].metadata.chunk.body,
     ]);
     const { model, ...counted } = smaller.generateContentRequest;
     expect(model).toBe("models/" + GEMINI_MODEL);
@@ -549,6 +552,7 @@ describe("prepared evidence byte budget regression", () => {
     expect(answer.citations.map((c) => c.chunkVersionId)).toEqual([
       evidence[3].chunk_version_id,
       evidence[0].chunk_version_id,
+      evidence[1].chunk_version_id,
     ]);
     expect(s.fetcher).toHaveBeenCalledTimes(3);
     expect(s.embed).toHaveBeenCalledOnce();
@@ -556,7 +560,7 @@ describe("prepared evidence byte budget regression", () => {
   });
   it("cannot cite an ID dropped by token reduction", async () => {
     const s = setup({
-      count: (attempt) => (attempt === 1 ? 2500 : 500),
+      count: (attempt) => (attempt === 1 ? 4097 : 500),
       change: (draft) => ({ ...draft, evidenceIds: ["e2"] }),
     });
     await expect(s.run(input(), ip)).rejects.toThrow("provider_failure");
@@ -574,7 +578,7 @@ describe("prepared evidence byte budget regression", () => {
       "O registro em inglês indica que o módulo foi concluído. Não há evidência publicada de exercícios concluídos nem de projetos independentes realizados.";
     const s = setup({
       evidence,
-      count: 2346 - GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
+      count: 4096 - GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
       change: () => ({ answer, evidenceIds: ["e1"] }),
     });
     const response = await s.run(
@@ -1108,14 +1112,14 @@ describe("grounded answer integration with real retrieval, resolver, provider an
     expect(s.fetcher).not.toHaveBeenCalled();
   });
   it("two excessive counts prevent generation and retain the reservation", async () => {
-    const s = setup({ count: 2500 });
+    const s = setup({ count: 4097 });
     await expect(s.run(input(), ip)).rejects.toThrow("token_limit");
     expect(s.fetcher).toHaveBeenCalledTimes(2);
     expect(s.sent.generation).toBeUndefined();
     expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
   });
   it("cancels the second count under the same request signal", async () => {
-    const s = setup({ count: 2500, stall: "reduced-count" });
+    const s = setup({ count: 4097, stall: "reduced-count" });
     const controller = new AbortController();
     const result = expect(
       s.run(input(), ip, controller.signal),
@@ -1351,7 +1355,7 @@ describe("transport through the existing M1-13 workflow", () => {
     expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
   });
   it("token overflow behind HTTP status never starts generation", async () => {
-    const s = setup({ count: 2347 });
+    const s = setup({ count: 4097 });
     const response = await post(s)(req());
     expect(frames(await response.text()).map((f) => f.event)).toEqual([
       "status",

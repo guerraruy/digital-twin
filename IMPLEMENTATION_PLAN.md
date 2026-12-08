@@ -4124,6 +4124,16 @@ compatibility and browser verification are complete; the investigated lint-tool
 security disposition is accepted under D08 for M0-01 local tooling only. No paid API calls, external connections or deployment
 are authorized.
 
+### Adaptive RAG context maintenance tooling checkpoint
+
+December 8, 2026. Reuse the approved Node and Vitest environment, pinned local
+Python and tokenizer for corpus preparation, existing GitHub validation, and
+the project review and M2-13 publication tools. Reviewed the Gemini and Voyage
+pricing references against the approved configuration, and the protected GitHub
+status-check procedure against the existing workflow. Existing tools suffice
+within their established permissions. See [focused verification](docs/verification/adaptive-rag-context-capacity.md)
+for M1-12, M1-13 and M2-13 evidence.
+
 ### 1.7. Post-MVP Tooling & Skills Assessment
 
 Reviewed December 4, 2026 before defining M2–M4. Inspected the session's exposed

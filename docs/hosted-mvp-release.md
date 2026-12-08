@@ -12,6 +12,22 @@ for the checks, known gaps and owner acceptance.
 Use the [owner guide](owner-guide.md) for routine maintenance, credential
 renewal and recovery decisions.
 
+### Chat request capacity
+
+The released server derives the input limit from the ceiling of 4,096 counted
+tokens, including schema overhead, and the approved spending envelope. It
+retrieves up to eight candidates and packs up to four complete chunks. The
+serialized generation body has a 12,288-byte planning target. The prepared
+request has a separate 16,384-byte safety guard. On confirmed token overflow,
+the shared 20-second request deadline permits one smaller official count.
+Generation runs at most once using the exact body that passed counting.
+
+At the approved rates, 4,096 Gemini input tokens, 1,024 Gemini output and
+thinking tokens, and the conservative 120,000-token Voyage query allowance
+total US$0.018189 after rounding. Keep the US$0.02 reservation and US$5
+calendar-month limit. The protected runtime check requires the inherited limits
+to use defaults. See the [focused verification](verification/adaptive-rag-context-capacity.md).
+
 ## Routine publication (M2-13)
 
 For an ordinary CV, course or curated project edit, the owner requests the
@@ -562,7 +578,7 @@ credentials are used only by the Vercel runtime.
 | Canonical and corpus | `SITE_URL=https://ruyguerra.dev`, `RAG_CORPUS_RELEASE_ID` and `EMBEDDING_FINGERPRINT` from the receipt, and compact `EMBEDDING_SPACE_JSON` from its `embedding_space` object.                                                                              |
 | Retrieval            | Matching `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_RUNTIME_TOKEN` (Secret).                                                                                                                                                                    |
 | Voyage               | `EMBEDDING_PROVIDER=voyage`, `EMBEDDING_MODEL=voyage-context-4`, `EMBEDDING_DIMENSIONS=1024`, `VOYAGE_API_KEY` (Secret).                                                                                                                                   |
-| Gemini               | `LLM_PROVIDER=gemini`, `LLM_CHAT_MODEL=gemini-3.5-flash-lite`, `GEMINI_API_KEY` (Secret). Defaults preserve 20 seconds, 16,384 request bytes, 2,346 counted input tokens and 1,024 output plus thinking tokens.                                            |
+| Gemini               | `LLM_PROVIDER=gemini`, `LLM_CHAT_MODEL=gemini-3.5-flash-lite`, `GEMINI_API_KEY` (Secret). Defaults preserve 20 seconds, 16,384 request bytes, 4,096 counted input tokens including the schema reserve and 1,024 output plus thinking tokens.               |
 | Distributed budget   | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (Secret), stable production-only `CHAT_LIMITER_NAMESPACE` and `CHAT_LIMITER_EPOCH`, fresh `CHAT_IDENTITY_SECRET` (Secret, at least 32 characters). Leave previous-secret fields unset on first setup. |
 | Activation           | Keep `CHAT_PROXY_VERIFIED`, `CHAT_PRIVACY_REVIEWED` and `CHAT_DEPLOYMENT_APPROVED` false until their checks and approvals are recorded. Set `CHAT_TRUSTED_PROXY=vercel` only for direct Vercel ingress.                                                    |
 

@@ -112,7 +112,7 @@ describe("Gemini countTokens exact-input binding", () => {
     expect(GEMINI_CHAT_SCHEMA_TOKEN_RESERVE).toBe(
       Buffer.byteLength(serializedConfig),
     );
-    expect(1429 + GEMINI_CHAT_SCHEMA_TOKEN_RESERVE).toBeLessThanOrEqual(2346);
+    expect(1429 + GEMINI_CHAT_SCHEMA_TOKEN_RESERVE).toBeLessThanOrEqual(4096);
     for await (const event of provider.stream(request))
       expect(event.type).toMatch(/text|done/);
     const { model, ...wire } = counted;
@@ -132,8 +132,8 @@ describe("Gemini countTokens exact-input binding", () => {
       headers: { "x-goog-api-key": key },
     });
   });
-  it("counts schema overhead against the existing input ceiling before generation", async () => {
-    const rawLimit = 2346 - GEMINI_CHAT_SCHEMA_TOKEN_RESERVE;
+  it("counts schema overhead against the 4,096-token input ceiling before generation", async () => {
+    const rawLimit = 4096 - GEMINI_CHAT_SCHEMA_TOKEN_RESERVE;
     const fetcher = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(reply({ totalTokens: rawLimit }))
@@ -147,7 +147,7 @@ describe("Gemini countTokens exact-input binding", () => {
       ...makeRequest(),
       responseFormat: "answer-draft" as const,
     };
-    expect(await provider.countInput(request)).toBe(2346);
+    expect(await provider.countInput(request)).toBe(4096);
     await expect(provider.countInput(request)).rejects.toMatchObject({
       code: "input_limit",
     });
@@ -226,7 +226,7 @@ describe("Gemini countTokens exact-input binding", () => {
     { totalTokens: -1 },
     { totalTokens: 1.5 },
     { totalTokens: "30" },
-    { totalTokens: 2347 },
+    { totalTokens: 4097 },
     { totalTokens: 30, cachedContentTokenCount: 1 },
     {
       totalTokens: 30,
@@ -332,14 +332,14 @@ describe("Gemini countTokens exact-input binding", () => {
   it("accepts the exact allowance and rejects excessive wire bodies without leaking content", async () => {
     const fetcher = vi
       .fn<typeof fetch>()
-      .mockResolvedValueOnce(reply({ totalTokens: 2346 }))
+      .mockResolvedValueOnce(reply({ totalTokens: 4096 }))
       .mockResolvedValueOnce(
         new Response(key + "x".repeat(16385), {
           headers: { "content-type": "application/json" },
         }),
       );
     const p = createGeminiProvider({ apiKey: key, fetcher });
-    expect(await p.countInput(makeRequest())).toBe(2346);
+    expect(await p.countInput(makeRequest())).toBe(4096);
     const error = await p.countInput(makeRequest()).catch((e: Error) => e);
     expect(String(error)).not.toContain(key);
     expect(error).toMatchObject({ code: "malformed_response" });
@@ -358,8 +358,8 @@ describe("Gemini countTokens exact-input binding", () => {
 
 describe("counting is admitted and reserved with the chat request", () => {
   const config = mvpBoundaryConfig({
-    maxInputTokens: 2346,
-    maxContextTokens: 2346,
+    maxInputTokens: 4096,
+    maxContextTokens: 4096,
   });
   function setup(
     options: { count?: number; spending?: number; contextLimit?: number } = {},
@@ -380,7 +380,7 @@ describe("counting is admitted and reserved with the chat request", () => {
       config: {
         ...config,
         spendingCeilingMicrousd: options.spending ?? 5000000,
-        maxContextTokens: options.contextLimit ?? 2346,
+        maxContextTokens: options.contextLimit ?? 4096,
       },
       identitySecret: "synthetic-identity-key-more-than-32-chars",
       limiter,
