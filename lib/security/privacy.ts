@@ -1,7 +1,12 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
-import { BoundaryError, type BoundaryCode } from "./rate-limit";
+import {
+  BoundaryError,
+  chatOutputFailures,
+  type BoundaryCode,
+  type ChatOutputFailure,
+} from "./rate-limit";
 
 /** The caller must supply a canonical IP from a deployment-trusted proxy, never
  * an arbitrary visitor header. Retain prior-secret aliases during rotation. */
@@ -100,6 +105,7 @@ export function safeBoundaryLog(input: {
   requestId: string;
   code: BoundaryCode | "ok";
   elapsedMs: number;
+  outputFailure?: ChatOutputFailure;
 }) {
   const codes: (BoundaryCode | "ok")[] = [
     "ok",
@@ -123,5 +129,10 @@ export function safeBoundaryLog(input: {
     elapsedMs: Number.isFinite(input.elapsedMs)
       ? Math.max(0, Math.round(input.elapsedMs))
       : 0,
+    ...(input.code === "provider_failure" &&
+    input.outputFailure &&
+    chatOutputFailures.includes(input.outputFailure)
+      ? { outputFailure: input.outputFailure }
+      : {}),
   };
 }

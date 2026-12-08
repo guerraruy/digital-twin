@@ -72,6 +72,20 @@ export class BoundaryError extends Error {
   }
 }
 
+export const chatOutputFailures = [
+  "stream_decoding",
+  "structured_draft",
+  "citation_resolution",
+  "evidence_support",
+] as const;
+export type ChatOutputFailure = (typeof chatOutputFailures)[number];
+
+export class ChatOutputError extends BoundaryError {
+  constructor(readonly outputFailure: ChatOutputFailure) {
+    super("provider_failure");
+  }
+}
+
 /** Implementations MUST atomically check/increment all counters and reserve cost.
  * Budget is global across IPs/locales/workers; rate is per pseudonymous IP.
  * Keep the full reservation on unknown usage/failure/crash. Only complete,

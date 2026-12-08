@@ -165,6 +165,9 @@ export async function createProductionChatBoundary<T = undefined>(
       limiter,
       validateResult: dependencies.validateResult,
       reduceContext: dependencies.reduceContext,
+      log(event) {
+        if (event.outputFailure) console.warn(JSON.stringify(event));
+      },
       prepare: async (payload, signal, observe, requestId, limits) => {
         const embeddings =
           dependencies.createQueryProvider?.(observe) ??

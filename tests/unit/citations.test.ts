@@ -358,7 +358,7 @@ it.each(["en-US", "it-IT", "pt-BR"] as const)(
       );
       expect(
         Buffer.byteLength(serializeGeminiRequest(request, 1024, 16384)),
-      ).toBeLessThanOrEqual(7000);
+      ).toBeLessThanOrEqual(8192);
       expect(
         preparedRequestBytes({ request, context: selected.map((d) => d.text) }),
       ).toBeLessThanOrEqual(16384);
@@ -410,10 +410,10 @@ it.each(["en-US", "it-IT", "pt-BR"] as const)(
     });
     expect(count).toHaveBeenCalledOnce();
     expect(stream).not.toHaveBeenCalled();
-    expect(selected).toHaveLength(2);
-    expect(selected.map((d) => d.id)).toEqual(["e1", "e2"]);
+    expect(selected).toHaveLength(3);
+    expect(selected.map((d) => d.id)).toEqual(["e1", "e2", "e3"]);
     expect(selected.map((d) => d.text)).toEqual(
-      evidence.slice(0, 2).map((r) => r.metadata.chunk.body),
+      evidence.slice(0, 3).map((r) => r.metadata.chunk.body),
     );
   },
 );

@@ -80,6 +80,12 @@ const projectReleaseInputs = [
   "app/[locale]/page.tsx",
   "app/[locale]/projects/[slug]/page.tsx",
   "app/project-media/[slug]/[file]/route.ts",
+  "lib/rag/answer-policy.ts",
+  "lib/rag/answers.ts",
+  "lib/security/chat-boundary.ts",
+  "lib/security/privacy.ts",
+  "lib/security/production.ts",
+  "lib/security/rate-limit.ts",
 ];
 const courseReleaseInputs = [
   "app/[locale]/courses/page.tsx",

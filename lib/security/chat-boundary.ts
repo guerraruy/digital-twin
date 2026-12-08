@@ -12,7 +12,9 @@ import { locales } from "../../i18n/routing";
 import { privateIdentity, safeBoundaryLog } from "./privacy";
 import {
   BoundaryError,
+  ChatOutputError,
   boundaryConfigSchema,
+  type ChatOutputFailure,
   type UsageLimiter,
   type UsageSettlement,
 } from "./rate-limit";
@@ -200,6 +202,8 @@ export function createChatBoundary<T = undefined>(options: {
     let iterator:
       AsyncIterator<import("../ai/llm-provider").LLMEvent> | undefined;
     let code: Parameters<typeof safeBoundaryLog>[0]["code"] = "ok";
+    let outputFailure: ChatOutputFailure | undefined;
+    let readingOutput = false;
     async function bounded<T>(operation: () => Promise<T>): Promise<T> {
       controller.signal.throwIfAborted();
       return new Promise<T>((resolve, reject) => {
@@ -356,6 +360,7 @@ export function createChatBoundary<T = undefined>(options: {
           countedInputTokens: countedInputTokens!,
           validated: undefined as T | undefined,
         };
+      readingOutput = true;
       iterator = options.provider
         .stream(request, controller.signal)
         [Symbol.asyncIterator]();
@@ -364,7 +369,7 @@ export function createChatBoundary<T = undefined>(options: {
       for (;;) {
         const next = await bounded(() => iterator!.next());
         if (next.done) break;
-        if (done) throw new BoundaryError("provider_failure");
+        if (done) throw new ChatOutputError("stream_decoding");
         if (next.value.type === "text") {
           answer += next.value.text;
           if (Buffer.byteLength(answer, "utf8") > config.maxOutputTokens * 32)
@@ -374,7 +379,7 @@ export function createChatBoundary<T = undefined>(options: {
             next.value.usage,
           );
           if (!validatedUsage.success)
-            throw new BoundaryError("provider_failure");
+            throw new ChatOutputError("stream_decoding");
           usage = validatedUsage.data;
           if (
             usage.inputTokens > config.maxInputTokens ||
@@ -384,7 +389,8 @@ export function createChatBoundary<T = undefined>(options: {
           done = true;
         }
       }
-      if (!done) throw new BoundaryError("provider_failure");
+      if (!done) throw new ChatOutputError("stream_decoding");
+      readingOutput = false;
       const result: BoundaryResult = {
         requestId,
         text: answer,
@@ -429,6 +435,16 @@ export function createChatBoundary<T = undefined>(options: {
             ? new BoundaryError(error.code)
             : new BoundaryError("provider_failure");
       code = safe.code;
+      if (!controller.signal.aborted) {
+        if (error instanceof ChatOutputError)
+          outputFailure = error.outputFailure;
+        if (
+          readingOutput &&
+          error instanceof LLMError &&
+          error.code === "malformed_response"
+        )
+          outputFailure = "stream_decoding";
+      }
       throw Object.assign(new BoundaryError(safe.code), { requestId });
     } finally {
       clearTimeout(timer);
@@ -444,7 +460,12 @@ export function createChatBoundary<T = undefined>(options: {
           .catch(() => {});
       try {
         options.log?.(
-          safeBoundaryLog({ requestId, code, elapsedMs: Date.now() - started }),
+          safeBoundaryLog({
+            requestId,
+            code,
+            elapsedMs: Date.now() - started,
+            outputFailure,
+          }),
         );
       } catch {
         /* Logging cannot change request outcome. */
