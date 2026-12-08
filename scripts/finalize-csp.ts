@@ -52,6 +52,10 @@ const media = new Map(
   ),
 );
 const seenMedia = new Set<string>();
+const crawlerTypes = new Map([
+  ["/robots.txt", "text/plain"],
+  ["/sitemap.xml", "application/xml"],
+]);
 for (const [route, raw] of Object.entries(manifest.routes)) {
   const entry = raw as Record<string, unknown>;
   const asset = media.get(route as `/project-media/${string}/${string}`);
@@ -71,7 +75,9 @@ for (const [route, raw] of Object.entries(manifest.routes)) {
     seenMedia.add(route);
     continue;
   }
+  const crawlerType = crawlerTypes.get(route);
   if (
+    !crawlerType &&
     !/^\/(?:_not-found|_global-error|(?:en-US|it-IT|pt-BR)(?:\/404|\/cv(?:\/print)?|\/courses(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|\/projects\/[a-z0-9]+(?:-[a-z0-9]+)*)?)$/.test(
       route,
     )
@@ -83,6 +89,15 @@ for (const [route, raw] of Object.entries(manifest.routes)) {
     entry.response !== "complete"
   )
     throw new Error(`CSP: route must be completely static: ${route}`);
+  if (crawlerType) {
+    const headers = entry.initialHeaders as Record<string, unknown> | undefined;
+    if (
+      entry.routeType !== "route" ||
+      headers?.["content-type"] !== crawlerType
+    )
+      throw new Error(`CSP: unexpected crawler route type: ${route}`);
+    continue;
+  }
   expected.add(route.slice(1) + ".html");
 }
 if (seenMedia.size !== media.size)

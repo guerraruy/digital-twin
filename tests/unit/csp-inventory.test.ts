@@ -58,6 +58,18 @@ async function fixture() {
     };
     await put(`.next/server/app${name}.html`, html);
   }
+  for (const [route, contentType] of [
+    ["/robots.txt", "text/plain"],
+    ["/sitemap.xml", "application/xml"],
+  ]) {
+    routes[route] = {
+      initialRevalidateSeconds: false,
+      compute: "static",
+      response: "complete",
+      routeType: "route",
+      initialHeaders: { "content-type": contentType },
+    };
+  }
   const manifest = {
     version: 4,
     routes,
@@ -79,10 +91,19 @@ async function fixture() {
 }
 
 describe("static CSP print-route inventory boundary", () => {
-  it("accepts all three print routes alongside the existing families and errors", async () => {
+  it("accepts static crawler responses and finalizes only HTML", async () => {
     const result = await (await fixture()).verify();
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("17 static HTML documents");
+  });
+  it("rejects crawler routes presented as HTML", async () => {
+    const f = await fixture();
+    f.manifest.routes["/sitemap.xml"].initialHeaders = {
+      "content-type": "text/html",
+    };
+    expect((await f.verify()).stderr).toContain(
+      "unexpected crawler route type",
+    );
   });
   it("requires each print document even when omitted from the manifest", async () => {
     const f = await fixture();

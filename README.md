@@ -75,6 +75,9 @@ records successful automatic promotion, public read-back and rollback eligibilit
 
 ## Maintain content with Codex
 
+The [owner guide](docs/owner-guide.md) covers routine edits and publication,
+credential renewal, provider limits and recovery.
+
 Start a fresh Codex session at the repository root and describe the change in
 English, Italian, or Brazilian Portuguese. Use `/skills` in the Codex CLI to
 find the repository Skills, or include the `$skill-name` in your request to
@@ -116,10 +119,9 @@ binding. Adaptive three-chunk vector retrieval remains in use, with reranking
 deferred unless future corpus growth or retrieval-quality evidence warrants
 it. Privacy, contractual and provider-audience findings remain open.
 
-The [M4 scope review](IMPLEMENTATION_PLAN.md#remaining-v1-scope-review)
-recommends basic crawler routes and a consolidated renewal/recovery runbook
-with final V1 evidence review. M4 implementation has not started. The
-alternative OpenAI provider and online RAG Inspector remain optional.
+M4 adds the two crawler routes and the [owner guide](docs/owner-guide.md).
+The [V1 checklist](IMPLEMENTATION_PLAN.md#7-v1-release-acceptance-checklist)
+records the evidence and the remaining production and public-chat requirements.
 
 ## Verification and production-mode preview
 
@@ -778,9 +780,8 @@ and zoom/reflow. The screen uses locally hosted Inter for body text and Manrope
 for headings. Their upstream licenses are in `app/fonts`.
 
 Metadata defaults to `http://localhost:3000` for local preview. The public
-build uses `SITE_URL=https://ruyguerra.dev`. The current public deployment
-serves localized canonical URLs. Sitemap and robots routes remain open
-under M4-01.
+build uses `SITE_URL=https://ruyguerra.dev`. Localized canonical URLs and
+alternates also appear in `/sitemap.xml`, which `/robots.txt` references.
 
 Stage A evidence and temporary screenshot links are in
 [the M0-07 report](docs/verification/M0-07-stage-a.md). **M0-07 is Done following explicit owner visual approval**; see the
