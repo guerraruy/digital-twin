@@ -104,23 +104,22 @@ review and reuse, and owner-operated coordinated publishing. The
 [owner-accepted rehearsal](docs/verification/M2-12.md) verified the production
 handoff, retention of the previous release, and publication with zero new
 embedding or LLM usage.
-The [M2-13 extension](docs/verification/M2-13.md) has demonstrated routine
-automatic publication, including combined releases. Formal operational acceptance
-remains tied to the focused M3 result.
+The owner accepted [M2-13 routine automatic publication](docs/verification/M2-13.md#operational-acceptance-for-routine-publication)
+on December 8, 2026. The demonstrated path binds exact approval, bounded
+indexing, verified PDFs and a protected deployment through public read-back.
 
-M3 has shipped curated project pages and citations, with private review through
-`manage-projects`. The [focused English follow-up](docs/verification/M3.md#focused-english-verification-after-the-employment-correction)
-confirmed that the corrected validator accepts a grounded project answer and
-that the citation opens the localized evidence. M3 closeout remains open because
-the answer omitted deployment binding. Adaptive three-chunk vector retrieval
-remains in use. Reconsider reranking only if corpus growth or retrieval-quality
-evidence warrants it. The privacy, contractual and provider-audience findings
-remain open.
+[M3 is complete](docs/verification/M3.md#owner-acceptance-and-m3-completion).
+Project reviews use `manage-projects`. The Digital Twin project was published
+and maintained with incremental embedding reuse and localized citations. The
+owner accepted the focused English answer and its omission of deployment
+binding. Adaptive three-chunk vector retrieval remains in use, with reranking
+deferred unless future corpus growth or retrieval-quality evidence warrants
+it. Privacy, contractual and provider-audience findings remain open.
 
-The [remaining M4 scope](IMPLEMENTATION_PLAN.md#m4--maintenance--operational-improvements)
-covers routine maintenance. Production builds require approved sources and
-reviewed translations. The alternative OpenAI provider and online RAG Inspector
-remain optional backlog items.
+The [M4 scope review](IMPLEMENTATION_PLAN.md#remaining-v1-scope-review)
+recommends basic crawler routes and a consolidated renewal/recovery runbook
+with final V1 evidence review. M4 implementation has not started. The
+alternative OpenAI provider and online RAG Inspector remain optional.
 
 ## Verification and production-mode preview
 
