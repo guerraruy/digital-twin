@@ -7,8 +7,8 @@ import type { RetrievedEvidence } from "./types";
  * Includes instructions, history and evidence. Official counting decides if
  * that candidate or its reduced alternative can be sent for generation. */
 export const answerContextBudget = Object.freeze({
-  maxChunks: 2,
-  maxSerializedRequestBytes: 7000,
+  maxChunks: 3,
+  maxSerializedRequestBytes: 8192,
 });
 
 export const noAnswer = {

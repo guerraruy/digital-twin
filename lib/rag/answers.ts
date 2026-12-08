@@ -33,7 +33,7 @@ import {
 import { llmRequestSchema } from "../ai/llm-provider";
 import { serializeGeminiRequest } from "../ai/gemini-request";
 import { createProductionChatBoundary } from "../security/production";
-import { BoundaryError } from "../security/rate-limit";
+import { BoundaryError, ChatOutputError } from "../security/rate-limit";
 
 type CitationDependencies = NonNullable<
   Parameters<typeof createCitationResolver>[2]
@@ -141,22 +141,30 @@ function policy(options: Options) {
         states.set(prepared, { locale: payload.locale, evidence: selected });
         return prepared;
       };
-      const primary = evidence.slice(0, 1);
-      const reduced = makeCandidate(primary, []);
-      const ranked = evidence.slice(0, answerContextBudget.maxChunks);
-      const rankedWithoutHistory =
-        ranked.length > 1 ? makeCandidate(ranked, []) : reduced;
-      // Try to retain both selected chunks and the visitor's context. If the
-      // byte guard rules out history, keep the same evidence without it first.
-      const initial =
-        (payload.conversation.length
-          ? makeCandidate(ranked, payload.conversation)
-          : undefined) ??
-        rankedWithoutHistory ??
-        reduced;
-      if (!initial) throw new BoundaryError("invalid_input");
-      if (initial !== reduced) states.get(initial)!.reduced = reduced;
-      return initial;
+      const maxChunks = Math.min(
+        evidence.length,
+        answerContextBudget.maxChunks,
+      );
+      for (let count = maxChunks; count > 0; count--) {
+        const ranked = evidence.slice(0, count);
+        const withoutHistory = makeCandidate(ranked, []);
+        if (!withoutHistory) continue;
+        const initial =
+          (payload.conversation.length
+            ? makeCandidate(ranked, payload.conversation)
+            : undefined) ?? withoutHistory;
+        // The token guard allows one smaller count. Retain the ranked prefix
+        // except for its last chunk, and keep the full current question.
+        const reduced =
+          count > 1
+            ? makeCandidate(ranked.slice(0, -1), [])
+            : initial !== withoutHistory
+              ? withoutHistory
+              : undefined;
+        states.get(initial)!.reduced = reduced;
+        return initial;
+      }
+      throw new BoundaryError("invalid_input");
     },
     reduceContext(prepared: PreparedRequest) {
       const state = states.get(prepared);
@@ -197,10 +205,10 @@ function policy(options: Options) {
         );
         if (JSON.stringify(raw) !== normalized) throw new Error();
       } catch {
-        throw new BoundaryError("provider_failure");
+        throw new ChatOutputError("structured_draft");
       }
       const parsed = answerDraftSchema.safeParse(raw);
-      if (!parsed.success) throw new BoundaryError("provider_failure");
+      if (!parsed.success) throw new ChatOutputError("structured_draft");
       const { answer, evidenceIds } = parsed.data;
       if (answer === "" && !evidenceIds.length)
         return response(noAnswer[locale]);
@@ -209,10 +217,10 @@ function policy(options: Options) {
         answer === noAnswer[locale] ||
         new Set(evidenceIds).size !== evidenceIds.length
       )
-        throw new BoundaryError("provider_failure");
+        throw new ChatOutputError("structured_draft");
       const cited = evidenceIds.map((id) => evidence[Number(id.slice(1)) - 1]);
       if (cited.some((row) => !row))
-        throw new BoundaryError("provider_failure");
+        throw new ChatOutputError("structured_draft");
       const resolved = await resolve(
         {
           locale,
@@ -222,12 +230,15 @@ function policy(options: Options) {
           })),
         },
         evidence,
-      );
+      ).catch(() => {
+        signal.throwIfAborted();
+        throw new ChatOutputError("citation_resolution");
+      });
       signal.throwIfAborted();
       if (resolved.errors.length || resolved.citations.length !== cited.length)
-        throw new BoundaryError("provider_failure");
+        throw new ChatOutputError("citation_resolution");
       if (answerSupportFailure(answer, resolved.citations, evidence))
-        throw new BoundaryError("provider_failure");
+        throw new ChatOutputError("evidence_support");
       return response(answer, resolved.citations);
     },
   };

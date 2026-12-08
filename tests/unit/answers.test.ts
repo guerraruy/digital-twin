@@ -405,7 +405,7 @@ describe("prepared evidence byte budget regression", () => {
     const result = await s.run(input(), ip);
     const sent = countedEvidence(s);
     expect(sent).toHaveLength(answerContextBudget.maxChunks);
-    expect(sent.map((d) => d.id)).toEqual(["e1", "e2"]);
+    expect(sent.map((d) => d.id)).toEqual(["e1", "e2", "e3"]);
     const selected = evidence.slice(0, sent.length);
     expect(sent.map((d) => d.text)).toEqual(
       selected.map((r) => r.metadata.chunk.body),
@@ -429,7 +429,9 @@ describe("prepared evidence byte budget regression", () => {
       const s = setup({ evidence: candidates() });
       const result = await s.run(input(locale, question), ip);
       expect(result.citations.length).toBeGreaterThan(0);
-      expect(result.citations.length).toBeLessThanOrEqual(2);
+      expect(result.citations.length).toBeLessThanOrEqual(
+        answerContextBudget.maxChunks,
+      );
       expect(
         Buffer.byteLength(JSON.stringify(s.sent.generation), "utf8"),
       ).toBeLessThanOrEqual(answerContextBudget.maxSerializedRequestBytes);
@@ -462,7 +464,7 @@ describe("prepared evidence byte budget regression", () => {
       JSON.stringify(question),
     );
     expect(Buffer.byteLength(JSON.stringify(body), "utf8")).toBeLessThanOrEqual(
-      7000,
+      answerContextBudget.maxSerializedRequestBytes,
     );
     expect(result.citations.length).toBeGreaterThan(0);
   });
@@ -473,10 +475,15 @@ describe("prepared evidence byte budget regression", () => {
       text: "h".repeat(650),
     }));
     const payload = { ...input(), conversation };
-    const request = prompt(payload, [{ ...evidence[0], rank: 1 }]);
+    const request = prompt(
+      payload,
+      evidence
+        .slice(0, answerContextBudget.maxChunks)
+        .map((row, i) => ({ ...row, rank: i + 1 })),
+    );
     expect(
       Buffer.byteLength(serializeGeminiRequest(request, 1024, 16384)),
-    ).toBeGreaterThan(7000);
+    ).toBeGreaterThan(answerContextBudget.maxSerializedRequestBytes);
     const s = setup({ evidence });
     const result = await s.run(payload, ip);
     expect(result.citations[0].chunkVersionId).toBe(
@@ -509,6 +516,40 @@ describe("prepared evidence byte budget regression", () => {
     expect(model).toBe("models/" + GEMINI_MODEL);
     expect(first.generateContentRequest.contents).not.toEqual(counted.contents);
     expect(generation).toEqual(counted);
+    expect(s.fetcher).toHaveBeenCalledTimes(3);
+    expect(s.embed).toHaveBeenCalledOnce();
+    expect(s.rpc.retrieveChunks).toHaveBeenCalledOnce();
+  });
+  it("retains two complete chunks on overflow and keeps mandatory CV evidence", async () => {
+    const evidence = [
+      ...candidates().slice(0, 3),
+      ...selected("employment"),
+    ].map((row, i) => ({ ...row, distance: i / 100 }));
+    const s = setup({
+      evidence,
+      count: (attempt) => (attempt === 1 ? 2500 : 500),
+    });
+    const answer = await s.run(
+      input("en-US", "What professional experience is recorded?"),
+      ip,
+    );
+    const [initial, smaller, generation] = s.fetcher.mock.calls.map((call) =>
+      JSON.parse(call[1]!.body as string),
+    );
+    expect(
+      initial.generateContentRequest.contents.at(-1).parts[0].text,
+    ).toContain('"id":"e3"');
+    expect(countedEvidence(s).map((row) => row.text)).toEqual([
+      evidence[3].metadata.chunk.body,
+      evidence[0].metadata.chunk.body,
+    ]);
+    const { model, ...counted } = smaller.generateContentRequest;
+    expect(model).toBe("models/" + GEMINI_MODEL);
+    expect(generation).toEqual(counted);
+    expect(answer.citations.map((c) => c.chunkVersionId)).toEqual([
+      evidence[3].chunk_version_id,
+      evidence[0].chunk_version_id,
+    ]);
     expect(s.fetcher).toHaveBeenCalledTimes(3);
     expect(s.embed).toHaveBeenCalledOnce();
     expect(s.rpc.retrieveChunks).toHaveBeenCalledOnce();
@@ -649,6 +690,61 @@ describe("prepared evidence byte budget regression", () => {
     expect(result.citations[0].sourceType).toBe("cv");
     expect(s.fetcher).toHaveBeenCalledTimes(2);
   });
+});
+describe("internal output-stage classification", () => {
+  it.each([
+    [
+      "stream_decoding",
+      () => ({
+        reportedUsage: { ...usage, totalTokenCount: 1 },
+      }),
+    ],
+    ["structured_draft", () => ({ output: "synthetic invalid private draft" })],
+    [
+      "citation_resolution",
+      () => {
+        let reads = 0;
+        return { loadSources: async () => (++reads === 1 ? sources : []) };
+      },
+    ],
+    [
+      "evidence_support",
+      () => ({
+        change: (draft: Draft) => ({
+          ...draft,
+          answer: "Ruy completed an exercise.",
+        }),
+      }),
+    ],
+  ] as const)(
+    "logs only the safe %s category and retains admission on failure",
+    async (outputFailure, options) => {
+      const s = setup(options());
+      const post = createChatPost(async () => ({
+        run: (payload, _headers, signal) => s.run(payload, ip, signal),
+      }));
+      const response = await post(
+        new Request("https://portfolio.test/api/chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(input()),
+        }),
+      );
+      const text = await response.text();
+      expect(text).toContain("event: error");
+      expect(text).not.toContain(outputFailure);
+      expect(text).not.toContain("event: response");
+      expect(s.log).toHaveBeenCalledWith({
+        event: "chat_request",
+        code: "provider_failure",
+        requestId: expect.any(String),
+        elapsedMs: expect.any(Number),
+        outputFailure,
+      });
+      await vi.waitFor(() => expect(s.limiter.snapshot().completed).toBe(1));
+      expect(s.limiter.snapshot().reservedMicrousd).toBe(20000);
+    },
+  );
 });
 describe("grounded answer integration with real retrieval, resolver, provider and security logic", () => {
   it.each(["en-US", "pt-BR", "it-IT"] as const)(
