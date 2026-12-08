@@ -65,6 +65,10 @@ Git, GitHub, VS Code, Cursor, Claude Code.
 
 Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.
 
+### MuseumLens AI {#projects-museumlens-ai}
+
+Trilingual digital museum with semantic search, source-cited answers and personalized exhibitions. Built with Next.js, TypeScript, LangChain.js, OpenAI, Python and PostgreSQL/pgvector.
+
 ## Professional Experience {#experience}
 
 ### Chegg {#experience-chegg}

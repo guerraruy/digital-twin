@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "pt-BR",
-  "sourceHash": "8227aaa670fa528b260f96990a706da2e5e899d6b0cedbf4eb8d50113c2e772d",
-  "translationHash": "9473467a023f07e5054e1790b9a8800d7703ec9d08c2ea3a3d052fc2ec11513d",
+  "sourceHash": "a2be9f9e0735fef49aeaca5fdab5b36491077f7e11645bc79e4ba1c79bc90ad9",
+  "translationHash": "ad96f6771397155bc57374f9d6dd260e60003f1369cab6ddabc3b08354b5b33c",
   "translator": {
     "method": "assistant-draft",
     "version": "m0-06-stage-a-v1",
@@ -239,6 +239,26 @@
         "sourceTextHash": "0e44e59abc6a3632d4e62a110c476b0000a42101e82b4b59bfa5b3fa47569e74",
         "textHash": "dac90993129200d42354e54c8f4b66f70468fab13ebbe2887de5a2106ef46728",
         "evidence": "Owner editorial approval for candidate e01cf2d8985398a1040a09d278282d5025fd62e299e776ca2a67bea4de37145e"
+      }
+    },
+    "projects-museumlens-ai.title": {
+      "sourceTextHash": "4a0cc797d3a85251508e73e32a925dbf948f12eec5511e4c394158f3b3009b93",
+      "text": "MuseumLens AI",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "4a0cc797d3a85251508e73e32a925dbf948f12eec5511e4c394158f3b3009b93",
+        "textHash": "4a0cc797d3a85251508e73e32a925dbf948f12eec5511e4c394158f3b3009b93",
+        "evidence": "Owner editorial approval for candidate f0f64fea49f4cded1b86296480b2be959c2a8b1dd77c3c391ef2c832bb1d3888"
+      }
+    },
+    "projects-museumlens-ai.body": {
+      "sourceTextHash": "e2e0372caf3e0ff48ccda1b1a127a2e141b5fbd21411bf9498c9a7cfe0e89b6e",
+      "text": "Museu digital trilíngue com busca semântica, respostas com fontes e exposições personalizadas. Desenvolvido com Next.js, TypeScript, LangChain.js, OpenAI, Python e PostgreSQL/pgvector.",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "e2e0372caf3e0ff48ccda1b1a127a2e141b5fbd21411bf9498c9a7cfe0e89b6e",
+        "textHash": "06c80153cce91f45d8e0779f0d2fa0b83800ee938535696f7eb8a6abcb37ab23",
+        "evidence": "Owner editorial approval for candidate f0f64fea49f4cded1b86296480b2be959c2a8b1dd77c3c391ef2c832bb1d3888"
       }
     },
     "experience.title": {
@@ -549,12 +569,20 @@
         "order": 9
       },
       {
+        "id": "projects-museumlens-ai",
+        "title": "MuseumLens AI",
+        "level": 3,
+        "markdown": "Museu digital trilíngue com busca semântica, respostas com fontes e exposições personalizadas. Desenvolvido com Next.js, TypeScript, LangChain.js, OpenAI, Python e PostgreSQL/pgvector.",
+        "plainText": "Museu digital trilíngue com busca semântica, respostas com fontes e exposições personalizadas. Desenvolvido com Next.js, TypeScript, LangChain.js, OpenAI, Python e PostgreSQL/pgvector.",
+        "order": 10
+      },
+      {
         "id": "experience",
         "title": "Experiência profissional",
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 10
+        "order": 11
       },
       {
         "id": "experience-chegg",
@@ -562,7 +590,7 @@
         "level": 3,
         "markdown": "Contribuí para o desenvolvimento frontend de uma plataforma educacional de grande porte utilizada por estudantes em todo o mundo.\n\n#### Responsabilidades e contribuições\n\n- Desenvolvi e mantive interfaces para fluxos de avaliação baseados em IA, com foco na usabilidade e em experiências de aprendizagem adaptáveis.\n- Participei de revisões de código, iniciativas de refatoração e melhorias arquiteturais para fortalecer a qualidade do código e a manutenibilidade.\n- Modernizei componentes legados de frontend utilizando padrões e práticas de desenvolvimento atuais do React.\n- Colaborei com gerentes de produto, designers e engenheiros de backend para entregar funcionalidades escaláveis voltadas ao usuário.\n- Contribuí para a adoção e o aprimoramento de padrões e boas práticas de engenharia de frontend na equipe.\n\n**Tecnologias:** React, TypeScript, Redux, Next.js, Testing Library.",
         "plainText": "Contribuí para o desenvolvimento frontend de uma plataforma educacional de grande porte utilizada por estudantes em todo o mundo.\nResponsabilidades e contribuições\nDesenvolvi e mantive interfaces para fluxos de avaliação baseados em IA, com foco na usabilidade e em experiências de aprendizagem adaptáveis.\nParticipei de revisões de código, iniciativas de refatoração e melhorias arquiteturais para fortalecer a qualidade do código e a manutenibilidade.\nModernizei componentes legados de frontend utilizando padrões e práticas de desenvolvimento atuais do React.\nColaborei com gerentes de produto, designers e engenheiros de backend para entregar funcionalidades escaláveis voltadas ao usuário.\nContribuí para a adoção e o aprimoramento de padrões e boas práticas de engenharia de frontend na equipe.\nTecnologias: React, TypeScript, Redux, Next.js, Testing Library.",
-        "order": 11
+        "order": 12
       },
       {
         "id": "experience-help-lightning",
@@ -570,7 +598,7 @@
         "level": 3,
         "markdown": "Desenvolvi soluções de frontend para uma plataforma corporativa de realidade aumentada que viabiliza assistência remota e suporte técnico em tempo real.\n\n#### Responsabilidades e contribuições\n\n- Implementei funcionalidades de frontend para apoiar fluxos de assistência remota e a usabilidade da aplicação corporativa.\n- Refatorei e otimizei componentes existentes, com foco no desempenho da aplicação, na manutenibilidade e na qualidade do código.\n- Orientei desenvolvedores juniores, oferecendo direcionamento técnico e apoiando seu desenvolvimento profissional.\n- Realizei revisões de código para promover padrões de codificação consistentes e uma arquitetura de frontend de fácil manutenção.\n- Colaborei com designers, engenheiros de backend e gerentes de produto em um ambiente ágil com Scrum.\n\n**Tecnologias:** React, Redux, TypeScript, APIs REST, SCSS.",
         "plainText": "Desenvolvi soluções de frontend para uma plataforma corporativa de realidade aumentada que viabiliza assistência remota e suporte técnico em tempo real.\nResponsabilidades e contribuições\nImplementei funcionalidades de frontend para apoiar fluxos de assistência remota e a usabilidade da aplicação corporativa.\nRefatorei e otimizei componentes existentes, com foco no desempenho da aplicação, na manutenibilidade e na qualidade do código.\nOrientei desenvolvedores juniores, oferecendo direcionamento técnico e apoiando seu desenvolvimento profissional.\nRealizei revisões de código para promover padrões de codificação consistentes e uma arquitetura de frontend de fácil manutenção.\nColaborei com designers, engenheiros de backend e gerentes de produto em um ambiente ágil com Scrum.\nTecnologias: React, Redux, TypeScript, APIs REST, SCSS.",
-        "order": 12
+        "order": 13
       },
       {
         "id": "experience-avatria",
@@ -578,7 +606,7 @@
         "level": 3,
         "markdown": "Atuei no desenvolvimento de frontend para o e-commerce da Discount Tire, uma grande varejista de pneus dos Estados Unidos.\n\n#### Responsabilidades e contribuições\n\n- Desenvolvi funcionalidades de e-commerce voltadas ao cliente, incluindo Accessories e Staggered Wheels.\n- Contribuí para melhorias na apresentação dos produtos e na experiência de compra online.\n- Trabalhei no desempenho, na confiabilidade e na manutenibilidade do frontend em um ambiente de e-commerce de alto tráfego.\n\n**Tecnologias:** React, Redux, JavaScript, APIs REST.",
         "plainText": "Atuei no desenvolvimento de frontend para o e-commerce da Discount Tire, uma grande varejista de pneus dos Estados Unidos.\nResponsabilidades e contribuições\nDesenvolvi funcionalidades de e-commerce voltadas ao cliente, incluindo Accessories e Staggered Wheels.\nContribuí para melhorias na apresentação dos produtos e na experiência de compra online.\nTrabalhei no desempenho, na confiabilidade e na manutenibilidade do frontend em um ambiente de e-commerce de alto tráfego.\nTecnologias: React, Redux, JavaScript, APIs REST.",
-        "order": 13
+        "order": 14
       },
       {
         "id": "experience-rsp-technology-do-brasil",
@@ -586,7 +614,7 @@
         "level": 3,
         "markdown": "#### S2 System — Arquiteto e desenvolvedor líder\n\n- Projetei e desenvolvi uma plataforma corporativa para monitoramento e diagnóstico de equipamentos de postos de combustíveis.\n- Liderei a arquitetura do sistema, a seleção de tecnologias e o projeto de serviços.\n- Desenvolvi interfaces responsivas de frontend utilizando React, Redux e Material UI.\n- Desenvolvi serviços de backend utilizando Node.js, Express, Socket.io e MongoDB.\n- Projetei procedimentos armazenados no SQL Server e implementei lógica de negócio complexa.\n- Entreguei sistemas empresariais adotados por clientes corporativos.",
         "plainText": "S2 System — Arquiteto e desenvolvedor líder\nProjetei e desenvolvi uma plataforma corporativa para monitoramento e diagnóstico de equipamentos de postos de combustíveis.\nLiderei a arquitetura do sistema, a seleção de tecnologias e o projeto de serviços.\nDesenvolvi interfaces responsivas de frontend utilizando React, Redux e Material UI.\nDesenvolvi serviços de backend utilizando Node.js, Express, Socket.io e MongoDB.\nProjetei procedimentos armazenados no SQL Server e implementei lógica de negócio complexa.\nEntreguei sistemas empresariais adotados por clientes corporativos.",
-        "order": 14
+        "order": 15
       },
       {
         "id": "languages",
@@ -594,7 +622,7 @@
         "level": 2,
         "markdown": "- Português: Proficiência nativa.\n- Inglês: Proficiência profissional.\n- Italiano: Proficiência intermediária.",
         "plainText": "Português: Proficiência nativa.\nInglês: Proficiência profissional.\nItaliano: Proficiência intermediária.",
-        "order": 15
+        "order": 16
       },
       {
         "id": "education",
@@ -602,7 +630,7 @@
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 16
+        "order": 17
       },
       {
         "id": "education-master-physics",
@@ -610,7 +638,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 17
+        "order": 18
       },
       {
         "id": "education-bachelor-physics",
@@ -618,7 +646,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 18
+        "order": 19
       }
     ],
     "experiences": [
@@ -707,13 +735,19 @@
         "title": "Digital Twin",
         "markdown": "Portfólio multilíngue com currículo, PDFs em A4 e assistente de IA com geração aumentada por recuperação e citações das fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
         "plainText": "Portfólio multilíngue com currículo, PDFs em A4 e assistente de IA com geração aumentada por recuperação e citações das fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini."
+      },
+      {
+        "id": "projects-museumlens-ai",
+        "title": "MuseumLens AI",
+        "markdown": "Museu digital trilíngue com busca semântica, respostas com fontes e exposições personalizadas. Desenvolvido com Next.js, TypeScript, LangChain.js, OpenAI, Python e PostgreSQL/pgvector.",
+        "plainText": "Museu digital trilíngue com busca semântica, respostas com fontes e exposições personalizadas. Desenvolvido com Next.js, TypeScript, LangChain.js, OpenAI, Python e PostgreSQL/pgvector."
       }
     ]
   },
   "approval": {
     "reviewer": "owner",
-    "sourceHash": "8227aaa670fa528b260f96990a706da2e5e899d6b0cedbf4eb8d50113c2e772d",
-    "translationHash": "9473467a023f07e5054e1790b9a8800d7703ec9d08c2ea3a3d052fc2ec11513d",
-    "evidence": "Owner editorial approval for candidate e01cf2d8985398a1040a09d278282d5025fd62e299e776ca2a67bea4de37145e"
+    "sourceHash": "a2be9f9e0735fef49aeaca5fdab5b36491077f7e11645bc79e4ba1c79bc90ad9",
+    "translationHash": "ad96f6771397155bc57374f9d6dd260e60003f1369cab6ddabc3b08354b5b33c",
+    "evidence": "Owner editorial approval for candidate f0f64fea49f4cded1b86296480b2be959c2a8b1dd77c3c391ef2c832bb1d3888"
   }
 }

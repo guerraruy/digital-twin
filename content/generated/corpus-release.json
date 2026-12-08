@@ -2,10 +2,10 @@
   "manifest": {
     "canonical_json_version": 1,
     "counts": {
-      "chunks": 45,
-      "documents": 3,
-      "groups": 37,
-      "sources": 3
+      "chunks": 55,
+      "documents": 4,
+      "groups": 47,
+      "sources": 4
     },
     "documents": [
       {
@@ -18,13 +18,13 @@
             },
             "content_hash": "ecad4cda77066d9c1c7037e3780bee380501c9cf0539b2e6ab4b8530ce586a3d",
             "context_group_hash": "0e5dec695971a03054ab03f07c3c8edb428a10959399b2e88d7a7f058f7b9bd2",
-            "descriptor_hash": "6dd3274c884d1926b3aa7c472daa2231fc7e920e53689acd142a5832827d1934",
+            "descriptor_hash": "c032c0bccd42a5e14b4f32035d40583c2c093d71c18597fccf5e96d0b0c8fb50",
             "embedding_input_hash": "44ddb36f43e6904745ca54d9743aa7ed356a151f08720336fe86c7b0f687f29c",
             "group_key": "canonical-cv/cv-section/education-bachelor-physics",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/18/markdown"
+                "/document/sections/19/markdown"
               ]
             },
             "token_count": 48
@@ -37,13 +37,13 @@
             },
             "content_hash": "2629d051671eca940c3516aa511bc9916445a8f30ebff40118fbe2a3c52abb43",
             "context_group_hash": "bc71d35a5d9b2fb997664ed998a69068f0952aec4dc4a48cad61f0ab426fc473",
-            "descriptor_hash": "51668de97a3dccd72230f2fbf3b01ff00cb9d3d811f71510cf8e079fb279888d",
+            "descriptor_hash": "3bc9ac185b986532f9771e82edb3f334cd34d542d0612d13e72fe250ef050c34",
             "embedding_input_hash": "38318e64e5e039cec969b7b19fd4e6abcef0a76a74a12af079934deb4135a328",
             "group_key": "canonical-cv/cv-section/education-master-physics",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/17/markdown"
+                "/document/sections/18/markdown"
               ]
             },
             "token_count": 48
@@ -56,13 +56,13 @@
             },
             "content_hash": "16a251318a379ad8f2faa77f8db6293aedc75ceb1e32ba60e84d011385a50faa",
             "context_group_hash": "f0ef52ea5b669f7512629300912c97291f216f48b351112e6c7de286e833997d",
-            "descriptor_hash": "0754acc3918b947c9084d7d7c1510e7fc5e5f5ab293eda48274b43f18c93b944",
+            "descriptor_hash": "2d2763e2b4376b2b91753b2e9f44bde918663d882e891a20ad62545e54264deb",
             "embedding_input_hash": "b0e6334d50ba9e72bd01a9aca1fa39a6d471dde88933087e6f5433c542c8e8c5",
             "group_key": "canonical-cv/cv-section/languages",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/15/markdown"
+                "/document/sections/16/markdown"
               ]
             },
             "token_count": 49
@@ -75,7 +75,7 @@
             },
             "content_hash": "f5e47c8dc095e6802d642005f62202ca96643e82a8b0c8014fec43f44c0cec3d",
             "context_group_hash": "bfcd4035909d8373b461396087a284b870387b18ea50f7b20beca5bbb2abb902",
-            "descriptor_hash": "7ba408ab0d36f59553d8c038ea3a1913ece99588ba7c4937dd06b2b53fa5d7ea",
+            "descriptor_hash": "4dd33b7ea0f1eea83376c3ea7442ee24ace9dfd35b09e9d6442f5f95f341ab1e",
             "embedding_input_hash": "2bbe4a9472e2ecadad882d3e4da4cca6ae27c27fb70d6776b9a9aa4925a169f5",
             "group_key": "canonical-cv/cv-section/skills-apis-data",
             "group_position": 0,
@@ -94,7 +94,7 @@
             },
             "content_hash": "141f2b859d2891499fc9733b0e5b57626a2a93833c331b5a7d6ca8553fa4fb35",
             "context_group_hash": "59ace5c2232cefe149ee237cda40956e21d65b10a7fdc8ad8bcf486b127b0997",
-            "descriptor_hash": "b86ae0ef6ecb5b758d1a2d1a3d0f404c6f4c9dc06a59c8057050a937ba3cdcdd",
+            "descriptor_hash": "05d7e2f8d58ceb2b95a58ff73deb62c0cb206db372a980c7b7359b93bc3b5ec3",
             "embedding_input_hash": "5773b995a8e6c00029d80362609eb698df524c9d876cee91f9949f831ea9cedc",
             "group_key": "canonical-cv/cv-section/skills-frontend",
             "group_position": 0,
@@ -113,7 +113,7 @@
             },
             "content_hash": "4c1b31684e2ac4c67405ed29334c534b42a9ed888dd0396ee45edf139caf6907",
             "context_group_hash": "524fe447d6f0f99b41f3522663e8a35152971eb075bcd44df2b10cd53f0f0f22",
-            "descriptor_hash": "2245feda6554699a462e033fa912920add2f8328e479139f22342b17abe3c545",
+            "descriptor_hash": "f8377bab0cff399f719daa2dc1a6e024b99eca6b5474eed65d1cddf586ee5d1d",
             "embedding_input_hash": "37b7e76d0953b5a7f44128d78b0b71e18e26450b48672047ad1619d39cd4476a",
             "group_key": "canonical-cv/cv-section/skills-languages",
             "group_position": 0,
@@ -132,7 +132,7 @@
             },
             "content_hash": "1cf2e47e1e47db2a40f041b73b854d3b9013b7836dfaeb4bc042dcb5cf00b4c3",
             "context_group_hash": "4bc637016426352fe61b3a359124e17a402c3275098c0d2034463e3532b03940",
-            "descriptor_hash": "811c6540edbf9b352895a4953e037c2cd3f2c2e9b1f445a587b52539c9e25914",
+            "descriptor_hash": "47e0450dc3a408c9c36cfbcf1afc6fc7f5538843b5d4d2af45b35021cb00b63a",
             "embedding_input_hash": "51e39da6d2ccca06acff45168aec1b4161ca0f9f0943d5fcb2f2afc0b2756aa4",
             "group_key": "canonical-cv/cv-section/skills-testing-quality",
             "group_position": 0,
@@ -151,7 +151,7 @@
             },
             "content_hash": "3b76ea50c971dd1332899c73fd5124a29cf0b8e89e8f264a299c718c1b88bccf",
             "context_group_hash": "5e7468b5a2596db0364fc20a121f79425510277285934ed338d6818bc881466c",
-            "descriptor_hash": "aa6cf382c1cf61cb7db56ec5eda22ca88d236c9aef54ce7dbf3dfebfd8176b03",
+            "descriptor_hash": "5980312844c93f67801c303115ec23a919b92b5c09f1704060bdd6690233de91",
             "embedding_input_hash": "c7a2f7e376aee26af0bda64d8ed32dabd1acd8127663acc498f48abc79b6c149",
             "group_key": "canonical-cv/cv-section/skills-tools",
             "group_position": 0,
@@ -170,7 +170,7 @@
             },
             "content_hash": "d4484109d02e92b99c2b5f80a76b98701f4d4d59c0fd305594176bdac6e25831",
             "context_group_hash": "fa597d9708e507557c205eb744f8628844add6497e8cc025c29dd76fd25df1f9",
-            "descriptor_hash": "8f08f42cb1bb48ffb1bd02cf3948ac2bfa04f355eddb15f2743c14504f0ca9d8",
+            "descriptor_hash": "81f17a4c2353f8e60d4ad312b74e0436e2d7ef8cbc3db24b5bffcd4fcb3fc047",
             "embedding_input_hash": "a810e30b27d4ca3bead972ff6fe153751b6ec06102887657ad76366ba2843525",
             "group_key": "canonical-cv/cv-section/skills-ui-styling",
             "group_position": 0,
@@ -189,7 +189,7 @@
             },
             "content_hash": "f65abb827510e8c71518e6da8fa43333d03ed3e42c8b9d86698740803a7c697c",
             "context_group_hash": "3e5109f4a3d8026bf15151932c12b814e30b5a2aebd6b0f219e96d015e43c94d",
-            "descriptor_hash": "82d74b1ac246bc97f74d5f8b7f9e017ada7d924cc5250f82461dccd30e1e1c93",
+            "descriptor_hash": "4300cb1cd6ffcede1d4e6b6060bcf840c22796617fdde13ae6b7bb9675d99df3",
             "embedding_input_hash": "56bb567b5a58983e5e4e0dc5db20c30ef9bc7d4c6b453f1931596aecfad9f6ef",
             "group_key": "canonical-cv/cv-section/summary",
             "group_position": 0,
@@ -208,7 +208,7 @@
             },
             "content_hash": "23c56a0d688b9e61b5f9921995f6b218127a9fbb511fb4284718d833ed14f9ab",
             "context_group_hash": "ed81c5394baca1cd9dcbb97d56801fc19d53c9cc4c800f5e0593a7be91cb2606",
-            "descriptor_hash": "1319091c2d5e7e43946e31000da3a162c536beeb89cd429d18f15256b7094166",
+            "descriptor_hash": "2498450b39873522a7bfc4c222521ee9aa40a27a27966f5764860f61a3ddebbb",
             "embedding_input_hash": "f2b4822404a4956f67b4a2cebfcf2e0e66d74e25a3c00a31798c93fb17db2ccf",
             "group_key": "canonical-cv/employment/experience-avatria",
             "group_position": 0,
@@ -227,7 +227,7 @@
             },
             "content_hash": "b21b4dda3c310a973476be1cd33d21af29deacb9d1313fd885b01e36b2f5c4fe",
             "context_group_hash": "7feacca7a6178ad8e4d7b4be803901baf2a8c7bef4a21d2ee1af91548c1b6f1a",
-            "descriptor_hash": "8909d3694663d0a9605bbe9512b7ac08aabdb7f6014801143571710a204e33f7",
+            "descriptor_hash": "e75cc8a374d2ceacc4cc55d0e18940c9aaa7a3cca25675ea0dcdb71c91944cfc",
             "embedding_input_hash": "0694f5f87e42340cdabc96a5880d02ea37a3ab58b4b211a11d1644e58a8f301a",
             "group_key": "canonical-cv/employment/experience-chegg",
             "group_position": 0,
@@ -246,7 +246,7 @@
             },
             "content_hash": "a797ecf62a9e339278df5afb237953423ef4c8c2efa4f66da2324838aa474720",
             "context_group_hash": "211eebdd8d2e0944e44a04513abc026ee5a78337de32e26ae8122ef608e36ea3",
-            "descriptor_hash": "2361c7f33e00c946a49b8e86e7e60116ef6c5a59bfff1bab2bcd56cd5fa3aeb0",
+            "descriptor_hash": "2c4f9d00aa5c3c380ba2d41fd9594027df2f18f103b67ddeb48d37f7a099adaf",
             "embedding_input_hash": "22c87fadbd66cac82a1c934fabb0259c3b04afc50e3fa9c17e63872fb1636b0d",
             "group_key": "canonical-cv/employment/experience-help-lightning",
             "group_position": 0,
@@ -265,7 +265,7 @@
             },
             "content_hash": "408c2bff2e89db7e173bc3ff3f9ae3cfde108590842f36ed6f34cb7e9fe0d2bc",
             "context_group_hash": "ad690bae7c1c51f8b651ee3d02353eb5c926a777fc50c8e203318e2597fab5dd",
-            "descriptor_hash": "4728825247f48d423f5c701aba95ae5cf18480171d2be73e80fcd552c0b999e5",
+            "descriptor_hash": "8069c221ac138c31b939255c0965d34e4aefd99f3b82a7599d19f8817927286e",
             "embedding_input_hash": "11c662630748935318dae12e8a2d53d79eee2a74fabca60c0cb830a258ccb456",
             "group_key": "canonical-cv/employment/experience-rsp-technology-do-brasil",
             "group_position": 0,
@@ -462,10 +462,10 @@
           }
         ],
         "revision": {
-          "document_content_hash": "8227aaa670fa528b260f96990a706da2e5e899d6b0cedbf4eb8d50113c2e772d",
-          "document_revision": "762068130c3547bdd0fca7d33812adaee7ffeec045908c577dca4fcc8def6328",
+          "document_content_hash": "a2be9f9e0735fef49aeaca5fdab5b36491077f7e11645bc79e4ba1c79bc90ad9",
+          "document_revision": "063283ad372527273562c6b8125a41ed3753b13a91142a59f01c3a35f66146a6",
           "parser_fingerprint": "5bbb9a51cb4cd58f5c689948e99302ae559c179562063d46ebfca26c9992ddbf",
-          "raw_source_hash": "ca2086f9362a02194b9f2800d34c1bf9f88d38580db938d930cdfe6f5635989c",
+          "raw_source_hash": "3c4ab0842c0a0aa2dd899b34b217cb502428e9841c0995d2fd64a32d4293fcb0",
           "source_id": "canonical-cv",
           "source_locale": "en-US",
           "source_path": "content/cv.md",
@@ -1451,6 +1451,359 @@
           "status": "approved",
           "visibility": "public"
         }
+      },
+      {
+        "chunks": [
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-architecture/part/0",
+            "citation": {
+              "anchor": "technical-architecture",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "67f4c370b36a448f05e43f2aa0b1b0c592be2a424c3a1d6fbd2ee1fc3e27bd89",
+            "context_group_hash": "25b2ca68d8677fe3f866828018791236941c3737b3e9d7abed2d70c2d456bcee",
+            "descriptor_hash": "f24dc85c30665baaebfe383510896c6777e031df7b4ec4c996579e8e54c72a82",
+            "embedding_input_hash": "96a0bf9b8d466676aded52985967d3f4d10d894d18e69cb33d62be3b67b18e7c",
+            "group_key": "project-museumlens-ai/project-technical/technical-architecture",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/5/markdown"
+              ]
+            },
+            "token_count": 309
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-data/part/0",
+            "citation": {
+              "anchor": "technical-data",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "c74f7e93b03be66da43763ca2357760b2c008839570628738b0af754ea893623",
+            "context_group_hash": "ccfa0354f169b5ff8cce923b6d0e5d9ccf7e433fe5f4371def45485b465acefd",
+            "descriptor_hash": "7931d478e86cc3b3f13fc3658a8dbb8c7321d19a4d3d4d551cea8e9b55e9a248",
+            "embedding_input_hash": "dd409e99fcd8b1fcade3d42dec69dcdfc4e3cbb7bb3963bdc2460599514af3ec",
+            "group_key": "project-museumlens-ai/project-technical/technical-data",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/6/markdown"
+              ]
+            },
+            "token_count": 269
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-evaluation/part/0",
+            "citation": {
+              "anchor": "technical-evaluation",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "567e013ec8f6a1e025772db97004be65d4f1154af3524f780759d9b1ec3516a9",
+            "context_group_hash": "7a7b3f1779c26949e8fe598da9cfcfec000661072dc98592308f76093a8221a6",
+            "descriptor_hash": "3701017797910dd557e060160658d9c92a982a869e5b1d948c0745f4154785ab",
+            "embedding_input_hash": "6472ceb8290ecf59f4d1d11efd89f0e229c405679517e3ad09e0eb931f11ecea",
+            "group_key": "project-museumlens-ai/project-technical/technical-evaluation",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/10/markdown"
+              ]
+            },
+            "token_count": 489
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-exhibitions/part/0",
+            "citation": {
+              "anchor": "technical-exhibitions",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "0fd9d57f1f70d7d3852fd540a691c5146efbe4a16886cdcf8d96a9cc8c9bc6ff",
+            "context_group_hash": "99644c846501ab01e1d9ec8edb44f8b4fc8d741168a4fb3e1fdab1bf06806718",
+            "descriptor_hash": "590ae94810f34d02386db7613a4b64ca356da3537e39963c21d08ef9a47f7f3d",
+            "embedding_input_hash": "efc6b73652942b1b9e605217701f4a5e0011d8bdcbbb3dba1391c4fa5eaa1945",
+            "group_key": "project-museumlens-ai/project-technical/technical-exhibitions",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/11/markdown"
+              ]
+            },
+            "token_count": 235
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-frontend/part/0",
+            "citation": {
+              "anchor": "technical-frontend",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "5ac62696edc0adb2081facac0268aca4ec28bec34ce5b1a8681a3c54f23e51e6",
+            "context_group_hash": "7ea158dae8f5d5736f09f3273e2052f7c1ab7ce9748cc3b2a47ceb7b2474450b",
+            "descriptor_hash": "d6c176f8f9bf67ce10444c9156f03f725a8aabb095e677d105eed3795bd5cab6",
+            "embedding_input_hash": "f087e732f35730ee0bd683533109ebfb7588f474d679ea067b9ee34431fe6cb6",
+            "group_key": "project-museumlens-ai/project-technical/technical-frontend",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/12/markdown"
+              ]
+            },
+            "token_count": 218
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-generation/part/0",
+            "citation": {
+              "anchor": "technical-generation",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "3b52a5dbbafece83bebadaf022736a2a81928954e71e2af17ed498e81b8a05e7",
+            "context_group_hash": "bb825cb33b2fbbea4de4bab61950b77839a6b84663230ec4690555db94688414",
+            "descriptor_hash": "8e70f6b68fa7c6a2d71b6eb3042f71bcb42dbacfeb98aedf57aa7480aa459c2d",
+            "embedding_input_hash": "7768fc2491a4286bf6aaef0fc051d9996cb3ae149144bdc70f4b37cdc19e386f",
+            "group_key": "project-museumlens-ai/project-technical/technical-generation",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/9/markdown"
+              ]
+            },
+            "token_count": 309
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-index/part/0",
+            "citation": {
+              "anchor": "technical-index",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "6879e557d3732895b5beb3c51127738ad8ce45bb1d962b5e2638f37404b0b442",
+            "context_group_hash": "a160cb7e58be189e69db220d46dd9aac709fec65bea882c4fe511bfa68fb8c17",
+            "descriptor_hash": "064cdf5a93733f20f480d8a4de1197e4414289e54eef53d00a5c6054b18767b3",
+            "embedding_input_hash": "84728b2b4970cd7acba0bfdb50ce921a23629eac1ab44edcad55844cfad12e58",
+            "group_key": "project-museumlens-ai/project-technical/technical-index",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/7/markdown"
+              ]
+            },
+            "token_count": 266
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-operations/part/0",
+            "citation": {
+              "anchor": "technical-operations",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "dd8b2d1e29ab5b2918abda2f64897f411d91f8ae59539555643b6bdb81061527",
+            "context_group_hash": "e4a31011682ac6ddc778ac45aadc01ecbc09c8f30e93279cc15bfaafdc188db1",
+            "descriptor_hash": "e14f2991200d87bc1c30e75a016815d1fca63ba03b9744d52aabae9b56bc6e99",
+            "embedding_input_hash": "49fb2e9347e37c2461892a316134d6eb17984876132a738836b6083015c8f596",
+            "group_key": "project-museumlens-ai/project-technical/technical-operations",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/13/markdown"
+              ]
+            },
+            "token_count": 235
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-retrieval/part/0",
+            "citation": {
+              "anchor": "technical-retrieval",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "a22d6d6e773377770772a0330ba33716a646dd7e18b55fc0eae9f34d6b86532a",
+            "context_group_hash": "3c346a448a0d621a07b9a162cda5c79fbb911b688065c37f26a9a6f4dd21eb03",
+            "descriptor_hash": "66ceb272abdccf2c017870a61a764ed38b6042596b32c324cb0f3fc3d9b11214",
+            "embedding_input_hash": "3eb38845f9b9230a22dd2ad50dd2b0d20b91caf1562419ad93b8d8a872bbf994",
+            "group_key": "project-museumlens-ai/project-technical/technical-retrieval",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/8/markdown"
+              ]
+            },
+            "token_count": 412
+          },
+          {
+            "chunk_key": "project-museumlens-ai/project-technical/technical-verification/part/0",
+            "citation": {
+              "anchor": "technical-verification",
+              "kind": "project",
+              "project_slug": "museumlens-ai"
+            },
+            "content_hash": "13509c731e33006d2035fdbebf06cf06d69c8f5822c033dd1204717660f40c36",
+            "context_group_hash": "b2e02092d5313f056b8116e3fbd0ea5eedf3dc111d426b5e3a2af71b98a587df",
+            "descriptor_hash": "fedf3520d45bd3bf260c3376b00efd642480a739fe9764f611edafa868bdf2d8",
+            "embedding_input_hash": "e3273fbd95d1489332e17da0e7c9db2e5e021caf6715768a898a68bc65d1265c",
+            "group_key": "project-museumlens-ai/project-technical/technical-verification",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/14/markdown"
+              ]
+            },
+            "token_count": 244
+          }
+        ],
+        "groups": [
+          {
+            "context_group_hash": "25b2ca68d8677fe3f866828018791236941c3737b3e9d7abed2d70c2d456bcee",
+            "group_key": "project-museumlens-ai/project-technical/technical-architecture",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-architecture/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-architecture"
+          },
+          {
+            "context_group_hash": "ccfa0354f169b5ff8cce923b6d0e5d9ccf7e433fe5f4371def45485b465acefd",
+            "group_key": "project-museumlens-ai/project-technical/technical-data",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-data/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-data"
+          },
+          {
+            "context_group_hash": "7a7b3f1779c26949e8fe598da9cfcfec000661072dc98592308f76093a8221a6",
+            "group_key": "project-museumlens-ai/project-technical/technical-evaluation",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-evaluation/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-evaluation"
+          },
+          {
+            "context_group_hash": "99644c846501ab01e1d9ec8edb44f8b4fc8d741168a4fb3e1fdab1bf06806718",
+            "group_key": "project-museumlens-ai/project-technical/technical-exhibitions",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-exhibitions/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-exhibitions"
+          },
+          {
+            "context_group_hash": "7ea158dae8f5d5736f09f3273e2052f7c1ab7ce9748cc3b2a47ceb7b2474450b",
+            "group_key": "project-museumlens-ai/project-technical/technical-frontend",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-frontend/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-frontend"
+          },
+          {
+            "context_group_hash": "bb825cb33b2fbbea4de4bab61950b77839a6b84663230ec4690555db94688414",
+            "group_key": "project-museumlens-ai/project-technical/technical-generation",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-generation/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-generation"
+          },
+          {
+            "context_group_hash": "a160cb7e58be189e69db220d46dd9aac709fec65bea882c4fe511bfa68fb8c17",
+            "group_key": "project-museumlens-ai/project-technical/technical-index",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-index/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-index"
+          },
+          {
+            "context_group_hash": "e4a31011682ac6ddc778ac45aadc01ecbc09c8f30e93279cc15bfaafdc188db1",
+            "group_key": "project-museumlens-ai/project-technical/technical-operations",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-operations/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-operations"
+          },
+          {
+            "context_group_hash": "3c346a448a0d621a07b9a162cda5c79fbb911b688065c37f26a9a6f4dd21eb03",
+            "group_key": "project-museumlens-ai/project-technical/technical-retrieval",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-retrieval/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-retrieval"
+          },
+          {
+            "context_group_hash": "b2e02092d5313f056b8116e3fbd0ea5eedf3dc111d426b5e3a2af71b98a587df",
+            "group_key": "project-museumlens-ai/project-technical/technical-verification",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-museumlens-ai/project-technical/technical-verification/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-museumlens-ai",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-museumlens-ai/project-technical/technical-verification"
+          }
+        ],
+        "revision": {
+          "document_content_hash": "08fd8c2c0ee6f2f00386d82dac9d24d20da7e718762eaf19b4df8bd6a5f7ee42",
+          "document_revision": "6a72a140410ec916f17e07a12aadf743bc916b8f393b577abe7405293aa260f1",
+          "parser_fingerprint": "5bbb9a51cb4cd58f5c689948e99302ae559c179562063d46ebfca26c9992ddbf",
+          "raw_source_hash": "a3a910301e67efc90b928c731271d562e714db6c0198d7fc69a54c98dc9a48b2",
+          "source_id": "project-museumlens-ai",
+          "source_locale": "en-US",
+          "source_path": "content/projects/museumlens-ai.md",
+          "source_type": "project"
+        },
+        "source": {
+          "id": "project-museumlens-ai",
+          "path": "content/projects/museumlens-ai.md",
+          "source_type": "project",
+          "status": "approved",
+          "visibility": "public"
+        }
       }
     ],
     "embedding_fingerprint": "9a10a31115f56a6ec98ab3a178327c64ab15f56e2d897bc576281f3290cf4e4d",
@@ -1459,5 +1812,5 @@
     "schema_version": 1,
     "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4"
   },
-  "release_id": "fecf5fcf2a665a433599007ee56ebb9b9a7fce214df5178b94d9b8704ac1ff7d"
+  "release_id": "408dd4499d7d43fad7a6f7b1deb7f187625520eb82a71e0b9da8ad7ee521c1ae"
 }

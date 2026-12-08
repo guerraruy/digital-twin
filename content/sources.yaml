@@ -14,3 +14,8 @@ sources:
     source_type: project
     visibility: public
     status: approved
+  - id: project-museumlens-ai
+    source_type: project
+    path: content/projects/museumlens-ai.md
+    visibility: public
+    status: approved

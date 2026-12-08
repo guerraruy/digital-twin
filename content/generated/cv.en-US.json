@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "en-US",
-  "sourceHash": "8227aaa670fa528b260f96990a706da2e5e899d6b0cedbf4eb8d50113c2e772d",
-  "translationHash": "69d38a084742d21340b35026e08df0fdf7db194c03cf6664f7d5b9d4cf27c5f7",
+  "sourceHash": "a2be9f9e0735fef49aeaca5fdab5b36491077f7e11645bc79e4ba1c79bc90ad9",
+  "translationHash": "7df217471f84ebb066ea87f413bcd87734a9e0dab19913f59096cc4e8eac9102",
   "translator": {
     "method": "canonical-copy",
     "version": "1"
@@ -145,6 +145,18 @@
     "projects-digital-twin.body": {
       "sourceTextHash": "0e44e59abc6a3632d4e62a110c476b0000a42101e82b4b59bfa5b3fa47569e74",
       "text": "Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.",
+      "status": "reviewed",
+      "review": null
+    },
+    "projects-museumlens-ai.title": {
+      "sourceTextHash": "4a0cc797d3a85251508e73e32a925dbf948f12eec5511e4c394158f3b3009b93",
+      "text": "MuseumLens AI",
+      "status": "reviewed",
+      "review": null
+    },
+    "projects-museumlens-ai.body": {
+      "sourceTextHash": "e2e0372caf3e0ff48ccda1b1a127a2e141b5fbd21411bf9498c9a7cfe0e89b6e",
+      "text": "Trilingual digital museum with semantic search, source-cited answers and personalized exhibitions. Built with Next.js, TypeScript, LangChain.js, OpenAI, Python and PostgreSQL/pgvector.",
       "status": "reviewed",
       "review": null
     },
@@ -376,12 +388,20 @@
         "order": 9
       },
       {
+        "id": "projects-museumlens-ai",
+        "title": "MuseumLens AI",
+        "level": 3,
+        "markdown": "Trilingual digital museum with semantic search, source-cited answers and personalized exhibitions. Built with Next.js, TypeScript, LangChain.js, OpenAI, Python and PostgreSQL/pgvector.",
+        "plainText": "Trilingual digital museum with semantic search, source-cited answers and personalized exhibitions. Built with Next.js, TypeScript, LangChain.js, OpenAI, Python and PostgreSQL/pgvector.",
+        "order": 10
+      },
+      {
         "id": "experience",
         "title": "Professional Experience",
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 10
+        "order": 11
       },
       {
         "id": "experience-chegg",
@@ -389,7 +409,7 @@
         "level": 3,
         "markdown": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\n\n#### Responsibilities & Contributions\n\n- Developed and maintained interfaces for AI-powered assessment workflows, with\n  a focus on usability and adaptable learning experiences.\n- Participated in code reviews, refactoring initiatives, and architectural\n  improvements to strengthen code quality and maintainability.\n- Modernized legacy frontend components using contemporary React patterns and\n  development practices.\n- Collaborated with product managers, designers, and backend engineers to\n  deliver scalable, user-facing features.\n- Contributed to the adoption and improvement of frontend engineering standards\n  and best practices across the team.\n\n**Tech:** React, TypeScript, Redux, Next.js, Testing Library.",
         "plainText": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\nResponsibilities & Contributions\nDeveloped and maintained interfaces for AI-powered assessment workflows, with\na focus on usability and adaptable learning experiences.\nParticipated in code reviews, refactoring initiatives, and architectural\nimprovements to strengthen code quality and maintainability.\nModernized legacy frontend components using contemporary React patterns and\ndevelopment practices.\nCollaborated with product managers, designers, and backend engineers to\ndeliver scalable, user-facing features.\nContributed to the adoption and improvement of frontend engineering standards\nand best practices across the team.\nTech: React, TypeScript, Redux, Next.js, Testing Library.",
-        "order": 11
+        "order": 12
       },
       {
         "id": "experience-help-lightning",
@@ -397,7 +417,7 @@
         "level": 3,
         "markdown": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\n\n#### Responsibilities & Contributions\n\n- Implemented frontend features supporting remote assistance workflows and\n  enterprise application usability.\n- Refactored and optimized existing components, focusing on application\n  performance, maintainability, and code quality.\n- Mentored junior developers, providing technical guidance and supporting their\n  professional development.\n- Conducted code reviews to promote consistent coding standards and\n  maintainable frontend architecture.\n- Collaborated with designers, backend engineers, and product managers in an\n  Agile Scrum environment.\n\n**Tech:** React, Redux, TypeScript, REST APIs, SCSS.",
         "plainText": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\nResponsibilities & Contributions\nImplemented frontend features supporting remote assistance workflows and\nenterprise application usability.\nRefactored and optimized existing components, focusing on application\nperformance, maintainability, and code quality.\nMentored junior developers, providing technical guidance and supporting their\nprofessional development.\nConducted code reviews to promote consistent coding standards and\nmaintainable frontend architecture.\nCollaborated with designers, backend engineers, and product managers in an\nAgile Scrum environment.\nTech: React, Redux, TypeScript, REST APIs, SCSS.",
-        "order": 12
+        "order": 13
       },
       {
         "id": "experience-avatria",
@@ -405,7 +425,7 @@
         "level": 3,
         "markdown": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\n\n#### Responsibilities & Contributions\n\n- Developed customer-facing e-commerce features, including Accessories and\n  Staggered Wheels functionality.\n- Contributed to improvements in product presentation and the online shopping\n  experience.\n- Worked on frontend performance, reliability, and maintainability in a\n  high-traffic e-commerce environment.\n\n**Tech:** React, Redux, JavaScript, REST APIs.",
         "plainText": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\nResponsibilities & Contributions\nDeveloped customer-facing e-commerce features, including Accessories and\nStaggered Wheels functionality.\nContributed to improvements in product presentation and the online shopping\nexperience.\nWorked on frontend performance, reliability, and maintainability in a\nhigh-traffic e-commerce environment.\nTech: React, Redux, JavaScript, REST APIs.",
-        "order": 13
+        "order": 14
       },
       {
         "id": "experience-rsp-technology-do-brasil",
@@ -413,7 +433,7 @@
         "level": 3,
         "markdown": "#### S2 System — Lead Architect & Developer\n\n- Designed and developed an enterprise platform for monitoring and diagnosing\n  fuel station equipment.\n- Led system architecture, technology selection, and service design.\n- Developed responsive frontend interfaces using React, Redux, and Material UI.\n- Built backend services using Node.js, Express, Socket.io, and MongoDB.\n- Designed SQL Server stored procedures and implemented complex business logic.\n- Delivered enterprise systems adopted by corporate clients.",
         "plainText": "S2 System — Lead Architect & Developer\nDesigned and developed an enterprise platform for monitoring and diagnosing\nfuel station equipment.\nLed system architecture, technology selection, and service design.\nDeveloped responsive frontend interfaces using React, Redux, and Material UI.\nBuilt backend services using Node.js, Express, Socket.io, and MongoDB.\nDesigned SQL Server stored procedures and implemented complex business logic.\nDelivered enterprise systems adopted by corporate clients.",
-        "order": 14
+        "order": 15
       },
       {
         "id": "languages",
@@ -421,7 +441,7 @@
         "level": 2,
         "markdown": "- Portuguese: Native proficiency.\n- English: Professional proficiency.\n- Italian: Intermediate proficiency.",
         "plainText": "Portuguese: Native proficiency.\nEnglish: Professional proficiency.\nItalian: Intermediate proficiency.",
-        "order": 15
+        "order": 16
       },
       {
         "id": "education",
@@ -429,7 +449,7 @@
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 16
+        "order": 17
       },
       {
         "id": "education-master-physics",
@@ -437,7 +457,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 17
+        "order": 18
       },
       {
         "id": "education-bachelor-physics",
@@ -445,7 +465,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 18
+        "order": 19
       }
     ],
     "experiences": [
@@ -534,6 +554,12 @@
         "title": "Digital Twin",
         "markdown": "Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.",
         "plainText": "Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini."
+      },
+      {
+        "id": "projects-museumlens-ai",
+        "title": "MuseumLens AI",
+        "markdown": "Trilingual digital museum with semantic search, source-cited answers and personalized exhibitions. Built with Next.js, TypeScript, LangChain.js, OpenAI, Python and PostgreSQL/pgvector.",
+        "plainText": "Trilingual digital museum with semantic search, source-cited answers and personalized exhibitions. Built with Next.js, TypeScript, LangChain.js, OpenAI, Python and PostgreSQL/pgvector."
       }
     ]
   },
