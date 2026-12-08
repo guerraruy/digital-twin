@@ -9,6 +9,7 @@ import tempfile
 import tomllib
 
 import pytest
+from ruamel.yaml import YAML
 
 from conftest import ROOT
 
@@ -82,10 +83,10 @@ def test_documented_uv_cli_real_sources_without_pythonpath(tmp_path, monkeypatch
     assert first.stdout == second.stdout
     assert "AMBIENT-PATH-SENTINEL" not in first.stderr + second.stderr
     documents = json.loads(first.stdout)
-    assert [d["source"]["id"] for d in documents] == [
-        "canonical-cv", "course-ai-engineer-core-track-llm-engineering",
-    ]
-    assert all(d["source"]["visibility"] == "public" and d["source"]["status"] == "approved" for d in documents)
+    manifest = YAML(typ="safe").load((ROOT / "content/sources.yaml").read_text())
+    expected = [entry for entry in manifest["sources"]
+                if entry["visibility"] == "public" and entry["status"] == "approved"]
+    assert [document["source"] for document in documents] == expected
     assert snapshot(ROOT / "content") == before
 
 
