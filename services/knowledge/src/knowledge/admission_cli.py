@@ -14,7 +14,7 @@ from pydantic import Field, TypeAdapter
 
 from . import database_harness as db, database_ownership as own, hosted_database
 from .corpus_preparation import prepare_corpus, read_input, registrations
-from .embedding_models import EmbeddingConfig, PACED_VOYAGE_BATCH_TOKENS
+from .embedding_models import EmbeddingConfig, PACED_VOYAGE_BATCH_TOKENS, PACED_VOYAGE_TIMEOUT_SECONDS
 from .embeddings import VoyageEmbeddingProvider
 from .indexer import RunBudget
 from .models import Confirmed, Digest, StableId
@@ -149,7 +149,10 @@ class EditorialInputs:
 
 
 def voyage_config(paced):
-    return EmbeddingConfig(max_request_tokens=PACED_VOYAGE_BATCH_TOKENS) if paced else EmbeddingConfig()
+    if paced:
+        return EmbeddingConfig(max_request_tokens=PACED_VOYAGE_BATCH_TOKENS,
+                               timeout_seconds=PACED_VOYAGE_TIMEOUT_SECONDS)
+    return EmbeddingConfig()
 
 
 def translation_inputs(root):
