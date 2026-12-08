@@ -1044,7 +1044,7 @@
             },
             "content_hash": "9083cf59ce502f8485fc917f272c21a71996c83db9907e91f48e4f3ca01b3bc7",
             "context_group_hash": "2abe3a2316047914ec31c6ba6a34a705bbbd29a244f3a3be2613f65a2ba5dfa3",
-            "descriptor_hash": "25ffbf4bf4a3a61f183b10961e1459221b49492a89fb41d9207c4ee937acc7bf",
+            "descriptor_hash": "ca08643dfbe32c6dc96baced2f74dedba3d9b5ad2e8d9b65a93c487e49abe0af",
             "embedding_input_hash": "9f693270a2e32d363ea10bf6f6483c3efecc4e27c2d0ee288d3125dca2402a3c",
             "group_key": "project-digital-twin/project-technical/technical-architecture",
             "group_position": 0,
@@ -1064,7 +1064,7 @@
             },
             "content_hash": "827c018c59ea9be45835e4ad36c1a226d62aa7a751319e3c02083b5a4f0b113d",
             "context_group_hash": "1e95e6fe8f1290ca92a1fbaf6d29acc13fa84932e9a14a05cc699e8ed8201d14",
-            "descriptor_hash": "7a8f4ae80ded856331d6cf93f2ebe1e44d1a94de67779dce523cfc022eb4f01e",
+            "descriptor_hash": "d806dff969afdd889e0cba13c19df18654a075d1af46fc09a021ae58991ffeff",
             "embedding_input_hash": "2bb11908138e8b03ad16bd7751d4cf093e919fe69f8aac8245efb28abcdaa13a",
             "group_key": "project-digital-twin/project-technical/technical-boundaries",
             "group_position": 0,
@@ -1084,7 +1084,7 @@
             },
             "content_hash": "de8870d00795441b0169fbe80b44797ef553c2b478bddb6a5a99b38bb09eea79",
             "context_group_hash": "766a5ea1f703c8c57612478ea37d03819cc9847692023b6fbcaaaa71e3eab07a",
-            "descriptor_hash": "425044aed189e041ce962775a16d490cc38218f1cd3c156d59fb339cc2f651ab",
+            "descriptor_hash": "a5df0d27c8272a1cd4fe3f9322b719ad62169f29bd7014c1ccd036d311a4f43a",
             "embedding_input_hash": "f0e28e97c9e4d6dead476d3c9566d60e04c3034ba28bd22f6b339f9f9d57c2bf",
             "group_key": "project-digital-twin/project-technical/technical-citation-fix",
             "group_position": 0,
@@ -1104,7 +1104,7 @@
             },
             "content_hash": "a9b6feab5b384a91f5a7b8a64aee2770cc9020994e50c19b523bb0d4dfeb78b4",
             "context_group_hash": "aa9f307a61cd10af1cb0a22bbdf3470c92221ff042746acbc9b2e1499ba3ea54",
-            "descriptor_hash": "36b91b9b2716ac27e56957dfd1d08d312cc0c2525363691c66c5e8c0f5ce1b46",
+            "descriptor_hash": "cf3442c6ef9ec8f19c427af665bc495d8125a9917f10ee3880d993c04a6d3e1f",
             "embedding_input_hash": "3dc67503a99b061369914f94b695dfd19895113594df8fc65ccf5bca8e7a6cca",
             "group_key": "project-digital-twin/project-technical/technical-curation",
             "group_position": 0,
@@ -1124,7 +1124,7 @@
             },
             "content_hash": "f3cb1f74efb06bbc955ea246241eeb6b39e206c25e430dd9ccbfbf5a58c50f45",
             "context_group_hash": "b8b81dfbe4bcd6e6857cbebbd9d118ae9de8bc63ba64df7b6441d03d80a844ce",
-            "descriptor_hash": "cb85753ab199036ff6af63ddfaf5067b16dddad9ba57584ffb210dd4ac776a86",
+            "descriptor_hash": "2994f78d0cde51b983866a23d7998dbc80f15b2e4a1ae487722ca20cc329f537",
             "embedding_input_hash": "55b4c840960d01be3b5e5bf5b4c0a61fa1a4d7415de05b07eb88f8c5e4c56030",
             "group_key": "project-digital-twin/project-technical/technical-decisions",
             "group_position": 0,
@@ -1144,7 +1144,7 @@
             },
             "content_hash": "b1026152d2d7126b647469d246cd248bb6f5a380db150f662f5f62e40ba94bd0",
             "context_group_hash": "13dde06a76a075ab2192a1dd4820ab3463c99ed7de9b962fe27b03527b01b683",
-            "descriptor_hash": "7678fd474a4f738cc1e02694a3b88be5cfadeeee4b2d07914efa06427f2c66f9",
+            "descriptor_hash": "b3fff1db778a0a8ce51309b1ebdf06c2237deca9f2f2619831d83e9a7affd32e",
             "embedding_input_hash": "18235293077ff27a846fae0ed7cc8b8a37181ccacbbdb33eb0a1e539fabd341a",
             "group_key": "project-digital-twin/project-technical/technical-delivery",
             "group_position": 0,
@@ -1164,7 +1164,7 @@
             },
             "content_hash": "607c6aca1205d10577d18d97fe0b5bf53522e4703bfd3beeecae37c0bebc661e",
             "context_group_hash": "cc85f0704025252fe646256d258a212659ed33517f6a9d9a234e7d8597d18fef",
-            "descriptor_hash": "ba01eae6c5892510162a673dc9cb8174accec06b99ee555ef4afbce37e0455ae",
+            "descriptor_hash": "93672efc427c2eb79d13428791ad20349d32959f24691957557a006e7f9ff1ed",
             "embedding_input_hash": "f076d83282583e07981aaaa59850e21fead913eadd12fa6d068ec4103b7d775d",
             "group_key": "project-digital-twin/project-technical/technical-embeddings",
             "group_position": 0,
@@ -1184,7 +1184,7 @@
             },
             "content_hash": "1ac22a9a271d8169df528d9ee255779f53f24eae16455279f0564e94da79f416",
             "context_group_hash": "e36fbd36ad2476848d6298522948a560905d3756b284d0166e8210f7d651cf6e",
-            "descriptor_hash": "c19864cdd6ce65ce2f4f625ce9e6afb7bf11c597cc1773f590cfac102c7a4112",
+            "descriptor_hash": "4756d77e8735ba34c98394ef74a75b5c7f61c0042ce4d69da29720e41d8f1453",
             "embedding_input_hash": "bd871a7c7937ca936be3d1616d8fd1e7ff34b94cfbd5b43568c83efaa06dcbeb",
             "group_key": "project-digital-twin/project-technical/technical-generation",
             "group_position": 0,
@@ -1204,7 +1204,7 @@
             },
             "content_hash": "ca8a74f68f01bf796732131d66354bb806436abe770db93f257cadcda50ed67e",
             "context_group_hash": "ed677d0d365c8ca6366a1ff2778d021d41dcb44e12dda1649a7c3d145eb7cee3",
-            "descriptor_hash": "419f1180a5620309f1334817c18d6fc7fbf8f4bbf1ec70e8e02779b36c4dd5b4",
+            "descriptor_hash": "bd2d8b49bd1083a3cb67e8d11d060c0fdec5cd5e927f674da14f3e763f97949e",
             "embedding_input_hash": "a69ab70bd26461094b92f369ae7820f233fc1dcd8691aa7d028a47ba0784c840",
             "group_key": "project-digital-twin/project-technical/technical-indexing",
             "group_position": 0,
@@ -1224,7 +1224,7 @@
             },
             "content_hash": "535911450ccea353366564127865091bbbb19cb52aedc44b62c43a89e1fb788b",
             "context_group_hash": "c393925cc1e13cc63d1bb3c607a61af891164327b8bafbb1f2a05e5775807c68",
-            "descriptor_hash": "379842f7af8b6bce4f4871eb18b9c321863c4b42218a9133697fd37d65a9fb32",
+            "descriptor_hash": "90627f0d6d1efd5b0bb55d5195d21915ec83eb247d3ab41669118244aa1d67e8",
             "embedding_input_hash": "32ecf68588d4731be8b3044f76a477cd5606d329cd1d5b3f8159c32031cc57b7",
             "group_key": "project-digital-twin/project-technical/technical-limits",
             "group_position": 0,
@@ -1244,7 +1244,7 @@
             },
             "content_hash": "8ff3acc77564d1e73415228c8cda84ddf35fe9bb9a91ce608860c5302bf6a467",
             "context_group_hash": "20fcefe0de7e21686ac0d4f8b70a0cbb480f23ea2baff39c16d8784b6d190b95",
-            "descriptor_hash": "e67bb0e478c61f3523e7de05802cbf95ff8a007c6d0244b3d1d8eb3d24b88c88",
+            "descriptor_hash": "78850482ec4accf707c6170a45ef132740eed42854230486092ed2d5e8f56436",
             "embedding_input_hash": "0ece85d0c6006c14cdd41f6c762f4ae0a2784c77d91c8051563c4e32ee3b9936",
             "group_key": "project-digital-twin/project-technical/technical-localization",
             "group_position": 0,
@@ -1262,10 +1262,10 @@
               "kind": "project",
               "project_slug": "digital-twin"
             },
-            "content_hash": "12e34af437173d725375324f2b2d020b4ed0f0b598ccce55aa920b8eb002eece",
-            "context_group_hash": "7e5b416283ffbf3187d6ce1532cd5b8640a899e7c1e818ab5ff52fa63628a6ca",
-            "descriptor_hash": "32e1c4515e7f4dddca3513ca39837afb305a8969411a71b2d5bf15855a6e8a93",
-            "embedding_input_hash": "6e9828f45d8ce3983f6bf90212f74081ecc366d9313ad9d4ef0337f00024ee18",
+            "content_hash": "4eb10986cba0b539e4c93a7ffeed58f72d98e0da8f36dd7ca02cd47ab0893a5a",
+            "context_group_hash": "4459233692ecc8293534903c5a7b2c4e1aa624f8792a533a6d7341c946ba4164",
+            "descriptor_hash": "0e43a8dcc670ccb924914469a456cfa6c19bdf69a32458ca2afbd1a8db21f88d",
+            "embedding_input_hash": "a5c921d33ad6eb8e548c6fbd994a2b8a85fc975e21407b657113bea0311f7057",
             "group_key": "project-digital-twin/project-technical/technical-retrieval",
             "group_position": 0,
             "provenance": {
@@ -1273,7 +1273,7 @@
                 "/document/sections/10/markdown"
               ]
             },
-            "token_count": 461
+            "token_count": 489
           }
         ],
         "groups": [
@@ -1421,7 +1421,7 @@
             "unit_key": "project-digital-twin/project-technical/technical-localization"
           },
           {
-            "context_group_hash": "7e5b416283ffbf3187d6ce1532cd5b8640a899e7c1e818ab5ff52fa63628a6ca",
+            "context_group_hash": "4459233692ecc8293534903c5a7b2c4e1aa624f8792a533a6d7341c946ba4164",
             "group_key": "project-digital-twin/project-technical/technical-retrieval",
             "grouping_policy_version": "semantic-unit-v1",
             "ordered_chunk_keys": [
@@ -1435,10 +1435,10 @@
           }
         ],
         "revision": {
-          "document_content_hash": "2c4300b13cfc8bcfd49950db4c3764cfa1cbf537a18a45bb507ae4cf0daed56a",
-          "document_revision": "2604912ea0ab2db0a700d9b08dd315d780ec2bf00621564006d2c63d05568a30",
+          "document_content_hash": "b24682a3815ec4592362d0354338578879584350503ffcca1c0152d8e750215d",
+          "document_revision": "13b5372fef9e175373923f4f2446bbce816578a68b3a750abade159cb8b86624",
           "parser_fingerprint": "5bbb9a51cb4cd58f5c689948e99302ae559c179562063d46ebfca26c9992ddbf",
-          "raw_source_hash": "c67aecf0b61e8d643bbb029e49fe26ca75df6e6faab55ca5a07b3dcaa2e53e84",
+          "raw_source_hash": "c3ef30d23d9e07211cf35c14ea70e3b41430b7c8b50250603a0633b08a235ac2",
           "source_id": "project-digital-twin",
           "source_locale": "en-US",
           "source_path": "content/projects/digital-twin.md",
@@ -1812,5 +1812,5 @@
     "schema_version": 1,
     "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4"
   },
-  "release_id": "408dd4499d7d43fad7a6f7b1deb7f187625520eb82a71e0b9da8ad7ee521c1ae"
+  "release_id": "91e18fe3a683e3717336678ce432a7b5cd1ef806324a861fa0d54b8a6cc8d0dc"
 }
