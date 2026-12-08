@@ -361,6 +361,16 @@ const input = (locale: Locale = "en-US", question = message) => ({
 });
 const ip = "192.0.2.1";
 describe("prepared evidence byte budget regression", () => {
+  it("limits missing-evidence statements to the supplied context", () => {
+    const request = prompt({ ...input("it-IT"), conversation: [] }, []);
+    expect(request.system).toContain(
+      "State separately what the supplied evidence does not establish.",
+    );
+    expect(request.system).not.toContain(
+      "what the published sources do not document",
+    );
+  });
+
   function candidates() {
     return rows
       .filter(
