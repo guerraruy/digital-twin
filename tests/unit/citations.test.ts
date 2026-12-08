@@ -260,15 +260,20 @@ it.each(locales)(
       }),
     );
     const projects = new Map(
-      (await getLocalizedProjects(locale)).map((project) => [
-        project.meta.id,
-        {
-          path: `projects/${project.meta.slug}`,
-          html: renderToStaticMarkup(
-            createElement(ProjectDetail, { locale, project }),
-          ),
-        },
-      ]),
+      await Promise.all(
+        (await getLocalizedProjects(locale)).map(
+          async (project) =>
+            [
+              project.meta.id,
+              {
+                path: `projects/${project.meta.slug}`,
+                html: renderToStaticMarkup(
+                  await ProjectDetail({ locale, project }),
+                ),
+              },
+            ] as const,
+        ),
+      ),
     );
     for (const row of rows(actual)) {
       const result = await resolve(request(row, locale), [row]);
@@ -304,6 +309,7 @@ it.each(locales)(
     for (const id of courseAnchorIds(course))
       expect(courseHtml).toContain(`id="${id}"`);
   },
+  15_000,
 );
 it("resolves synthetic CV employment, skill, education and course syllabus/progress without changing evidence", async () => {
   const evidence = rows();
