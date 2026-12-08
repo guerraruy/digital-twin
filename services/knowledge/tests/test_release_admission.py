@@ -507,6 +507,7 @@ def test_paced_voyage_retry_requires_a_reviewed_margin_and_rate_limit(
     assert transport.post(request).status == status
     with pytest.raises(IndexingError):
         transport.post(request)
-    assert sent == guarded == expected_sends
+    assert sent == expected_sends
+    assert guarded == [*expected_sends, expected_sends[-1]]
     assert transport.sent == len(expected_sends)
     assert transport.retried == len(expected_sends) - 1

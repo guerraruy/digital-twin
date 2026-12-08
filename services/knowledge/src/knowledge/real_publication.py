@@ -135,6 +135,8 @@ class ApprovedTransport:
         pacing = self.plan.get('voyage_pacing', {})
         if (self.next_batch >= len(self.plan['request_sha256'])
                 or hashlib.sha256(body).hexdigest() != self.plan['request_sha256'][self.next_batch]):
+            self.guard()
+            self.prepared.check_current()
             raise IndexingError()
         self.next_batch += 1  # An uncertain send cannot be replayed by another call to post().
         response = self._send(body, limits, pacing)
