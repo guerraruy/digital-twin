@@ -19,3 +19,8 @@ sources:
     path: content/projects/museumlens-ai.md
     visibility: public
     status: approved
+  - id: course-ai-coder-from-vibe-coder-to-agentic-engineer
+    source_type: course
+    path: content/courses/ai-coder-from-vibe-coder-to-agentic-engineer.md
+    visibility: public
+    status: approved

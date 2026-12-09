@@ -2,10 +2,10 @@
   "manifest": {
     "canonical_json_version": 1,
     "counts": {
-      "chunks": 55,
-      "documents": 4,
-      "groups": 47,
-      "sources": 4
+      "chunks": 64,
+      "documents": 5,
+      "groups": 53,
+      "sources": 5
     },
     "documents": [
       {
@@ -475,6 +475,290 @@
           "id": "canonical-cv",
           "path": "content/cv.md",
           "source_type": "cv",
+          "status": "approved",
+          "visibility": "public"
+        }
+      },
+      {
+        "chunks": [
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/course-overview/overview/part/0",
+            "citation": {
+              "anchor": "overview",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "650399c733ab7d89bb10393182e7c0ede0b6524618492ba3c3effbba8fe4a36e",
+            "context_group_hash": "45ecf5bd1be848f5fcfc195f30bcc6c195a90c57017dd3e61c95b0cb2859659e",
+            "descriptor_hash": "5180375459f7ca193d6c801ea7e29b73569103638108ba6ea1df71d20f11da67",
+            "embedding_input_hash": "2d72941fa162aabd24724b8817260580e55069a3be392b74baa4a191ef41bf0c",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/overview",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/0/markdown"
+              ]
+            },
+            "token_count": 228
+          },
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/learning-progress/progress/part/0",
+            "citation": {
+              "anchor": "progress",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "48933da8ff02446ac769a9f7ca547f55ed1b5e6ccd03c908d804a6092f5a0a4a",
+            "context_group_hash": "d251632bd78379d6864e909dd9df5bad3e65bb604ce20ab8478e720733586045",
+            "descriptor_hash": "d791d372883f5ba96cc916d47f847ff65801c1c1c4158e6068fd20f1d1fa6a70",
+            "embedding_input_hash": "a13cca62165bfa024e1b2643da80bfbb5d8e1444f28e05ee6f375038502b3d67",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/progress",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/meta"
+              ]
+            },
+            "token_count": 230
+          },
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/learning-progress/week-1-vibe-coding/part/0",
+            "citation": {
+              "anchor": "week-1-vibe-coding",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "fdd180fd825bcdd1fe59c356526f89f349801c12b16389c48a557544af331a90",
+            "context_group_hash": "146ab6714785ab6ad2782d23c355ab12f113169c521f54f137c075ffaaa68869",
+            "descriptor_hash": "dc182e191d75803f8c520d88193b1e3cc10ce37660c3f4fc09fe32e3c78953a7",
+            "embedding_input_hash": "ed47341682c21b2682c69b893f422b3138c86d2f16b1a2f5bdc0816bd2b67c21",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-1-vibe-coding",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": [
+                "/document/modules/0/progress"
+              ]
+            },
+            "token_count": 260
+          },
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/learning-progress/week-2-vibe-engineering/part/0",
+            "citation": {
+              "anchor": "week-2-vibe-engineering",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "16a440177996ef8e2c684f99c49a96495262c14e9bebf5e0d1654829e93e92a8",
+            "context_group_hash": "82623b97ae8f999b0fde0f85e3036ad797654a7118b305f72f0bfe36a0977a67",
+            "descriptor_hash": "ce2ec64fe561c0616a782e027d404b2220f0c329d635a5e62b10ab22a34f06d6",
+            "embedding_input_hash": "ce31265734e13420758eefb70fece82e5fe10518e9ebd2f6102afabebde96f74",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-2-vibe-engineering",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": [
+                "/document/modules/1/progress"
+              ]
+            },
+            "token_count": 262
+          },
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/learning-progress/week-3-agentic-engineering/part/0",
+            "citation": {
+              "anchor": "week-3-agentic-engineering",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "bf6be650731e8c0cdab23cb08f69fe95124b7e72a1d7eda6f94929b7dd5b4117",
+            "context_group_hash": "33fb8c270803273f5b2bdfe469c3624e5b972669d11ad061dd6694e5a064db0a",
+            "descriptor_hash": "925b4d209ca6a8960df2dd5a637fbb3a5ebe59d07a856cc8a3591b4b78787502",
+            "embedding_input_hash": "948112753b4caea9c4a782b0e38fb709a0ffb19762d51dd96f88738ab9286c75",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-3-agentic-engineering",
+            "group_position": 1,
+            "provenance": {
+              "normalized_refs": [
+                "/document/modules/2/progress"
+              ]
+            },
+            "token_count": 258
+          },
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/syllabus/syllabus/part/0",
+            "citation": {
+              "anchor": "syllabus",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "b461b216ef5909996d570976b11c7e1e1003c5ecbc167fe54cd91aa318a7785a",
+            "context_group_hash": "dc0b04e4bacf18c9fb3fabcd0e14ca721f148ee3fb584b87a1f1e9b7a84faaeb",
+            "descriptor_hash": "2a842528a60b14e71755390fd2cb9a596ece452856b081cd1400c4d511fd6e48",
+            "embedding_input_hash": "b2cadc80b747573ef5982010a00da5689a2ea013780a60408cd5ad597805d2c7",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/syllabus",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/1/markdown"
+              ]
+            },
+            "token_count": 186
+          },
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/syllabus/week-1-vibe-coding/part/0",
+            "citation": {
+              "anchor": "week-1-vibe-coding",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "80d106efddfa4c35bdc6f394f6fe84dd1d9a1f63857772ef4fef3cbaee0d59f9",
+            "context_group_hash": "146ab6714785ab6ad2782d23c355ab12f113169c521f54f137c075ffaaa68869",
+            "descriptor_hash": "0e8f4c6d0fe2b60c2b8e23587e926f1dd8115d781b334b3ca1940f3e08d2f959",
+            "embedding_input_hash": "85ede7c539bf28a1e905281381e4e7d0481116e49d73eb8f481f8b16c2aed61e",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-1-vibe-coding",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/modules/0/markdown"
+              ]
+            },
+            "token_count": 240
+          },
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/syllabus/week-2-vibe-engineering/part/0",
+            "citation": {
+              "anchor": "week-2-vibe-engineering",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "4d43e35cfc1dcb43006f9b6e8ce1ef4d131aaa16142f362fea71f66effe2e750",
+            "context_group_hash": "82623b97ae8f999b0fde0f85e3036ad797654a7118b305f72f0bfe36a0977a67",
+            "descriptor_hash": "e74a143ccd571a53b2aa6731f19862cbafde1846b285875ed329b8350b6aba33",
+            "embedding_input_hash": "a86b75ffede76267101b5b50bd1b2a44d91f9218101bf65b21389784b41723c1",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-2-vibe-engineering",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/modules/1/markdown"
+              ]
+            },
+            "token_count": 238
+          },
+          {
+            "chunk_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/syllabus/week-3-agentic-engineering/part/0",
+            "citation": {
+              "anchor": "week-3-agentic-engineering",
+              "course_slug": "ai-coder-from-vibe-coder-to-agentic-engineer",
+              "kind": "course"
+            },
+            "content_hash": "db58be2d088fd5d45b251a5148675a5b64a9b9481e8b622f1b68a65c5095c05e",
+            "context_group_hash": "33fb8c270803273f5b2bdfe469c3624e5b972669d11ad061dd6694e5a064db0a",
+            "descriptor_hash": "c777d4ee38f8da0dbfaf573643b3dc4df1d02fb8265f892535c1ae4475bac95f",
+            "embedding_input_hash": "40bd5c82228bd7f411adc5cfd09acb3dd8a0b0306039a017ee6f444ba22c81ab",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-3-agentic-engineering",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/modules/2/markdown"
+              ]
+            },
+            "token_count": 244
+          }
+        ],
+        "groups": [
+          {
+            "context_group_hash": "146ab6714785ab6ad2782d23c355ab12f113169c521f54f137c075ffaaa68869",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-1-vibe-coding",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/syllabus/week-1-vibe-coding/part/0",
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/learning-progress/week-1-vibe-coding/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-1-vibe-coding"
+          },
+          {
+            "context_group_hash": "82623b97ae8f999b0fde0f85e3036ad797654a7118b305f72f0bfe36a0977a67",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-2-vibe-engineering",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/syllabus/week-2-vibe-engineering/part/0",
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/learning-progress/week-2-vibe-engineering/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-2-vibe-engineering"
+          },
+          {
+            "context_group_hash": "33fb8c270803273f5b2bdfe469c3624e5b972669d11ad061dd6694e5a064db0a",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-3-agentic-engineering",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/syllabus/week-3-agentic-engineering/part/0",
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/learning-progress/week-3-agentic-engineering/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/module/week-3-agentic-engineering"
+          },
+          {
+            "context_group_hash": "45ecf5bd1be848f5fcfc195f30bcc6c195a90c57017dd3e61c95b0cb2859659e",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/overview",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/course-overview/overview/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/overview"
+          },
+          {
+            "context_group_hash": "d251632bd78379d6864e909dd9df5bad3e65bb604ce20ab8478e720733586045",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/progress",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/learning-progress/progress/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/progress"
+          },
+          {
+            "context_group_hash": "dc0b04e4bacf18c9fb3fabcd0e14ca721f148ee3fb584b87a1f1e9b7a84faaeb",
+            "group_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/syllabus",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "course-ai-coder-from-vibe-coder-to-agentic-engineer/syllabus/syllabus/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "course-ai-coder-from-vibe-coder-to-agentic-engineer/section/syllabus"
+          }
+        ],
+        "revision": {
+          "document_content_hash": "9a8d7d977d7afe8eb7260f86496063a645c0239dc069b012d0aa33b9d1226158",
+          "document_revision": "1d0b2398b6b6a537ac1e8664d2889d8efb70ba966403a01b58aa595c86b7b5a2",
+          "parser_fingerprint": "5bbb9a51cb4cd58f5c689948e99302ae559c179562063d46ebfca26c9992ddbf",
+          "raw_source_hash": "18241db041c8d96a9f6342b23142dbc8579c5c7c80ac107f54d62ec1c761e891",
+          "source_id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+          "source_locale": "en-US",
+          "source_path": "content/courses/ai-coder-from-vibe-coder-to-agentic-engineer.md",
+          "source_type": "course"
+        },
+        "source": {
+          "id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+          "path": "content/courses/ai-coder-from-vibe-coder-to-agentic-engineer.md",
+          "source_type": "course",
           "status": "approved",
           "visibility": "public"
         }
@@ -1812,5 +2096,5 @@
     "schema_version": 1,
     "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4"
   },
-  "release_id": "91e18fe3a683e3717336678ce432a7b5cd1ef806324a861fa0d54b8a6cc8d0dc"
+  "release_id": "4cf81b23c27770b520c4673ab66eb3d12d216dd960ccab0c3cf11e67f4d1720e"
 }
