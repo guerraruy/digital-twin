@@ -1,42 +1,46 @@
 import "server-only";
-import { z } from "zod";
-import { answerDraftSchema } from "../rag/answer-draft";
 import { LLMError, llmRequestSchema, type LLMRequest } from "./llm-provider";
 
-const responseJsonSchema = z.toJSONSchema(answerDraftSchema, {
-  override({ jsonSchema }) {
-    // Send only structural constraints supported by Gemini. The full Zod
-    // schema and evidence checks still validate the assembled response.
-    for (const key of Object.keys(jsonSchema)) {
-      if (
-        ![
-          "type",
-          "properties",
-          "required",
-          "additionalProperties",
-          "items",
-          "maxItems",
-        ].includes(key)
-      )
-        delete jsonSchema[key];
-    }
-  },
-});
-delete responseJsonSchema.$schema;
-const structuredOutput = {
-  responseMimeType: "application/json",
-  responseJsonSchema,
-};
+function groundedDraftOutput(evidenceIds: readonly string[]) {
+  const draft = {
+    type: "object",
+    required: ["answer", "evidenceIds"],
+    additionalProperties: false,
+  };
+  return {
+    responseMimeType: "application/json",
+    responseJsonSchema: {
+      anyOf: [
+        {
+          ...draft,
+          properties: {
+            answer: { type: "string" },
+            evidenceIds: {
+              type: "array",
+              items: { type: "string", enum: evidenceIds },
+              minItems: 1,
+              maxItems: evidenceIds.length,
+            },
+          },
+        },
+        {
+          ...draft,
+          properties: {
+            answer: { type: "string", enum: [""] },
+            evidenceIds: {
+              type: "array",
+              items: { type: "string" },
+              maxItems: 0,
+            },
+          },
+        },
+      ],
+    },
+  };
+}
 
-// countTokens can omit the schema. Reserve one token per serialized UTF-8 byte
-// of the structured-output configuration, including its keys and delimiters.
-export const GEMINI_CHAT_SCHEMA_TOKEN_RESERVE = Buffer.byteLength(
-  JSON.stringify(structuredOutput),
-  "utf8",
-);
-
-/** Serialize once in the same shape for counting and generation. Only a fixed
- * server-owned response schema can enter generationConfig. */
+/** Use the same body for counting and generation. The server builds the
+ * response schema from the evidence IDs supplied for this request. */
 export function serializeGeminiRequest(
   request: LLMRequest,
   maxOutputTokens: number,
@@ -60,7 +64,9 @@ export function serializeGeminiRequest(
     generationConfig: {
       maxOutputTokens,
       thinkingConfig: { thinkingLevel: "MINIMAL", includeThoughts: false },
-      ...(responseFormat === "answer-draft" ? structuredOutput : {}),
+      ...(responseFormat
+        ? groundedDraftOutput(responseFormat.evidenceIds)
+        : {}),
     },
   });
 }

@@ -1,8 +1,14 @@
 import "server-only";
 import { z } from "zod";
+import { answerEvidenceIdSchema } from "../rag/answer-draft";
 
 export const llmRequestSchema = z.strictObject({
-  responseFormat: z.literal("answer-draft").optional(),
+  responseFormat: z
+    .strictObject({
+      kind: z.literal("answer-draft"),
+      evidenceIds: z.array(answerEvidenceIdSchema).min(1).max(8),
+    })
+    .optional(),
   system: z
     .string()
     .min(1)

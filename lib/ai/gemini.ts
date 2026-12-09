@@ -6,10 +6,7 @@ import {
   type LLMRequest,
   type LLMUsage,
 } from "./llm-provider";
-import {
-  GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
-  serializeGeminiRequest,
-} from "./gemini-request";
+import { serializeGeminiRequest } from "./gemini-request";
 import {
   observeGeminiHttpFailure,
   type GeminiHttpFailureObserver,
@@ -120,10 +117,17 @@ export function createGeminiProvider(
         config.maxOutputTokens,
         config.maxInputBytes,
       );
-      const schemaReserve =
-        request.responseFormat === "answer-draft"
-          ? GEMINI_CHAT_SCHEMA_TOKEN_RESERVE
-          : 0;
+      const generationBody = JSON.parse(body);
+      const { responseMimeType, responseJsonSchema } =
+        generationBody.generationConfig;
+      // countTokens can omit the schema. Reserve one token per UTF-8 byte
+      // of the exact request's structured-output configuration.
+      const schemaReserve = responseJsonSchema
+        ? Buffer.byteLength(
+            JSON.stringify({ responseMimeType, responseJsonSchema }),
+            "utf8",
+          )
+        : 0;
       if (config.maxOutputTokens > 1024)
         throw new LLMError("invalid_configuration");
       const controller = new AbortController();
@@ -168,7 +172,7 @@ export function createGeminiProvider(
               body: JSON.stringify({
                 generateContentRequest: {
                   model: `models/${config.model}`,
-                  ...JSON.parse(body),
+                  ...generationBody,
                 },
               }),
             },
