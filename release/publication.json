@@ -1,27 +1,27 @@
 {
   "admission": {
-    "attempt_id": "00af5370bac84116b437b3dbc5e2b294d2c7758c116f19d61bd5b9e84dd0d0b4",
+    "attempt_id": "f4a2916cc75b1443b35de5e4700e8e5060433753ea9e6f22d349092b33813907",
     "authority_sha256": "c512c0f58bb40176ac0ac54e2ed2ad4dfef26083fb17a2224ce79a3fb635f581",
     "binding": {
-      "candidate_id": "87381ab6b36018e87659f900954b6d46b56f87a43e07c448dba1ead111a27cf0",
+      "candidate_id": "0e14279c60dbd4439990d55b12a99ec8fd3bbbe9f1606ecd39d655794251c508",
       "embedding_fingerprint": "9a10a31115f56a6ec98ab3a178327c64ab15f56e2d897bc576281f3290cf4e4d",
-      "previous_attempt_id": "36ef63eb907f63c3fb3b72c52e5a34c64e65e916e39ea467b2d5a149e3020578",
+      "previous_attempt_id": "00af5370bac84116b437b3dbc5e2b294d2c7758c116f19d61bd5b9e84dd0d0b4",
       "previous_authority_sha256": "c512c0f58bb40176ac0ac54e2ed2ad4dfef26083fb17a2224ce79a3fb635f581",
-      "previous_release_id": "408dd4499d7d43fad7a6f7b1deb7f187625520eb82a71e0b9da8ad7ee521c1ae",
+      "previous_release_id": "91e18fe3a683e3717336678ce432a7b5cd1ef806324a861fa0d54b8a6cc8d0dc",
       "release_id": "91e18fe3a683e3717336678ce432a7b5cd1ef806324a861fa0d54b8a6cc8d0dc",
-      "reuse_ready": false,
+      "reuse_ready": true,
       "snapshot_sha256": "139bb9ab06daadeafb19b8ed6731221ab555d4e9d5677d641ff223d197946460",
       "withdrawals": [],
-      "workload_sha256": "50d75ccec6d3611e5346c389578b554602bedddf5dbae714f94f38c59f8a7b65"
+      "workload_sha256": "ac2bb952a102a9d6912892712d475cdf0d2aed383acd7fc3b141625ade38f755"
     },
-    "decision_sha256": "e0a4ed6034a399815de369b9240afbe47f35e42607e381169f569723db9fa2f9",
+    "decision_sha256": "4a231d3b41e5bdf396397f9fb8e775c1b3fe8228e863b39b5edaf97c826dc67f",
     "supabase_url": "https://xggvevrstmswhfihfiis.supabase.co",
     "target_receipt_sha256": "5dceed9c86c31f74fbcc997ba3ac0a692ac901f4ddd64be7bd50ccec3495afaa"
   },
   "candidate": {
     "content": {
       "assets": {},
-      "baselineSha256": "c67aecf0b61e8d643bbb029e49fe26ca75df6e6faab55ca5a07b3dcaa2e53e84",
+      "baselineSha256": "c3ef30d23d9e07211cf35c14ea70e3b41430b7c8b50250603a0633b08a235ac2",
       "canonicalJsonVersion": 1,
       "cvPdfFingerprints": {
         "en-US": "09df20c98a3f16c5485c0a251fbd690fbbbed787067d90892017fe1b6e4b7fa0",
@@ -111,7 +111,7 @@
         "lib/projects/parse.ts": "6b3b41bf2503c47168dd4c237afec21841dffcb97fac2950230adaa4e9e45878",
         "lib/projects/public.ts": "536aa61bc9c54ef1c5f54c515a49cc5bff07222d8bbfeacdfd3ea3e7fea42a97",
         "lib/projects/schema.ts": "6c5d688efa7afa29dad4d1f285684c6112bf523daa2be3ae557878ba6104727e",
-        "lib/rag/answer-policy.ts": "5b5266fee9c45359fe52918109fca8b994023420d75061cf82b66c2b5710874f",
+        "lib/rag/answer-policy.ts": "5293e623989fb7a5c5ade6f452e4f39166b40642bfddf726e92b15d4c9443d5c",
         "lib/rag/answer-schema.ts": "975fffbd2b8fb87c5ddf8ba48892f37b84d2a4f04db620c2d919f7321b8c57a9",
         "lib/rag/answers.ts": "1758ba472cc74212eb6675e7d73f25d7574462888edb25434e16833338e58590",
         "lib/rag/citation-schema.ts": "b635e44f009c57f054a061885059e52cbe8fcd7d349cae827ee1138280a02c8e",
@@ -154,15 +154,15 @@
       "sourceSha256": "c3ef30d23d9e07211cf35c14ea70e3b41430b7c8b50250603a0633b08a235ac2",
       "synthetic": false
     },
-    "id": "87381ab6b36018e87659f900954b6d46b56f87a43e07c448dba1ead111a27cf0"
+    "id": "0e14279c60dbd4439990d55b12a99ec8fd3bbbe9f1606ecd39d655794251c508"
   },
   "editorialApproval": {
-    "candidateId": "87381ab6b36018e87659f900954b6d46b56f87a43e07c448dba1ead111a27cf0",
-    "sha256": "8ce01249c3f9a1fd7ef6323793b6f40b5fde543e2bf763cabf28b7a3e5af8d06"
+    "candidateId": "0e14279c60dbd4439990d55b12a99ec8fd3bbbe9f1606ecd39d655794251c508",
+    "sha256": "f1dad404cde5809eb1008ded779026a9ea67aee340865aab639e2884d8e19d7c"
   },
   "releaseAuthorization": {
-    "candidateId": "87381ab6b36018e87659f900954b6d46b56f87a43e07c448dba1ead111a27cf0",
-    "sha256": "8ce01249c3f9a1fd7ef6323793b6f40b5fde543e2bf763cabf28b7a3e5af8d06"
+    "candidateId": "0e14279c60dbd4439990d55b12a99ec8fd3bbbe9f1606ecd39d655794251c508",
+    "sha256": "f1dad404cde5809eb1008ded779026a9ea67aee340865aab639e2884d8e19d7c"
   },
   "reviewed_pdf_manifest_sha256": null,
   "version": 1
