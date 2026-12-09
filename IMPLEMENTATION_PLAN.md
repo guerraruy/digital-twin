@@ -4134,6 +4134,14 @@ status-check procedure against the existing workflow. Existing tools suffice
 within their established permissions. See [focused verification](docs/verification/adaptive-rag-context-capacity.md)
 for M1-12, M1-13 and M2-13 evidence.
 
+December 9, 2026. For the grounded draft correction, verify the existing
+Gemini model and streaming endpoint against the official Gemini Developer API
+documentation. Reuse the approved Node and Vitest fixture environment and the
+existing M2-13 review tools. The same tools and permissions suffice.
+[Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) ·
+[Streaming endpoint](https://aistudio.google.com/api-reference/generate-content/stream-generate-content) ·
+[Structured output constraints](https://aistudio.google.com/docs/structured-output#schema-support)
+
 ### 1.7. Post-MVP Tooling & Skills Assessment
 
 Reviewed December 4, 2026 before defining M2–M4. Inspected the session's exposed

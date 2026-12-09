@@ -27,10 +27,7 @@ import {
   prompt,
   answerContextBudget,
 } from "../../lib/rag/answer-policy";
-import {
-  GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
-  serializeGeminiRequest,
-} from "../../lib/ai/gemini-request";
+import { serializeGeminiRequest } from "../../lib/ai/gemini-request";
 import {
   resolvePublicSources,
   type PublicSource,
@@ -578,7 +575,6 @@ describe("prepared evidence byte budget regression", () => {
       "O registro em inglês indica que o módulo foi concluído. Não há evidência publicada de exercícios concluídos nem de projetos independentes realizados.";
     const s = setup({
       evidence,
-      count: 4096 - GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
       change: () => ({ answer, evidenceIds: ["e1"] }),
     });
     const response = await s.run(

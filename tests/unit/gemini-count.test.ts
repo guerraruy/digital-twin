@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 import { createGeminiProvider, GEMINI_MODEL } from "../../lib/ai/gemini";
-import {
-  GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
-  serializeGeminiRequest,
-} from "../../lib/ai/gemini-request";
+import { serializeGeminiRequest } from "../../lib/ai/gemini-request";
+import type { LLMRequest } from "../../lib/ai/llm-provider";
 import { createChatBoundary } from "../../lib/security/chat-boundary";
 import {
   createDevelopmentLimiter,
@@ -22,6 +21,19 @@ const makeRequest = () => ({
     },
   ],
 });
+const makeDraftRequest = (evidenceIds = ["e1", "e2", "e3", "e4"]) => ({
+  ...makeRequest(),
+  responseFormat: { kind: "answer-draft" as const, evidenceIds },
+});
+function wireOutput(request: LLMRequest) {
+  const { responseMimeType, responseJsonSchema } = JSON.parse(
+    serializeGeminiRequest(request, 1024, 16384),
+  ).generationConfig;
+  return { responseMimeType, responseJsonSchema };
+}
+function schemaReserve(request: LLMRequest) {
+  return Buffer.byteLength(JSON.stringify(wireOutput(request)));
+}
 const reply = (body: unknown = { totalTokens: 30 }) => Response.json(body);
 const done = (inputTokens = 30) =>
   new Response(
@@ -46,6 +58,8 @@ const done = (inputTokens = 30) =>
 afterEach(() => vi.useRealTimers());
 describe("Gemini countTokens exact-input binding", () => {
   it("counts the complete generation request and sends that identical body once", async () => {
+    const request = makeDraftRequest();
+    const reserve = schemaReserve(request);
     const fetcher = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(
@@ -56,19 +70,13 @@ describe("Gemini countTokens exact-input binding", () => {
           cacheTokensDetails: [],
         }),
       )
-      .mockResolvedValueOnce(done(30 + GEMINI_CHAT_SCHEMA_TOKEN_RESERVE));
+      .mockResolvedValueOnce(done(30 + reserve));
     const provider = createGeminiProvider({
       apiKey: key,
       requireCountedInput: true,
       fetcher,
     });
-    const request = {
-      ...makeRequest(),
-      responseFormat: "answer-draft" as const,
-    };
-    expect(await provider.countInput(request)).toBe(
-      30 + GEMINI_CHAT_SCHEMA_TOKEN_RESERVE,
-    );
+    expect(await provider.countInput(request)).toBe(30 + reserve);
     const count = fetcher.mock.calls[0];
     expect(count[0]).toBe(
       `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:countTokens`,
@@ -89,30 +97,10 @@ describe("Gemini countTokens exact-input binding", () => {
       thinkingConfig: { thinkingLevel: "MINIMAL", includeThoughts: false },
     });
     expect(responseMimeType).toBe("application/json");
-    expect(responseJsonSchema).toMatchObject({
-      type: "object",
-      additionalProperties: false,
-      required: ["answer", "evidenceIds"],
-      properties: {
-        answer: { type: "string" },
-        evidenceIds: { type: "array", maxItems: 8, items: { type: "string" } },
-      },
-    });
-    expect(Object.keys(responseJsonSchema.properties)).toEqual([
-      "answer",
-      "evidenceIds",
-    ]);
-    const serializedConfig = JSON.stringify({
-      responseMimeType,
-      responseJsonSchema,
-    });
-    expect(serializedConfig).not.toMatch(
-      /"\$(?:schema|ref)"|"(?:format|pattern|minLength|maxLength)"/,
+    expect({ responseMimeType, responseJsonSchema }).toEqual(
+      wireOutput(request),
     );
-    expect(GEMINI_CHAT_SCHEMA_TOKEN_RESERVE).toBe(
-      Buffer.byteLength(serializedConfig),
-    );
-    expect(1429 + GEMINI_CHAT_SCHEMA_TOKEN_RESERVE).toBeLessThanOrEqual(4096);
+    expect(1429 + reserve).toBeLessThanOrEqual(4096);
     for await (const event of provider.stream(request))
       expect(event.type).toMatch(/text|done/);
     const { model, ...wire } = counted;
@@ -132,30 +120,65 @@ describe("Gemini countTokens exact-input binding", () => {
       headers: { "x-goog-api-key": key },
     });
   });
-  it("counts schema overhead against the 4,096-token input ceiling before generation", async () => {
-    const rawLimit = 4096 - GEMINI_CHAT_SCHEMA_TOKEN_RESERVE;
-    const fetcher = vi
-      .fn<typeof fetch>()
-      .mockResolvedValueOnce(reply({ totalTokens: rawLimit }))
-      .mockResolvedValueOnce(reply({ totalTokens: rawLimit + 1 }));
-    const provider = createGeminiProvider({
-      apiKey: key,
-      fetcher,
-      requireCountedInput: true,
-    });
-    const request = {
-      ...makeRequest(),
-      responseFormat: "answer-draft" as const,
-    };
-    expect(await provider.countInput(request)).toBe(4096);
-    await expect(provider.countInput(request)).rejects.toMatchObject({
-      code: "input_limit",
-    });
-    await expect(
-      provider.stream(request)[Symbol.asyncIterator]().next(),
-    ).rejects.toMatchObject({ code: "invalid_input" });
-    expect(fetcher).toHaveBeenCalledTimes(2);
-  });
+  it.each(
+    [["e1"], ["e1", "e2", "e3", "e4"]].map((evidenceIds) => ({ evidenceIds })),
+  )(
+    "constrains the wire draft to grounded text or an explicit refusal with $evidenceIds",
+    ({ evidenceIds }) => {
+      const { responseJsonSchema } = wireOutput(makeDraftRequest(evidenceIds));
+      expect(responseJsonSchema.anyOf).toHaveLength(2);
+      for (const branch of responseJsonSchema.anyOf) {
+        expect(branch).toMatchObject({
+          type: "object",
+          additionalProperties: false,
+          required: ["answer", "evidenceIds"],
+        });
+      }
+      expect(JSON.stringify(responseJsonSchema)).not.toMatch(
+        /"\$(?:schema|ref)"|"(?:format|pattern|minLength|maxLength|uniqueItems|const)"/,
+      );
+      const draft = z.fromJSONSchema(responseJsonSchema);
+      const grounded = { answer: "Supported text.", evidenceIds };
+      expect(draft.safeParse(grounded).success).toBe(true);
+      expect(draft.safeParse({ answer: "", evidenceIds: [] }).success).toBe(
+        true,
+      );
+      expect(draft.safeParse({ ...grounded, evidenceIds: [] }).success).toBe(
+        false,
+      );
+      for (const id of ["e0", `e${evidenceIds.length + 1}`]) {
+        expect(
+          draft.safeParse({ ...grounded, evidenceIds: [id] }).success,
+        ).toBe(false);
+      }
+    },
+  );
+  it.each(
+    [["e1"], ["e1", "e2", "e3", "e4"]].map((evidenceIds) => ({ evidenceIds })),
+  )(
+    "counts the exact schema overhead for $evidenceIds against 4,096 tokens",
+    async ({ evidenceIds }) => {
+      const request = makeDraftRequest(evidenceIds);
+      const rawLimit = 4096 - schemaReserve(request);
+      const fetcher = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(reply({ totalTokens: rawLimit }))
+        .mockResolvedValueOnce(reply({ totalTokens: rawLimit + 1 }));
+      const provider = createGeminiProvider({
+        apiKey: key,
+        fetcher,
+        requireCountedInput: true,
+      });
+      expect(await provider.countInput(request)).toBe(4096);
+      await expect(provider.countInput(request)).rejects.toMatchObject({
+        code: "input_limit",
+      });
+      await expect(
+        provider.stream(request)[Symbol.asyncIterator]().next(),
+      ).rejects.toMatchObject({ code: "invalid_input" });
+      expect(fetcher).toHaveBeenCalledTimes(2);
+    },
+  );
   it("blocks uncounted, copied, changed or expired requests before generation", async () => {
     const fetcher = vi
       .fn<typeof fetch>()
