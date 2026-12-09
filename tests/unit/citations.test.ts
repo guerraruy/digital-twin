@@ -243,8 +243,6 @@ it.each(locales)(
     const publicSources = await resolvePublicSources(process.cwd());
     const resolve = resolver(actual, async () => publicSources);
     const cv = await getPublicCv(locale);
-    const course = publicSources.find((s) => "modules" in s.document)!.document;
-    if (!("modules" in course)) throw Error();
     const cvHtml = renderToStaticMarkup(
       createElement(CvDocument, {
         cv,
@@ -252,12 +250,28 @@ it.each(locales)(
         labels: await getPageLabels(locale),
       }),
     );
-    const courseHtml = renderToStaticMarkup(
-      createElement(CourseDetail, {
-        course,
-        locale,
-        labels: await getCourseLabels(locale),
-      }),
+    const courseLabels = await getCourseLabels(locale);
+    const courses = new Map(
+      publicSources.flatMap(({ entry, document: course }) =>
+        "modules" in course
+          ? [
+              [
+                entry.id,
+                {
+                  course,
+                  path: `courses/${course.meta.slug}`,
+                  html: renderToStaticMarkup(
+                    createElement(CourseDetail, {
+                      course,
+                      locale,
+                      labels: courseLabels,
+                    }),
+                  ),
+                },
+              ] as const,
+            ]
+          : [],
+      ),
     );
     const projects = new Map(
       await Promise.all(
@@ -279,11 +293,12 @@ it.each(locales)(
       const result = await resolve(request(row, locale), [row]);
       expect(result.errors).toEqual([]);
       const citation = result.citations[0];
+      const coursePage = courses.get(row.source_id);
       const page =
         row.source_type === "cv"
           ? { path: "cv", html: cvHtml }
           : row.source_type === "course"
-            ? { path: `courses/${course.meta.slug}`, html: courseHtml }
+            ? coursePage
             : projects.get(row.source_id);
       if (!page) throw new Error("Missing rendered page for corpus evidence");
       expect(citation.href).toBe(
@@ -296,18 +311,17 @@ it.each(locales)(
       expect(citation.documentRevision).toBe(row.document_revision);
       expect(citation.sourceLocale).toBe(row.source_locale);
       expect(citation.moduleId).toBe(
-        row.source_type === "course"
-          ? course.modules.find(
-              (m) => m.id === row.metadata.chunk.citation.anchor,
-            )?.id
-          : undefined,
+        coursePage?.course.modules.find(
+          (module) => module.id === row.metadata.chunk.citation.anchor,
+        )?.id,
       );
       expect(citation).not.toHaveProperty("source_url");
     }
     // Compare the shared lookup with actual emitted IDs, including omitted sections.
     for (const id of cvAnchorIds(cv)) expect(cvHtml).toContain(`id="${id}"`);
-    for (const id of courseAnchorIds(course))
-      expect(courseHtml).toContain(`id="${id}"`);
+    for (const { course, html } of courses.values())
+      for (const id of courseAnchorIds(course))
+        expect(html).toContain(`id="${id}"`);
   },
   15_000,
 );
