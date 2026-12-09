@@ -992,16 +992,16 @@ See the [final report](docs/verification/M0-09.md) and
 [retained Stage A evidence](docs/verification/M0-09-stage-a.md).
 
 To rebrand, edit the public light tokens and private `--_dark-*` palette in
-`styles/theme.css`. Shared aliases apply the same dark colors to manual and
-no-JavaScript system appearance. Typography, spacing, radii and `--print-*` aliases
+`styles/theme.css`. Shared aliases apply the same dark colors to manual Dark
+and the CSS fallback. Typography, spacing, radii and `--print-*` aliases
 live there too. Components consume semantic tokens; do not recolor each component
 or edit CV facts. Recheck rendered text, muted text, hover/focus and essential
 control contrast in both palettes, all locales, narrow screens, 200% zoom/reflow
 and print. Print always uses its light aliases regardless of screen selection.
 
-The fixed startup script validates stored preferences before paint. Invalid
-values resolve System; absent/unusable media APIs resolve System to Light via a
-minimal compatibility shim required by next-themes. Working native APIs remain
+The startup script validates stored preferences before paint. Missing or invalid
+preferences resolve to Dark. An explicit System selection follows the OS and
+resolves to Light when the media API is unavailable. Working native APIs remain
 unchanged. Storage denial leaves controls usable in provider memory; client-side
 navigation preserves that choice, but a full document reload cannot persist it
 without storage. The disabled server-rendered selector reserves the same space

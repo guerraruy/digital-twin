@@ -50,7 +50,7 @@
   color-scheme: light;
 }
 
-/* One private dark palette, shared by explicit selection and no-JS fallback. */
+/* The explicit theme and the pre-script screen fallback share this palette. */
 :root[data-theme="dark"] {
   --background: var(--_dark-background);
   --surface: var(--_dark-surface);
@@ -67,10 +67,8 @@
   --danger: var(--_dark-danger);
   color-scheme: dark;
 }
-@media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-theme="dark"]):not(
-      [data-theme-api="unavailable"]
-    ) {
+@media screen {
+  :root:not([data-theme="light"], [data-theme="dark"]) {
     --background: var(--_dark-background);
     --surface: var(--_dark-surface);
     --surface-raised: var(--_dark-surface-raised);

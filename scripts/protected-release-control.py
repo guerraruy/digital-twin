@@ -203,7 +203,11 @@ def publication_inputs(permit, directory):
     baseline = stage.read_json(routing_file)
     release, _ = stage.release_inputs()
     publication = stage.read_json(stage.PUBLICATION)
-    stage.bind_inputs(publication, permit["candidate"], release)
+    _, approved_technical = stage.bind_publication(
+        publication, permit["candidate"], release, permit["revision"], permit["chat"])
+    if approved_technical:
+        require(receipt["technical_previous_revision"] == approved_technical["previousRevision"]
+                == permit["previous_revision"], "The technical recovery revision changed")
     require((receipt["revision"], receipt["candidate_id"], receipt["previous_deployment_id"], receipt["chat"],
              receipt["authority_sha256_at_admission"], staged["deployment_id"], staged["receipt_sha256"])
             == (permit["revision"], permit["candidate"], permit["previous_deployment"], permit["chat"],

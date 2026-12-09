@@ -65,8 +65,9 @@ function boot({
 
 describe("theme first-paint boundaries", () => {
   it.each([
-    [null, false, "light"],
+    [null, false, "dark"],
     [null, true, "dark"],
+    ["system", false, "light"],
     ["system", true, "dark"],
     ["light", true, "light"],
     ["dark", false, "dark"],
@@ -77,22 +78,21 @@ describe("theme first-paint boundaries", () => {
     expect(result.stored).toBe(stored);
   });
   it("repairs invalid storage and never executes it", () => {
-    const result = boot({ stored: "<script>bad()</script>", osDark: true });
+    const result = boot({ stored: "<script>bad()</script>" });
     expect(result.applied).toBe("dark");
-    expect(result.stored).toBe("system");
+    expect(result.stored).toBe("dark");
   });
-  it("invalid readable but unwritable storage still resolves System", () => {
-    expect(
-      boot({ stored: "invalid", writeDenied: true, osDark: true }).applied,
-    ).toBe("dark");
+  it("invalid readable but unwritable storage still resolves Dark", () => {
+    expect(boot({ stored: "invalid", writeDenied: true }).applied).toBe("dark");
   });
-  it("denied storage still resolves system appearance without throwing", () => {
-    expect(boot({ storageDenied: true, osDark: true }).applied).toBe("dark");
+  it("denied storage still resolves Dark without throwing", () => {
+    expect(boot({ storageDenied: true }).applied).toBe("dark");
   });
   it.each(["missing", "throws"])(
     "%s preference API defaults System to Light and supports provider listener calls",
     (api) => {
-      const r = boot({ api, osDark: true });
+      expect(boot({ api }).applied).toBe("dark");
+      const r = boot({ api, osDark: true, stored: "system" });
       expect(r.applied).toBe("light");
       expect(r.api).toBe("unavailable");
       expect(() => r.window.matchMedia!().addListener()).not.toThrow();
@@ -104,7 +104,7 @@ describe("theme first-paint boundaries", () => {
   });
   it("accepts only the three defined preference values", () => {
     for (const v of [undefined, null, {}, "", "LIGHT", "invalid"])
-      expect(normalizeTheme(v)).toBe("system");
+      expect(normalizeTheme(v)).toBe("dark");
     for (const v of ["system", "light", "dark"])
       expect(normalizeTheme(v)).toBe(v);
   });

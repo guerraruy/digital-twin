@@ -88,7 +88,7 @@ def simulate_release(routine, approved, monkeypatch, *, interrupted=False, withd
         guard()
         return dict(**report["binding"], status="ready", decision_sha256=decision_sha, target_receipt_sha256="receipt")
 
-    def commit(*_args):
+    def commit(*_args, **_kwargs):
         events.append("commit")
         publication.checkpoint(commit="3" * 40)
 
@@ -175,6 +175,28 @@ def test_single_approval_runs_through_public_readback(routine, approved, monkeyp
     assert publication.state["release_id"] == report["binding"]["release_id"]
     publication.publish()
     assert events.count("public-readback") == 1
+
+
+def test_technical_approval_reuses_the_protected_flow_without_admission(routine, approved, monkeypatch):
+    publication, report, _ = approved
+    events, current = simulate_release(routine, approved, monkeypatch)
+    report["technical"] = True
+    routine.save(publication.review / routine.REPORT, report)
+    evidence = "Fixture owner message | publication-review-sha256:" + routine.stage.sha(publication.review / routine.REPORT)
+    routine.save(publication.review / routine.DECISION, {
+        name: {"candidateId": report["candidate"], "evidence": evidence} for name in routine.technical.APPROVALS
+    })
+
+    def unexpected_admission(*_args):
+        pytest.fail("Technical publication must not prepare or admit a corpus")
+
+    monkeypatch.setattr(publication, "technical_handoff", lambda *_: {"version": 2})
+    monkeypatch.setattr(publication, "admit", unexpected_admission)
+    monkeypatch.setattr(routine, "prepare_corpus", unexpected_admission)
+    publication.publish()
+    assert events == ["commit", "pr", "required-ci", "merge", "main-ci", "dispatch", "stage", "archive",
+                      "keep-current", "promote", "promote", "keep-current", "public-readback"]
+    assert current == ["dpl_Candidate"] and publication.state["complete"] is True
 
 
 @pytest.mark.parametrize("invalid", ["decision", "selected-source", "cost"])

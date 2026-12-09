@@ -42,16 +42,7 @@ trap 'rm -f -- .next/pdf-delivery.json' EXIT
 # Unknown comparison bases also exercise it. Other changes can reuse the
 # supplied bytes, subject to current-input and delivery validation.
 disposition=render
-if [[ "${PDF_COMPARISON_BASE:-}" =~ ^[0-9a-f]{40}$ ]] &&
-   git cat-file -e "$PDF_COMPARISON_BASE^{commit}" &&
-   git diff --quiet "$PDF_COMPARISON_BASE" HEAD -- \
-     app/fonts app/globals.css ':(literal)app/[locale]/layout.tsx' ':(literal)app/[locale]/cv' \
-     ':(glob)components/*.tsx' ':(glob)components/*.css' components/cv \
-     lib/content lib/cv lib/courses lib/projects/parse.ts lib/projects/schema.ts lib/projects/media.ts \
-     lib/rag/manifest.ts lib/theme i18n messages styles \
-     package.json package-lock.json .nvmrc next.config.ts postcss.config.mjs proxy.ts tsconfig.json \
-     scripts/build-site.ts scripts/generate-pdfs.ts scripts/inspect-pdf.py scripts/lib \
-     services/knowledge/.python-version services/knowledge/pyproject.toml services/knowledge/uv.lock; then
+if [[ "$(node scripts/pdf-render-impact.mjs "${PDF_COMPARISON_BASE:-}" "$(git rev-parse HEAD)")" == reuse ]]; then
   disposition="$(node --experimental-strip-types scripts/release-pdfs.ts)"
 fi
 case "$disposition" in

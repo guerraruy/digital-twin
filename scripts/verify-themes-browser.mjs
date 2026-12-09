@@ -201,9 +201,15 @@ try {
   );
   await t.go("/en-US");
   await t.until(
-    "document.querySelector('#theme-choice input:checked')?.value==='system'",
+    "document.querySelector('#theme-choice input:checked')?.value==='dark'",
   );
-  assert.equal(await t.read("document.documentElement.dataset.theme"), "light");
+  assert.equal(await t.read("document.documentElement.dataset.theme"), "dark");
+  assert.equal(
+    await t.read("localStorage.getItem('digital-twin-theme')"),
+    null,
+  );
+  await t.choose("system");
+  await t.until("document.documentElement.dataset.theme==='light'");
   await t.media("dark");
   await t.until("document.documentElement.dataset.theme==='dark'");
   await t.shot("desktop-en-system-dark");
@@ -264,6 +270,7 @@ try {
     "RSC navigation/prefetch observed",
   );
   await t.go(`/en-US/courses/${slug}#week-5-retrieval-rag`);
+  await t.choose("light");
   await t.read("document.querySelector('a[aria-label=\"Italiano\"]').focus()");
   await t.key("Enter", "Enter", 13);
   await t.until(
@@ -276,7 +283,7 @@ try {
     await t.read(
       "document.querySelector('#theme-choice input:checked')?.value",
     ),
-    "dark",
+    "light",
   );
   assert.ok((await t.read("document.cookie")).includes("NEXT_LOCALE=it-IT"));
   await checkCsp(t);
@@ -293,29 +300,29 @@ try {
     "localStorage.setItem('digital-twin-theme','<script>untrusted()</script>')",
   );
   await t.until(
-    "document.querySelector('#theme-choice input:checked')?.value==='system'",
+    "document.querySelector('#theme-choice input:checked')?.value==='dark'",
   );
-  await second.until(
-    "document.querySelector('#theme-choice input:checked')?.value==='system'",
-  );
-  assert.equal(
-    await t.read("localStorage.getItem('digital-twin-theme')"),
-    "system",
-  );
-  await t.choose("dark");
   await second.until(
     "document.querySelector('#theme-choice input:checked')?.value==='dark'",
   );
+  assert.equal(
+    await t.read("localStorage.getItem('digital-twin-theme')"),
+    "dark",
+  );
+  await t.choose("light");
+  await second.until(
+    "document.querySelector('#theme-choice input:checked')?.value==='light'",
+  );
   await second.read("localStorage.clear()");
   await t.until(
-    "document.querySelector('#theme-choice input:checked')?.value==='system'",
+    "document.querySelector('#theme-choice input:checked')?.value==='dark'",
   );
   record(
     "Cross-tab changes, invalid storage events and clear events normalize safely",
   );
   const denied = await tab(
     `Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('Synthetic storage denial','SecurityError')}})`,
-    "dark",
+    "light",
   );
   await denied.go("/en-US");
   assert.equal(
@@ -336,7 +343,7 @@ try {
   );
   await checkCsp(denied);
   record(
-    "Unavailable storage: System initialization and usable session choice across client navigation",
+    "Unavailable storage: Dark initialization and usable session choice across client navigation",
   );
   for (const api of [
     "undefined",
@@ -349,10 +356,10 @@ try {
     await missing.go("/en-US");
     assert.equal(
       await missing.read("document.documentElement.dataset.theme"),
-      "light",
+      "dark",
     );
-    await missing.choose("dark");
-    await missing.until("document.documentElement.dataset.theme==='dark'");
+    await missing.choose("light");
+    await missing.until("document.documentElement.dataset.theme==='light'");
     await missing.choose("system");
     await missing.until("document.documentElement.dataset.theme==='light'");
     await checkCsp(missing);
@@ -362,14 +369,13 @@ try {
   );
   const invalid = await tab(
     "localStorage.setItem('digital-twin-theme','invalid')",
-    "dark",
   );
   await invalid.go("/en-US");
   assert.equal(
     await invalid.read(
       "document.querySelector('#theme-choice input:checked')?.value",
     ),
-    "system",
+    "dark",
   );
   assert.equal(
     await invalid.read("document.documentElement.dataset.theme"),
@@ -386,14 +392,17 @@ try {
     baselinePolicy,
   );
   record(
-    "Invalid persisted preference resolves System before hydration and leaves CSP unchanged",
+    "Invalid persisted preference resolves Dark before hydration and leaves CSP unchanged",
   );
-  for (const [preference, os] of [
-    ["dark", "light"],
-    ["light", "dark"],
+  for (const [stored, os, preference] of [
+    [null, "light", "dark"],
+    ["dark", "light", "dark"],
+    ["light", "dark", "light"],
   ]) {
     const first = await tab(
-      `localStorage.setItem('digital-twin-theme','${preference}')`,
+      stored === null
+        ? "localStorage.removeItem('digital-twin-theme')"
+        : `localStorage.setItem('digital-twin-theme','${stored}')`,
       os,
     );
     await first.send("Network.emulateNetworkConditions", {
@@ -416,11 +425,11 @@ try {
       sample.shifts.reduce((a, v) => a + v, 0),
       0,
     );
-    paints.push({ preference, os, ...sample });
+    paints.push({ stored, preference, os, ...sample });
     await checkCsp(first);
   }
   record(
-    "Cold opposite-OS first-paint sampling: correct initial palette, no observed theme flip or layout shift",
+    "Cold first-paint sampling with missing and explicit preferences: correct palette and no observed theme flip or layout shift",
   );
   for (const locale of ["en-US", "it-IT", "pt-BR"])
     for (const mode of ["light", "dark"]) {
@@ -531,7 +540,7 @@ try {
   }
   await t.send("Emulation.setEmulatedMedia", {
     media: "screen",
-    features: [{ name: "prefers-color-scheme", value: "dark" }],
+    features: [{ name: "prefers-color-scheme", value: "light" }],
   });
   await t.send("Emulation.setScriptExecutionDisabled", { value: true });
   for (const locale of ["en-US", "it-IT", "pt-BR"]) {
@@ -550,7 +559,7 @@ try {
   }
   await t.send("Emulation.setScriptExecutionDisabled", { value: false });
   record(
-    "No-JavaScript published CVs remain readable in all locales with system dark CSS fallback; print overrides both screen themes",
+    "No-JavaScript published CVs remain readable in all locales with the Dark default on a light OS; print overrides both screen themes",
   );
   await t.go("/it-IT/cv");
   await t.choose("light");

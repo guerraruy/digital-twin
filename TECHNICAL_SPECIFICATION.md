@@ -723,19 +723,20 @@ Display a theme switcher beside the language switcher in the header, with locali
 
 | Stored preference | Applied theme | If system appearance changes |
 |---|---|---|
-| Missing or `system` | Resolve `prefers-color-scheme` | Update immediately |
+| Missing or invalid | Dark | Stay dark |
+| `system` | Resolve `prefers-color-scheme` | Update immediately |
 | `light` | Light | Stay light |
 | `dark` | Dark | Stay dark |
 
-Persist the actual preference, not just the resolved appearance, in `localStorage` under `digital-twin-theme`. Only `system`, `light`, and `dark` are valid; invalid data defaults to System. When preference APIs are unavailable, default to light. Maintain selection across reloads, navigation, and locale changes without database or AI calls; synchronize preferences between open tabs. When storage is unavailable, the UI still works during the session, with no promise of cross-visit persistence.
+Persist the actual preference, not just the resolved appearance, in `localStorage` under `digital-twin-theme`. Only `system`, `light`, and `dark` are valid. An explicit System preference resolves to light when the media preference API is unavailable. Maintain selection across reloads, navigation, and locale changes without database or AI calls; synchronize preferences between open tabs. When storage is unavailable, the UI still works during the session, with no promise of cross-visit persistence.
 
-Use `next-themes` via a client `ThemeProvider`, configured with `attribute="data-theme"`, `defaultTheme="system"`, `enableSystem`, `enableColorScheme`, `storageKey="digital-twin-theme"`, and `disableTransitionOnChange`. Wrap the server-rendered pages in the provider; most content remains Server Components. Use `resolvedTheme` only for elements that genuinely depend on the applied theme. The initial script should establish the theme before page paint. Reference: [next-themes](https://github.com/pacocoursey/next-themes).
+Use `next-themes` via a client `ThemeProvider`, configured with `attribute="data-theme"`, `defaultTheme="dark"`, `enableSystem`, `enableColorScheme`, `storageKey="digital-twin-theme"`, and `disableTransitionOnChange`. Wrap the server-rendered pages in the provider; most content remains Server Components. Use `resolvedTheme` only for elements that genuinely depend on the applied theme. The initial script should establish the theme before page paint. Reference: [next-themes](https://github.com/pacocoursey/next-themes).
 
 Prevent incorrect-theme flashes and hydration warnings. The SSR professional content must match under either theme. Reserve stable switcher space and render browser-dependent selection only after mount. If needed, restrict `suppressHydrationWarning` to the `<html>` element altered by `next-themes`; do not conceal mismatches elsewhere or hide the entire page while mounting.
 
 The Content Security Policy must allow the necessary initial theme script explicitly. For static pages, consider a verified stable build-time script hash; if using request nonces, document SSR/cache tradeoffs. Do **not** enable broad `unsafe-inline` merely to make the theme work. Test against the effective production CSP.
 
-Without JavaScript, CSS should follow `prefers-color-scheme` if no explicit theme exists in the DOM. Reuse the same private dark palette variables for fallback and `[data-theme="dark"]`. A manually persisted localStorage setting requires JavaScript, but static content remains readable without it.
+Without JavaScript, CSS applies the Dark palette when no explicit theme exists in the DOM. Reuse the same private dark palette variables for fallback and `[data-theme="dark"]`. A persisted localStorage setting requires JavaScript. Static content remains readable without it.
 
 ### 14.3. Design tokens and easily replaceable palette
 
@@ -980,6 +981,13 @@ Plan three concise repository Skills under `.agents/skills/<name>/SKILL.md`. Use
 M2-13 is a focused extension after the accepted M2-12 journey and before M3.
 Share the coordinator with later curated project publication when those source
 and review contracts exist.
+
+An owner-approved technical correction can use M2-13 after protected
+integration. Bind the exact technical revision and its publication approval to
+the deployed editorial approval, ready corpus, verified PDFs and chat settings.
+Technical publication performs zero indexing and uses the existing protected
+staging, cutover and recovery gates. Keep renderer checks for changes with a
+real or uncertain print impact.
 
 ### M3 — Projects & GitHub Integration
 

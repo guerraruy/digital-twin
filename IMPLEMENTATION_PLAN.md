@@ -261,6 +261,12 @@ that scope. No new tool or connection was proposed or activated. This session
 has no authorized hosted write scope. The next live capability check belongs
 to a separately authorized operation. [Verification](docs/verification/M2-13.md)
 
+December 9, 2026. For owner-authorized technical publications, reuse T19–T22,
+the existing GitHub credential helper, locked Node/Python tools, and protected
+Actions. Keep the existing owner profile, ready corpus, approved PDFs, chat
+settings and rollback checks. The print-impact check uses PostCSS from the
+locked Tailwind toolchain. No installation, new credential or service is needed.
+
 ### M2-12 maintenance rehearsal checkpoint
 
 December 7, 2026. Reused T19 native session evidence, T20 isolated Git and

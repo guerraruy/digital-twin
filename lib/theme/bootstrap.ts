@@ -1,8 +1,11 @@
 export const themeStorageKey = "digital-twin-theme";
 export const themePreferences = ["system", "light", "dark"] as const;
 export type ThemePreference = (typeof themePreferences)[number];
+export const defaultTheme = "dark";
 export function normalizeTheme(value: unknown): ThemePreference {
-  return value === "light" || value === "dark" ? value : "system";
+  return value === "system" || value === "light" || value === "dark"
+    ? value
+    : defaultTheme;
 }
 
 /** Runs synchronously before next-themes and professional content. No visitor
@@ -39,13 +42,13 @@ export const themeBootstrapScript = String.raw`(function initializeTheme() {
     "data-theme-api",
     apiAvailable ? "available" : "unavailable",
   );
-  let preference = "system";
+  let preference = "${defaultTheme}";
   try {
-    const stored = window.localStorage.getItem("digital-twin-theme");
+    const stored = window.localStorage.getItem("${themeStorageKey}");
     if (stored === "light" || stored === "dark" || stored === "system")
       preference = stored;
     else if (stored !== null)
-      window.localStorage.setItem("digital-twin-theme", "system");
+      window.localStorage.setItem("${themeStorageKey}", preference);
   } catch {
     /* Selection still works in provider memory when storage is denied. */
   }

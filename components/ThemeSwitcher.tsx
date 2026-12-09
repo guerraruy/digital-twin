@@ -2,7 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { normalizeTheme, themePreferences } from "../lib/theme/bootstrap";
+import {
+  defaultTheme,
+  normalizeTheme,
+  themePreferences,
+} from "../lib/theme/bootstrap";
 import HeaderDisclosure from "./HeaderDisclosure";
 import Icon from "./Icon";
 import styles from "./ThemeSwitcher.module.css";
@@ -33,7 +37,7 @@ export default function ThemeSwitcher({
   );
   const { theme, setTheme } = useTheme();
   // The mobile trigger's label and icon must agree with the server until hydration.
-  const preference = mounted ? normalizeTheme(theme) : "system";
+  const preference = mounted ? normalizeTheme(theme) : defaultTheme;
   const options = (
     <fieldset
       id={mobile ? "theme-choice-mobile" : "theme-choice"}
