@@ -23,6 +23,12 @@ import {
   readRegular,
 } from "./cv-review/workspace.ts";
 
+function fingerprints(bundles: Awaited<ReturnType<typeof currentPdfBundles>>) {
+  return Object.fromEntries(
+    bundles.map(({ input }) => [input.locale, pdfInputHash(input)]),
+  );
+}
+
 async function verifyMember(candidate: IndividualCandidate, combined: boolean) {
   const root = process.cwd();
   const content = candidate.content;
@@ -60,9 +66,7 @@ async function verifyMember(candidate: IndividualCandidate, combined: boolean) {
       fallback: [],
     }))
     .sort((a, b) => a.locale.localeCompare(b.locale));
-  const currentPdfs = Object.fromEntries(
-    bundles.map(({ input }) => [input.locale, pdfInputHash(input)]),
-  );
+  const currentPdfs = fingerprints(bundles);
   if (
     byteHash(canonicalJson(content)) !== candidate.id ||
     canonicalJson(presentation) !== canonicalJson(content.presentation) ||
@@ -125,6 +129,11 @@ async function verifyCandidate(candidate: CandidateReceipt) {
 
 async function main() {
   const [mode, path, ...extra] = process.argv.slice(2);
+  if (mode === "technical" && !path)
+    return {
+      pdfFingerprints: fingerprints(await currentPdfBundles(process.cwd())),
+      pricing: mvpPricing,
+    };
   if (!path || extra.length)
     throw new Error("Expected an editorial input path.");
   if (mode === "export") {

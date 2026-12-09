@@ -23,6 +23,7 @@ from knowledge.real_publication import NANODOLLARS_PER_TOKEN
 from knowledge.release_admission import plan_admission, workload_request_limits
 
 import publication_hosted as hosted
+import technical_publication as technical
 from hosted_release import VerificationError, require
 
 stage = hosted.stage
@@ -35,6 +36,7 @@ PUBLICATION_CODE = (
     "scripts/publication-candidate.ts",
     "scripts/release-editorial.ts", "scripts/stage-mvp-release.py", "scripts/hosted_release.py",
     "scripts/protected-release-control.py", "scripts/cv-review/snapshot.ts", "scripts/project-review/snapshot.ts", "scripts/project-review.ts", ".github/workflows/validate.yml",
+    "scripts/technical_publication.py", "scripts/pdf-render-impact.mjs", "scripts/validate-ci.sh",
 )
 
 
@@ -68,7 +70,7 @@ def digest(data):
 
 def review_binding(report, report_sha, decisions):
     suffix = " | publication-review-sha256:" + report_sha
-    for name in stage.APPROVALS:
+    for name in technical.APPROVALS if report.get("technical") else stage.APPROVALS:
         record = decisions.get(name)
         require(record and record.get("candidateId") == report["candidate"]
                 and record.get("evidence", "").endswith(suffix)
@@ -169,7 +171,7 @@ class Publication:
                 "The retained deployment is not the verified current production target")
         return observed
 
-    def estimate(self, *, allow_fingerprint_transition=False):
+    def estimate(self, *, allow_fingerprint_transition=False, technical_only=False):
         require(not (self.review / REPORT).exists(), "Reuse the existing review handoff for this candidate")
         self.verify_local_code()
         hosted.readiness()
@@ -178,6 +180,9 @@ class Publication:
         prior, prior_hash = admission.private_json(self.previous_archive / "release.json")
         previous = admission.private_json(self.previous_archive / "staging.json")[0]["deployment_id"]
         observation = self.inspect_routing(base, previous)
+        if technical_only:
+            self.estimate_technical(base, prior, prior_hash, previous, observation)
+            return
         candidate, candidate_hash = admission.private_json(self.review / "candidate.json")
         require(not any(admission.private_json(self.review / DECISION)[0].values()),
                 "Prepare the bounded handoff before recording the owner decisions")
@@ -248,6 +253,60 @@ class Publication:
         print(f"All three PDF identities bound. Prior eligible deployment {previous}. Chat stays {prior['chat']}.")
         print("Cutover uses protected Actions with exact-target read-back and conditional auto-assignment repair.")
 
+    def estimate_technical(self, base, prior, prior_hash, previous, observation):
+        require(not any((self.review / name).exists() for name in (DECISION, "candidate.json")),
+                "Use a fresh private workspace for a technical review")
+        self.prepare_checkout(base)
+        candidate = technical.make_candidate(self.checkout, base, prior["revision"], prior["chat"])
+        approved = candidate["content"]
+        require(node(self.checkout, "pdf-render-impact.mjs", prior["revision"], base).strip() == b"reuse",
+                "The technical change requires print review and cannot reuse the approved PDFs")
+        pdfs = json.loads(node(self.checkout, "release-editorial.ts", "technical"))
+        local_release, space = stage.release_inputs()
+        require(approved["corpusManifestSha256"] == prior["corpus_manifest_sha256"]
+                and approved["pdfManifestSha256"] == prior["pdf_manifest_sha256"]
+                and pdfs["pdfFingerprints"] == prior["pdf_input_fingerprints"]
+                and pdfs["pricing"] == prior["pricing"]
+                and stage.runtime_settings(local_release, space, self.receipt.origin, prior["chat"]) == prior["runtime"]
+                and node(self.checkout, "release-pdfs.ts").strip() == b"reuse",
+                "The technical review differs from the deployed corpus, chat configuration or approved PDFs")
+        with self.store(self.verify_local_code) as store:
+            eligible, release = hosted.eligibility(store, self.previous_archive, "keep-current", observation)
+            require(eligible["deployment_id"] == previous
+                    and eligible["authority_sha256"] == prior["authority_sha256_at_admission"]
+                    and release.release_id == prior["release_id"],
+                    "The deployed corpus or current authority differs from the retained release")
+        workload = dict(requests=0, input_tokens=0, maximum_billable_tokens=0,
+                        reusable_vectors=release.manifest.counts.chunks, recompute_vectors=0)
+        save(self.review / "candidate.json", candidate)
+        save(self.review / DECISION, dict.fromkeys(technical.APPROVALS))
+        report = dict(version=1, technical=True, prepared_at=now().isoformat(), base=base,
+                      candidate=candidate["id"], candidate_sha256=stage.sha(self.review / "candidate.json"),
+                      checkout=self.checkout.name, previous=previous, previous_archive=str(self.previous_archive),
+                      previous_receipt_sha256=prior_hash, chat=prior["chat"], routing=observation,
+                      binding=dict(release_id=release.release_id, embedding_fingerprint=release.manifest.embedding_fingerprint,
+                                   withdrawals=[], workload_sha256=content_hash(workload)),
+                      selection=dict(files={}, pdfFingerprints=pdfs["pdfFingerprints"],
+                                     pdfManifestSha256=approved["pdfManifestSha256"]),
+                      workload=workload, bounds=workload_bounds(workload), provider=None,
+                      target_receipt_sha256=self.receipt_hash, code=self.code, publication_code=self.publication_code)
+        save(self.review / REPORT, report)
+        print(f"Technical candidate {candidate['id']}  |  Publication review {stage.sha(self.review / REPORT)}")
+        print(f"Revision {base}  |  Corpus {release.release_id}  |  {workload['reusable_vectors']} existing vectors")
+        print(f"Maximum 0 Voyage requests, 0 tokens, US$0.00. All three PDFs verified. Chat stays {prior['chat']}.")
+
+    def technical_handoff(self, report, decisions):
+        candidate, _ = admission.private_json(self.review / "candidate.json")
+        prior, prior_hash = admission.private_json(self.previous_archive / "release.json")
+        require(prior_hash == report["previous_receipt_sha256"], "The retained recovery release changed")
+        current = technical.make_candidate(self.checkout, report["base"], prior["revision"], prior["chat"])
+        require(candidate == current and candidate["id"] == report["candidate"]
+                and not report["bounds"]["max_requests"] and not report["bounds"]["max_cost_nanodollars"],
+                "The technical handoff changed or includes indexing work")
+        return {"version": 2, "candidate": candidate, "editorial": technical.editorial_for(self.checkout, report["base"]),
+                **{name: {"candidateId": candidate["id"], "sha256": content_hash(decisions[name])}
+                   for name in technical.APPROVALS}}
+
     def admit(self, report, report_sha, decision_sha, prepared, guard):
         access_file = self.review / "admission.json"
         common = dict(version=1, expires_at=(now() + timedelta(minutes=45)).isoformat(),
@@ -290,26 +349,31 @@ class Publication:
         self.checkpoint(provider_usage=result.get("provider_usage"))
         return result
 
-    def git_release(self, report, selected, ready, prepared, guard):
+    def git_release(self, report, selected, ready, prepared, guard, *, technical_handoff=None):
         if not self.state.get("commit"):
             guard()
-            corpus_path = self.checkout / stage.RELEASE_PATH
-            corpus_path.write_bytes(json_bytes(prepared.release.model_dump(exclude_unset=True)))
-            ready_path = self.review / "publication-ready.json"
-            old_cwd = Path.cwd()
-            try:
-                os.chdir(self.checkout)
-                publication = stage.export_publication(self.review, ready_path)
-            finally:
-                os.chdir(old_cwd)
+            if technical_handoff is None:
+                corpus_path = self.checkout / stage.RELEASE_PATH
+                corpus_path.write_bytes(json_bytes(prepared.release.model_dump(exclude_unset=True)))
+                ready_path = self.review / "publication-ready.json"
+                old_cwd = Path.cwd()
+                try:
+                    os.chdir(self.checkout)
+                    publication = stage.export_publication(self.review, ready_path)
+                finally:
+                    os.chdir(old_cwd)
+            else:
+                publication = technical_handoff
             (self.checkout / stage.PUBLICATION).write_bytes(json_bytes(publication))
             tracked = set(git(self.checkout, "ls-files", "release/pdfs").splitlines())
-            retired = tracked - selected["files"].keys()
+            retired = tracked - selected["files"].keys() if technical_handoff is None else set()
             for path in retired:
                 require(stage.matches(r"release/pdfs/ruy-guerra-cv-(?:en-US|pt-BR|it-IT)-[a-f0-9]{16}\.pdf", path),
                         "The previous PDF transport contains an unexpected path")
                 (self.checkout / path).unlink(missing_ok=True)
-            allowed = set(selected["files"]) | retired | {str(stage.RELEASE_PATH), str(stage.PUBLICATION)}
+            allowed = set(selected["files"]) | retired | {str(stage.PUBLICATION)}
+            if technical_handoff is None:
+                allowed.add(str(stage.RELEASE_PATH))
             git(self.checkout, "add", "-A", "--", *sorted(allowed))
             require(set(git(self.checkout, "diff", "--cached", "--name-only", report["base"]).splitlines()) <= allowed
                     and not git(self.checkout, "diff", "--name-only")
@@ -321,7 +385,7 @@ class Publication:
             tree = git(self.checkout, "write-tree")
             commit = git(self.checkout, "-c", f"user.name={stage.OWNER}", "-c",
                          f"user.email={stage.OWNER}@users.noreply.github.com", "-c", "commit.gpgSign=false",
-                         "commit-tree", tree, "-p", report["base"], "-m", "Publish reviewed portfolio content",
+                         "commit-tree", tree, "-p", report["base"], "-m", "Publish reviewed portfolio revision",
                          "-m", f"Candidate: {report['candidate']}", git_env={
                              "GIT_AUTHOR_DATE": report["prepared_at"],
                              "GIT_COMMITTER_DATE": report["prepared_at"],
@@ -360,8 +424,8 @@ class Publication:
                     "The public branch or PR outcome needs reconciliation")
             self.checkpoint(pr_requested=True)
             hosted.github("/pulls", method="POST", data={
-                "head": branch, "base": "main", "title": "Publish reviewed portfolio content",
-                "body": f"Exact editorial candidate: `{report['candidate']}`. The release handoff binds the ready corpus and verified PDFs.",
+                "head": branch, "base": "main", "title": "Publish reviewed portfolio revision",
+                "body": f"Exact candidate: `{report['candidate']}`. The release handoff binds the ready corpus and verified PDFs.",
             })
             pr = hosted.pr_for(branch, commit)
             require(pr is not None, "The corresponding pull request is not yet visible; resume to reconcile it")
@@ -519,6 +583,39 @@ class Publication:
             own.sync_directory(self.profile)
         return True
 
+    def prepare_editorial_commit(self, report, report_sha, decision_sha, guard):
+        if not self.state.get("approved_files"):
+            material = {path: sha for path, sha in report["selection"]["files"].items()
+                        if not path.startswith("content/generated/cv.")}
+            require(selected_files(self.checkout, material) == material,
+                    "The selected draft inputs changed after review")
+            selected = self.select("approve")
+            require(selection_paths(selected) == selection_paths(report["selection"])
+                    and all(selected[key] == report["selection"][key]
+                            for key in ("candidate", "pdfFingerprints", "pdfManifestSha256"))
+                    and all(selected["files"].get(path) == sha
+                            for path, sha in report["selection"]["files"].items()
+                            if not path.startswith("content/generated/cv.")),
+                    "Material reviewed inputs changed during approval")
+            self.checkpoint(approved_files=selected)
+        selected = self.state["approved_files"]
+        require(selected_files(self.checkout, selected["files"]) == selected["files"],
+                "Approved release files changed")
+        prepared = prepare_corpus(self.checkout)
+        require(content_hash(prepared.snapshot) == report["binding"]["snapshot_sha256"]
+                and prepared.release.release_id == report["binding"]["release_id"], "The approved corpus inputs changed")
+        ready = optional_json(self.review / "publication-ready.json")
+        if ready is None:
+            print("Checking the exact bounded corpus admission.", flush=True)
+            ready = self.admit(report, report_sha, decision_sha, prepared, guard)
+            require(ready["status"] == "ready", "The exact admission has no ready read-back")
+            save(self.review / "publication-ready.json", ready)
+        require(ready["status"] == "ready" and ready["decision_sha256"] == decision_sha
+                and ready["target_receipt_sha256"] == self.receipt_hash
+                and all(ready[key] == value for key, value in report["binding"].items()),
+                "Ready corpus evidence does not match the authorized admission")
+        self.git_release(report, selected, ready, prepared, guard)
+
     def publish(self):
         self.verify_local_code()
         report, report_sha = admission.private_json(self.review / REPORT)
@@ -570,37 +667,11 @@ class Publication:
                 refreshed = self.inspect_routing(report["base"], report["previous"])
                 require(refreshed["configuration_sha256"] == report["routing"]["configuration_sha256"],
                         "Protected production configuration changed since review")
-            if not self.state.get("approved_files"):
-                material = {path: sha for path, sha in report["selection"]["files"].items()
-                            if not path.startswith("content/generated/cv.")}
-                require(selected_files(self.checkout, material) == material,
-                        "The selected draft inputs changed after review")
-                selected = self.select("approve")
-                require(selection_paths(selected) == selection_paths(report["selection"])
-                        and all(selected[key] == report["selection"][key]
-                                for key in ("candidate", "pdfFingerprints", "pdfManifestSha256"))
-                        and all(selected["files"].get(path) == sha
-                                for path, sha in report["selection"]["files"].items()
-                                if not path.startswith("content/generated/cv.")),
-                        "Material reviewed inputs changed during approval")
-                self.checkpoint(approved_files=selected)
-            selected = self.state["approved_files"]
-            require(selected_files(self.checkout, selected["files"]) == selected["files"],
-                    "Approved release files changed")
-            prepared = prepare_corpus(self.checkout)
-            require(content_hash(prepared.snapshot) == report["binding"]["snapshot_sha256"]
-                    and prepared.release.release_id == report["binding"]["release_id"], "The approved corpus inputs changed")
-            ready = optional_json(self.review / "publication-ready.json")
-            if ready is None:
-                print("Checking the exact bounded corpus admission.", flush=True)
-                ready = self.admit(report, report_sha, decision_sha, prepared, guard)
-                require(ready["status"] == "ready", "The exact admission has no ready read-back")
-                save(self.review / "publication-ready.json", ready)
-            require(ready["status"] == "ready" and ready["decision_sha256"] == decision_sha
-                    and ready["target_receipt_sha256"] == self.receipt_hash
-                    and all(ready[key] == value for key, value in report["binding"].items()),
-                    "Ready corpus evidence does not match the authorized admission")
-            self.git_release(report, selected, ready, prepared, guard)
+            if report.get("technical"):
+                handoff = self.technical_handoff(report, decisions)
+                self.git_release(report, report["selection"], None, None, guard, technical_handoff=handoff)
+            else:
+                self.prepare_editorial_commit(report, report_sha, decision_sha, guard)
         revision = self.state.get("revision")
         if not revision:
             print("Preparing the protected pull request and waiting for mandatory validation.", flush=True)
@@ -625,13 +696,16 @@ def main():
     parser.add_argument("review_directory", type=Path)
     parser.add_argument("--profile", required=True, type=Path)
     parser.add_argument("--previous-archive", type=Path)
+    parser.add_argument("--technical", action="store_true", help="Review the exact protected main revision without editorial or indexing work")
     parser.add_argument("--allow-fingerprint-transition", action="store_true",
                         help="Include an incompatible baseline and bounded reindex in the review")
     parser.add_argument("--paced-voyage", action="store_true",
                         help="Compatibility alias; Voyage requests are paced by default")
     args = parser.parse_args()
-    require(args.mode == "review" or not (args.allow_fingerprint_transition or args.paced_voyage),
+    require(args.mode == "review" or not (args.allow_fingerprint_transition or args.paced_voyage or args.technical),
             "The reviewed workload determines publication scope")
+    require(not args.technical or not (args.allow_fingerprint_transition or args.paced_voyage),
+            "Technical publication has no indexing or provider workload")
     require(Path.cwd().resolve() == ROOT, "Run from the root of the reviewed checkout")
     require(admission.PROJECT_ROOT == ROOT, "Use the pinned Python environment installed for this checkout")
     os.umask(0o077)
@@ -650,7 +724,8 @@ def main():
                 previous = Path(retained["directory"])
         publication = Publication(args.review_directory, args.profile, previous)
         if args.mode == "review":
-            publication.estimate(allow_fingerprint_transition=args.allow_fingerprint_transition)
+            publication.estimate(allow_fingerprint_transition=args.allow_fingerprint_transition,
+                                 technical_only=args.technical)
         else:
             publication.publish()
 

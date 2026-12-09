@@ -39,6 +39,39 @@ expected corpus, incremental reuse, maximum Voyage requests and tokens,
 conservative estimated cost, preserved chat mode, prior eligible deployment,
 and any remaining operator action.
 
+### Technical corrections
+
+Integrate the implementation through a protected PR and its mandatory CI.
+From a clean checkout at the exact protected `main` revision, use a fresh
+owner-only review directory and the same owner profile and current recovery
+archive as for editorial publication.
+
+```sh
+"$RAG_PY" -B scripts/publish-content.py review "$REVIEW_DIR" --technical \
+  --profile "$OWNER_PROFILE" --previous-archive "$PREVIOUS_ARCHIVE"
+```
+
+Present the exact revision and its tested preview or behavior, candidate ID,
+review digest, and verified continuity. Technical review requires the deployed
+editorial and corpus inputs, approved PDF bytes and current chat settings.
+The review checks the retained deployment and indexes zero documents. The
+indexing ceiling is zero requests, zero tokens and US$0.00.
+
+Bind the owner's exact approval to `technicalApproval` and
+`releaseAuthorization` in the private `decision.json` using the candidate ID
+and review digest as described below. Run the existing `publish` command with
+the same directory and profile. Its handoff-only protected PR retains the
+original editorial approval and admission receipt. Staging and promotion
+recheck the exact application tree, corpus pin, PDFs, current authority and
+eligible recovery deployment. A changed baseline requires a fresh review.
+
+CI reuses verified PDFs for screen-only theme changes. Shared print inputs,
+changes that reach print styles or the provider's page structure, and unknown
+comparison bases still take the renderer verification path. The technical
+publication command requires verified reuse of the approved PDF set.
+
+### Editorial changes
+
 A project handoff includes the full technical knowledge, localized page
 previews and exact media inventory. The estimate checks that the target
 supports the separately authorized M3 database migration before the owner

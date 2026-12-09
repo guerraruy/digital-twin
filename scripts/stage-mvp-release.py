@@ -23,6 +23,7 @@ from hosted_release import (
     NoRedirect, RELEASE_PATH, SITE_URL, VerificationError, release_inputs, require, sha,
     verify_artifact, verify_rpc,
 )
+import technical_publication as technical
 
 PUBLICATION = Path("release/publication.json")
 ARCHIVE = "prebuilt.tar.gz"
@@ -61,9 +62,10 @@ def file_digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def node_editorial(mode, path):
+def node_editorial(mode, path=None):
     return json.loads(subprocess.run(
-        ["node", "--experimental-strip-types", "scripts/release-editorial.ts", mode, str(path)],
+        ["node", "--experimental-strip-types", "scripts/release-editorial.ts", mode,
+         *([str(path)] if path is not None else [])],
         check=True, stdout=subprocess.PIPE, timeout=30,
         env={key: value for key, value in os.environ.items() if key in {"PATH", "LANG", "LC_ALL"}},
     ).stdout)
@@ -106,6 +108,14 @@ def bind_inputs(publication, candidate_id, release):
             "Content publication authority does not match the reviewed change",
         )
     return admission
+
+
+def bind_publication(publication, candidate_id, release, revision, chat):
+    if publication["version"] == 1:
+        return bind_inputs(publication, candidate_id, release), None
+    approved = technical.verify(publication, candidate_id, revision, chat)
+    retained = publication["editorial"]
+    return bind_inputs(retained, retained["candidate"]["id"], release), approved
 
 
 def export_publication(workspace, ready_path, destination=None):
@@ -192,15 +202,22 @@ def select_release(args):
             "Protected environment target differs from the approved Vercel project")
     publication = read_json(PUBLICATION)
     release, space = release_inputs()
-    admission = bind_inputs(publication, args.candidate, release)
-    editorial = node_editorial("verify", PUBLICATION)
-    reviewed_pdf = publication["reviewed_pdf_manifest_sha256"]
+    admission, approved_technical = bind_publication(publication, args.candidate, release, args.revision, args.chat)
+    if approved_technical:
+        editorial = node_editorial("technical")
+        reviewed_pdf = approved_technical["pdfManifestSha256"]
+        approvals = {name: publication[name] for name in technical.APPROVALS}
+    else:
+        editorial = node_editorial("verify", PUBLICATION)
+        reviewed_pdf = publication["reviewed_pdf_manifest_sha256"]
+        approvals = {name: publication[name] for name in APPROVALS}
     pdf_transport = Path("release/pdfs/pdf-manifest.json")
-    require(not reviewed_pdf or not pdf_transport.exists() or sha(pdf_transport) == reviewed_pdf,
+    require((not approved_technical and (not reviewed_pdf or not pdf_transport.exists()))
+            or (pdf_transport.is_file() and sha(pdf_transport) == reviewed_pdf),
             "The supplied CV PDF manifest differs from the verified review")
     receipt = {
         "version": 2, "revision": args.revision, "candidate_id": args.candidate,
-        **{field: publication[field] for field in APPROVALS},
+        **approvals,
         "publication_sha256": sha(PUBLICATION),
         "source_manifest_sha256": sha(Path("content/sources.yaml")),
         "authority_sha256_at_admission": admission["authority_sha256"],
@@ -215,6 +232,8 @@ def select_release(args):
         "pricing": editorial["pricing"],
         "runtime": runtime_settings(release, space, admission["supabase_url"], args.chat),
     }
+    if approved_technical:
+        receipt["technical_previous_revision"] = approved_technical["previousRevision"]
     return release, receipt
 
 
@@ -271,6 +290,7 @@ def check_previous(previous):
             and current["target"] == "production" and current["readyState"] == "READY"
             and APEX in deployment_aliases(previous),
             "The existing public alias changed. Preserve routing and reconcile")
+    return current
 
 
 def check_runtime(base, receipt):
@@ -301,7 +321,10 @@ def check_runtime(base, receipt):
 def preflight(release, receipt):
     check_main(receipt["revision"])
     base = check_project()
-    check_previous(receipt["previous_deployment_id"])
+    previous = check_previous(receipt["previous_deployment_id"])
+    if "technical_previous_revision" in receipt:
+        require(previous["meta"]["releaseRevision"] == receipt["technical_previous_revision"],
+                "The deployment differs from the approved technical baseline")
     check_runtime(base, receipt)
     expiry = verify_rpc(release, receipt["supabase_url"])
     if receipt["chat"] == "enabled":
