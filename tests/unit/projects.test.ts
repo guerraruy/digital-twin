@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse as yaml, stringify } from "yaml";
 import { describe, expect, it } from "vitest";
+import { arrangeProjectCards } from "../../lib/projects/featured";
 import { cvPrintTemplateVersion } from "../../lib/cv/print-template";
 import {
   assertCvProjectSelection,
@@ -65,6 +66,37 @@ const registration = {
   visibility: "public",
   status: "approved",
 };
+
+describe("homepage feature selection", () => {
+  const project = localizeProject(parseProject(source()), "en-US");
+  const cards = ["first", "chosen", "last"].map((id) => ({
+    ...project,
+    meta: { ...project.meta, id },
+  }));
+  it("features only the selected ID without changing the source order or promoting a later addition", () => {
+    const order = cards.map((p) => p.meta.id);
+    for (const list of [cards.slice(0, 2), cards]) {
+      const arranged = arrangeProjectCards(list, "chosen");
+      expect(arranged[0]).toEqual({ project: cards[1], featured: true });
+      expect(arranged.slice(1)).toEqual(
+        list
+          .filter((p) => p !== cards[1])
+          .map((project) => ({ project, featured: false })),
+      );
+    }
+    expect(cards.map((p) => p.meta.id)).toEqual(order);
+    expect(arrangeProjectCards(cards, "first")[0].project).toBe(cards[0]);
+  });
+  it("uses the ordinary grid for a cleared or unavailable selection", () => {
+    const remaining = [cards[0], cards[2]];
+    for (const id of [null, "chosen"]) {
+      expect(arrangeProjectCards(remaining, id)).toEqual(
+        remaining.map((project) => ({ project, featured: false })),
+      );
+    }
+    expect(arrangeProjectCards([], "chosen")).toEqual([]);
+  });
+});
 
 describe("curated project boundaries", () => {
   it("binds translated fields to their canonical technical section", () => {
