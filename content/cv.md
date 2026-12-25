@@ -69,6 +69,10 @@ Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant
 
 Trilingual digital museum with semantic search, source-cited answers and personalized exhibitions. Built with Next.js, TypeScript, LangChain.js, OpenAI, Python and PostgreSQL/pgvector.
 
+### AeroTest Lab {#projects-aerotest-lab}
+
+Real-time flight simulator in C# and .NET with UDP telemetry, mobile control and sensor fault injection.
+
 ## Professional Experience {#experience}
 
 ### Chegg {#experience-chegg}

@@ -24,3 +24,8 @@ sources:
     path: content/courses/ai-coder-from-vibe-coder-to-agentic-engineer.md
     visibility: public
     status: approved
+  - id: project-aerotest-lab
+    source_type: project
+    path: content/projects/aerotest-lab.md
+    visibility: public
+    status: approved

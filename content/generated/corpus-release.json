@@ -2,10 +2,10 @@
   "manifest": {
     "canonical_json_version": 1,
     "counts": {
-      "chunks": 64,
-      "documents": 5,
-      "groups": 53,
-      "sources": 5
+      "chunks": 74,
+      "documents": 6,
+      "groups": 63,
+      "sources": 6
     },
     "documents": [
       {
@@ -18,13 +18,13 @@
             },
             "content_hash": "ecad4cda77066d9c1c7037e3780bee380501c9cf0539b2e6ab4b8530ce586a3d",
             "context_group_hash": "0e5dec695971a03054ab03f07c3c8edb428a10959399b2e88d7a7f058f7b9bd2",
-            "descriptor_hash": "c032c0bccd42a5e14b4f32035d40583c2c093d71c18597fccf5e96d0b0c8fb50",
+            "descriptor_hash": "2d729a878272877b0a709dff3b7063550f529e737d39c9006624af54755117a9",
             "embedding_input_hash": "44ddb36f43e6904745ca54d9743aa7ed356a151f08720336fe86c7b0f687f29c",
             "group_key": "canonical-cv/cv-section/education-bachelor-physics",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/19/markdown"
+                "/document/sections/20/markdown"
               ]
             },
             "token_count": 48
@@ -37,13 +37,13 @@
             },
             "content_hash": "2629d051671eca940c3516aa511bc9916445a8f30ebff40118fbe2a3c52abb43",
             "context_group_hash": "bc71d35a5d9b2fb997664ed998a69068f0952aec4dc4a48cad61f0ab426fc473",
-            "descriptor_hash": "3bc9ac185b986532f9771e82edb3f334cd34d542d0612d13e72fe250ef050c34",
+            "descriptor_hash": "3f9c8b1b604c41c98bbd966a16f840598cd811b000a0afdee77aee70f8946b8a",
             "embedding_input_hash": "38318e64e5e039cec969b7b19fd4e6abcef0a76a74a12af079934deb4135a328",
             "group_key": "canonical-cv/cv-section/education-master-physics",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/18/markdown"
+                "/document/sections/19/markdown"
               ]
             },
             "token_count": 48
@@ -56,13 +56,13 @@
             },
             "content_hash": "16a251318a379ad8f2faa77f8db6293aedc75ceb1e32ba60e84d011385a50faa",
             "context_group_hash": "f0ef52ea5b669f7512629300912c97291f216f48b351112e6c7de286e833997d",
-            "descriptor_hash": "2d2763e2b4376b2b91753b2e9f44bde918663d882e891a20ad62545e54264deb",
+            "descriptor_hash": "669ad5d180225ecd2e9f2745503371d6e119db4b69c6296a947b23f29178da26",
             "embedding_input_hash": "b0e6334d50ba9e72bd01a9aca1fa39a6d471dde88933087e6f5433c542c8e8c5",
             "group_key": "canonical-cv/cv-section/languages",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/16/markdown"
+                "/document/sections/17/markdown"
               ]
             },
             "token_count": 49
@@ -75,7 +75,7 @@
             },
             "content_hash": "f5e47c8dc095e6802d642005f62202ca96643e82a8b0c8014fec43f44c0cec3d",
             "context_group_hash": "bfcd4035909d8373b461396087a284b870387b18ea50f7b20beca5bbb2abb902",
-            "descriptor_hash": "4dd33b7ea0f1eea83376c3ea7442ee24ace9dfd35b09e9d6442f5f95f341ab1e",
+            "descriptor_hash": "49f244475c59792a4035f5701c507c28b727a177a2f99b09d31551153049104a",
             "embedding_input_hash": "2bbe4a9472e2ecadad882d3e4da4cca6ae27c27fb70d6776b9a9aa4925a169f5",
             "group_key": "canonical-cv/cv-section/skills-apis-data",
             "group_position": 0,
@@ -94,7 +94,7 @@
             },
             "content_hash": "141f2b859d2891499fc9733b0e5b57626a2a93833c331b5a7d6ca8553fa4fb35",
             "context_group_hash": "59ace5c2232cefe149ee237cda40956e21d65b10a7fdc8ad8bcf486b127b0997",
-            "descriptor_hash": "05d7e2f8d58ceb2b95a58ff73deb62c0cb206db372a980c7b7359b93bc3b5ec3",
+            "descriptor_hash": "ae12de77077cb2887b7bc0a506c99d00b9937399d89df0e65a4e3d5e676623d5",
             "embedding_input_hash": "5773b995a8e6c00029d80362609eb698df524c9d876cee91f9949f831ea9cedc",
             "group_key": "canonical-cv/cv-section/skills-frontend",
             "group_position": 0,
@@ -113,7 +113,7 @@
             },
             "content_hash": "4c1b31684e2ac4c67405ed29334c534b42a9ed888dd0396ee45edf139caf6907",
             "context_group_hash": "524fe447d6f0f99b41f3522663e8a35152971eb075bcd44df2b10cd53f0f0f22",
-            "descriptor_hash": "f8377bab0cff399f719daa2dc1a6e024b99eca6b5474eed65d1cddf586ee5d1d",
+            "descriptor_hash": "e3bf5cf2dadddc1cd08e5e463334883bb9e8af7265f0a7cabc5310864fb08bd1",
             "embedding_input_hash": "37b7e76d0953b5a7f44128d78b0b71e18e26450b48672047ad1619d39cd4476a",
             "group_key": "canonical-cv/cv-section/skills-languages",
             "group_position": 0,
@@ -132,7 +132,7 @@
             },
             "content_hash": "1cf2e47e1e47db2a40f041b73b854d3b9013b7836dfaeb4bc042dcb5cf00b4c3",
             "context_group_hash": "4bc637016426352fe61b3a359124e17a402c3275098c0d2034463e3532b03940",
-            "descriptor_hash": "47e0450dc3a408c9c36cfbcf1afc6fc7f5538843b5d4d2af45b35021cb00b63a",
+            "descriptor_hash": "123d2112a4771e502515399e5ca49b2ca24c8d4fa55684215e1f19986cce99d0",
             "embedding_input_hash": "51e39da6d2ccca06acff45168aec1b4161ca0f9f0943d5fcb2f2afc0b2756aa4",
             "group_key": "canonical-cv/cv-section/skills-testing-quality",
             "group_position": 0,
@@ -151,7 +151,7 @@
             },
             "content_hash": "3b76ea50c971dd1332899c73fd5124a29cf0b8e89e8f264a299c718c1b88bccf",
             "context_group_hash": "5e7468b5a2596db0364fc20a121f79425510277285934ed338d6818bc881466c",
-            "descriptor_hash": "5980312844c93f67801c303115ec23a919b92b5c09f1704060bdd6690233de91",
+            "descriptor_hash": "463409681afd7762e3b2933632934aad7df23a4cbe8af1097174180db0bb4ea3",
             "embedding_input_hash": "c7a2f7e376aee26af0bda64d8ed32dabd1acd8127663acc498f48abc79b6c149",
             "group_key": "canonical-cv/cv-section/skills-tools",
             "group_position": 0,
@@ -170,7 +170,7 @@
             },
             "content_hash": "d4484109d02e92b99c2b5f80a76b98701f4d4d59c0fd305594176bdac6e25831",
             "context_group_hash": "fa597d9708e507557c205eb744f8628844add6497e8cc025c29dd76fd25df1f9",
-            "descriptor_hash": "81f17a4c2353f8e60d4ad312b74e0436e2d7ef8cbc3db24b5bffcd4fcb3fc047",
+            "descriptor_hash": "837529a8fb68077ebd091534172280bcb577845537841f249af2665f289017e3",
             "embedding_input_hash": "a810e30b27d4ca3bead972ff6fe153751b6ec06102887657ad76366ba2843525",
             "group_key": "canonical-cv/cv-section/skills-ui-styling",
             "group_position": 0,
@@ -189,7 +189,7 @@
             },
             "content_hash": "f65abb827510e8c71518e6da8fa43333d03ed3e42c8b9d86698740803a7c697c",
             "context_group_hash": "3e5109f4a3d8026bf15151932c12b814e30b5a2aebd6b0f219e96d015e43c94d",
-            "descriptor_hash": "4300cb1cd6ffcede1d4e6b6060bcf840c22796617fdde13ae6b7bb9675d99df3",
+            "descriptor_hash": "a73ba294870eb8c84f1c80e167a5ba59fdac4dec99a99d220e1df79ed141f704",
             "embedding_input_hash": "56bb567b5a58983e5e4e0dc5db20c30ef9bc7d4c6b453f1931596aecfad9f6ef",
             "group_key": "canonical-cv/cv-section/summary",
             "group_position": 0,
@@ -208,7 +208,7 @@
             },
             "content_hash": "23c56a0d688b9e61b5f9921995f6b218127a9fbb511fb4284718d833ed14f9ab",
             "context_group_hash": "ed81c5394baca1cd9dcbb97d56801fc19d53c9cc4c800f5e0593a7be91cb2606",
-            "descriptor_hash": "2498450b39873522a7bfc4c222521ee9aa40a27a27966f5764860f61a3ddebbb",
+            "descriptor_hash": "e45534818d5159f59f27d905ca2c3d062c408ef130f3de1a3a3a8ad47caec3cb",
             "embedding_input_hash": "f2b4822404a4956f67b4a2cebfcf2e0e66d74e25a3c00a31798c93fb17db2ccf",
             "group_key": "canonical-cv/employment/experience-avatria",
             "group_position": 0,
@@ -227,7 +227,7 @@
             },
             "content_hash": "b21b4dda3c310a973476be1cd33d21af29deacb9d1313fd885b01e36b2f5c4fe",
             "context_group_hash": "7feacca7a6178ad8e4d7b4be803901baf2a8c7bef4a21d2ee1af91548c1b6f1a",
-            "descriptor_hash": "e75cc8a374d2ceacc4cc55d0e18940c9aaa7a3cca25675ea0dcdb71c91944cfc",
+            "descriptor_hash": "81ffc341c255cfbec3b2244724d3fa37b99fccc46faa34c2d3e75bc510d0cba9",
             "embedding_input_hash": "0694f5f87e42340cdabc96a5880d02ea37a3ab58b4b211a11d1644e58a8f301a",
             "group_key": "canonical-cv/employment/experience-chegg",
             "group_position": 0,
@@ -246,7 +246,7 @@
             },
             "content_hash": "a797ecf62a9e339278df5afb237953423ef4c8c2efa4f66da2324838aa474720",
             "context_group_hash": "211eebdd8d2e0944e44a04513abc026ee5a78337de32e26ae8122ef608e36ea3",
-            "descriptor_hash": "2c4f9d00aa5c3c380ba2d41fd9594027df2f18f103b67ddeb48d37f7a099adaf",
+            "descriptor_hash": "9414dfed9377d6e25fcd45678d38aa5a7c7ffebc387f9e1f0c64aa2702dcd9bf",
             "embedding_input_hash": "22c87fadbd66cac82a1c934fabb0259c3b04afc50e3fa9c17e63872fb1636b0d",
             "group_key": "canonical-cv/employment/experience-help-lightning",
             "group_position": 0,
@@ -265,7 +265,7 @@
             },
             "content_hash": "408c2bff2e89db7e173bc3ff3f9ae3cfde108590842f36ed6f34cb7e9fe0d2bc",
             "context_group_hash": "ad690bae7c1c51f8b651ee3d02353eb5c926a777fc50c8e203318e2597fab5dd",
-            "descriptor_hash": "8069c221ac138c31b939255c0965d34e4aefd99f3b82a7599d19f8817927286e",
+            "descriptor_hash": "856b6ea20c18a269ea4d39f70ae45991810829edb70efcbfa8541a98601fd383",
             "embedding_input_hash": "11c662630748935318dae12e8a2d53d79eee2a74fabca60c0cb830a258ccb456",
             "group_key": "canonical-cv/employment/experience-rsp-technology-do-brasil",
             "group_position": 0,
@@ -462,10 +462,10 @@
           }
         ],
         "revision": {
-          "document_content_hash": "a2be9f9e0735fef49aeaca5fdab5b36491077f7e11645bc79e4ba1c79bc90ad9",
-          "document_revision": "063283ad372527273562c6b8125a41ed3753b13a91142a59f01c3a35f66146a6",
+          "document_content_hash": "284a92c949ebf3713ebd5aeea0aa200999dfc9a59068436c73a544deedc1f034",
+          "document_revision": "8c614945c042178f9e6b0d19f6decb52a35a7a30dc48894242d9ff0c36d23d13",
           "parser_fingerprint": "5bbb9a51cb4cd58f5c689948e99302ae559c179562063d46ebfca26c9992ddbf",
-          "raw_source_hash": "3c4ab0842c0a0aa2dd899b34b217cb502428e9841c0995d2fd64a32d4293fcb0",
+          "raw_source_hash": "fd133920f3d76fec10e03c6c3e3b028caf33242a343493adabcf6dba991e9ffd",
           "source_id": "canonical-cv",
           "source_locale": "en-US",
           "source_path": "content/cv.md",
@@ -1320,6 +1320,359 @@
       {
         "chunks": [
           {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-architecture/part/0",
+            "citation": {
+              "anchor": "technical-architecture",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "18cbca3aed3be379cf3e7327ade366b01239f7498c15741cc6dcbc2f12b3e733",
+            "context_group_hash": "801a69a1380a949ad5865790de13e121cd3f0d8ba355399ef27bad3e5c11e8ad",
+            "descriptor_hash": "1346b19e9cd2824bf7e83357bdf667dade6a39e1f804335203b133fa0c95bcb8",
+            "embedding_input_hash": "04e3c124c0b581da18e46d03be2b314825be09a8bd8b019c7769bab87cbae7b9",
+            "group_key": "project-aerotest-lab/project-technical/technical-architecture",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/5/markdown"
+              ]
+            },
+            "token_count": 195
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-authority/part/0",
+            "citation": {
+              "anchor": "technical-authority",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "4a8580e07c0c5a3c4a9286154a58bda783b940e966bc2770a181edbfa0932f81",
+            "context_group_hash": "efa454f013929815f7cd44beb81306d8a3b83691389e7534b9ea29b1b3727376",
+            "descriptor_hash": "008124762f700bdeacdeed8064c9e87897cbc9c8397501a97c78dd0618fe8995",
+            "embedding_input_hash": "93779acbdbcc0c340e20a875c128319edad6f27c7d1973cd298f31cfc3bd32f8",
+            "group_key": "project-aerotest-lab/project-technical/technical-authority",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/10/markdown"
+              ]
+            },
+            "token_count": 195
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-concurrency/part/0",
+            "citation": {
+              "anchor": "technical-concurrency",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "c603a863e0a2b64e18abbac61a90705842a74edf88acddfb0b7ad4881b98b51c",
+            "context_group_hash": "432077f1286bb2aaa71aa8002e0c111db74a0ed6aa2df14b8694e6d95f64ec44",
+            "descriptor_hash": "5fd3d91f13c9a287dcd064f41867dbb4b499701f5152f630ad442a2c264dc4dc",
+            "embedding_input_hash": "11457751540ab5507a5d73062c9d5fe825ac26ac8d4fe5d9194298495b01416a",
+            "group_key": "project-aerotest-lab/project-technical/technical-concurrency",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/7/markdown"
+              ]
+            },
+            "token_count": 210
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-continuity/part/0",
+            "citation": {
+              "anchor": "technical-continuity",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "47e7408a3fcf8f718631798f92380b6aee976f198eee2195b9a6aaa38e13a4a9",
+            "context_group_hash": "8feea706421aabaa2d36c6b03d584659e9aee7aa527280b597ff7f1ef07802c6",
+            "descriptor_hash": "ffbb05e3dd8a00606ba1ceef80a7c25608e46c3ac7e5d43b551b5fdd637bf585",
+            "embedding_input_hash": "601004d82088d2d14588211f7a34ec82a273c20bd1c262bb513d792999afb0cc",
+            "group_key": "project-aerotest-lab/project-technical/technical-continuity",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/9/markdown"
+              ]
+            },
+            "token_count": 218
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-faults/part/0",
+            "citation": {
+              "anchor": "technical-faults",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "6d332085ad39f0525f0a49ac5bfe579bb8d4bf2234bb90be598cef29dc96dc47",
+            "context_group_hash": "c6aaebf7471cbdac0b0997bc849932521cb545b0ec8d4c59b0b838792544fb36",
+            "descriptor_hash": "e22ff31bea05243f0ca5724a302f41297f9f53cb2edcba5160b5b658ee69b846",
+            "embedding_input_hash": "fe84d7e7c185e697c9f0488a799108843ea640ab2ef45f3fbd934d3d6333179e",
+            "group_key": "project-aerotest-lab/project-technical/technical-faults",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/12/markdown"
+              ]
+            },
+            "token_count": 235
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-flight/part/0",
+            "citation": {
+              "anchor": "technical-flight",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "caaa22409eac83058105ff0a30ee53bf95c1d4e31abb5135fb11b2b0d50ef576",
+            "context_group_hash": "8fd698e47d40894522533d6e95b07798a8a40b32a5877119736af51918f00f57",
+            "descriptor_hash": "6beb3ba02ad7eacee1cf15479c46ecea24ea6925e75c873951f12cb7a28c735b",
+            "embedding_input_hash": "6003bbb78da5497bdbaa3f9ff93d17936ab7484f3cd9891f96fce1007fc97bdf",
+            "group_key": "project-aerotest-lab/project-technical/technical-flight",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/6/markdown"
+              ]
+            },
+            "token_count": 238
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-mobile/part/0",
+            "citation": {
+              "anchor": "technical-mobile",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "5cff614eb215031ee2e35abee41604ab9c1abb64b7898d7e6d29719f601ea215",
+            "context_group_hash": "9ed76c7a71301270dd7401c6d266470dc8ed7eaf64e30967332e1a8d308c2639",
+            "descriptor_hash": "1ec02f8b890c6a3d1a69be07b3f1f890eaa7dd966607b6e798b65ddbe515dc1d",
+            "embedding_input_hash": "cd8887df4440d8ce64ddc1ec1a16ebde7271ea3370ae26b8e448f42779e60466",
+            "group_key": "project-aerotest-lab/project-technical/technical-mobile",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/11/markdown"
+              ]
+            },
+            "token_count": 187
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-protocol/part/0",
+            "citation": {
+              "anchor": "technical-protocol",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "4e06d33b83089c604afd72de19229bdb07b7a4bff799f3f5981240bc7609b154",
+            "context_group_hash": "98001cb6f26d9d81aa8b762955932ad4e15de8ba687ce4c6333b856db2e940c7",
+            "descriptor_hash": "e250f24bcd971ace879b0c023682fcec6edd62357f129648d55c2a119dfd874f",
+            "embedding_input_hash": "51f1f71bba0bf217d3ea8025723e5c735269217f424016817c3b165aacc6e180",
+            "group_key": "project-aerotest-lab/project-technical/technical-protocol",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/8/markdown"
+              ]
+            },
+            "token_count": 231
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-storage/part/0",
+            "citation": {
+              "anchor": "technical-storage",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "33591734e24ea78095316c23a6874ec0cb4a59d5c2a322af6e34d5540468c5ec",
+            "context_group_hash": "74584f3b6c9ea20b4d8269a5cd68423a601b34977f584a0c67e17d41da282a9c",
+            "descriptor_hash": "62f0324a2e6b2997db1b27a9c2f0d33b317d6543646c59c2809705b1143f993b",
+            "embedding_input_hash": "cc317886bcf7f546725ee74df03486e236e860575fd09f85f8744559db436d2f",
+            "group_key": "project-aerotest-lab/project-technical/technical-storage",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/13/markdown"
+              ]
+            },
+            "token_count": 222
+          },
+          {
+            "chunk_key": "project-aerotest-lab/project-technical/technical-testing/part/0",
+            "citation": {
+              "anchor": "technical-testing",
+              "kind": "project",
+              "project_slug": "aerotest-lab"
+            },
+            "content_hash": "dd8ac3c9c855dc62a349243bf41556ed38952d8b7943f55b666fcc3456ef7769",
+            "context_group_hash": "06fde072849dccd48c461b1478a7d428b65774551f1f6f8cd228f63481b33d61",
+            "descriptor_hash": "342cfb9032d17b240c214686cc8801ab5dba515097bc2d10cea32cbd0dddeb0e",
+            "embedding_input_hash": "cd175a8eae299c2f2200d0494e877990970c392a899cf4791b9bed1be8a83bd1",
+            "group_key": "project-aerotest-lab/project-technical/technical-testing",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/14/markdown"
+              ]
+            },
+            "token_count": 204
+          }
+        ],
+        "groups": [
+          {
+            "context_group_hash": "801a69a1380a949ad5865790de13e121cd3f0d8ba355399ef27bad3e5c11e8ad",
+            "group_key": "project-aerotest-lab/project-technical/technical-architecture",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-architecture/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-architecture"
+          },
+          {
+            "context_group_hash": "efa454f013929815f7cd44beb81306d8a3b83691389e7534b9ea29b1b3727376",
+            "group_key": "project-aerotest-lab/project-technical/technical-authority",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-authority/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-authority"
+          },
+          {
+            "context_group_hash": "432077f1286bb2aaa71aa8002e0c111db74a0ed6aa2df14b8694e6d95f64ec44",
+            "group_key": "project-aerotest-lab/project-technical/technical-concurrency",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-concurrency/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-concurrency"
+          },
+          {
+            "context_group_hash": "8feea706421aabaa2d36c6b03d584659e9aee7aa527280b597ff7f1ef07802c6",
+            "group_key": "project-aerotest-lab/project-technical/technical-continuity",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-continuity/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-continuity"
+          },
+          {
+            "context_group_hash": "c6aaebf7471cbdac0b0997bc849932521cb545b0ec8d4c59b0b838792544fb36",
+            "group_key": "project-aerotest-lab/project-technical/technical-faults",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-faults/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-faults"
+          },
+          {
+            "context_group_hash": "8fd698e47d40894522533d6e95b07798a8a40b32a5877119736af51918f00f57",
+            "group_key": "project-aerotest-lab/project-technical/technical-flight",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-flight/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-flight"
+          },
+          {
+            "context_group_hash": "9ed76c7a71301270dd7401c6d266470dc8ed7eaf64e30967332e1a8d308c2639",
+            "group_key": "project-aerotest-lab/project-technical/technical-mobile",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-mobile/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-mobile"
+          },
+          {
+            "context_group_hash": "98001cb6f26d9d81aa8b762955932ad4e15de8ba687ce4c6333b856db2e940c7",
+            "group_key": "project-aerotest-lab/project-technical/technical-protocol",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-protocol/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-protocol"
+          },
+          {
+            "context_group_hash": "74584f3b6c9ea20b4d8269a5cd68423a601b34977f584a0c67e17d41da282a9c",
+            "group_key": "project-aerotest-lab/project-technical/technical-storage",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-storage/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-storage"
+          },
+          {
+            "context_group_hash": "06fde072849dccd48c461b1478a7d428b65774551f1f6f8cd228f63481b33d61",
+            "group_key": "project-aerotest-lab/project-technical/technical-testing",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-aerotest-lab/project-technical/technical-testing/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-aerotest-lab",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-aerotest-lab/project-technical/technical-testing"
+          }
+        ],
+        "revision": {
+          "document_content_hash": "ffd3f75a1b2bbcceb26a2c5799aeb745e0d1b52215a8e062266dffbe3f63a0b5",
+          "document_revision": "79e6f2309a87582f77035dec726cec1e81f81dd59a47b2aaa0d175ed5f9af7cf",
+          "parser_fingerprint": "5bbb9a51cb4cd58f5c689948e99302ae559c179562063d46ebfca26c9992ddbf",
+          "raw_source_hash": "98a42a34172088d472448117df928e021e4f8bda836c7377233f27f0eec726b4",
+          "source_id": "project-aerotest-lab",
+          "source_locale": "en-US",
+          "source_path": "content/projects/aerotest-lab.md",
+          "source_type": "project"
+        },
+        "source": {
+          "id": "project-aerotest-lab",
+          "path": "content/projects/aerotest-lab.md",
+          "source_type": "project",
+          "status": "approved",
+          "visibility": "public"
+        }
+      },
+      {
+        "chunks": [
+          {
             "chunk_key": "project-digital-twin/project-technical/technical-architecture/part/0",
             "citation": {
               "anchor": "technical-architecture",
@@ -2096,5 +2449,5 @@
     "schema_version": 1,
     "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4"
   },
-  "release_id": "4cf81b23c27770b520c4673ab66eb3d12d216dd960ccab0c3cf11e67f4d1720e"
+  "release_id": "95625627a3fc7fa23ccf0be1a7e2ee7949b4b946e7d7c3d12e9017fe8e490d60"
 }
