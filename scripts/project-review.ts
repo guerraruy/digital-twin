@@ -1,3 +1,4 @@
+import { validateBundle } from "../lib/cv/localize.ts";
 import { parseCv } from "../lib/cv/parse.ts";
 import { parseArgs } from "node:util";
 import { dirname, resolve } from "node:path";
@@ -172,20 +173,23 @@ async function main() {
     );
     return;
   }
+  if (mode === "homepage") {
+    const { values } = parseArgs({
+      args: process.argv.slice(3),
+      options: { port: { type: "string", default: "3460" } },
+    });
+    const port = Number(values.port);
+    if (!Number.isInteger(port) || port < 1024 || port > 65535)
+      throw new Error("Provide an unprivileged preview port.");
+    return previewHomepage(port);
+  }
   if (mode === "prepare") return prepare(process.argv.slice(3));
   if (!path || args.length || !["open", "status"].includes(mode))
-    throw new Error("Expected inspect, fields, prepare, status or open.");
+    throw new Error(
+      "Expected inspect, fields, prepare, status, open or homepage.",
+    );
   const review = await loadProjectReview(root, path);
-  const {
-    workspace,
-    options,
-    candidate,
-    bundles,
-    project,
-    presentation,
-    media,
-    changedFields,
-  } = review;
+  const { workspace, options, candidate, bundles, changedFields } = review;
   const decisions = validateDecisions(
     { ...candidate, complete: true },
     await readPrivateJson(workspace, "decision.json"),
@@ -211,20 +215,64 @@ async function main() {
     );
     return;
   }
-  const renderFiles = new Map(presentation);
-  const projects = project ? [project] : [];
-  const courses = (await resolvePublicSources(root)).flatMap(({ document }) =>
+  return previewHomepage(options.port, review);
+}
+
+// A presentation-only preview uses the existing approved sources. A private
+// candidate can replace its own card, append a new one or show a withdrawal.
+async function previewHomepage(
+  port: number,
+  review?: Awaited<ReturnType<typeof loadProjectReview>>,
+) {
+  const sources = await resolvePublicSources(root);
+  const projects = sources.flatMap(({ document }) =>
+    "sections" in document && "claims" in document.meta
+      ? [document as ReturnType<typeof parseProject>]
+      : [],
+  );
+  const courses = sources.flatMap(({ document }) =>
     "modules" in document ? [document] : [],
   );
-  for (const [file, bytes] of media)
-    renderFiles.set(
-      file.replace(/^content\/projects\//, "public/project-media/"),
-      bytes,
+  const cv = sources.find(({ entry }) => entry.source_type === "cv")?.document;
+  if (!cv || !("experiences" in cv)) throw new Error("Missing approved CV.");
+  const bundles =
+    review?.bundles ??
+    (await readAllBundles()).map(({ input, locale }) => {
+      const bundle = validateBundle(cv, input);
+      if (bundle.locale !== locale)
+        throw new Error("CV bundle locale mismatch.");
+      return bundle;
+    });
+  const renderFiles = new Map(
+    review?.presentation ?? (await presentationFiles(root, "projects")),
+  );
+  if (review) {
+    const index = projects.findIndex(
+      ({ meta }) => meta.slug === review.options.slug,
     );
-  console.log(`Private local project preview at ${origin}/en-US`);
-  await serveEditorialPreview(root, workspace, renderFiles, options.port, {
-    identity: candidate.id,
-    synthetic: options.synthetic,
+    if (index >= 0) projects.splice(index, 1);
+    if (review.project)
+      projects.splice(index < 0 ? projects.length : index, 0, review.project);
+  }
+  for (const project of projects) {
+    for (const image of project.meta.screenshots) {
+      const file = mediaPath(project.meta.slug, image.file);
+      const bytes =
+        review?.media.get(file) ??
+        (await readProjectMedia(root, project.meta.slug, image)).bytes;
+      renderFiles.set(
+        file.replace(/^content\/projects\//, "public/project-media/"),
+        bytes,
+      );
+    }
+  }
+  const workspace = review?.workspace ?? (await makeWorkspace(root, "project"));
+  console.log(
+    `Private local project preview at http://127.0.0.1:${port}/en-US#projects`,
+  );
+  await serveEditorialPreview(root, workspace, renderFiles, port, {
+    identity: review?.candidate.id ?? "homepage-preview",
+    synthetic: review?.options.synthetic ?? false,
     complete: true,
     locales: Object.fromEntries(
       bundles.map(({ locale, content }) => [

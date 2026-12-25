@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "../../i18n/routing";
+import { arrangeProjectCards } from "../../lib/projects/featured";
 import { projectLabels } from "../../lib/projects/labels";
 import type { LocalizedProject } from "../../lib/projects/parse";
 import Icon from "../Icon";
@@ -67,50 +68,57 @@ export function ProjectCards({
         <h2 id="projects-title">{text.selected}</h2>
       </div>
       <div className={styles.cards}>
-        {projects.map(({ meta, sections }) => (
-          <article className={styles.card} key={meta.id}>
-            {isDigitalTwin(meta.slug) ? (
-              <DigitalTwinIllustration />
-            ) : (
-              meta.screenshots[0] && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  className={styles.thumbnail}
-                  src={mediaHref(meta.slug, meta.screenshots[0].file)}
-                  alt={meta.screenshots[0].alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              )
-            )}
-            <div className={styles.cardBody}>
+        {arrangeProjectCards(projects).map(
+          ({ project: { meta, sections }, featured }) => (
+            <article
+              className={styles.card}
+              data-featured={featured || undefined}
+              key={meta.id}
+            >
+              {isDigitalTwin(meta.slug) ? (
+                <DigitalTwinIllustration />
+              ) : (
+                meta.screenshots[0] && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    className={styles.thumbnail}
+                    src={mediaHref(meta.slug, meta.screenshots[0].file)}
+                    alt={meta.screenshots[0].alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )
+              )}
               {isDigitalTwin(meta.slug) && (
                 <span className={styles.currentProject}>
                   {text.currentProject}
                 </span>
               )}
-              <h3>{meta.title}</h3>
-              <Markdown text={sections[0].markdown} />
-              <Stack items={meta.stack} label={text.stack} />
-              <a
-                className="text-link"
-                href={projectHref(locale, meta.slug)}
-                aria-label={`${text.open} — ${meta.title}`}
-              >
-                {text.open}
-                <Icon name="arrow" />
-              </a>
-            </div>
-          </article>
-        ))}
+              <div className={styles.cardBody}>
+                <h3>{meta.title}</h3>
+                <Markdown text={sections[0].markdown} />
+                <Stack items={meta.stack} label={text.stack} />
+                <a
+                  className="text-link"
+                  href={projectHref(locale, meta.slug)}
+                  aria-label={`${text.open} — ${meta.title}`}
+                >
+                  {text.open}
+                  <Icon name="arrow" />
+                </a>
+              </div>
+            </article>
+          ),
+        )}
       </div>
     </section>
   );
 }
 
 function ArchitectureSteps({ steps }: { steps: string[] }) {
+  const numbered = steps.length === 6;
   return (
-    <ol className={styles.flow}>
+    <ol className={numbered ? styles.sequence : styles.flow} role="list">
       {steps.map((step, index) => (
         <li key={index}>
           {index > 0 && (
@@ -118,15 +126,21 @@ function ArchitectureSteps({ steps }: { steps: string[] }) {
               <Icon name="arrow" />
             </span>
           )}
-          <Icon
-            name={
-              index === 0
-                ? "document"
-                : index === steps.length - 1
-                  ? "system"
-                  : "layers"
-            }
-          />
+          {numbered ? (
+            <span className={styles.number} aria-hidden="true">
+              {index + 1}
+            </span>
+          ) : (
+            <Icon
+              name={
+                index === 0
+                  ? "document"
+                  : index === steps.length - 1
+                    ? "system"
+                    : "layers"
+              }
+            />
+          )}
           <span>{step}</span>
         </li>
       ))}
