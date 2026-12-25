@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "pt-BR",
-  "sourceHash": "a2be9f9e0735fef49aeaca5fdab5b36491077f7e11645bc79e4ba1c79bc90ad9",
-  "translationHash": "ad96f6771397155bc57374f9d6dd260e60003f1369cab6ddabc3b08354b5b33c",
+  "sourceHash": "284a92c949ebf3713ebd5aeea0aa200999dfc9a59068436c73a544deedc1f034",
+  "translationHash": "40e650041190a789b40a281a3e351b46393ad95dae2cc61c1b1ca60fa8801333",
   "translator": {
     "method": "assistant-draft",
     "version": "m0-06-stage-a-v1",
@@ -259,6 +259,26 @@
         "sourceTextHash": "e2e0372caf3e0ff48ccda1b1a127a2e141b5fbd21411bf9498c9a7cfe0e89b6e",
         "textHash": "06c80153cce91f45d8e0779f0d2fa0b83800ee938535696f7eb8a6abcb37ab23",
         "evidence": "Owner editorial approval for candidate f0f64fea49f4cded1b86296480b2be959c2a8b1dd77c3c391ef2c832bb1d3888"
+      }
+    },
+    "projects-aerotest-lab.title": {
+      "sourceTextHash": "40e7df29266c047a76b96fb05dbb28b9e3f1bc70475ef629c906a97ca045b8f9",
+      "text": "AeroTest Lab",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "40e7df29266c047a76b96fb05dbb28b9e3f1bc70475ef629c906a97ca045b8f9",
+        "textHash": "40e7df29266c047a76b96fb05dbb28b9e3f1bc70475ef629c906a97ca045b8f9",
+        "evidence": "Owner editorial approval for candidate bf64529751caa93f70006815230b378f33d69457710cc282624cfd536ab04cd3"
+      }
+    },
+    "projects-aerotest-lab.body": {
+      "sourceTextHash": "2d4cc39ff21d445023a138c22351efd9728cb9ecd7f0b25e8edd47ea19d07565",
+      "text": "Simulador de voo em tempo real em C# e .NET com telemetria UDP, controle por celular e injeção de falhas nos sensores.",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "2d4cc39ff21d445023a138c22351efd9728cb9ecd7f0b25e8edd47ea19d07565",
+        "textHash": "e1677a41722b86ae91d3bbb2e78127363af6a63e3fd36082b036df23de61e554",
+        "evidence": "Owner editorial approval for candidate bf64529751caa93f70006815230b378f33d69457710cc282624cfd536ab04cd3"
       }
     },
     "experience.title": {
@@ -577,12 +597,20 @@
         "order": 10
       },
       {
+        "id": "projects-aerotest-lab",
+        "title": "AeroTest Lab",
+        "level": 3,
+        "markdown": "Simulador de voo em tempo real em C# e .NET com telemetria UDP, controle por celular e injeção de falhas nos sensores.",
+        "plainText": "Simulador de voo em tempo real em C# e .NET com telemetria UDP, controle por celular e injeção de falhas nos sensores.",
+        "order": 11
+      },
+      {
         "id": "experience",
         "title": "Experiência profissional",
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 11
+        "order": 12
       },
       {
         "id": "experience-chegg",
@@ -590,7 +618,7 @@
         "level": 3,
         "markdown": "Contribuí para o desenvolvimento frontend de uma plataforma educacional de grande porte utilizada por estudantes em todo o mundo.\n\n#### Responsabilidades e contribuições\n\n- Desenvolvi e mantive interfaces para fluxos de avaliação baseados em IA, com foco na usabilidade e em experiências de aprendizagem adaptáveis.\n- Participei de revisões de código, iniciativas de refatoração e melhorias arquiteturais para fortalecer a qualidade do código e a manutenibilidade.\n- Modernizei componentes legados de frontend utilizando padrões e práticas de desenvolvimento atuais do React.\n- Colaborei com gerentes de produto, designers e engenheiros de backend para entregar funcionalidades escaláveis voltadas ao usuário.\n- Contribuí para a adoção e o aprimoramento de padrões e boas práticas de engenharia de frontend na equipe.\n\n**Tecnologias:** React, TypeScript, Redux, Next.js, Testing Library.",
         "plainText": "Contribuí para o desenvolvimento frontend de uma plataforma educacional de grande porte utilizada por estudantes em todo o mundo.\nResponsabilidades e contribuições\nDesenvolvi e mantive interfaces para fluxos de avaliação baseados em IA, com foco na usabilidade e em experiências de aprendizagem adaptáveis.\nParticipei de revisões de código, iniciativas de refatoração e melhorias arquiteturais para fortalecer a qualidade do código e a manutenibilidade.\nModernizei componentes legados de frontend utilizando padrões e práticas de desenvolvimento atuais do React.\nColaborei com gerentes de produto, designers e engenheiros de backend para entregar funcionalidades escaláveis voltadas ao usuário.\nContribuí para a adoção e o aprimoramento de padrões e boas práticas de engenharia de frontend na equipe.\nTecnologias: React, TypeScript, Redux, Next.js, Testing Library.",
-        "order": 12
+        "order": 13
       },
       {
         "id": "experience-help-lightning",
@@ -598,7 +626,7 @@
         "level": 3,
         "markdown": "Desenvolvi soluções de frontend para uma plataforma corporativa de realidade aumentada que viabiliza assistência remota e suporte técnico em tempo real.\n\n#### Responsabilidades e contribuições\n\n- Implementei funcionalidades de frontend para apoiar fluxos de assistência remota e a usabilidade da aplicação corporativa.\n- Refatorei e otimizei componentes existentes, com foco no desempenho da aplicação, na manutenibilidade e na qualidade do código.\n- Orientei desenvolvedores juniores, oferecendo direcionamento técnico e apoiando seu desenvolvimento profissional.\n- Realizei revisões de código para promover padrões de codificação consistentes e uma arquitetura de frontend de fácil manutenção.\n- Colaborei com designers, engenheiros de backend e gerentes de produto em um ambiente ágil com Scrum.\n\n**Tecnologias:** React, Redux, TypeScript, APIs REST, SCSS.",
         "plainText": "Desenvolvi soluções de frontend para uma plataforma corporativa de realidade aumentada que viabiliza assistência remota e suporte técnico em tempo real.\nResponsabilidades e contribuições\nImplementei funcionalidades de frontend para apoiar fluxos de assistência remota e a usabilidade da aplicação corporativa.\nRefatorei e otimizei componentes existentes, com foco no desempenho da aplicação, na manutenibilidade e na qualidade do código.\nOrientei desenvolvedores juniores, oferecendo direcionamento técnico e apoiando seu desenvolvimento profissional.\nRealizei revisões de código para promover padrões de codificação consistentes e uma arquitetura de frontend de fácil manutenção.\nColaborei com designers, engenheiros de backend e gerentes de produto em um ambiente ágil com Scrum.\nTecnologias: React, Redux, TypeScript, APIs REST, SCSS.",
-        "order": 13
+        "order": 14
       },
       {
         "id": "experience-avatria",
@@ -606,7 +634,7 @@
         "level": 3,
         "markdown": "Atuei no desenvolvimento de frontend para o e-commerce da Discount Tire, uma grande varejista de pneus dos Estados Unidos.\n\n#### Responsabilidades e contribuições\n\n- Desenvolvi funcionalidades de e-commerce voltadas ao cliente, incluindo Accessories e Staggered Wheels.\n- Contribuí para melhorias na apresentação dos produtos e na experiência de compra online.\n- Trabalhei no desempenho, na confiabilidade e na manutenibilidade do frontend em um ambiente de e-commerce de alto tráfego.\n\n**Tecnologias:** React, Redux, JavaScript, APIs REST.",
         "plainText": "Atuei no desenvolvimento de frontend para o e-commerce da Discount Tire, uma grande varejista de pneus dos Estados Unidos.\nResponsabilidades e contribuições\nDesenvolvi funcionalidades de e-commerce voltadas ao cliente, incluindo Accessories e Staggered Wheels.\nContribuí para melhorias na apresentação dos produtos e na experiência de compra online.\nTrabalhei no desempenho, na confiabilidade e na manutenibilidade do frontend em um ambiente de e-commerce de alto tráfego.\nTecnologias: React, Redux, JavaScript, APIs REST.",
-        "order": 14
+        "order": 15
       },
       {
         "id": "experience-rsp-technology-do-brasil",
@@ -614,7 +642,7 @@
         "level": 3,
         "markdown": "#### S2 System — Arquiteto e desenvolvedor líder\n\n- Projetei e desenvolvi uma plataforma corporativa para monitoramento e diagnóstico de equipamentos de postos de combustíveis.\n- Liderei a arquitetura do sistema, a seleção de tecnologias e o projeto de serviços.\n- Desenvolvi interfaces responsivas de frontend utilizando React, Redux e Material UI.\n- Desenvolvi serviços de backend utilizando Node.js, Express, Socket.io e MongoDB.\n- Projetei procedimentos armazenados no SQL Server e implementei lógica de negócio complexa.\n- Entreguei sistemas empresariais adotados por clientes corporativos.",
         "plainText": "S2 System — Arquiteto e desenvolvedor líder\nProjetei e desenvolvi uma plataforma corporativa para monitoramento e diagnóstico de equipamentos de postos de combustíveis.\nLiderei a arquitetura do sistema, a seleção de tecnologias e o projeto de serviços.\nDesenvolvi interfaces responsivas de frontend utilizando React, Redux e Material UI.\nDesenvolvi serviços de backend utilizando Node.js, Express, Socket.io e MongoDB.\nProjetei procedimentos armazenados no SQL Server e implementei lógica de negócio complexa.\nEntreguei sistemas empresariais adotados por clientes corporativos.",
-        "order": 15
+        "order": 16
       },
       {
         "id": "languages",
@@ -622,7 +650,7 @@
         "level": 2,
         "markdown": "- Português: Proficiência nativa.\n- Inglês: Proficiência profissional.\n- Italiano: Proficiência intermediária.",
         "plainText": "Português: Proficiência nativa.\nInglês: Proficiência profissional.\nItaliano: Proficiência intermediária.",
-        "order": 16
+        "order": 17
       },
       {
         "id": "education",
@@ -630,7 +658,7 @@
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 17
+        "order": 18
       },
       {
         "id": "education-master-physics",
@@ -638,7 +666,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 18
+        "order": 19
       },
       {
         "id": "education-bachelor-physics",
@@ -646,7 +674,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 19
+        "order": 20
       }
     ],
     "experiences": [
@@ -741,13 +769,19 @@
         "title": "MuseumLens AI",
         "markdown": "Museu digital trilíngue com busca semântica, respostas com fontes e exposições personalizadas. Desenvolvido com Next.js, TypeScript, LangChain.js, OpenAI, Python e PostgreSQL/pgvector.",
         "plainText": "Museu digital trilíngue com busca semântica, respostas com fontes e exposições personalizadas. Desenvolvido com Next.js, TypeScript, LangChain.js, OpenAI, Python e PostgreSQL/pgvector."
+      },
+      {
+        "id": "projects-aerotest-lab",
+        "title": "AeroTest Lab",
+        "markdown": "Simulador de voo em tempo real em C# e .NET com telemetria UDP, controle por celular e injeção de falhas nos sensores.",
+        "plainText": "Simulador de voo em tempo real em C# e .NET com telemetria UDP, controle por celular e injeção de falhas nos sensores."
       }
     ]
   },
   "approval": {
     "reviewer": "owner",
-    "sourceHash": "a2be9f9e0735fef49aeaca5fdab5b36491077f7e11645bc79e4ba1c79bc90ad9",
-    "translationHash": "ad96f6771397155bc57374f9d6dd260e60003f1369cab6ddabc3b08354b5b33c",
-    "evidence": "Owner editorial approval for candidate f0f64fea49f4cded1b86296480b2be959c2a8b1dd77c3c391ef2c832bb1d3888"
+    "sourceHash": "284a92c949ebf3713ebd5aeea0aa200999dfc9a59068436c73a544deedc1f034",
+    "translationHash": "40e650041190a789b40a281a3e351b46393ad95dae2cc61c1b1ca60fa8801333",
+    "evidence": "Owner editorial approval for candidate bf64529751caa93f70006815230b378f33d69457710cc282624cfd536ab04cd3"
   }
 }
