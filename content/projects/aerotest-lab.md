@@ -113,11 +113,13 @@ translations:
       sourceTextHash: 24c8214ccd22dc2b1a11ffcaffe898147f839de94f496b1d1512df792b84a74b
       text: Riordino, età delle misure e jitter
     section.technical-continuity.markdown:
-      sourceTextHash: fb01582bf7a7c20e8dae60dc697c597befae28654665846ce91d8dea3bfa5e5f
+      sourceTextHash: 14e22808641d2239fd4aaf18ebd62a2a264302dd09e14a75f4f7b49c5a83dfa9
       text: |-
         Ricevere 41 e poi 43 apre una lacuna provvisoria. Un 42 coerente può colmarla senza riportare indietro la visualizzazione o azzerare l’età della misura. La lacuna diventa perdita dopo 250 ms o quando esce dalle 16 posizioni precedenti. Il confronto modulare gestisce il ritorno a zero della sequenza. La soppressione intenzionale alla fonte consuma un numero di sequenza e ha un contatore separato dalle perdite di trasporto.
 
         Solo un avanzamento valido azzera l’età. Dopo 100 ms la misura è in ritardo, a 500 ms diventa indisponibile. Il jitter è la media degli scarti assoluti tra gli intervalli di ricezione con avanzamento e i 10 ms nominali. Uno stesso aggiornamento può riunire misure di passi diversi. Contare gli aggiornamenti a schermo falserebbe la frequenza di acquisizione.
+
+        Dopo aver atteso eventuali pacchetti in ritardo, il test AT-03 comunica al ricevitore l’ultimo numero di sequenza atteso, così da permettergli di rilevare la perdita dell’ultimo pacchetto anche se non ne arrivano altri.
     section.technical-authority.title:
       sourceTextHash: 722831639ffeb50930e9c9ee73e0ce2f6c11130c705c62e1380f752fb9d904c6
       text: Chi può inviare comandi?
@@ -261,11 +263,13 @@ translations:
       sourceTextHash: 24c8214ccd22dc2b1a11ffcaffe898147f839de94f496b1d1512df792b84a74b
       text: Reordenação, idade das leituras e jitter
     section.technical-continuity.markdown:
-      sourceTextHash: fb01582bf7a7c20e8dae60dc697c597befae28654665846ce91d8dea3bfa5e5f
+      sourceTextHash: 14e22808641d2239fd4aaf18ebd62a2a264302dd09e14a75f4f7b49c5a83dfa9
       text: |-
         Receber 41 e depois 43 abre uma lacuna provisória. Um 42 coerente pode preenchê-la sem fazer o painel retroceder nem zerar a idade da leitura. A lacuna vira perda após 250 ms ou quando sai das 16 posições anteriores. A comparação modular trata a volta da sequência a zero. A supressão intencional na origem consome um número de sequência e tem contador próprio, separado das perdas de transporte.
 
         Só um avanço válido zera a idade. Após 100 ms a leitura está atrasada e aos 500 ms fica indisponível. O jitter é a média dos desvios absolutos dos intervalos entre recepções que avançam a sequência em relação aos 10 ms nominais. Um quadro pode reunir leituras de passos diferentes. Contar atualizações da tela distorceria a taxa de aquisição.
+
+        Após aguardar possíveis atrasos, o teste AT-03 informa ao receptor o último número de sequência esperado para que ele possa detectar a perda do último pacote mesmo que nenhum outro chegue depois.
     section.technical-authority.title:
       sourceTextHash: 722831639ffeb50930e9c9ee73e0ce2f6c11130c705c62e1380f752fb9d904c6
       text: Quem pode enviar comandos?
@@ -389,6 +393,8 @@ After checking the envelope and session, the receiver rejects future timestamps,
 Receiving 41 then 43 opens a provisional gap. A consistent 42 can close it without rolling the display back or refreshing its age. A gap becomes a loss after 250 ms or when it falls outside the preceding 16 positions. Modular sequence comparisons handle wraparound. Intentional source suppression consumes a sequence number and has its own counter, distinct from transport loss.
 
 Only a valid advance resets age. After 100 ms the reading is delayed, and at 500 ms it becomes unavailable. Jitter averages the absolute difference between consecutive advancing reception intervals and the nominal 10 ms. A display frame combines the latest readings, which may come from different steps. Counting screen updates would misrepresent acquisition rates.
+
+After allowing for late arrivals, the AT-03 test gives the receiver the final expected sequence number so it can detect a missing last packet even if no later packet arrives.
 
 ## Who can issue a command? {#technical-authority}
 
