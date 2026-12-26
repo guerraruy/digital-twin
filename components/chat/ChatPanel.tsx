@@ -14,12 +14,16 @@ import type { ChatResponse } from "../../lib/rag/answer-schema";
 import {
   consumeChatStream,
   formatAnswerCitations,
+  recentConversation,
 } from "../../lib/chat/client";
 import Icon from "../Icon";
 import ChatSuggestions from "./ChatSuggestions";
 import type en from "../../messages/en-US.json";
 
-export type ChatLabels = typeof en.Chat;
+export type ChatLabels = Omit<
+  typeof en.Chat,
+  "privacyProvidersOpenAI" | "networkLlmDetailOpenAI"
+>;
 export type CitationTitles = Readonly<
   Record<string, { title: string; lang: Locale }>
 >;
@@ -89,16 +93,8 @@ export default function ChatPanel({
     setState("processing");
     setPending(message);
     input.current?.focus();
-    // Keep only whole, short exchanges within the existing 800-char/message,
-    // 12-message and 16 KiB request bounds. Never persist visitor text.
-    const conversation = turns.slice(-2).flatMap((turn) =>
-      turn.response.answer.length <= 800
-        ? [
-            { role: "user" as const, text: turn.question },
-            { role: "assistant" as const, text: turn.response.answer },
-          ]
-        : [],
-    );
+    // Drop whole exchanges to fit the request. The transcript stays in memory.
+    const conversation = recentConversation(turns, message);
     let body = JSON.stringify({ message, locale, conversation });
     while (
       new TextEncoder().encode(body).length > 16384 &&
@@ -285,9 +281,7 @@ export default function ChatPanel({
                     })}
                   </ol>
                 </>
-              ) : (
-                <p className="chat-guidance">{labels.noAnswer}</p>
-              )}
+              ) : null}
             </div>
           </article>
         ))}

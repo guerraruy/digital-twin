@@ -2,12 +2,14 @@ import { describe, expect, it, vi } from "vitest";
 import {
   consumeChatStream,
   formatAnswerCitations,
+  recentConversation,
   validatePublicResponse,
 } from "../../lib/chat/client";
 import { encodeChatEvent } from "../../lib/chat/events";
 import { createChatPost } from "../../lib/chat/transport";
 import { BoundaryError } from "../../lib/security/rate-limit";
 import type { ChatResponse } from "../../lib/rag/answer-schema";
+import { privateContactRefusal } from "../../lib/chat/refusals";
 import projectProductionReplies from "../fixtures/chat/project-production-replies.json";
 
 const id = "00000000-0000-4000-8000-000000000015";
@@ -31,6 +33,34 @@ const answer: ChatResponse = {
     },
   ],
 };
+it("keeps the most recent bounded exchanges and omits uncited private turns", () => {
+  const normal = { question: "How do mobile sensors work?", response: answer };
+  const privateTurn = {
+    question: "Synthetic private phone question",
+    response: {
+      ...answer,
+      answer: privateContactRefusal["en-US"],
+      citations: [],
+    },
+  };
+  const next = "How about phone orientation?";
+  expect(
+    recentConversation(
+      [{ ...normal, question: "Older turn" }, normal, privateTurn],
+      next,
+    ),
+  ).toEqual([
+    { role: "user", text: normal.question },
+    { role: "assistant", text: answer.answer },
+  ]);
+  expect(recentConversation([normal, normal], next)).toHaveLength(4);
+  expect(
+    recentConversation(
+      [{ ...normal, response: { ...answer, answer: "x".repeat(801) } }],
+      next,
+    ),
+  ).toEqual([]);
+});
 const status = 'event: status\ndata: {"status":"processing"}\n\n';
 const terminal = new TextDecoder().decode(
   encodeChatEvent({ event: "response", data: answer }),

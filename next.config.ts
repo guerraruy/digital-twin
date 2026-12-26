@@ -1,3 +1,4 @@
+import { configuredProvider } from "./lib/ai/chat-profile.ts";
 import type { NextConfig } from "next";
 import { currentDownloadManifest, pdfHeaders } from "./lib/cv/pdf-download.ts";
 import createNextIntlPlugin from "next-intl/plugin";
@@ -53,6 +54,7 @@ export default async function configureNext() {
       ],
     },
     env: {
+      STATIC_CHAT_PROVIDER: configuredProvider(process.env),
       STATIC_PUBLIC_COURSE_SLUGS: JSON.stringify(slugs),
       STATIC_PUBLIC_PROJECT_SLUGS: JSON.stringify(projectSlugs),
     },

@@ -27,6 +27,7 @@ import technical_publication as technical
 from hosted_release import VerificationError, require
 
 stage = hosted.stage
+profiles = stage.profiles
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = "publication-review.json"
 DECISION = "decision.json"
@@ -36,7 +37,7 @@ PUBLICATION_CODE = (
     "scripts/publication-candidate.ts",
     "scripts/release-editorial.ts", "scripts/stage-mvp-release.py", "scripts/hosted_release.py",
     "scripts/protected-release-control.py", "scripts/cv-review/snapshot.ts", "scripts/project-review/snapshot.ts", "scripts/project-review.ts", ".github/workflows/validate.yml",
-    "scripts/technical_publication.py", "scripts/pdf-render-impact.mjs", "scripts/validate-ci.sh",
+    "scripts/release_chat.py", "scripts/technical_publication.py", "scripts/pdf-render-impact.mjs", "scripts/validate-ci.sh",
 )
 
 
@@ -70,12 +71,19 @@ def digest(data):
 
 def review_binding(report, report_sha, decisions):
     suffix = " | publication-review-sha256:" + report_sha
-    for name in technical.APPROVALS if report.get("technical") else stage.APPROVALS:
+    names = technical.approvals(report.get("chatProfile")) if report.get("technical") else stage.APPROVALS
+    for name in names:
         record = decisions.get(name)
         require(record and record.get("candidateId") == report["candidate"]
                 and record.get("evidence", "").endswith(suffix)
                 and record["evidence"].removesuffix(suffix).strip(),
-                "The exact candidate and workload handoff require both owner decision records")
+                "The exact handoff requires all owner decisions including any provider privacy review")
+    if "privacyReview" in names:
+        reference = decisions["privacyReview"]["evidence"].removesuffix(suffix)
+        prefix = "privacy-reviewed-by-owner | "
+        require(reference.startswith(prefix) and reference.removeprefix(prefix).strip()
+                and all(decisions[k]["evidence"] != decisions["privacyReview"]["evidence"] for k in technical.APPROVALS),
+                "Record the explicit human provider privacy review separately")
 
 
 def selection_paths(selection):
@@ -171,7 +179,7 @@ class Publication:
                 "The retained deployment is not the verified current production target")
         return observed
 
-    def estimate(self, *, allow_fingerprint_transition=False, technical_only=False):
+    def estimate(self, *, allow_fingerprint_transition=False, technical_only=False, chat_profile=None):
         require(not (self.review / REPORT).exists(), "Reuse the existing review handoff for this candidate")
         self.verify_local_code()
         hosted.readiness()
@@ -180,8 +188,14 @@ class Publication:
         prior, prior_hash = admission.private_json(self.previous_archive / "release.json")
         previous = admission.private_json(self.previous_archive / "staging.json")[0]["deployment_id"]
         observation = self.inspect_routing(base, previous)
+        require(not chat_profile or technical_only, "Provider changes require a technical review")
+        policies = json.loads(node(ROOT, "release-editorial.ts", "technical"))
+        profile = profiles.plan(prior, prior_hash, policies, chat_profile)
+        profiles.verify_receipt(prior, prior.get("chatProfile"))
+        require(profile["provider"] in observation["credential_profiles"],
+                "The target provider lacks a verified sensitive Production setting")
         if technical_only:
-            self.estimate_technical(base, prior, prior_hash, previous, observation)
+            self.estimate_technical(base, prior, prior_hash, previous, observation, profile)
             return
         candidate, candidate_hash = admission.private_json(self.review / "candidate.json")
         require(not any(admission.private_json(self.review / DECISION)[0].values()),
@@ -230,7 +244,7 @@ class Publication:
                       selection=selection, binding=plan.binding.model_dump(), bounds=bounds,
                       workload=plan.workload.summary, previous=previous, previous_receipt_sha256=prior_hash,
                       previous_archive=str(self.previous_archive),
-                      chat=prior["chat"], target_receipt_sha256=self.receipt_hash, code=self.code,
+                      chat=prior["chat"], chatProfile=profile, target_receipt_sha256=self.receipt_hash, code=self.code,
                       publication_code=self.publication_code,
                       provider=provider, routing=observation)
         save(self.review / REPORT, report)
@@ -253,11 +267,11 @@ class Publication:
         print(f"All three PDF identities bound. Prior eligible deployment {previous}. Chat stays {prior['chat']}.")
         print("Cutover uses protected Actions with exact-target read-back and conditional auto-assignment repair.")
 
-    def estimate_technical(self, base, prior, prior_hash, previous, observation):
+    def estimate_technical(self, base, prior, prior_hash, previous, observation, profile):
         require(not any((self.review / name).exists() for name in (DECISION, "candidate.json")),
                 "Use a fresh private workspace for a technical review")
         self.prepare_checkout(base)
-        candidate = technical.make_candidate(self.checkout, base, prior["revision"], prior["chat"])
+        candidate = technical.make_candidate(self.checkout, base, prior["revision"], prior["chat"], profile)
         approved = candidate["content"]
         require(node(self.checkout, "pdf-render-impact.mjs", prior["revision"], base).strip() == b"reuse",
                 "The technical change requires print review and cannot reuse the approved PDFs")
@@ -266,8 +280,8 @@ class Publication:
         require(approved["corpusManifestSha256"] == prior["corpus_manifest_sha256"]
                 and approved["pdfManifestSha256"] == prior["pdf_manifest_sha256"]
                 and pdfs["pdfFingerprints"] == prior["pdf_input_fingerprints"]
-                and pdfs["pricing"] == prior["pricing"]
-                and stage.runtime_settings(local_release, space, self.receipt.origin, prior["chat"]) == prior["runtime"]
+                and profiles.plan(prior, prior_hash, pdfs, profile["provider"]) == profile
+                and stage.runtime_settings(local_release, space, self.receipt.origin, prior["chat"], profile["previousProvider"]) == prior["runtime"]
                 and node(self.checkout, "release-pdfs.ts").strip() == b"reuse",
                 "The technical review differs from the deployed corpus, chat configuration or approved PDFs")
         with self.store(self.verify_local_code) as store:
@@ -279,8 +293,8 @@ class Publication:
         workload = dict(requests=0, input_tokens=0, maximum_billable_tokens=0,
                         reusable_vectors=release.manifest.counts.chunks, recompute_vectors=0)
         save(self.review / "candidate.json", candidate)
-        save(self.review / DECISION, dict.fromkeys(technical.APPROVALS))
-        report = dict(version=1, technical=True, prepared_at=now().isoformat(), base=base,
+        save(self.review / DECISION, dict.fromkeys(technical.approvals(profile)))
+        report = dict(version=1, technical=True, chatProfile=profile, prepared_at=now().isoformat(), base=base,
                       candidate=candidate["id"], candidate_sha256=stage.sha(self.review / "candidate.json"),
                       checkout=self.checkout.name, previous=previous, previous_archive=str(self.previous_archive),
                       previous_receipt_sha256=prior_hash, chat=prior["chat"], routing=observation,
@@ -291,6 +305,8 @@ class Publication:
                       workload=workload, bounds=workload_bounds(workload), provider=None,
                       target_receipt_sha256=self.receipt_hash, code=self.code, publication_code=self.publication_code)
         save(self.review / REPORT, report)
+        print(f"Chat profile {profile['previousProvider']} to {profile['provider']}. "
+              "A change requires explicit owner privacy review for this handoff.")
         print(f"Technical candidate {candidate['id']}  |  Publication review {stage.sha(self.review / REPORT)}")
         print(f"Revision {base}  |  Corpus {release.release_id}  |  {workload['reusable_vectors']} existing vectors")
         print(f"Maximum 0 Voyage requests, 0 tokens, US$0.00. All three PDFs verified. Chat stays {prior['chat']}.")
@@ -299,13 +315,17 @@ class Publication:
         candidate, _ = admission.private_json(self.review / "candidate.json")
         prior, prior_hash = admission.private_json(self.previous_archive / "release.json")
         require(prior_hash == report["previous_receipt_sha256"], "The retained recovery release changed")
-        current = technical.make_candidate(self.checkout, report["base"], prior["revision"], prior["chat"])
+        profile = report["chatProfile"]
+        policies = json.loads(node(self.checkout, "release-editorial.ts", "technical"))
+        require(profiles.plan(prior, prior_hash, policies, profile["provider"]) == profile,
+                "The reviewed provider configuration changed")
+        current = technical.make_candidate(self.checkout, report["base"], prior["revision"], prior["chat"], profile)
         require(candidate == current and candidate["id"] == report["candidate"]
                 and not report["bounds"]["max_requests"] and not report["bounds"]["max_cost_nanodollars"],
                 "The technical handoff changed or includes indexing work")
         return {"version": 2, "candidate": candidate, "editorial": technical.editorial_for(self.checkout, report["base"]),
                 **{name: {"candidateId": candidate["id"], "sha256": content_hash(decisions[name])}
-                   for name in technical.APPROVALS}}
+                   for name in technical.approvals(profile)}}
 
     def admit(self, report, report_sha, decision_sha, prepared, guard):
         access_file = self.review / "admission.json"
@@ -360,6 +380,8 @@ class Publication:
                 try:
                     os.chdir(self.checkout)
                     publication = stage.export_publication(self.review, ready_path)
+                    profiles.validate(report["chatProfile"])
+                    publication["chatProfile"] = report["chatProfile"]
                 finally:
                     os.chdir(old_cwd)
             else:
@@ -493,6 +515,8 @@ class Publication:
             hosted.artifact(run, "prebuilt", hosted.ARCHIVE_FILES, self.archive)
             self.checkpoint(downloaded=True)
         receipt, _ = admission.private_json(self.archive / "release.json")
+        if "chatProfile" in report:
+            profiles.verify_receipt(receipt, report["chatProfile"])
         require(receipt["revision"] == revision and receipt["candidate_id"] == report["candidate"]
                 and receipt["previous_deployment_id"] == report["previous"] and receipt["chat"] == report["chat"]
                 and receipt["release_id"] == report["binding"]["release_id"]
@@ -696,12 +720,14 @@ def main():
     parser.add_argument("review_directory", type=Path)
     parser.add_argument("--profile", required=True, type=Path)
     parser.add_argument("--previous-archive", type=Path)
+    parser.add_argument("--chat-profile", choices=tuple(profiles.MODELS), help="Technical review only. Default retains the deployed profile.")
     parser.add_argument("--technical", action="store_true", help="Review the exact protected main revision without editorial or indexing work")
     parser.add_argument("--allow-fingerprint-transition", action="store_true",
                         help="Include an incompatible baseline and bounded reindex in the review")
     parser.add_argument("--paced-voyage", action="store_true",
                         help="Compatibility alias; Voyage requests are paced by default")
     args = parser.parse_args()
+    require(not args.chat_profile or args.technical, "Only technical review can select the provider")
     require(args.mode == "review" or not (args.allow_fingerprint_transition or args.paced_voyage or args.technical),
             "The reviewed workload determines publication scope")
     require(not args.technical or not (args.allow_fingerprint_transition or args.paced_voyage),
@@ -725,7 +751,7 @@ def main():
         publication = Publication(args.review_directory, args.profile, previous)
         if args.mode == "review":
             publication.estimate(allow_fingerprint_transition=args.allow_fingerprint_transition,
-                                 technical_only=args.technical)
+                                 technical_only=args.technical, chat_profile=args.chat_profile)
         else:
             publication.publish()
 

@@ -72,7 +72,7 @@ def handoff(fixture_root, monkeypatch, coordinator):
     write(coordinator.RELEASE_PATH, release.model_dump(exclude_unset=True))
     fingerprints = {locale: "9"*64 for locale in LOCALES}
     monkeypatch.setattr(coordinator, "node_editorial", lambda *_: {
-        "pdfFingerprints": fingerprints, "pricing": {"validUntil": 1900000000000},
+        "pdfFingerprints": fingerprints, "pricing": {"version": "gemini-3.5-flash-lite-fixture", "validUntil": 1900000000000},
     })
     for name, value in {
         "GITHUB_SHA": REVISION, "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "workflow_dispatch",
@@ -100,10 +100,15 @@ def prebuilt(coordinator, release, fingerprints):
     write(output / "config.json", {"version": 3})
     write(output / "builds.json", {"target": "production"})
     write(Path(".next/BUILD_ID"), b"fixture-build")
+    for folder in (Path(".next"), output / "functions/api/chat.func/.next"):
+        write(folder / "required-server-files.json", {"config": {"env": {"STATIC_CHAT_PROVIDER": "gemini"}}})
     documents = release.manifest.documents
     paths = [coordinator.RELEASE_PATH, Path("content/sources.yaml"), *(Path(d.source.path) for d in documents)]
     pdfs = {}
     for locale, fingerprint in fingerprints.items():
+        home = b'<section id="chat-privacy"><a href="https://ai.google.dev/gemini-api/terms">Google Gemini</a></section>'
+        write(Path(f".next/server/app/{locale}.html"), home)
+        write(output / f"functions/{locale}.prerender-fallback.html", home)
         bundle = Path(f"content/generated/cv.{locale}.json")
         write(bundle, {})
         paths.append(bundle)
@@ -431,3 +436,72 @@ def test_hosted_connector_rejects_non_session_endpoint(host):
             login="digital_twin_fixture", ca_sha256="a"*64, server_version_num="170011",
             vector_version="0.8.7", session_pooler_host=host,
         )
+
+
+@pytest.mark.parametrize("provider", ["gemini", "openai"])
+def test_profile_build_and_packaged_identity(coordinator, provider, tmp_path, monkeypatch):
+    profiles = coordinator.profiles
+    monkeypatch.chdir(tmp_path)
+    other = "openai" if provider == "gemini" else "gemini"
+    price = {"version": profiles.MODELS[provider] + "-fixture"}
+    profile = dict(previousProvider=other, provider=provider, previousReceipt="d"*64,
+                   pricingSha256=content_hash(price))
+    release = SimpleNamespace(release_id="a"*64, manifest=SimpleNamespace(embedding_fingerprint="e"*64))
+    runtime = coordinator.runtime_settings(release, SimpleNamespace(model_dump=lambda: {}), ORIGIN, "enabled", provider)
+    receipt = dict(chat="enabled", candidate_id="b"*64, runtime=runtime, pricing=price, chatProfile=profile,
+                   privacyReview=dict(candidateId="b"*64, sha256="c"*64))
+    assert profiles.verify_receipt(receipt, profile) == provider
+    assert runtime["CHAT_LIMITER_NAMESPACE"] == "digital-twin-production" and runtime["CHAT_LIMITER_EPOCH"] == "v1"
+    assert not set(profiles.CREDENTIAL.values()) & runtime.keys()
+    for key in ("LLM_PROVIDER", "LLM_CHAT_MODEL", "LLM_SERVICE_TIER", "CHAT_PRIVACY_REVIEWED_PROVIDER"):
+        with pytest.raises(coordinator.VerificationError):
+            profiles.verify_receipt({**receipt, "runtime": {**runtime, key: "unexpected"}}, profile)
+    for change in ({"pricing": {**price, "validUntil": 0}}, {"privacyReview": {}}):
+        with pytest.raises(coordinator.VerificationError):
+            profiles.verify_receipt({**receipt, **change}, profile)
+    assert profiles.verify_previous(receipt, {"releaseChat": other, "releaseReceipt": "d"*64}) == other
+    output = Path(coordinator.OUTPUT)
+    packed = output / "functions/api/chat.func/.next/required-server-files.json"
+    cfg = {"config": {"env": {"STATIC_CHAT_PROVIDER": provider}}}
+    for path in (Path(".next/required-server-files.json"), packed):
+        write(path, cfg)
+    for locale in LOCALES:
+        html = f'<section id="chat-privacy"><a href="{profiles.LINKS[provider]}">Policy</a></section>'
+        write(Path(f".next/server/app/{locale}.html"), html.encode())
+        page = output / f"functions/{locale}.prerender-fallback.html"
+        write(page, html.encode())
+    profiles.verify_build(receipt, output)
+    for bad in ({"STATIC_CHAT_PROVIDER": other}, {"STATIC_CHAT_PROVIDER": provider, "NEXT_PUBLIC_GEMINI_API_KEY": "fixture"}):
+        write(packed, {"config": {"env": bad}})
+        with pytest.raises(coordinator.VerificationError):
+            profiles.verify_build(receipt, output)
+    write(packed, cfg)
+    write(page, html.replace(profiles.LINKS[provider], profiles.LINKS[other]).encode())
+    with pytest.raises(coordinator.VerificationError):
+        profiles.verify_build(receipt, output)
+
+
+@pytest.mark.parametrize("provider", ["openai", "gemini"])
+def test_selected_and_rollback_credentials(coordinator, monkeypatch, provider):
+    profiles = coordinator.profiles
+    settings = {k: "fixture" for k in ("SITE_URL", "SUPABASE_URL", "CHAT_LIMITER_NAMESPACE", "CHAT_LIMITER_EPOCH")}
+    receipt = {"runtime": {**settings, **profiles.settings(provider)}}
+    secrets = ["SUPABASE_PUBLISHABLE_KEY", "SUPABASE_RUNTIME_TOKEN", "VOYAGE_API_KEY", "UPSTASH_REDIS_REST_URL",
+               "UPSTASH_REDIS_REST_TOKEN", "CHAT_IDENTITY_SECRET", profiles.CREDENTIAL[provider]]
+    def lookup(path):
+        if path == "/project/env":
+            return {"envs": [{"key": k, "type": "sensitive" if k in secrets else "plain",
+                              "target": ["production"], "id": k} for k in [*settings, *secrets]]}
+        return {"value": settings[path.split("/")[-1]]}
+    monkeypatch.setattr(coordinator, "vercel", lookup)
+    coordinator.check_runtime("/project", receipt)
+    with pytest.raises(coordinator.VerificationError):
+        coordinator.check_runtime("/project", receipt, providers=set(profiles.MODELS))
+    secrets.pop()
+    with pytest.raises(coordinator.VerificationError):
+        coordinator.check_runtime("/project", receipt)
+    secrets.extend(profiles.CREDENTIAL.values())
+    coordinator.check_runtime("/project", receipt, providers=set(profiles.MODELS))
+    secrets.append("LLM_SERVICE_TIER")
+    with pytest.raises(coordinator.VerificationError):
+        coordinator.check_runtime("/project", receipt)

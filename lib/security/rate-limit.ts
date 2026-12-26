@@ -111,7 +111,7 @@ export interface UsageLimiter {
     settlement?: UsageSettlement,
   ): Promise<void>;
 }
-/** Only complete, validated Gemini AND Voyage usage permits a refund. */
+/** Only complete, validated generator AND Voyage usage permits a refund. */
 export type UsageSettlement = { costMicrousd: number; pricingVersion: string };
 
 /** Explicit development-only fallback. No module singleton or production fallback. */

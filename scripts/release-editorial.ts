@@ -12,7 +12,7 @@ import { z } from "zod";
 import { canonicalJson } from "../lib/cv/normalize.ts";
 import { currentPdfBundles } from "../lib/cv/pdf-current.ts";
 import { pdfInputHash } from "../lib/cv/pdf.ts";
-import { mvpPricing } from "../lib/security/pricing-policy.ts";
+import { mvpPricing, terraPricing } from "../lib/security/pricing-policy.ts";
 import { byteHash, validateDecisions } from "./cv-review/candidate.ts";
 import { verifyReviewPdfs } from "./cv-review/pdfs.ts";
 import {
@@ -133,6 +133,7 @@ async function main() {
     return {
       pdfFingerprints: fingerprints(await currentPdfBundles(process.cwd())),
       pricing: mvpPricing,
+      terraPricing,
     };
   if (!path || extra.length)
     throw new Error("Expected an editorial input path.");
@@ -183,6 +184,7 @@ async function main() {
   return {
     pdfFingerprints: await verifyCandidate(candidate),
     pricing: mvpPricing,
+    terraPricing,
   };
 }
 

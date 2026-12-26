@@ -12,7 +12,8 @@ import {
   type GeminiHttpFailureObserver,
 } from "./gemini-diagnostics";
 
-export const GEMINI_MODEL = "gemini-3.5-flash-lite";
+import { geminiModel } from "./chat-profile";
+export const GEMINI_MODEL = geminiModel;
 export const GEMINI_MAX_COUNTED_INPUT_TOKENS = 4096;
 const configSchema = z.strictObject({
   model: z.literal(GEMINI_MODEL).default(GEMINI_MODEL),
@@ -417,7 +418,8 @@ export function createGeminiProvider(
                 usage &&
                 Object.keys(next).some(
                   (key) =>
-                    next[key as keyof LLMUsage] < usage![key as keyof LLMUsage],
+                    next[key as keyof typeof next] <
+                    usage![key as keyof typeof next],
                 )
               )
                 throw new LLMError("malformed_response", usage);

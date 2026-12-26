@@ -1,6 +1,33 @@
 import { z } from "./browser-schema";
 import { chatResponseSchema, type ChatResponse } from "../rag/answer-schema";
 import type { Locale } from "../../i18n/routing";
+import { isContactRetry, privateContactRefusal } from "./refusals";
+
+/** The visible transcript stays local. Never replay a refused question.
+ * For an immediate indirect retry, only the fixed server reply supplies
+ * context. The server screens history independently before provider use. */
+export function recentConversation(
+  turns: readonly { question: string; response: ChatResponse }[],
+  message: string,
+) {
+  const last = turns.at(-1)?.response;
+  if (
+    last &&
+    last.answer === privateContactRefusal[last.locale] &&
+    isContactRetry(message)
+  )
+    return [
+      { role: "assistant" as const, text: privateContactRefusal[last.locale] },
+    ];
+  return turns.slice(-2).flatMap(({ question, response }) =>
+    response.citations.length && response.answer.length <= 800
+      ? [
+          { role: "user" as const, text: question },
+          { role: "assistant" as const, text: response.answer },
+        ]
+      : [],
+  );
+}
 
 const failureSchema = z.strictObject({
   message: z.string().min(1).max(1000),

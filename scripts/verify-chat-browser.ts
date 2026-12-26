@@ -367,9 +367,11 @@ try {
   await ask("Synthetic unsupported question");
   await waitStatus(labels.complete);
   assert.equal(await page.locator(".chat-turn a").count(), 0);
-  assert.ok(
-    (await page.locator(".chat-turn").innerText()).includes(labels.noAnswer),
+  assert.equal(
+    await page.locator(".chat-answer-bubble .chat-text").innerText(),
+    "Synthetic unsupported question refusal",
   );
+  assert.equal(await page.locator(".chat-turn .chat-guidance").count(), 0);
   record("Unsupported response remains visible with no fabricated sources");
   for (const failure of [
     "network",

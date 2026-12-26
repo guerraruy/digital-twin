@@ -373,3 +373,41 @@ describe("shared approved print routes", () => {
     ).rejects.toThrow("No public approved");
   });
 });
+
+import { chatPresentation } from "../../components/portfolio/Portfolio";
+describe("RAG-06 built chat disclosures", () => {
+  for (const locale of locales) {
+    it.each(["gemini", "openai"])(
+      "%s matches the " + locale + " privacy notice, link and network detail",
+      async (name) => {
+        vi.stubEnv("STATIC_CHAT_PROVIDER", name);
+        try {
+          const chat = { "en-US": en, "pt-BR": pt, "it-IT": itMessages }[locale]
+            .Chat;
+          const { chatLabels, provider } = chatPresentation(chat);
+          const expected = name === "gemini" ? "Gemini" : "OpenAI",
+            other = name === "gemini" ? "OpenAI" : "Gemini";
+          expect(chatLabels.networkLlmDetail).toContain(expected);
+          expect(chatLabels.privacyProviders).toContain(expected);
+          expect(JSON.stringify(chatLabels)).not.toContain(other);
+          expect(provider.name).toContain(expected);
+          expect(provider.href).toContain(
+            name === "gemini" ? "ai.google.dev/" : "openai.com/",
+          );
+          const html = renderToStaticMarkup(
+            await HomePage({ params: Promise.resolve({ locale }) }),
+          );
+          const privacy = html
+            .split('id="chat-privacy"')[1]
+            .split("</section>")[0];
+          expect(privacy).toContain('href="' + provider.href + '"');
+          expect(privacy).toContain("Voyage AI");
+          expect(privacy).toContain(expected);
+          expect(privacy).not.toContain(other);
+        } finally {
+          vi.unstubAllEnvs();
+        }
+      },
+    );
+  }
+});

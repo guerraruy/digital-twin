@@ -9,7 +9,10 @@ export const completeUsageSchema = z
     outputTokens: count.positive(),
     thinkingTokens: count,
     totalTokens: count,
+    cache: z.strictObject({ read: count, write: count }).optional(),
   })
   .refine(
-    (u) => u.totalTokens === u.inputTokens + u.outputTokens + u.thinkingTokens,
+    (u) =>
+      (!u.cache || u.cache.read + u.cache.write <= u.inputTokens) &&
+      u.totalTokens === u.inputTokens + u.outputTokens + u.thinkingTokens,
   );

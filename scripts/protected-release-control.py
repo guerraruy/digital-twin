@@ -16,6 +16,7 @@ from knowledge.releases import ReleaseManifest
 import publication_hosted as hosted
 
 stage = hosted.stage
+profiles = stage.profiles
 # Withhold a new write close to expiry, including its response timeout.
 WRITE_MARGIN_SECONDS = 35
 PERMIT_FIELDS = {
@@ -36,7 +37,6 @@ def runtime_settings():
 def observe(deployments, *, allow_assignment_drift=False):
     base, configuration, automatic, target = stage.project_configuration(
         allow_assignment_drift=allow_assignment_drift)
-    runtime = stage.check_runtime(base, runtime_settings())
     apex = hosted.apex()
     require(target == apex, "Vercel production target and apex do not agree")
     inventory = {}
@@ -53,22 +53,26 @@ def observe(deployments, *, allow_assignment_drift=False):
         protected_hosts = {deployment["url"], *(alias for alias in aliases if alias.endswith(".vercel.app"))}
         for host in sorted(protected_hosts):
             hosted.protected(host)
+        meta = deployment.get("meta", {})
         inventory[deployment_id] = {
             **{key: deployment[key] for key in ("id", "url", "projectId", "target", "readyState")},
-            "meta": {key: deployment.get("meta", {}).get(key)
-                     for key in ("releaseRevision", "releaseReceipt", "releaseArtifact")},
+            "meta": {key: meta[key] for key in ("releaseRevision", "releaseReceipt", "releaseArtifact", "releaseChat")
+                     if key in meta},
             "aliases": sorted(aliases), "protected_hosts": sorted(protected_hosts),
         }
+    providers = {d["meta"].get("releaseChat", "gemini") for d in inventory.values()}
+    available = []
+    runtime = stage.check_runtime(base, runtime_settings(), providers=providers, available=available)
     return {"observed_at": datetime.now(timezone.utc).isoformat(), "apex": apex, "target": target,
             "supabase_url": os.environ["SUPABASE_URL"],
             "auto_assign": automatic, "configuration_sha256": content_hash([configuration, runtime]),
-            "deployments": inventory}
+            "deployments": inventory, "credential_profiles": available}
 
 
 def staged_binding(receipt, staged, observation):
     deployment = observation["deployments"][staged["deployment_id"]]
     require(deployment["url"] == staged["deployment_url"].removeprefix("https://")
-            and deployment["meta"] == {"releaseRevision": receipt["revision"],
+            and deployment["meta"] == {**profiles.metadata(receipt), "releaseRevision": receipt["revision"],
                                        "releaseReceipt": staged["receipt_sha256"],
                                        "releaseArtifact": receipt["artifact_sha256"]}
             and staged["artifact_sha256"] == receipt["artifact_sha256"]
@@ -201,10 +205,17 @@ def publication_inputs(permit, directory):
     receipt = stage.read_json(receipt_file)
     staged = stage.read_json(staging_file)
     baseline = stage.read_json(routing_file)
-    release, _ = stage.release_inputs()
+    release, space = stage.release_inputs()
     publication = stage.read_json(stage.PUBLICATION)
     _, approved_technical = stage.bind_publication(
         publication, permit["candidate"], release, permit["revision"], permit["chat"])
+    profile = profiles.selected(publication)
+    provider = profiles.verify_receipt(receipt, profile)
+    require(receipt["runtime"] == stage.runtime_settings(release, space, receipt["supabase_url"],
+                                                         permit["chat"], provider),
+            "Runtime differs from the exact selected release")
+    for name in stage.technical.approvals(profile) if approved_technical else stage.APPROVALS:
+        require(receipt[name] == publication[name], "Release decision mismatch")
     if approved_technical:
         require(receipt["technical_previous_revision"] == approved_technical["previousRevision"]
                 == permit["previous_revision"], "The technical recovery revision changed")
@@ -219,6 +230,7 @@ def publication_inputs(permit, directory):
             and receipt["supabase_url"] == os.environ["SUPABASE_URL"],
             "Cutover authority is inconsistent with the exact approved main release")
     previous = baseline["deployments"][permit["previous_deployment"]]
+    profiles.verify_previous(receipt, previous["meta"])
     require(previous["meta"]["releaseRevision"] == permit["previous_revision"],
             "The approved recovery revision differs from the previous deployment")
     pinned = hosted.github(f"/contents/{stage.RELEASE_PATH}", ref=permit["previous_revision"])

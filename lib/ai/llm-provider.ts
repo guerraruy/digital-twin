@@ -34,6 +34,7 @@ export type LLMUsage = {
   outputTokens: number;
   thinkingTokens: number;
   totalTokens: number;
+  cache?: { read: number; write: number };
 };
 export type LLMEvent =
   | { type: "text"; text: string }
@@ -43,6 +44,10 @@ export interface LLMProvider {
   /** Deltas are provisional. Only done indicates a complete provider response.
    * Consumers must still validate grounded answers/citations before publication. */
   stream(request: LLMRequest, signal?: AbortSignal): AsyncIterable<LLMEvent>;
+}
+export interface CountedProvider extends LLMProvider {
+  readonly requiresCountedInput: boolean;
+  countInput(request: LLMRequest, signal?: AbortSignal): Promise<number>;
 }
 export type LLMErrorCode =
   | "invalid_configuration"

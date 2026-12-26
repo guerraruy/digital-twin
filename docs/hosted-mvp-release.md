@@ -57,6 +57,23 @@ editorial and corpus inputs, approved PDF bytes and current chat settings.
 The review checks the retained deployment and indexes zero documents. The
 indexing ceiling is zero requests, zero tokens and US$0.00.
 
+For a separately authorized provider change only, append
+`--chat-profile openai` (Terra medium, Standard) or `--chat-profile gemini`
+(Gemini minimal) to the technical **review**. The baseline may already be
+the deployed Git SHA only when the provider changes. Omission retains the
+deployed provider. A print-affecting revision still requires the ordinary
+editorial and PDF checks before this path becomes eligible.
+
+Check [provider operations](chat-provider.md) and review the exact localized
+notices, data processing and price policy with the owner. For either switch,
+the coordinator also requires a distinct private `privacyReview` decision
+with the same candidate ID and evidence of the form
+`privacy-reviewed-by-owner | <actual owner reference> | publication-review-sha256:<review digest>`.
+Never use this marker without the owner's explicit human privacy review.
+The protected handoff carries the decision hash. The existing PR, validation,
+staging, artifact, credential, rollback and cutover checks remain mandatory.
+Editorial changes alone cannot switch providers.
+
 Bind the owner's exact approval to `technicalApproval` and
 `releaseAuthorization` in the private `decision.json` using the candidate ID
 and review digest as described below. Run the existing `publish` command with

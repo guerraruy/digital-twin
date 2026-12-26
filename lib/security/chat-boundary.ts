@@ -18,6 +18,7 @@ import {
   type UsageLimiter,
   type UsageSettlement,
 } from "./rate-limit";
+import type { terraSpending } from "./terra-spending";
 import { completeUsageSchema } from "./usage";
 import {
   localAcceptanceLimits,
@@ -51,6 +52,7 @@ export function preparedRequestBytes(prepared: PreparedRequest) {
   return Buffer.byteLength(JSON.stringify(prepared), "utf8");
 }
 export type PreparationLimits = Readonly<{
+  model?: string;
   maxRequestBytes: number;
   maxOutputTokens: number;
 }>;
@@ -67,7 +69,7 @@ export type BoundaryResult = {
  * message envelopes. A prepared request can have one smaller counted alternative.
  * requestCostMicrousd MUST cover capped embedding + prompt + output/thinking
  * and any provider overhead at approved current prices. Refund only complete,
- * validated successful Gemini and query-embedding usage.
+ * validated generation and query-embedding usage.
  */
 export function createChatBoundary<T = undefined>(options: {
   environment: "production" | "development" | "test";
@@ -77,6 +79,7 @@ export function createChatBoundary<T = undefined>(options: {
   previousIdentitySecret?: string;
   readTrustedIp?: (headers: Headers) => string;
   assertCostEnvelope?: () => void;
+  stagedCost?: ReturnType<typeof terraSpending>;
   settleCost?: (usage: LLMUsage, embeddingTokens: number) => UsageSettlement;
   maxEmbeddingTokens?: number;
   limiter?: UsageLimiter;
@@ -134,7 +137,7 @@ export function createChatBoundary<T = undefined>(options: {
         !options.countGenerationInput ||
         !options.readTrustedIp ||
         !options.assertCostEnvelope ||
-        !options.settleCost)) ||
+        (!options.settleCost && !options.stagedCost))) ||
     (options.previousIdentitySecret !== undefined &&
       options.previousIdentitySecret.length < 32) ||
     !Number.isSafeInteger(options.providerMaxOutputTokens) ||
@@ -275,6 +278,7 @@ export function createChatBoundary<T = undefined>(options: {
           reportEmbeddingUsage,
           requestId,
           {
+            model: options.provider.model,
             maxRequestBytes: config.maxRequestBytes,
             maxOutputTokens: config.maxOutputTokens,
           },
@@ -302,9 +306,20 @@ export function createChatBoundary<T = undefined>(options: {
         const validated = await bounded(() =>
           options.validateResult!(result, prepared, controller.signal),
         );
-        // No complete Gemini usage: retain reservation, including any query cost.
+        // No complete generation usage: retain reservation, including any query cost.
         return { ...result, validated };
       }
+      const billing = options.stagedCost;
+      const counts: number[] = [];
+      const knownEmbedding = () => {
+        if (
+          ambiguousEmbeddingUsage ||
+          embeddingReports !== 1 ||
+          !embeddingTokens
+        )
+          throw new BoundaryError("spending_limit");
+        return embeddingTokens;
+      };
       let countedInputTokens: number | undefined;
       if (options.countGenerationInput) {
         const ceiling = Math.min(
@@ -312,13 +327,22 @@ export function createChatBoundary<T = undefined>(options: {
           config.maxContextTokens,
         );
         const count = async (candidate: LLMRequest) => {
+          const allowance = billing?.beforeCount(
+            knownEmbedding(),
+            counts,
+            candidate,
+          );
           let total: number;
           try {
             total = await bounded(() =>
               options.countGenerationInput!(candidate, controller.signal),
             );
           } catch (error) {
-            if (error instanceof LLMError && error.code === "input_limit")
+            if (
+              !billing &&
+              error instanceof LLMError &&
+              error.code === "input_limit"
+            )
               return;
             if (error instanceof LLMError && error.code === "invalid_input")
               throw new BoundaryError("token_limit");
@@ -326,6 +350,9 @@ export function createChatBoundary<T = undefined>(options: {
           }
           if (!Number.isSafeInteger(total) || total < 1)
             throw new BoundaryError("provider_failure");
+          if (allowance !== undefined && total > allowance)
+            throw new BoundaryError("spending_limit");
+          counts.push(total);
           // Both ceilings apply to the complete counted input.
           return total <= ceiling ? total : undefined;
         };
@@ -360,6 +387,7 @@ export function createChatBoundary<T = undefined>(options: {
           countedInputTokens: countedInputTokens!,
           validated: undefined as T | undefined,
         };
+      billing?.beforeGeneration(knownEmbedding(), counts);
       readingOutput = true;
       iterator = options.provider
         .stream(request, controller.signal)
@@ -405,7 +433,9 @@ export function createChatBoundary<T = undefined>(options: {
       let settlement: UsageSettlement | undefined;
       // Returned hints are not usage evidence. Only one request-local validated
       // observer report plus a complete provider stream can authorize a refund.
-      if (
+      if (billing)
+        settlement = billing.settle(knownEmbedding(), counts, usage!);
+      else if (
         options.settleCost &&
         !ambiguousEmbeddingUsage &&
         embeddingReports === 1 &&
