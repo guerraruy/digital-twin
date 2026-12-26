@@ -2,9 +2,12 @@ import "server-only";
 import type { QueryEmbeddingProvider } from "../ai/embedding-provider";
 import { embeddingFingerprint } from "../ai/embedding-provider";
 import { createRetrievalRpc } from "../supabase/server";
-import { resolvePublicSources } from "./manifest";
+import { resolvePublicSources, type PublicSource } from "./manifest";
 import { getPublicCv } from "../cv/public";
 import { createCitationResolver } from "./citations";
+import { claimVocabulary } from "./employment-support";
+import { containsRefusal, screenConversation } from "./contact-privacy";
+import { projectCoverage, selectEvidence } from "./evidence-selection";
 import { createRetriever } from "./retriever";
 import {
   retrievalConfigSchema,
@@ -15,10 +18,9 @@ import {
 import { chatResponseSchema, type ChatResponse } from "./answer-schema";
 import { answerDraftSchema } from "./answer-draft";
 import {
-  employmentQuestion,
   answerContextBudget,
   noAnswer,
-  privateContactQuestion,
+  privateContactRefusal,
   prompt,
   answerSupportFailure,
 } from "./answer-policy";
@@ -31,6 +33,8 @@ import {
   preparedRequestBytes,
 } from "../security/chat-boundary";
 import { llmRequestSchema } from "../ai/llm-provider";
+import { terraModel } from "../ai/chat-profile";
+import { responsesBytes } from "../ai/responses-wire";
 import { serializeGeminiRequest } from "../ai/gemini-request";
 import { createProductionChatBoundary } from "../security/production";
 import { BoundaryError, ChatOutputError } from "../security/rate-limit";
@@ -69,54 +73,93 @@ function policy(options: Options) {
       limits: PreparationLimits,
     ): Promise<PreparedRequest> {
       signal.throwIfAborted();
-      const evidence = privateContactQuestion(payload.message)
-        ? []
-        : await createRetriever(config, {
-            embeddings: query,
-            rpc: options.rpc,
-          })({ question: payload.message }, signal);
-      signal.throwIfAborted();
-      // Verify every retrieved candidate before any of it reaches the provider.
-      const authorized = await resolve(
-        {
-          locale: payload.locale,
-          citations: evidence.map((row) => ({
-            chunkVersionId: row.chunk_version_id,
-            excerpt: row.metadata.chunk.body,
-          })),
-        },
-        evidence,
-      );
-      signal.throwIfAborted();
-      if (
-        authorized.errors.length ||
-        authorized.citations.length !== evidence.length
-      )
-        throw new BoundaryError("provider_failure");
-
-      const needsCv = employmentQuestion(payload.message);
-      const cvIndex = needsCv
-        ? evidence.findIndex(
-            (row) =>
-              row.evidence_kind === "employment" ||
-              row.evidence_kind === "cv_section",
-          )
-        : -1;
-      if (!evidence.length || (needsCv && cvIndex < 0)) {
+      const { blocked, conversation } = screenConversation(payload);
+      const refuse = (answer: string) => {
         const refusal: PreparedRequest = {
           request: {
             system: "No generation: safe refusal.",
-            messages: [{ role: "user", text: payload.message }],
+            messages: [{ role: "user", text: "No generation." }],
           },
           context: [],
-          answerWithoutGeneration: noAnswer[payload.locale],
+          answerWithoutGeneration: answer,
         };
         states.set(refusal, { locale: payload.locale, evidence: [] });
         return refusal;
+      };
+      if (blocked) return refuse(privateContactRefusal[payload.locale]);
+      // One question, one request-local embedding, one deadline. Both RPCs
+      // go through the same filter, release, ordering and citation checks.
+      let embedding:
+        ReturnType<QueryEmbeddingProvider["embedQuery"]> | undefined;
+      async function search(settings: RetrievalConfig) {
+        signal.throwIfAborted();
+        const retrieved = await createRetriever(settings, {
+          embeddings: {
+            fingerprint: query.fingerprint,
+            embedQuery: (text) =>
+              (embedding ??= query.embedQuery(text, signal)),
+          },
+          rpc: options.rpc,
+        })({ question: payload.message }, signal);
+        signal.throwIfAborted();
+        let catalog: readonly PublicSource[] = [];
+        const authorized = await resolve(
+          {
+            locale: payload.locale,
+            citations: retrieved.map((row) => ({
+              chunkVersionId: row.chunk_version_id,
+              excerpt: row.metadata.chunk.body,
+            })),
+          },
+          retrieved,
+          (sources) => {
+            catalog = sources;
+          },
+        );
+        signal.throwIfAborted();
+        if (
+          authorized.errors.length ||
+          authorized.citations.length !== retrieved.length
+        )
+          throw new BoundaryError("provider_failure");
+        return { retrieved, catalog };
       }
-      // A CV question must retain its highest-ranked CV evidence even if it
-      // appeared below course chunks in the semantic results.
-      if (cvIndex > 0) evidence.unshift(...evidence.splice(cvIndex, 1));
+
+      const { retrieved, catalog } = await search(config);
+      let evidence = selectEvidence(payload.message, retrieved, catalog);
+      const coverage = projectCoverage(payload.message, evidence, catalog);
+      if (coverage) {
+        const extra: RetrievedEvidence[] = [];
+        if (coverage.needsSearch && retrieved.length === config.matchCount) {
+          const scoped = await search({
+            ...config,
+            matchCount: 20,
+            filters: {
+              source_id: coverage.sourceId,
+              evidence_kind: "project_technical",
+            },
+          });
+          for (const row of scoped.retrieved) {
+            const previous = retrieved.find(
+              (r) =>
+                r.chunk_version_id === row.chunk_version_id ||
+                r.chunk_key === row.chunk_key,
+            );
+            if (
+              row.document_id !== evidence[0].document_id ||
+              (previous &&
+                (previous.chunk_version_id !== row.chunk_version_id ||
+                  previous.chunk_key !== row.chunk_key))
+            )
+              throw new BoundaryError("provider_failure");
+            if (!previous)
+              extra.push({ ...row, rankSourceId: coverage.sourceId });
+          }
+        }
+        evidence = coverage.complete(extra);
+      }
+
+      if (!evidence.length) return refuse(noAnswer[payload.locale]);
       const makeCandidate = (
         selected: RetrievedEvidence[],
         conversation: ChatPayload["conversation"],
@@ -128,14 +171,22 @@ function policy(options: Options) {
         };
         if (
           !llmRequestSchema.safeParse(request).success ||
-          preparedRequestBytes(prepared) > limits.maxRequestBytes ||
-          Buffer.byteLength(
-            serializeGeminiRequest(
-              request,
-              limits.maxOutputTokens,
-              limits.maxRequestBytes,
-            ),
-          ) > answerContextBudget.maxSerializedRequestBytes
+          preparedRequestBytes(prepared) > limits.maxRequestBytes
+        )
+          return;
+        const wireBytes =
+          limits.model === terraModel
+            ? responsesBytes(terraModel, request, limits.maxOutputTokens)
+            : Buffer.byteLength(
+                serializeGeminiRequest(
+                  request,
+                  limits.maxOutputTokens,
+                  limits.maxRequestBytes,
+                ),
+              );
+        if (
+          wireBytes > answerContextBudget.maxSerializedRequestBytes ||
+          (limits.model === terraModel && wireBytes > limits.maxRequestBytes)
         )
           return;
         states.set(prepared, { locale: payload.locale, evidence: selected });
@@ -150,11 +201,11 @@ function policy(options: Options) {
         const withoutHistory = makeCandidate(ranked, []);
         if (!withoutHistory) continue;
         const initial =
-          (payload.conversation.length
-            ? makeCandidate(ranked, payload.conversation)
+          (conversation.length
+            ? makeCandidate(ranked, conversation)
             : undefined) ?? withoutHistory;
-        // The token guard allows one smaller count. Retain the ranked prefix
-        // except for its last chunk, and keep the full current question.
+        // Both count attempts use the same priority order. Remove only
+        // the last complete chunk and history on overflow.
         const reduced =
           count > 1
             ? makeCandidate(ranked.slice(0, -1), [])
@@ -192,7 +243,8 @@ function policy(options: Options) {
           corpusReleaseId: config.releaseId,
           requestId: result.requestId,
         });
-      if (prepared.answerWithoutGeneration) return response(noAnswer[locale]);
+      if (prepared.answerWithoutGeneration)
+        return response(prepared.answerWithoutGeneration);
       let raw: unknown;
       try {
         raw = JSON.parse(result.text);
@@ -213,14 +265,16 @@ function policy(options: Options) {
       if (answer === "" && !evidenceIds.length)
         return response(noAnswer[locale]);
       if (
+        answer.trim().split(/\s+/u).length > 80 ||
         !evidenceIds.length ||
-        answer === noAnswer[locale] ||
+        containsRefusal(answer) ||
         new Set(evidenceIds).size !== evidenceIds.length
       )
         throw new ChatOutputError("structured_draft");
       const cited = evidenceIds.map((id) => evidence[Number(id.slice(1)) - 1]);
       if (cited.some((row) => !row))
         throw new ChatOutputError("structured_draft");
+      let vocabulary: ReturnType<typeof claimVocabulary> | undefined;
       const resolved = await resolve(
         {
           locale,
@@ -230,6 +284,9 @@ function policy(options: Options) {
           })),
         },
         evidence,
+        (sources) => {
+          vocabulary = claimVocabulary(sources);
+        },
       ).catch(() => {
         signal.throwIfAborted();
         throw new ChatOutputError("citation_resolution");
@@ -237,7 +294,7 @@ function policy(options: Options) {
       signal.throwIfAborted();
       if (resolved.errors.length || resolved.citations.length !== cited.length)
         throw new ChatOutputError("citation_resolution");
-      if (answerSupportFailure(answer, resolved.citations, evidence))
+      if (answerSupportFailure(answer, resolved.citations, cited, vocabulary))
         throw new ChatOutputError("evidence_support");
       return response(answer, resolved.citations);
     },

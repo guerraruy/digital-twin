@@ -150,6 +150,9 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           test -n "$VERCEL_TOKEN"
+          # The verified handoff exports only the fixed public settings via GITHUB_ENV.
+          test -n "$LLM_PROVIDER" && test -n "$LLM_CHAT_MODEL"
+          test -z "${GEMINI_API_KEY+x}" && test -z "${DIGITAL_TWIN_OPENAI_API_KEY+x}"
           mkdir .vercel
           node --input-type=module <<'JS'
           import { writeFileSync } from "node:fs";

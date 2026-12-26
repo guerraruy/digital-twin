@@ -4,12 +4,14 @@ import { getPublicCv } from "../../lib/cv/public";
 import { getPageLabels } from "../../lib/cv/page-labels";
 import { getPdfDownload } from "../../lib/cv/pdf-download";
 import { getPublicCourses } from "../../lib/courses/public";
-import type { HomeLabels } from "../../components/portfolio/Portfolio";
+import type {
+  HomeLabels,
+  HomeChatLabels,
+} from "../../components/portfolio/Portfolio";
 import { cvMetadata } from "../../lib/cv/metadata";
 import { getLocalizedProjects } from "../../lib/projects/public";
 import Portfolio from "../../components/portfolio/Portfolio";
 import { getMessages } from "next-intl/server";
-import type { ChatLabels } from "../../components/chat/ChatPanel";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -35,7 +37,7 @@ export default async function HomePage({ params }: Props) {
       cv={cv}
       locale={locale}
       labels={labels}
-      chatLabels={messages.Chat as ChatLabels}
+      chatLabels={messages.Chat as HomeChatLabels}
       home={messages.Home as HomeLabels}
       download={download}
       courses={courses}

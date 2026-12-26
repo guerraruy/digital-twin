@@ -24,6 +24,7 @@ from hosted_release import (
     verify_artifact, verify_rpc,
 )
 import technical_publication as technical
+import release_chat as profiles
 
 PUBLICATION = Path("release/publication.json")
 ARCHIVE = "prebuilt.tar.gz"
@@ -72,7 +73,11 @@ def node_editorial(mode, path=None):
 
 
 def bind_inputs(publication, candidate_id, release):
-    require(set(publication) == {"version", "candidate", *APPROVALS, "admission", "reviewed_pdf_manifest_sha256"}
+    optional = set()
+    if "chatProfile" in publication:
+        profiles.validate(publication["chatProfile"])
+        optional.add("chatProfile")
+    require(set(publication) == {"version", "candidate", *APPROVALS, "admission", "reviewed_pdf_manifest_sha256", *optional}
             and type(publication["version"]) is int and publication["version"] == 1
             and matches(DIGEST, candidate_id) and publication["candidate"]["id"] == candidate_id,
             "The publication handoff does not match the selected candidate")
@@ -172,7 +177,7 @@ def check_main(revision):
     require(ref["object"]["sha"] == revision, "Main changed after dispatch. Reconcile this release before retrying")
 
 
-def runtime_settings(release, space, origin, chat):
+def runtime_settings(release, space, origin, chat, provider="gemini"):
     require(chat in {"enabled", "disabled"}, "Select the expected production chat state")
     enabled = "true" if chat == "enabled" else "false"
     return {
@@ -185,8 +190,8 @@ def runtime_settings(release, space, origin, chat):
         "CHAT_PROXY_VERIFIED": enabled,
         "CHAT_PRIVACY_REVIEWED": enabled,
         "CHAT_DEPLOYMENT_APPROVED": enabled,
-        "LLM_PROVIDER": "gemini",
-        "LLM_CHAT_MODEL": "gemini-3.5-flash-lite",
+        **profiles.settings(provider),
+        **({"CHAT_PRIVACY_REVIEWED_PROVIDER": provider} if provider == "openai" else {}),
         "EMBEDDING_PROVIDER": "voyage",
         "EMBEDDING_MODEL": "voyage-context-4",
         "EMBEDDING_DIMENSIONS": "1024",
@@ -203,10 +208,12 @@ def select_release(args):
     publication = read_json(PUBLICATION)
     release, space = release_inputs()
     admission, approved_technical = bind_publication(publication, args.candidate, release, args.revision, args.chat)
+    profile = profiles.selected(publication)
+    provider = profiles.validate(profile, technical=bool(approved_technical)) if profile else "gemini"
     if approved_technical:
         editorial = node_editorial("technical")
         reviewed_pdf = approved_technical["pdfManifestSha256"]
-        approvals = {name: publication[name] for name in technical.APPROVALS}
+        approvals = {name: publication[name] for name in technical.approvals(profile)}
     else:
         editorial = node_editorial("verify", PUBLICATION)
         reviewed_pdf = publication["reviewed_pdf_manifest_sha256"]
@@ -229,9 +236,11 @@ def select_release(args):
         "site_url": SITE_URL, "vercel_org_id": TEAM, "vercel_project_id": PROJECT,
         "vercel_target": "production", "previous_deployment_id": args.previous_deployment,
         "chat": args.chat,
-        "pricing": editorial["pricing"],
-        "runtime": runtime_settings(release, space, admission["supabase_url"], args.chat),
+        "pricing": profiles.pricing(provider, editorial),
+        "runtime": runtime_settings(release, space, admission["supabase_url"], args.chat, provider),
+        **({"chatProfile": profile} if profile else {}),
     }
+    profiles.verify_receipt(receipt, profile)
     if approved_technical:
         receipt["technical_previous_revision"] = approved_technical["previousRevision"]
     return release, receipt
@@ -293,21 +302,26 @@ def check_previous(previous):
     return current
 
 
-def check_runtime(base, receipt):
+def check_runtime(base, receipt, *, providers=None, available=None):
     by_key = {}
     for item in vercel(base + "/env")["envs"]:
         if "production" in item.get("target", []):
             require(item["key"] not in by_key, "Ambiguous Production environment setting")
             by_key[item["key"]] = item
+    if available is not None:
+        available.extend(p for p, k in profiles.CREDENTIAL.items() if by_key.get(k, {}).get("type") == "sensitive")
+    required = providers or {receipt["runtime"]["LLM_PROVIDER"]}
+    require(required and set(required) <= profiles.MODELS.keys(), "Unknown runtime profile")
     for key in ("SUPABASE_PUBLISHABLE_KEY", "SUPABASE_RUNTIME_TOKEN", "VOYAGE_API_KEY",
-                "GEMINI_API_KEY", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN",
+                *(profiles.CREDENTIAL[p] for p in required), "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN",
                 "CHAT_IDENTITY_SECRET"):
         require(by_key.get(key, {}).get("type") == "sensitive",
                 f"Expected an inherited sensitive Production setting: {key}")
     require(not any(key in by_key for key in (
         "CHAT_PREVIOUS_IDENTITY_SECRET", "CHAT_IDENTITY_ROTATION_DRAINED", "LLM_TIMEOUT_MS",
         "LLM_MAX_INPUT_BYTES", "LLM_MAX_OUTPUT_TOKENS", "CHAT_MAX_INPUT_TOKENS",
-        "CHAT_MAX_CONTEXT_TOKENS",
+        "CHAT_MAX_CONTEXT_TOKENS", "LLM_SERVICE_TIER", "CHAT_PRIVACY_REVIEWED_PROVIDER",
+        "STATIC_CHAT_PROVIDER", *("NEXT_PUBLIC_" + key for key in profiles.CREDENTIAL.values()),
     )), "Unexpected Production limits override or identity rotation")
     for key in ("SITE_URL", "SUPABASE_URL", "CHAT_LIMITER_NAMESPACE", "CHAT_LIMITER_EPOCH"):
         item = by_key[key]
@@ -325,7 +339,8 @@ def preflight(release, receipt):
     if "technical_previous_revision" in receipt:
         require(previous["meta"]["releaseRevision"] == receipt["technical_previous_revision"],
                 "The deployment differs from the approved technical baseline")
-    check_runtime(base, receipt)
+    previous_provider = profiles.verify_previous(receipt, previous.get("meta", {}))
+    check_runtime(base, receipt, providers={previous_provider, receipt["runtime"]["LLM_PROVIDER"]})
     expiry = verify_rpc(release, receipt["supabase_url"])
     if receipt["chat"] == "enabled":
         require(receipt["pricing"]["validUntil"] / 1000 >
@@ -364,6 +379,7 @@ def verify_members(archive, release):
 
 
 def package(release, selected, directory):
+    profiles.verify_build(selected, Path(OUTPUT))
     details = verify_artifact(release, selected["pdf_input_fingerprints"])
     directory.mkdir()
     with tarfile.open(directory / ARCHIVE, "x:gz", dereference=False) as archive:
@@ -422,6 +438,7 @@ def stage(release, selected, directory, workspace, cli):
         archive.extractall(workspace, filter="data")
     write_json(workspace / ".vercel/project.json", {"projectId": PROJECT, "orgId": TEAM})
     metadata = {
+        **profiles.metadata(receipt),
         "releaseRevision": receipt["revision"],
         "releaseReceipt": sha(directory / "release.json"),
         "releaseArtifact": receipt["artifact_sha256"],
@@ -432,7 +449,7 @@ def stage(release, selected, directory, workspace, cli):
         for key, value in values.items():
             command.extend((flag, f"{key}={value}"))
     upload_env = {key: value for key, value in os.environ.items()
-                  if key not in {"GH_TOKEN", "SUPABASE_RUNTIME_TOKEN", "SUPABASE_PUBLISHABLE_KEY"}}
+                  if key not in {"GH_TOKEN", "SUPABASE_RUNTIME_TOKEN", "SUPABASE_PUBLISHABLE_KEY", *profiles.CREDENTIAL.values()}}
     url = subprocess.check_output(command, cwd=workspace, env=upload_env, text=True).strip()
     (workspace / "deployment-url.txt").write_text(url + "\n")
     check_project()
@@ -470,6 +487,10 @@ def main():
     release, receipt = select_release(args)
     if args.mode == "hosted":
         preflight(release, receipt)
+        # Only allowlisted public literals cross into the later build step.
+        with Path(os.environ["GITHUB_ENV"]).open("a") as out:
+            for name, value in profiles.settings(receipt["runtime"]["LLM_PROVIDER"]).items():
+                print(f"{name}={value}", file=out)
     elif args.mode == "package":
         package(release, receipt, args.directory)
     elif args.mode == "stage":

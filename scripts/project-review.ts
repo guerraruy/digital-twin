@@ -1,6 +1,6 @@
 import { validateBundle } from "../lib/cv/localize.ts";
 import { parseCv } from "../lib/cv/parse.ts";
-import { parseArgs } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { dirname, resolve } from "node:path";
 import { parseDocument } from "yaml";
 import { stableIdSchema } from "../lib/cv/schema.ts";
@@ -61,17 +61,16 @@ async function prepare(args: string[]) {
   const slug = project?.meta.slug ?? stableIdSchema.parse(positionals[0]);
   const path = projectPath(slug);
   const before = (await readRegular(root, "content/sources.yaml")).toString();
-  const original = parseManifest(before).sources.find(
-    (entry) => entry.path === path,
-  );
+  const { sources } = parseManifest(before);
+  const index = sources.findIndex((entry) => entry.path === path);
+  const original = sources[index];
   if (remove && !original)
     throw new Error("Select an existing registered project.");
   const document = parseDocument(before);
-  const index = parseManifest(before).sources.findIndex(
-    (entry) => entry.path === path,
-  );
+  let manifest = before;
   if (remove) {
     document.setIn(["sources", index, "status"], "revoked");
+    manifest = document.toString();
   } else {
     const entry = {
       id: project!.meta.id,
@@ -80,8 +79,12 @@ async function prepare(args: string[]) {
       visibility: values["publication-candidate"] ? "public" : "private",
       status: values["publication-candidate"] ? "approved" : "draft",
     };
-    if (original) document.setIn(["sources", index], entry);
-    else document.addIn(["sources"], entry);
+    // A text-only update must preserve the registered manifest byte for byte.
+    if (!isDeepStrictEqual(original, entry)) {
+      if (original) document.setIn(["sources", index], entry);
+      else document.addIn(["sources"], entry);
+      manifest = document.toString();
+    }
   }
   const workspace = await makeWorkspace(root, "project");
   const presentation = await presentationFiles(root, "projects");
@@ -90,7 +93,7 @@ async function prepare(args: string[]) {
   const cv = await readRegular(root, "content/cv.md");
   await writePrivate(workspace, sourcePaths.beforeCv, cv);
   await writePrivate(workspace, sourcePaths.beforeManifest, before);
-  await writePrivate(workspace, sourcePaths.manifest, document.toString());
+  await writePrivate(workspace, sourcePaths.manifest, manifest);
   if (original)
     await writePrivate(
       workspace,

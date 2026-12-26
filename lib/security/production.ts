@@ -4,8 +4,15 @@ import {
   createServerLLMProvider,
   GEMINI_MAX_COUNTED_INPUT_TOKENS,
   GEMINI_MODEL,
-  type GeminiProvider,
 } from "../ai/gemini";
+import {
+  configuredProvider,
+  builtProvider,
+  terraModel,
+} from "../ai/chat-profile";
+import { createTerraProvider } from "../ai/terra";
+import type { CountedProvider } from "../ai/llm-provider";
+import { terraSpending } from "./terra-spending";
 import { createVoyageProvider } from "../ai/voyage";
 import type { QueryEmbeddingProvider } from "../ai/embedding-provider";
 import { resolvePublicSources } from "../rag/manifest";
@@ -79,7 +86,7 @@ export async function createProductionChatBoundary<T = undefined>(
     reduceContext?: Parameters<
       typeof createChatBoundary<T>
     >[0]["reduceContext"];
-    provider?: GeminiProvider;
+    provider?: CountedProvider;
     createQueryProvider?: (
       observe: (usage: { inputTokens: number }) => void,
     ) => QueryEmbeddingProvider;
@@ -89,9 +96,13 @@ export async function createProductionChatBoundary<T = undefined>(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ) {
   try {
+    const selected = configuredProvider(env);
+    const openai = selected === "openai";
     if (
-      (env.LLM_PROVIDER ?? "gemini") !== "gemini" ||
-      (env.LLM_CHAT_MODEL ?? GEMINI_MODEL) !== GEMINI_MODEL
+      selected !== builtProvider() ||
+      (env.CHAT_PRIVACY_REVIEWED_PROVIDER ?? "gemini") !== selected ||
+      (openai &&
+        (!env.DIGITAL_TWIN_OPENAI_API_KEY || !dependencies.validateResult))
     )
       throw new BoundaryError("invalid_configuration");
     const gate = gateSchema.safeParse({
@@ -116,7 +127,12 @@ export async function createProductionChatBoundary<T = undefined>(
       throw new BoundaryError("invalid_configuration");
     const maxInput = integer(
       "CHAT_MAX_INPUT_TOKENS",
-      Math.min(GEMINI_MAX_COUNTED_INPUT_TOKENS, affordableInputTokens(output)),
+      openai
+        ? 4096
+        : Math.min(
+            GEMINI_MAX_COUNTED_INPUT_TOKENS,
+            affordableInputTokens(output),
+          ),
     );
     if (maxInput > GEMINI_MAX_COUNTED_INPUT_TOKENS)
       throw new BoundaryError("invalid_configuration");
@@ -133,17 +149,29 @@ export async function createProductionChatBoundary<T = undefined>(
       config.timeoutMs,
       integer("LLM_TIMEOUT_MS", 20000),
     );
-    assertCostEnvelope(config, voyageQueryReservationTokens);
+    const stagedCost = openai ? terraSpending(config) : undefined;
+    const checkCost =
+      stagedCost?.admission ??
+      (() => assertCostEnvelope(config, voyageQueryReservationTokens));
+    checkCost();
     const limiter = createServerUpstashLimiter(
       env,
       dependencies.fetcher,
+      selected,
     ).limiter;
     const contact = await approvedPrivacyContact(dependencies.root);
     const provider =
       dependencies.provider ??
-      createServerLLMProvider(env, dependencies.fetcher, true);
+      (openai
+        ? createTerraProvider({
+            apiKey: env.DIGITAL_TWIN_OPENAI_API_KEY ?? "",
+            maxOutputTokens: output,
+            maxInputBytes: config.maxRequestBytes,
+            fetcher: dependencies.fetcher,
+          })
+        : createServerLLMProvider(env, dependencies.fetcher, true));
     if (
-      provider.model !== GEMINI_MODEL ||
+      provider.model !== (openai ? terraModel : GEMINI_MODEL) ||
       provider.requiresCountedInput !== true ||
       typeof provider.countInput !== "function"
     )
@@ -156,9 +184,9 @@ export async function createProductionChatBoundary<T = undefined>(
       readTrustedIp,
       countGenerationInput: (request, signal) =>
         provider.countInput(request, signal),
-      assertCostEnvelope: () =>
-        assertCostEnvelope(config, voyageQueryReservationTokens),
-      settleCost: estimatedCost,
+      assertCostEnvelope: checkCost,
+      stagedCost,
+      settleCost: openai ? undefined : estimatedCost,
       maxEmbeddingTokens: voyageQueryReservationTokens,
       provider,
       providerMaxOutputTokens: output,

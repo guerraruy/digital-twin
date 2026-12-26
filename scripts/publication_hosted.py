@@ -233,7 +233,7 @@ def artifact(run, kind, expected, directory):
 
 
 def deployment_metadata(directory, receipt):
-    return {"releaseRevision": receipt["revision"],
+    return {**stage.profiles.metadata(receipt), "releaseRevision": receipt["revision"],
             "releaseReceipt": stage.sha(directory / "release.json"),
             "releaseArtifact": receipt["artifact_sha256"]}
 
@@ -292,6 +292,7 @@ def check_page(path, html, anchors, receipt):
             and "data-cv-editorial-review" not in html and "data-project-editorial-review" not in html and "/cv/download/" not in html,
             "The localized page is incomplete or contains private review content")
     if path == f"/{locale}":
+        stage.profiles.verify_notice(html, receipt["runtime"]["LLM_PROVIDER"])
         require('id="chat-privacy"' in html, "The public chat entry page is incomplete")
     if path == f"/{locale}/cv":
         require(f'href="{receipt["pdfs"][locale]["url"]}"' in html,
@@ -317,6 +318,7 @@ def eligibility(store, directory, action, observation):
     receipt, receipt_hash = private_json(directory / "release.json")
     pdfs, pdf_hash = private_json(directory / "pdf-manifest.json")
     staged, _ = private_json(directory / "staging.json")
+    provider = stage.profiles.verify_receipt(receipt, receipt.get("chatProfile"))
     metadata = deployment_metadata(directory, receipt)
     require(receipt["version"] == 2 and receipt["site_url"] == stage.SITE_URL
             and receipt["vercel_org_id"] == stage.TEAM and receipt["vercel_project_id"] == stage.PROJECT
@@ -330,6 +332,7 @@ def eligibility(store, directory, action, observation):
     host = deployment["url"]
     require((deployment["id"], deployment["projectId"], deployment["target"], deployment["readyState"])
             == (deployment_id, stage.PROJECT, "production", "READY")
+            and deployment["meta"].get("releaseChat", "gemini") == provider
             and staged["deployment_url"] == f"https://{host}"
             and all(deployment.get("meta", {}).get(key) == value for key, value in metadata.items()),
             "The deployed artifact does not match the retained receipt")

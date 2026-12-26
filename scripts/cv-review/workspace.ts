@@ -248,6 +248,7 @@ export async function presentationFiles(
       ? [
           ...Object.keys(projectRoutes),
           ...projectReleaseInputs,
+          "lib/ai/chat-profile.ts",
           "lib/courses/schema.ts",
           "lib/courses/parse.ts",
           "lib/rag/answer-schema.ts",

@@ -24,7 +24,7 @@ def release(control, monkeypatch):
     staged = dict(deployment_id=deployment, previous_deployment_id=previous,
                   deployment_url="https://candidate.vercel.app",
                   artifact_sha256="1" * 64, receipt_sha256="2" * 64)
-    receipt = dict(revision=revision, artifact_sha256=staged["artifact_sha256"],
+    receipt = dict(revision=revision, runtime={"LLM_PROVIDER": "gemini"}, artifact_sha256=staged["artifact_sha256"],
                    previous_deployment_id=previous, supabase_url="https://fixture.supabase.co")
     permit = dict(revision=revision, deployment=deployment, previous_deployment=previous,
                   expires_at=int(time.time()) + 240)

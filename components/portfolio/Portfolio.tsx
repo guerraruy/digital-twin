@@ -1,3 +1,4 @@
+import { builtProvider } from "../../lib/ai/chat-profile";
 import type { CvContent } from "../../lib/cv/schema";
 import type { CourseDocument } from "../../lib/courses/schema";
 import { residenceLabel } from "../../i18n/presentation-location";
@@ -9,7 +10,7 @@ import PdfDownload from "../cv/PdfDownload";
 import ProfilePhotoZoom from "../cv/ProfilePhotoZoom";
 import { Education, Skills } from "../cv/Sections";
 import ChatEntry from "../chat/ChatEntry";
-import type { ChatLabels, CitationTitles } from "../chat/ChatPanel";
+import type { CitationTitles } from "../chat/ChatPanel";
 import { ProjectCards, projectHref } from "../projects/Projects";
 import { projectLabels } from "../../lib/projects/labels";
 import type { LocalizedProject } from "../../lib/projects/parse";
@@ -30,13 +31,31 @@ export type PageLabels = {
   closePhoto: string;
 };
 export type HomeLabels = typeof en.Home;
+export type HomeChatLabels = typeof en.Chat;
+
+export function chatPresentation(messages: HomeChatLabels) {
+  const openai = builtProvider() === "openai";
+  const { privacyProvidersOpenAI, networkLlmDetailOpenAI, ...common } =
+    messages;
+  const chatLabels = openai
+    ? {
+        ...common,
+        privacyProviders: privacyProvidersOpenAI,
+        networkLlmDetail: networkLlmDetailOpenAI,
+      }
+    : common;
+  const provider = openai
+    ? { name: "OpenAI", href: "https://openai.com/policies/privacy-policy/" }
+    : { name: "Google Gemini", href: "https://ai.google.dev/gemini-api/terms" };
+  return { chatLabels, provider };
+}
 
 export default function Portfolio({
   cv,
   locale,
   labels,
   home,
-  chatLabels,
+  chatLabels: messages,
   download,
   courses,
   projects = [],
@@ -46,12 +65,13 @@ export default function Portfolio({
   locale: Locale;
   labels: PageLabels;
   home: HomeLabels;
-  chatLabels: ChatLabels;
+  chatLabels: HomeChatLabels;
   download?: { url: string; filename: string };
   courses: CourseDocument[];
   projects?: LocalizedProject[];
   reviewOnly?: boolean;
 }) {
+  const { chatLabels, provider } = chatPresentation(messages);
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
   const citationTitles: CitationTitles = Object.fromEntries([
     ...cv.sections.map(({ id, title }) => [
@@ -245,7 +265,7 @@ export default function Portfolio({
           </p>
         )}
         <p>
-          <a href="https://ai.google.dev/gemini-api/terms">Google Gemini</a>
+          <a href={provider.href}>{provider.name}</a>
           {" · "}
           <a href="https://www.voyageai.com/privacy">Voyage AI</a>
         </p>

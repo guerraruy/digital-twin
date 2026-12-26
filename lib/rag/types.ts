@@ -162,7 +162,11 @@ export const retrievedRowSchema = z.strictObject({
 });
 export type RetrievedRow = z.infer<typeof retrievedRowSchema>;
 /** Distance is exact L2, not confidence. Metadata/text remain untrusted evidence. */
-export type RetrievedEvidence = RetrievedRow & { rank: number };
+export type RetrievedEvidence = RetrievedRow & {
+  rank: number;
+  /** Omitted for the original search. Filtered ranks are local to this source. */
+  rankSourceId?: string;
+};
 export type RetrievalErrorCode =
   | "invalid_configuration"
   | "invalid_input"

@@ -7,7 +7,11 @@ import { courseAnchorIds, cvAnchorIds } from "../content/anchors";
 import { canonicalJson } from "../cv/normalize";
 import { getPublicCv } from "../cv/public";
 import type { CvContent } from "../cv/schema";
-import { resolvePublicSources, type PublicSource } from "./manifest";
+import {
+  isPublicApproved,
+  resolvePublicSources,
+  type PublicSource,
+} from "./manifest";
 import { citationSchema, type Citation } from "./citation-schema";
 import {
   retrievalConfigSchema,
@@ -114,6 +118,7 @@ export function createCitationResolver(
   return async (
     input: unknown,
     retrieved: readonly RetrievedEvidence[],
+    onVerified?: (sources: readonly PublicSource[]) => void,
   ): Promise<CitationResolution> => {
     const request = requestSchema.safeParse(input);
     if (!request.success)
@@ -302,6 +307,17 @@ export function createCitationResolver(
       }
       result.citations.push(citation.data);
     }
+    // Reuse the same approved snapshot for request-local intent matching.
+    // The final answer still reloads and revalidates its own citations.
+    if (!result.errors.length && onVerified)
+      onVerified(
+        sources.filter(
+          (s) =>
+            isPublicApproved(s.entry) &&
+            documents.get(s.entry.id)?.revision.raw_source_hash ===
+              s.rawSourceHash,
+        ),
+      );
     return result;
   };
 }

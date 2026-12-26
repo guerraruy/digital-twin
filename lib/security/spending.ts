@@ -20,6 +20,7 @@ export function estimatedCost(
 ): UsageSettlement {
   if (
     !completeUsageSchema.safeParse(usage).success ||
+    usage.cache !== undefined ||
     !count.positive().safeParse(embeddingTokens).success ||
     now >= mvpPricing.validUntil
   )

@@ -6,7 +6,8 @@ import {
   type UsageLimiter,
 } from "./rate-limit";
 import { acquireScript, bootstrapScript, finishScript } from "./redis-scripts";
-import { mvpPricing } from "./spending";
+import { mvpPricing, terraPricing } from "./pricing-policy";
+import type { ChatProvider } from "../ai/chat-profile";
 import { completeUsageSchema } from "./usage";
 import {
   localAcceptanceLimits,
@@ -150,6 +151,7 @@ export function redisPeriods(time: number) {
 export function createUpstashLimiter(
   input: z.input<typeof optionsSchema>,
   dependencies: {
+    provider?: ChatProvider;
     eval?: RedisEval;
     fetcher?: typeof fetch;
     now?: () => number;
@@ -160,6 +162,8 @@ export function createUpstashLimiter(
   if (!parsed.success) throw new BoundaryError("invalid_configuration");
   const options = parsed.data,
     now = dependencies.now ?? Date.now;
+  const pricing =
+    dependencies.provider === "openai" ? terraPricing : mvpPricing;
   const executionPolicy = dependencies.executionPolicy;
   localAcceptanceLimits(executionPolicy);
   const evaluate =
@@ -223,7 +227,7 @@ export function createUpstashLimiter(
         lease = execution?.leaseMs ?? 40000;
       if (
         identity.epochDay !== p.day / 86400000 ||
-        time + lease >= mvpPricing.validUntil
+        time + lease >= pricing.validUntil
       )
         throw new BoundaryError("invalid_configuration");
       for (const [id, value] of receipts)
@@ -255,8 +259,8 @@ export function createUpstashLimiter(
           c.windowMs,
           c.maxVisitorConcurrent,
           c.maxConcurrent,
-          mvpPricing.version,
-          mvpPricing.validUntil,
+          pricing.version,
+          pricing.validUntil,
         ],
         signal,
       );
@@ -284,14 +288,15 @@ export function createUpstashLimiter(
       receipts.delete(requestId); // No automatic replay after ambiguous network result.
       const valid =
         completeUsageSchema.safeParse(usage).success &&
+        (pricing === terraPricing ? !!usage?.cache : !usage?.cache) &&
         settlement &&
         Number.isSafeInteger(settlement.costMicrousd) &&
         settlement.costMicrousd >= 0 &&
-        settlement.pricingVersion === mvpPricing.version;
+        settlement.pricingVersion === pricing.version;
       const result = await execute(finishScript, receipt.keys, [
         requestId,
         valid ? settlement.costMicrousd : -1,
-        mvpPricing.version,
+        pricing.version,
       ]);
       if (result !== "ok" && result !== "expired")
         throw new BoundaryError(
@@ -334,6 +339,7 @@ export function createUpstashLimiter(
 export function createServerUpstashLimiter(
   env: Readonly<Record<string, string | undefined>> = process.env,
   fetcher?: typeof fetch,
+  provider: ChatProvider = "gemini",
 ) {
   return createUpstashLimiter(
     {
@@ -342,6 +348,6 @@ export function createServerUpstashLimiter(
       namespace: env.CHAT_LIMITER_NAMESPACE ?? "",
       epoch: env.CHAT_LIMITER_EPOCH ?? "",
     },
-    { fetcher },
+    { fetcher, provider },
   );
 }
