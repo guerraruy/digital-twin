@@ -10,7 +10,7 @@ stack:
   - Python
   - Supabase / pgvector
   - Voyage
-  - Gemini
+  - OpenAI GPT-6.1 Terra
 provenance: Curated from the project implementation, design specification, and recorded verification.
 screenshots: []
 architecture:
@@ -18,9 +18,9 @@ architecture:
   - Python builds ordered evidence groups
   - Voyage embeds document chunks
   - Ready corpus in PostgreSQL / pgvector
-  - Embed the visitor’s question
+  - Voyage embeds the question
   - Retrieve and select eligible evidence
-  - Gemini drafts, server validates answer and citations
+  - Terra drafts the answer. The server checks it and its citations.
 claims:
   technical-architecture: implemented
   technical-localization: implemented
@@ -61,8 +61,8 @@ translations:
       sourceTextHash: b2d36be22fa1218e084a6a2fb263bafa87731b5e9017388b1d922ede6dc45d7b
       text: La scelta architetturale principale
     section.decision.markdown:
-      sourceTextHash: ffe40880becdabcca36a64df2aa5019bf02c9971f7fbeefd3469dd59573fd1c9
-      text: Next.js gestisce l’esperienza di navigazione e le richieste della chat. Una pipeline Python offline separata prepara le fonti per la ricerca. In questo modo, la compilazione del sito e la generazione dei PDF sono indipendenti dai servizi di IA, mentre il corpus di ricerca segue un proprio percorso di revisione e rilascio.
+      sourceTextHash: a60a0391e85be36ef1c92f906991461f05492c5552b7f3235fcc208ccdc52682
+      text: Next.js gestisce il sito e la chat. Una procedura offline in Python prepara l’indice di ricerca. Voyage genera gli embedding dei documenti e della domanda del visitatore. GPT-6.1 Terra di OpenAI formula la risposta a partire dai brani selezionati. La compilazione del sito e la generazione dei PDF sono indipendenti da questi servizi di IA.
     section.challenge.title:
       sourceTextHash: 4d6b8ab10e851f02f57db4aec3a92125a382c2f1039b157d15ad00a865628458
       text: La sfida tecnica
@@ -73,11 +73,11 @@ translations:
       sourceTextHash: 490c42b14224c0d0f93defe362eba0a734e353f069dd7d6899029bb24f14d87b
       text: Architettura e flusso dei dati
     section.technical-architecture.markdown:
-      sourceTextHash: d2f49986fb9f43a32c245a8d37c09ac273747b88f645b5a7f3d37529190e59f0
+      sourceTextHash: e490c75fc87b92b295812dd4d4127024a258035b0efe13488ceaf19b784b6c62
       text: |-
         Il sito e il recupero delle evidenze partono dagli stessi contenuti registrati. I file Markdown contengono il curriculum canonico, i dati dei corsi e i contenuti selezionati per i progetti. Un manifesto stabilisce quali fonti possono essere visualizzate e indicizzate. Next.js serve le pagine localizzate, mentre Playwright produce il curriculum in A4 in una fase separata, in locale o in CI.
 
-        Durante l’indicizzazione, Python convalida e normalizza le fonti approvate, genera frammenti tipizzati e invia gruppi ordinati a Voyage per gli embedding dei documenti. PostgreSQL di Supabase, con pgvector, memorizza testo, vettori e associazioni alle versioni del corpus. Quando arriva una domanda, il server TypeScript genera l’embedding della query, invoca una funzione di ricerca con accesso ristretto, prepara le evidenze approvate per Gemini e converte i riferimenti restituiti in link. Il browser riceve tramite la chat una risposta convalidata e le relative citazioni.
+        Python convalida e normalizza le fonti approvate, raggruppa i brani correlati nell’ordine originale e li invia a Voyage per generare gli embedding. PostgreSQL su Supabase, con pgvector, conserva i testi con le relative versioni, i vettori e i collegamenti alle versioni del corpus. Per ogni domanda ammessa, il server TypeScript ottiene l’embedding da Voyage, interroga il database tramite una funzione con accesso limitato e seleziona i brani per GPT-6.1 Terra di OpenAI. Il server convalida la bozza e compone le citazioni prima di inviare la risposta.
 
         La separazione circoscrive anche i guasti. Next.js non richiede a Voyage embedding di documenti durante una build o una visita. Il browser accede alla chat tramite una route del server, mentre l’adapter delle query non può scrivere nell’indice. Il server fissa la versione del corpus per la ricerca, anche se una versione più recente è già in preparazione. Schemi e casi di test condivisi definiscono ciò che Python e TypeScript devono interpretare allo stesso modo, come il tipo di fonte, la posizione del frammento nel gruppo e l’ancora della citazione. Ogni runtime può usare le proprie librerie.
     section.technical-localization.title:
@@ -130,24 +130,26 @@ translations:
       sourceTextHash: 8131141e40dd70ee0fa605633c66209e2838cb95ccdec06d522ac33a68c15c82
       text: Recupero e citazioni localizzate
     section.technical-retrieval.markdown:
-      sourceTextHash: 88071e667985a1f0df2383e2ca6247b65dba5b26b2583203bcefc6513dd07e91
+      sourceTextHash: a26b10d2923ba94620b11e0a27194b92be3452e02bf382170fca0c3bc4735abd
       text: |-
         Il componente TypeScript verifica la compatibilità dell’embedding della query con lo spazio vettoriale configurato e lo invia alla funzione del database con accesso ristretto. La funzione considera la versione del corpus fissata e pronta e applica le autorizzazioni attuali delle fonti. Ordina i vettori idonei per distanza euclidea. Prima di usare i risultati come contesto, il server ne verifica struttura, identità, ordine di classificazione e appartenenza al gruppo di contesto.
 
-        La ricerca nel database è esatta sul sottoinsieme idoneo. In caso di parità, l’ordinamento è deterministico e usa l’identità della fonte e del frammento. Il ranking non applica filtri per lingua, ricerca lessicale, riordinamento o soglie minime di rilevanza. La distanza serve a ordinare i risultati, senza esprimere una probabilità. Il server verifica ordine, metadati e appartenenza ai gruppi rispetto alla versione richiesta e ai descrittori delle righe, così un risultato con la struttura giusta ma versione o fonte errata resta fuori dal contesto del modello.
+        La prima ricerca restituisce fino a otto brani. A parità di distanza, l’ordine dipende dagli identificativi della fonte e del brano. La distanza ordina i risultati senza una soglia minima di pertinenza. Il server assegna poi la priorità in base alla domanda. Per le affermazioni sul lavoro privilegia le esperienze professionali pertinenti e nei confronti cerca di includere ogni progetto o datore di lavoro citato.
 
-        Il sistema recupera fino a otto candidati ordinati per rilevanza. La politica di risposta seleziona la sequenza iniziale più lunga di un massimo di quattro frammenti ammissibili e completi. Il corpo serializzato della richiesta di generazione ha una soglia di pianificazione di 12.288 byte. La richiesta preparata è soggetta a un limite indipendente di 16.384 byte. Per le domande riconosciute come relative all’esperienza lavorativa, il sistema mette al primo posto l’evidenza del CV con il punteggio migliore oppure rifiuta di rispondere se la ricerca non ne trova. Mantiene la cronologia recente quando rientra nei limiti insieme ai frammenti selezionati. Il conteggio ufficiale di Gemini, più la riserva per lo schema di output strutturato, deve rientrare in 4.096 token. Se supera il limite, il sistema può contare una sola richiesta ridotta. Mantiene la domanda intera, elimina la cronologia e scarta l’ultimo frammento selezionato se i frammenti sono almeno due. La generazione usa esattamente il corpo che ha superato il conteggio. Una replica offline del confronto registrato con MuseumLens AI ha incluso il frammento sulla valutazione, al quarto posto, e ne ha risolto la citazione. Restano da verificare il conteggio effettivo dei token e la qualità della risposta dal vivo con il contesto più ampio.
+        Se la ricerca restituisce otto risultati e i brani selezionati riguardano un solo progetto ma non coprono una delle sue tecnologie citate nella domanda, il server può riutilizzare lo stesso embedding per una seconda ricerca. Richiede fino a 20 brani tecnici di quel progetto. L’elenco delle tecnologie orienta la ricerca. Solo i brani recuperati e verificati possono sostenere la risposta.
+
+        Il server raccoglie fino a quattro brani completi in ordine di priorità e aggiunge la cronologia filtrata se c’è spazio. Il limite è di 12.288 byte per il corpo serializzato della richiesta di generazione e di 16.384 byte per la richiesta preparata. OpenAI conta i token in ingresso, incluso lo schema della risposta. Oltre 4.096 token, il server può richiedere un solo nuovo conteggio mantenendo la domanda completa, eliminando la cronologia e togliendo l’ultimo brano se ce n’è più di uno. Il server può generare la risposta una sola volta, usando i dati per cui ha verificato il rispetto del limite.
 
         Un riferimento identifica la versione di un frammento recuperato. Il risolutore ricontrolla l’appartenenza al corpus, l’approvazione attuale della fonte e l’esistenza dell’ancora di destinazione. Costruisce l’URL nella lingua della pagina e ricava l’estratto dall’evidenza convalidata. Una citazione di progetto apre una sezione tecnica espandibile e ne rende visibile il testo. Il selettore della lingua conserva l’ancora quando la destinazione corrispondente la supporta.
     section.technical-generation.title:
-      sourceTextHash: f1afa0346c3501c7d5ec6fe7a433164f7ac99eb487a9e18cd79584b6c4ec2266
-      text: Generazione e convalida con Gemini
+      sourceTextHash: 6b9ec9220068a13f0eb4bba3b26b8e8723a451b3cb6398b32f807f02cdc14e95
+      text: Generazione e verifica delle risposte con GPT-6.1 Terra
     section.technical-generation.markdown:
-      sourceTextHash: 71c986b7768f5fbe6e30ff24a288da2da4c29ffe55ac19e04c2d47dddbd5b49a
+      sourceTextHash: 989194f340c4e9c0ca9ec704bee3f05d1eaf57ea5c5ba40a59d6419c3f962a5e
       text: |-
-        Gemini riceve la domanda, la cronologia limitata e le evidenze selezionate tramite un adapter tipizzato. Le istruzioni identificano chi risponde come assistente del portfolio e delimitano le evidenze come dati. Il prompt richiede attribuzioni distinte per lavoro, corsi e progetti indipendenti.
+        GPT-6.1 Terra di OpenAI genera le risposte tramite l’API Responses con un livello di ragionamento medio. Gemini, il modello usato in origine, resta disponibile per un ripristino controllato. Il server non cambia mai fornitore automaticamente. Le istruzioni trattano i brani recuperati come dati e distinguono le esperienze lavorative dai corsi e dai progetti indipendenti.
 
-        La bozza strutturata di Gemini contiene solo il testo e riferimenti locali alla richiesta, come e1. Il server respinge JSON malformato, chiavi duplicate, riferimenti ripetuti o sconosciuti e testo privo di evidenze. Risolve i riferimenti nelle versioni esatte dei frammenti e ne controlla approvazione, appartenenza al corpus, estratto letterale e destinazione renderizzata. La risposta pubblica riceve dal server lingua, identità della richiesta e identità del corpus. Una bozza vuota diventa un rifiuto localizzato. L’applicazione ricava URL ed estratto della citazione.
+        La bozza strutturata contiene solo il testo e riferimenti locali alla richiesta, come e1. Il server respinge JSON malformato, chiavi duplicate, riferimenti ripetuti o sconosciuti e testo privo di evidenze. Risolve i riferimenti nelle versioni esatte dei frammenti e ne controlla approvazione, appartenenza al corpus, estratto letterale e destinazione renderizzata. La risposta pubblica riceve dal server lingua, identità della richiesta e identità del corpus. Una bozza vuota diventa un rifiuto localizzato. L’applicazione ricava URL ed estratto della citazione.
 
         I controlli su schema e identità dimostrano che la risposta ha la struttura prevista e che la citazione è idonea e tracciabile. Non provano che il testo sia una conseguenza semantica dell’evidenza. Regole specifiche intercettano errori di categoria noti, come dedurre un esercizio completato da un semplice progresso del corso. La decisione di verificare tutto il risultato prima di mostrarlo rinuncia al testo parziale per mantenere questo controllo. Il trasporto può comunicare l’avanzamento e consegnare poi la risposta verificata. La diagnostica interna distingue gli errori di decodifica del flusso, convalida della bozza strutturata, risoluzione delle citazioni e verifica del supporto offerto dalle evidenze. Il visitatore riceve un errore generico. Il log registra solo l’identificativo della richiesta, il tempo trascorso e codici predefiniti.
     section.technical-boundaries.title:
@@ -165,13 +167,13 @@ translations:
       sourceTextHash: 6d46232471fa58173844d4279e696126f6c99793ac9a2fde94df67b8c4180681
       text: Scelte progettuali e alternative
     section.technical-decisions.markdown:
-      sourceTextHash: 08929bf01a1abae3d32b245153972ace30c18efdb76a1af98c290fe57def2559
+      sourceTextHash: c907584cd00fdce860a188b0094760e88d1aad904216da66ba80b36f5da121aa
       text: |-
         La specifica ha scelto un curriculum canonico con traduzioni revisionate tra alternative come la modifica indipendente delle singole lingue e la traduzione a runtime. Questo riduce le divergenze fattuali ed evita una dipendenza dal servizio di traduzione durante compilazione e visita. Di contro, le modifiche fattuali richiedono una nuova revisione. I PDF statici con nomi versionati spostano anche la generazione al di fuori delle richieste di produzione.
 
         Python gestisce normalizzazione e indicizzazione offline, mentre TypeScript in Next.js gestisce le richieste online. Un servizio web Python permanente è fuori dall’architettura scelta. Adapter diretti e circoscritti preservano l’ordine del contesto e i contratti espliciti dei provider, senza ricorrere a un’interfaccia di embedding generica. PostgreSQL riunisce ricerca vettoriale e appartenenza al corpus, con un accesso ristretto per il recupero online.
 
-        Una sola lingua per l’evidenza indicizzata evita tre copie indicizzate indipendentemente e lascia le traduzioni alla revisione editoriale. La scelta dipende dal recupero multilingue. Le prove devono distinguere la lingua della domanda da quella della fonte e della destinazione. La specifica ha rinviato la ricerca lessicale o ibrida fino a quando un bisogno misurabile per nomi esatti di tecnologie la giustifichi, e ha lasciato il reranking a una valutazione successiva. La ricerca vettoriale esatta dà un riferimento deterministico per il corpus ridotto. Il comportamento su un corpus più ampio e su domande con terminologia specifica resta da misurare prima di cambiare strategia.
+        Indicizzare i contenuti in una sola lingua evita di mantenere tre indici e lascia le traduzioni sotto controllo editoriale. La ricerca deve comunque funzionare tra lingue diverse. Su questo piccolo corpus, la ricerca vettoriale esatta produce un ordine riproducibile. L’applicazione seleziona i brani con regole deterministiche, senza un ulteriore modello di classificazione. Una seconda ricerca può recuperare dettagli mancanti sul progetto al costo di un’altra interrogazione del database.
 
         Identità dell’embedding, revisione del documento e identità del corpus hanno funzioni diverse. Le istantanee pronte e immutabili conservano i vettori e i metadati dei rilasci precedenti. Questo richiede più spazio e coordinamento e rende riproducibile la composizione del corpus per le verifiche di citazione e rollback.
     section.technical-citation-fix.title:
@@ -218,14 +220,14 @@ translations:
       sourceTextHash: 1a1f3519f09c293d89f6116edd3caa8f4566ee794c41d28b36965bdfb9a7e921
       text: Corpus pronto in PostgreSQL / pgvector
     architecture.4:
-      sourceTextHash: d1f67a8c11a3feb6ca7a73663571e3b3899810e42d9af1e70d07fc117ed008ee
-      text: Embedding della domanda
+      sourceTextHash: 87935f13aeed5a0fb37a16684d2a779d958a0c025f3c85334806c2a917c2b955
+      text: Voyage genera l’embedding della domanda
     architecture.5:
       sourceTextHash: c13fd9653c306c80188aa75b9b3ced63eb59ebd91fe6b0505249aeb5e8bc570e
       text: Ricerca e selezione delle evidenze idonee
     architecture.6:
-      sourceTextHash: 84b1d3e48f63fdad5e4213e235cadb30a8bc0166205f5d22dcd2f982548c6e98
-      text: Gemini genera, il server convalida risposta e citazioni
+      sourceTextHash: 44a6fa93029c9ace0214954bd10af074e07b16dd7537654f404c4bd31ea7b772
+      text: Terra formula la risposta. Il server verifica il testo e le citazioni.
     provenance:
       sourceTextHash: 58095d3e8701507e5f5c0a46b4ba5ff32827ee48dfd7870c96c43ab72d4769fd
       text: Contenuti selezionati a partire dall’implementazione, dalla specifica progettuale e dalle verifiche registrate.
@@ -255,8 +257,8 @@ translations:
       sourceTextHash: b2d36be22fa1218e084a6a2fb263bafa87731b5e9017388b1d922ede6dc45d7b
       text: Principal decisão de arquitetura
     section.decision.markdown:
-      sourceTextHash: ffe40880becdabcca36a64df2aa5019bf02c9971f7fbeefd3469dd59573fd1c9
-      text: O Next.js atende à experiência do visitante e às solicitações do chat. Um pipeline Python offline separado prepara as evidências para busca. Assim, a compilação do site e a geração de PDFs independem dos serviços de IA, e o corpus de busca tem suas próprias verificações de revisão e publicação.
+      sourceTextHash: a60a0391e85be36ef1c92f906991461f05492c5552b7f3235fcc208ccdc52682
+      text: O Next.js cuida do site e do chat. Um processo offline em Python prepara o índice de busca. A Voyage gera os embeddings dos documentos e da pergunta do visitante. O GPT-6.1 Terra da OpenAI redige a resposta com base nos trechos selecionados. A compilação do site e a geração dos PDFs independem desses serviços de IA.
     section.challenge.title:
       sourceTextHash: 4d6b8ab10e851f02f57db4aec3a92125a382c2f1039b157d15ad00a865628458
       text: Desafio de engenharia
@@ -267,11 +269,11 @@ translations:
       sourceTextHash: 490c42b14224c0d0f93defe362eba0a734e353f069dd7d6899029bb24f14d87b
       text: Arquitetura e fluxo de dados
     section.technical-architecture.markdown:
-      sourceTextHash: d2f49986fb9f43a32c245a8d37c09ac273747b88f645b5a7f3d37529190e59f0
+      sourceTextHash: e490c75fc87b92b295812dd4d4127024a258035b0efe13488ceaf19b784b6c62
       text: |-
         O site e a recuperação de evidências partem do mesmo conteúdo registrado. Arquivos Markdown guardam o currículo canônico, os registros de cursos e o conteúdo curado dos projetos. Um manifesto determina quais fontes podem aparecer no site e entrar no índice. O Next.js serve as páginas localizadas, e o Playwright renderiza o currículo em A4 em uma etapa separada, local ou de CI.
 
-        Na indexação, o Python valida e normaliza fontes aprovadas, gera fragmentos tipados e envia grupos ordenados à Voyage para criar embeddings dos documentos. O PostgreSQL da Supabase, com pgvector, armazena texto, vetores e vínculos com versões do corpus. Ao receber uma pergunta, o servidor TypeScript cria o embedding da consulta, chama uma função restrita de busca, prepara evidências aprovadas para o Gemini e transforma as referências retornadas em links. O navegador recebe uma resposta validada e suas citações pelo chat.
+        O Python valida e normaliza as fontes aprovadas, agrupa os trechos relacionados na ordem original e os envia à Voyage para gerar os embeddings. O PostgreSQL do Supabase, com pgvector, armazena textos versionados, vetores e os vínculos com cada versão do corpus. Para cada pergunta permitida, o servidor TypeScript obtém o embedding da Voyage, consulta uma função restrita do banco e seleciona trechos para o GPT-6.1 Terra da OpenAI. O servidor valida o texto e monta as citações antes de enviar a resposta.
 
         Essa divisão também isola falhas. O Next.js não pede embeddings de documentos à Voyage durante a compilação ou a visita. O navegador entra no chat por uma rota do servidor, e o adaptador de consultas não tem acesso de escrita ao índice. O servidor fixa a versão do corpus para a busca, mesmo quando uma versão mais recente já está em preparação. Esquemas e casos de teste compartilhados definem o que Python e TypeScript precisam interpretar da mesma forma, como o tipo da fonte, a posição do fragmento no grupo e a âncora da citação. Os runtimes podem usar suas próprias bibliotecas.
     section.technical-localization.title:
@@ -324,24 +326,26 @@ translations:
       sourceTextHash: 8131141e40dd70ee0fa605633c66209e2838cb95ccdec06d522ac33a68c15c82
       text: Recuperação e citações localizadas
     section.technical-retrieval.markdown:
-      sourceTextHash: 88071e667985a1f0df2383e2ca6247b65dba5b26b2583203bcefc6513dd07e91
+      sourceTextHash: a26b10d2923ba94620b11e0a27194b92be3452e02bf382170fca0c3bc4735abd
       text: |-
         O recuperador TypeScript verifica se o embedding da consulta é compatível com o espaço vetorial configurado e o envia à função restrita do banco. A função considera a versão do corpus fixada e pronta, além da autorização atual de cada fonte. Ela ordena os vetores elegíveis por distância euclidiana. O servidor valida o formato dos resultados, suas identidades, a ordem de classificação e a associação ao grupo de contexto antes de usá-los como contexto.
 
-        A busca no banco é exata dentro do conjunto elegível. Empates são resolvidos pela identidade da fonte e do fragmento em ordem determinística. A classificação não usa filtro de idioma, busca lexical, reordenação adicional ou limiar mínimo de relevância. A distância serve para ordenar, sem representar uma probabilidade. O servidor confere a ordem, os metadados e a associação ao grupo frente à versão solicitada e aos descritores retornados. Assim, um resultado vetorial bem-formado com versão ou origem incorreta fica fora do contexto do modelo.
+        A primeira busca retorna até oito trechos. Em caso de empate, os identificadores da fonte e do trecho definem a ordem. A distância ordena os resultados, sem um limite mínimo de relevância. Em seguida, o servidor prioriza as evidências de acordo com a pergunta. Para afirmações sobre trabalho, dá preferência aos vínculos profissionais pertinentes. Nas comparações, procura incluir todos os projetos ou empregadores citados.
 
-        A recuperação retorna até oito candidatos em ordem de relevância. A política de resposta seleciona a sequência inicial mais longa de até quatro fragmentos elegíveis e completos. O corpo serializado da requisição de geração tem uma meta de 12.288 bytes. A requisição preparada tem um limite independente de 16.384 bytes. Para perguntas identificadas como referentes à experiência profissional, o sistema coloca primeiro a evidência mais bem classificada do currículo ou recusa quando a recuperação não encontra evidência do currículo. Preserva o histórico recente quando ele cabe com os fragmentos selecionados. A contagem oficial do Gemini, somada à reserva para o esquema de saída estruturada, deve caber em 4.096 tokens. Em caso de excesso, a política pode contar uma única requisição reduzida. Mantém a pergunta inteira, descarta o histórico e remove o último fragmento selecionado quando há dois ou mais. A geração usa exatamente o corpo que passou pela contagem. Uma reprodução offline da comparação registrada com o MuseumLens AI incluiu o fragmento de avaliação, que ficou em quarto lugar, e resolveu a sua citação. A contagem real de tokens e a qualidade da resposta em produção com o contexto maior ainda precisam ser verificadas.
+        Se a busca retornar oito resultados e os trechos selecionados tratarem de um único projeto, mas não cobrirem uma tecnologia desse projeto mencionada na pergunta, o servidor pode reutilizar o mesmo embedding em uma segunda busca. Essa busca retorna no máximo 20 trechos técnicos do projeto. A lista de tecnologias orienta a busca. Só os trechos recuperados e verificados podem fundamentar a resposta.
+
+        O servidor reúne até quatro trechos completos por ordem de prioridade e inclui o histórico filtrado se houver espaço. O corpo serializado da requisição de geração tem limite de 12.288 bytes e a requisição preparada, de 16.384 bytes. A OpenAI conta os tokens de entrada, incluindo o esquema da resposta. Acima de 4.096 tokens, o servidor pode fazer uma única nova contagem com a pergunta completa, sem o histórico e sem o último trecho se houver mais de um. O servidor gera a resposta uma única vez, com os dados de entrada que passaram pela contagem.
 
         Uma referência de evidência identifica a versão de um fragmento recuperado. O resolvedor confere seu vínculo com o corpus, a aprovação atual da fonte e a existência da âncora de destino. Ele monta a URL no idioma do visitante e extrai o trecho citado da evidência validada. A citação de projeto aponta para uma seção técnica expansível. O link revela o texto de destino, e a seleção de idioma preserva a âncora quando a seção existe na página correspondente.
     section.technical-generation.title:
-      sourceTextHash: f1afa0346c3501c7d5ec6fe7a433164f7ac99eb487a9e18cd79584b6c4ec2266
-      text: Geração e validação de respostas com Gemini
+      sourceTextHash: 6b9ec9220068a13f0eb4bba3b26b8e8723a451b3cb6398b32f807f02cdc14e95
+      text: Geração e validação de respostas com o GPT-6.1 Terra
     section.technical-generation.markdown:
-      sourceTextHash: 71c986b7768f5fbe6e30ff24a288da2da4c29ffe55ac19e04c2d47dddbd5b49a
+      sourceTextHash: 989194f340c4e9c0ca9ec704bee3f05d1eaf57ea5c5ba40a59d6419c3f962a5e
       text: |-
-        O Gemini recebe a pergunta, um histórico limitado e as evidências selecionadas por meio de um adaptador tipado. As instruções identificam o interlocutor como assistente do portfólio e delimitam as evidências como dados. O prompt exige atribuição distinta para emprego, cursos e projetos independentes.
+        O GPT-6.1 Terra da OpenAI gera as respostas pela API Responses, com nível médio de raciocínio. O Gemini, usado originalmente, continua disponível para uma reversão controlada. O servidor nunca troca de provedor automaticamente. As instruções tratam os trechos recuperados como dados e distinguem experiência profissional, cursos e projetos independentes.
 
-        O rascunho estruturado do Gemini contém somente o texto da resposta e referências locais à requisição, como e1. O servidor rejeita JSON malformado, chaves duplicadas, referências repetidas ou desconhecidas e texto sem evidência. Ele resolve as referências para as versões exatas dos fragmentos e confere aprovação, vínculo com o corpus, trecho literal e destino renderizado. Idioma, identidade da requisição e identidade do corpus entram na resposta pública pelo servidor. Um rascunho vazio vira uma recusa localizada. A URL e o trecho da citação são obtidos na aplicação.
+        O rascunho estruturado contém somente o texto da resposta e referências locais à requisição, como e1. O servidor rejeita JSON malformado, chaves duplicadas, referências repetidas ou desconhecidas e texto sem evidência. Ele resolve as referências para as versões exatas dos fragmentos e confere aprovação, vínculo com o corpus, trecho literal e destino renderizado. Idioma, identidade da requisição e identidade do corpus entram na resposta pública pelo servidor. Um rascunho vazio vira uma recusa localizada. A URL e o trecho da citação são obtidos na aplicação.
 
         Os testes de esquema e identidade mostram que a resposta está bem estruturada e que a citação é elegível e rastreável. Não provam que o texto decorre semanticamente da evidência. Regras específicas detectam erros conhecidos de categoria, por exemplo, atribuir um exercício concluído com base apenas em progresso de curso. A decisão de validar o resultado inteiro antes da exibição abdica da transmissão do texto parcial em favor desse controle. O transporte pode informar o andamento e entregar depois a resposta validada. O diagnóstico interno distingue falhas na decodificação do fluxo, na validação do rascunho estruturado, na resolução das citações e na verificação do respaldo pelas evidências. O visitante recebe um erro genérico. O registro guarda apenas o identificador da requisição, o tempo decorrido e códigos predefinidos.
     section.technical-boundaries.title:
@@ -359,13 +363,13 @@ translations:
       sourceTextHash: 6d46232471fa58173844d4279e696126f6c99793ac9a2fde94df67b8c4180681
       text: Decisões de projeto e alternativas
     section.technical-decisions.markdown:
-      sourceTextHash: 08929bf01a1abae3d32b245153972ace30c18efdb76a1af98c290fe57def2559
+      sourceTextHash: c907584cd00fdce860a188b0094760e88d1aad904216da66ba80b36f5da121aa
       text: |-
         A especificação escolheu um currículo canônico com traduções revisadas entre alternativas como a edição independente de cada idioma e a tradução em tempo de execução. Isso reduz divergências factuais e elimina a dependência de um tradutor durante a compilação e a visita. Em contrapartida, mudanças factuais exigem nova revisão. PDFs estáticos com nomes versionados também deslocam o trabalho de renderização para fora das solicitações de produção.
 
         O Python cuida da normalização e da indexação offline, e o TypeScript do Next.js atende às solicitações online. Um serviço web Python permanente ficou fora da arquitetura escolhida. Adaptadores diretos e restritos preservam a ordem do contexto e os contratos explícitos dos provedores, sem depender de um invólucro genérico de embeddings. O PostgreSQL reúne a busca vetorial e a associação ao corpus, com uma interface restrita para a recuperação online.
 
-        Manter a fonte indexada em um idioma evita três índices paralelos do mesmo fato e mantém as traduções sob revisão editorial. A escolha depende de recuperação multilíngue. Os testes precisam distinguir o idioma da pergunta do idioma da fonte e do destino da citação. A especificação adiou a busca lexical ou híbrida até haver evidência de necessidade para nomes exatos de tecnologias, e deixou a reordenação para avaliação posterior. A busca vetorial exata dá uma referência determinística para o corpus pequeno. O comportamento com um corpus maior ou com perguntas cheias de termos específicos ainda deve ser medido antes de mudar a estratégia.
+        Indexar o conteúdo em um único idioma evita manter três índices e preserva o controle editorial das traduções. As perguntas podem estar em outro idioma. A busca vetorial exata produz uma ordem reproduzível para este corpus pequeno. A aplicação seleciona os trechos com regras determinísticas, sem um modelo adicional de classificação. Uma segunda busca pode recuperar detalhes do projeto que faltaram, ao custo de mais uma consulta ao banco.
 
         Identidade do embedding, revisão do documento e identidade do corpus atendem a finalidades diferentes. Versões prontas e imutáveis preservam os vetores e metadados dos lançamentos anteriores. Isso exige mais armazenamento e coordenação e torna reproduzível a composição do corpus usada nas verificações de citação e reversão.
     section.technical-citation-fix.title:
@@ -412,14 +416,14 @@ translations:
       sourceTextHash: 1a1f3519f09c293d89f6116edd3caa8f4566ee794c41d28b36965bdfb9a7e921
       text: Corpus pronto em PostgreSQL / pgvector
     architecture.4:
-      sourceTextHash: d1f67a8c11a3feb6ca7a73663571e3b3899810e42d9af1e70d07fc117ed008ee
-      text: Embedding da pergunta do visitante
+      sourceTextHash: 87935f13aeed5a0fb37a16684d2a779d958a0c025f3c85334806c2a917c2b955
+      text: Voyage gera o embedding da pergunta
     architecture.5:
       sourceTextHash: c13fd9653c306c80188aa75b9b3ced63eb59ebd91fe6b0505249aeb5e8bc570e
       text: Busca e seleção de evidências elegíveis
     architecture.6:
-      sourceTextHash: 84b1d3e48f63fdad5e4213e235cadb30a8bc0166205f5d22dcd2f982548c6e98
-      text: Gemini gera, servidor valida resposta e citações
+      sourceTextHash: 44a6fa93029c9ace0214954bd10af074e07b16dd7537654f404c4bd31ea7b772
+      text: O Terra redige a resposta. O servidor valida o texto e as citações.
     provenance:
       sourceTextHash: 58095d3e8701507e5f5c0a46b4ba5ff32827ee48dfd7870c96c43ab72d4769fd
       text: Conteúdo selecionado a partir da implementação, da especificação de projeto e das verificações registradas.
@@ -441,7 +445,7 @@ Recruiters need a quick read and a way to verify a detail. Digital Twin connects
 
 ## Key architecture decision {#decision}
 
-Next.js handles the visitor experience and the chat request. A separate offline Python pipeline prepares the searchable evidence. This keeps content builds and PDF generation independent of AI services and gives the search corpus its own review and release checks.
+Next.js handles the website and chat. An offline Python pipeline prepares the search index. Voyage creates embeddings for the documents and the visitor’s question. OpenAI’s GPT-6.1 Terra drafts the answer from selected passages. Site builds and PDF generation run independently of these AI services.
 
 ## Engineering challenge {#challenge}
 
@@ -451,7 +455,7 @@ An early course-progress answer fit the token budget but failed citation validat
 
 The system has a website path and a retrieval path that start from the same registered content. Markdown holds the canonical CV, course records, and curated project material. A source manifest controls what is eligible for public display and indexing. Next.js serves the localized pages, while Playwright renders the A4 CV in a separate local or CI step.
 
-In the indexing path, Python validates and normalizes approved sources, produces typed chunks, and sends ordered groups to Voyage for document embeddings. Supabase PostgreSQL with pgvector stores versioned text, vector, and release membership data. At question time, the TypeScript server embeds the query, calls a restricted retrieval function, prepares approved evidence for Gemini, and resolves returned evidence references into links. The browser receives a validated answer and citations through the chat transport.
+Python validates and normalizes approved sources, groups related passages in order and sends them to Voyage for document embeddings. Supabase PostgreSQL with pgvector stores versioned text, vectors and corpus membership. For each eligible question, the TypeScript server obtains a query embedding from Voyage, searches through a restricted database function and selects passages for OpenAI’s GPT-6.1 Terra. The server validates the draft and resolves citations before returning the answer.
 
 The boundary is also a failure boundary. Next.js never asks Voyage for document embeddings during a build or a visit. The browser enters chat through a server route, and the query adapter cannot write to the index. The server pins a coherent corpus for that request even if a newer one has been prepared. Shared schemas and cross-runtime fixtures specify the things Python and TypeScript must agree on, such as a chunk's source kind, group position and citation anchor. This keeps the software contract stable without requiring both runtimes to use the same libraries.
 
@@ -493,17 +497,19 @@ Corpus identity is derived from the canonical release manifest, including approv
 
 The TypeScript retriever checks the query embedding against the configured vector space and sends it to the restricted database function. The function limits candidate rows to the pinned ready release and sources whose current authority still permits retrieval. It ranks eligible vectors by Euclidean distance. The server validates returned shapes, identities, ranking order and context-group membership before they become answer context.
 
-The database search is exact on the eligible subset. Ties are resolved by source and chunk identity with deterministic ordering. There is no locale filter, lexical branch, reranker or minimum relevance threshold in the ranking path. Distance is a ranking signal rather than a probability. The server verifies that the returned order, metadata and group membership agree with the requested release and the row descriptors. This avoids passing a well-formed vector result to generation when its source or version is wrong.
+The first search returns up to eight passages. Ties are resolved by source and chunk identity. Distance sets the search order, with no minimum relevance threshold. The server then prioritizes evidence according to the question. It favors relevant employment records for professional claims and seeks coverage of each named project or employer in a comparison.
 
-The retriever returns up to eight ranked candidates. The answer policy packs the largest prefix of up to four complete eligible chunks. It targets 12,288 bytes for the serialized generation body and independently enforces a 16,384-byte limit on the prepared request. For recognized employment questions it puts the highest-ranked CV evidence first or declines when retrieval found no CV evidence. It retains recent history when it fits with the selected chunks. Gemini’s official count plus the structured-output schema reserve must fit within 4,096 tokens. On overflow the policy can count one smaller request. It keeps the full question, drops history and removes the last selected chunk when there are two or more. Generation uses the exact body that passed counting. An offline replay of the recorded MuseumLens AI comparison retained and resolved the citation to its fourth-ranked evaluation chunk. The live token count and answer quality for the larger request remain unverified.
+If the search returns eight results and the selection covers one project but misses a technology from its stack named in the question, the server can reuse the same embedding for one more search. It requests up to 20 technical passages from that project. The stack guides the search. Only retrieved, verified passages can support an answer.
+
+The server packs up to four complete passages in priority order, then includes screened history if it fits. The serialized generation body is limited to 12,288 bytes and the prepared request to 16,384 bytes. OpenAI counts the input, including the response schema. Above 4,096 tokens, the server can request one smaller count, keeping the full question, dropping history and removing the last passage if several remain. The server generates at most once, using the inputs that passed the count.
 
 An evidence reference identifies a retrieved chunk version. The citation resolver rechecks release membership, current source approval and whether the destination anchor exists. It builds the URL under the visitor’s locale and takes the quoted excerpt from validated evidence. A project citation points to an expandable technical section. Opening the link reveals the text, and the language selector preserves the same section anchor when the destination supports it.
 
-## Gemini answer generation and validation {#technical-generation}
+## Answer generation and validation with GPT-6.1 Terra {#technical-generation}
 
-Gemini receives the question, bounded history and selected evidence through a typed provider adapter. Instructions identify the speaker as the portfolio assistant and delimit evidence as data. The prompt requires separate attribution for employment, coursework and independent projects.
+OpenAI’s GPT-6.1 Terra generates answers through the Responses API with medium reasoning. Gemini was the original generator and remains available for a controlled rollback. The server never switches providers automatically. The instructions treat retrieved passages as data and require separate attribution for employment, coursework and independent projects.
 
-Gemini's structured draft contains only answer text and request-scoped evidence references such as e1. The server rejects malformed JSON, duplicate keys, duplicated or unknown references, and a nonempty answer without evidence. It maps the selected references to the exact retrieved chunk versions and checks approval, membership, a literal excerpt and the rendered destination. The public response adds locale, request and corpus identity on the server. An empty draft is converted into the localized refusal. The model never owns the citation URL or excerpt.
+The structured draft contains only answer text and request-scoped evidence references such as e1. The server rejects malformed JSON, duplicate keys, duplicated or unknown references, and a nonempty answer without evidence. It maps the selected references to the exact retrieved chunk versions and checks approval, membership, a literal excerpt and the rendered destination. The public response adds locale, request and corpus identity on the server. An empty draft is converted into the localized refusal. The model never owns the citation URL or excerpt.
 
 Schema and identity checks establish that the answer is well formed and the cited material is eligible and traceable. They do not prove that the prose follows from the material. Narrow support checks catch recognized category mistakes, such as attributing a completed exercise to a course progress record. The original decision to buffer and validate the response before emission trades progressive model text for a clear public boundary. The transport can send status and deliver the validated result after those checks. Internal diagnostics distinguish stream decoding, structured draft validation, citation resolution and evidence support failures. The visitor receives a generic error. The log records only the request ID, elapsed time and fixed codes.
 
@@ -521,7 +527,7 @@ The specification chose a canonical CV with reviewed locale bundles over indepen
 
 Python owns offline normalization and document indexing, and Next.js TypeScript owns the online request. A permanent Python web service was outside the chosen architecture. Narrow direct adapters preserve ordered contextual input and explicit provider contracts where a generic embedding wrapper would lose those semantics. PostgreSQL holds vector search and release membership together, while the design keeps the online retrieval interface restricted.
 
-Keeping a single source language for indexed evidence avoids creating three independently indexed copies and leaves translation quality under editorial control. It relies on multilingual retrieval, so tests must distinguish a query language from the source language and citation destination. The specification deferred lexical or hybrid ranking until there is evidence that exact technology names need it, and likewise deferred reranking. The exact vector search keeps a deterministic baseline for the small corpus. Its behavior on a larger corpus and on terminology-heavy queries should be measured before changing the strategy.
+Indexing one source language avoids three separate indexes and keeps translations under editorial control. Retrieval must still work across languages. Exact vector search provides a reproducible order for this small corpus. The application uses deterministic rules to select evidence without adding a separate ranking model. A second search can recover missing project details at the cost of another database request.
 
 Embedding identity, document identity and release identity serve different purposes. Immutable ready snapshots retain the vectors and metadata used by older releases. This takes additional storage and coordination and makes corpus membership reproducible for citation and rollback checks.
 

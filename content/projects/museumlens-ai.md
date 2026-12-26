@@ -152,9 +152,9 @@ translations:
       sourceTextHash: 2902546830d359da31e3111b2679b3038c8df086a9a8b8b2d1b5eda6b873f478
       text: Frontend e presentazione multilingue
     section.technical-frontend.markdown:
-      sourceTextHash: cbb7a133cebbbbed272cdd33b56f2d775c84de0a28f183cd763bc6d17adf5b6f
+      sourceTextHash: e417cf1040fdd1719df3a58f423768bc072fccd69c434f94d76b094ea4fab6b7
       text: |-
-        Next.js App Router e React usano dati lato server per renderizzare il catalogo, i dettagli degli oggetti e le mostre curate. I componenti client gestiscono ricerca, transizioni dei filtri, preferenze, sezioni espandibili, galleria e avanzamento della visita. La lingua originale della fonte è indipendente dalla lingua dell’interfaccia. Le schede in inglese, italiano e portoghese brasiliano condividono l’identità del record e i riferimenti originali.
+        MuseumLens AI usa l’App Router di Next.js per generare le pagine del catalogo, le schede degli oggetti e le mostre curate a partire dai dati del server. I componenti React lato client gestiscono la ricerca, le transizioni tra filtri, le preferenze, le sezioni espandibili, la galleria fotografica e l’avanzamento della visita. La lingua originale della fonte è indipendente dalla lingua dell’interfaccia. Le schede in inglese, italiano e portoghese brasiliano condividono l’identità del record e i riferimenti originali.
 
         Le fotografie usano varianti responsive e conservano l’inquadratura originale. Durante la verifica, risultati illustrati utili potevano sparire quando la generazione non selezionava schede. Le catture a pagina intera mostravano talvolta foto ancora da caricare. La galleria ha quindi iniziato a usare direttamente la classifica visiva. Le gallerie con un numero limitato di risultati richiedono subito le foto e gestiscono gli errori delle varianti. Il pannello tecnico facoltativo mostra tempi disponibili, modello, consumo di token, citazioni e uso della cache.
     section.technical-operations.title:
@@ -317,9 +317,9 @@ translations:
       sourceTextHash: 2902546830d359da31e3111b2679b3038c8df086a9a8b8b2d1b5eda6b873f478
       text: Frontend e apresentação multilíngue
     section.technical-frontend.markdown:
-      sourceTextHash: cbb7a133cebbbbed272cdd33b56f2d775c84de0a28f183cd763bc6d17adf5b6f
+      sourceTextHash: e417cf1040fdd1719df3a58f423768bc072fccd69c434f94d76b094ea4fab6b7
       text: |-
-        Next.js App Router e React renderizam catálogo, detalhes de objetos e exposições com curadoria a partir de dados do servidor. Componentes de cliente controlam busca, transições de filtros, preferências, áreas expansíveis, galeria e andamento da visita. O idioma original da fonte é independente do idioma da interface. As apresentações em inglês, italiano e português brasileiro compartilham a identidade do registro e as referências originais.
+        O MuseumLens AI usa o App Router do Next.js para renderizar o catálogo, os detalhes dos objetos e as exposições com curadoria a partir de dados do servidor. Componentes React no cliente cuidam da busca, das transições entre filtros, das preferências, das seções expansíveis, da galeria de fotos e do progresso da visita. O idioma original da fonte é independente do idioma da interface. As apresentações em inglês, italiano e português brasileiro compartilham a identidade do registro e as referências originais.
 
         As fotografias usam variantes responsivas e preservam o enquadramento original. Durante a aceitação, resultados ilustrados úteis podiam desaparecer quando a geração não selecionava cartões. Capturas de página inteira às vezes mostravam fotos ainda não carregadas. A galeria passou a partir diretamente do ranking visual. Galerias com número limitado de resultados solicitam as fotos de imediato e tratam falhas nas variantes. O painel técnico opcional mostra tempos disponíveis, modelo, tokens, citações e indicação de cache.
     section.technical-operations.title:
@@ -449,7 +449,7 @@ A rejected astronomy draft motivated a recovery path. With a broken stop or conn
 
 ## Frontend and multilingual presentation {#technical-frontend}
 
-Next.js App Router and React render catalog pages, object details and editorial exhibitions from server-side data. Client components handle search and filter transitions, preferences, disclosures, the photo gallery and visit progress. Data lookups keep original source language independent of the interface locale. English, Italian and Brazilian Portuguese presentations share the same record identity and original references.
+MuseumLens AI uses the Next.js App Router to render the catalog, object details and curated exhibitions from server data. Client-side React components handle search, filter transitions, preferences, expandable sections, the photo gallery and visit progress. Data lookups keep original source language independent of the interface locale. English, Italian and Brazilian Portuguese presentations share the same record identity and original references.
 
 Object images use responsive variants and keep the original framing. During discovery acceptance, useful illustrated results could disappear when generation supplied no cards, and full-page captures sometimes showed unloaded photos. The gallery was decoupled from generation selection. Bounded result galleries now request their images up front and handle variant failure. The optional technical panel displays available stage timings, model and token usage, citations, and whether a result was served from cache.
 
