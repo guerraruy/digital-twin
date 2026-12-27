@@ -31,6 +31,14 @@ export default function SiteNavigation({
     "/courses",
   ].map((suffix) => {
     const href = `/${locale}${suffix}`;
+    // Native fragments scroll again even when the URL already has this hash.
+    if (suffix === "#projects" && pathname === `/${locale}`) {
+      return (
+        <a key={href} href={suffix}>
+          {labels.projects}
+        </a>
+      );
+    }
     const current =
       pathname === href
         ? "page"

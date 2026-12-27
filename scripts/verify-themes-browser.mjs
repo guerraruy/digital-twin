@@ -243,6 +243,23 @@ try {
   const navigation = await t.read(
     "performance.getEntriesByType('navigation')[0].name",
   );
+  if (await t.read("!!document.querySelector('#projects-title')")) {
+    for (let visit = 0; visit < 2; visit++) {
+      await t.read("window.scrollTo({top: 0, behavior: 'instant'})");
+      await t.until("scrollY === 0");
+      await t.read(
+        `document.querySelector('.primary-nav a[href$="#projects"]').focus()`,
+      );
+      await t.key("Enter", "Enter", 13);
+      await t.until(`(() => {
+        const title = document.querySelector('#projects-title').getBoundingClientRect();
+        const header = document.querySelector('.site-header').getBoundingClientRect();
+        return location.hash === '#projects' && scrollY > 0 &&
+          title.top >= header.bottom && title.bottom <= innerHeight;
+      })()`);
+    }
+    record("Header Projects returns to the visible heading on repeated Enter");
+  }
   await t.read(
     "document.querySelector('.primary-nav a[href=\"/en-US/cv\"]').click()",
   );
