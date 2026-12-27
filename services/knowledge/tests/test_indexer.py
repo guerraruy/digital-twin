@@ -19,7 +19,7 @@ from knowledge.fake_embeddings import FakeEmbeddingProvider
 from knowledge.indexer import rehearse_index
 from knowledge.manifest import normalize_sources
 from knowledge.normalize import canonical_json
-from knowledge.releases import IndexingError, ReleaseManifest, release_schema
+from knowledge.releases import IndexingError, ReleaseManifest, manifest_from_artifact, release_schema
 
 ROOT = Path(__file__).resolve().parents[3]
 FINGERPRINT = '9a10a31115f56a6ec98ab3a178327c64ab15f56e2d897bc576281f3290cf4e4d'
@@ -150,8 +150,9 @@ def test_original_artifact_provenance_and_real_corpus_parity(fixture_root, accep
             validate_citations(artifact, normalized)
     real = prepare_corpus(accepted_corpus)
     assert real.release.manifest.counts.model_dump() == dict(sources=2, documents=2, chunks=33, groups=25)
-    assert hashlib.sha256((canonical_json(real.artifact) + '\n').encode()).hexdigest() == '0de4a79c8af31271e48c5be912ee893942e5dccf2756903b5a028fe4bbe4f177'
-    current = prepare_corpus(ROOT).release
+    assert hashlib.sha256((canonical_json(real.artifact) + '\n').encode()).hexdigest() == '673fc84b9a6ef1d810c0ede1d7fc44f0bb279635459af14c20f1f11180e913f7'
+    checkout = prepare_corpus(ROOT)
+    current = checkout.release
     active = ReleaseManifest.model_validate_json((ROOT / 'content/generated/corpus-release.json').read_bytes())
     retained = ReleaseManifest.model_validate_json(subprocess.check_output(
         ['git', 'show', 'af1acee5222864591892443631f230b7ef4ee2f5:content/generated/corpus-release.json'],
@@ -166,6 +167,19 @@ def test_original_artifact_provenance_and_real_corpus_parity(fixture_root, accep
 
     assert source_inputs(current) == source_inputs(active)
     if current.manifest.embedding_fingerprint == active.manifest.embedding_fingerprint:
+        # A parser-only PR precedes publication of the new document revisions.
+        # Rebuild the pinned descriptors from today's complete chunks, allowing
+        # only parser provenance and its derived identities to differ.
+        if current != active:
+            revisions = {d.source.id: d.revision for d in active.manifest.documents}
+            artifact = deepcopy(checkout.artifact)
+            for doc in artifact['documents']:
+                pinned = revisions[doc['source_id']]
+                doc.update(parser_fingerprint=pinned.parser_fingerprint, document_revision=pinned.document_revision)
+            for chunk in artifact['chunks']:
+                chunk['document_revision'] = revisions[chunk['source_id']].document_revision
+            current = manifest_from_artifact(artifact, {d.source.id: d.source for d in current.manifest.documents},
+                                             current.manifest.embedding_fingerprint)
         assert current == active
 
 

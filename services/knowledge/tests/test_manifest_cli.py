@@ -18,6 +18,40 @@ from knowledge.validation import SourceError
 from conftest import ROOT
 
 
+def test_cv_selected_course_matches_authority_in_both_runtimes(fixture_root, ts_reference):
+    cv = fixture_root / "content/cv.md"
+    course = fixture_root / "content/courses/synthetic-course.md"
+    manifest = fixture_root / "content/sources.yaml"
+    selected = """selectedCourses:
+  - id: course-synthetic
+    title: Synthetic course fixture
+    provider: Udemy
+    completedAt: 2026-01-10
+    certificateUrl: https://example.test/completed
+"""
+    cv.write_text(cv.read_text().replace("schemaVersion:", selected + "schemaVersion:")
+                  + "\n## Professional Development {#certifications}\n")
+    evidence = "completionConfirmed: true\ncompletionEvidence: Synthetic confirmation"
+    record = (course.read_text().replace("learningStatus: planned", "learningStatus: completed")
+              .replace("status: not_started", "status: completed")
+              .replace("completedAt: null", "completedAt: 2026-01-10\n" + evidence, 1)
+              .replace("  completedAt: null", "  completedAt: 2026-01-10\n  " + evidence.replace("\n", "\n  "))
+              .replace("certificateUrl: null", "certificateUrl: https://example.test/completed"))
+    course.write_text(record)
+    request = [dict(kind="manifest", path=str(fixture_root))]
+    approved = normalize_sources(fixture_root)
+    assert approved[0]["document"] == ts_reference(request)[0]["value"][0]["document"]
+    course.write_text(record.replace("example.test/completed", "example.test/replaced"))
+    with pytest.raises(SourceError):
+        normalize_sources(fixture_root)
+    assert not ts_reference(request)[0]["ok"]
+    course.write_text(record)
+    manifest.write_text(manifest.read_text().rstrip().removesuffix("approved") + "revoked\n")
+    with pytest.raises(SourceError):
+        normalize_sources(fixture_root)
+    assert not ts_reference(request)[0]["ok"]
+
+
 @pytest.mark.parametrize("root_kind", ["synthetic", "real"])
 def test_complete_registry(fixture_root, ts_reference, root_kind):
     root = fixture_root if root_kind == "synthetic" else ROOT

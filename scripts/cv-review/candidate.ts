@@ -12,13 +12,18 @@ import {
 import { canonicalJson } from "../../lib/cv/normalize.ts";
 import { parseCv } from "../../lib/cv/parse.ts";
 import { pdfInputHash } from "../../lib/cv/pdf.ts";
-import { reviewPrintTemplateVersion } from "../../lib/cv/print-template.ts";
+import {
+  cvPrintTemplateVersion,
+  reviewPrintTemplateVersion,
+} from "../../lib/cv/print-template.ts";
+import type { CourseDocument } from "../../lib/courses/schema.ts";
 import {
   cvLocales,
   hashSchema,
   translationEditsSchema,
 } from "../../lib/cv/translation-schema.ts";
 import {
+  assertCvCourseSelection,
   assertCvProjectSelection,
   parseManifest,
 } from "../../lib/rag/manifest.ts";
@@ -76,6 +81,7 @@ export function requirePrivateContactExcluded(text: string) {
 export function prepareCandidate(
   input: z.input<typeof inputsSchema>,
   presentation: Record<string, string>,
+  courses: CourseDocument[] = [],
 ) {
   const inputs = inputsSchema.parse(input);
   const { baseline } = inputs;
@@ -106,6 +112,12 @@ export function prepareCandidate(
   const original = parseCv(baseline.cv);
   const cv = parseCv(inputs.cv);
   assertCvProjectSelection(cv, proposedSources);
+  assertCvCourseSelection(cv, proposedSources, courses);
+  if (
+    cv.meta.selectedCourses &&
+    inputs.printTemplateVersion !== cvPrintTemplateVersion(cv)
+  )
+    throw new Error("Course selection requires the current print template.");
   const anchors = new Set(["main", ...cvAnchorIds(cv)]);
   function checkAnchor(node: { url?: string; children?: unknown[] }) {
     if (node.url?.startsWith("#") && !anchors.has(node.url.slice(1)))

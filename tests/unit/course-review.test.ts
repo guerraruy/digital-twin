@@ -21,9 +21,6 @@ import {
 const slug = "synthetic-course";
 const path = coursePath(slug);
 const originalManifest = await readFile("content/sources.yaml", "utf8");
-const originalCourse = parseManifest(originalManifest).sources.find(
-  (entry) => entry.source_type === "course",
-)!;
 const fixture = await readFile("tests/fixtures/courses/valid.md", "utf8");
 const draftManifest = defaultCourseManifest(originalManifest, path, {
   id: "course-synthetic",
@@ -135,31 +132,31 @@ describe("private course review", () => {
     ).toThrow("existing module anchors");
   });
 
-  it("excludes a removed or revoked course from the candidate listing", () => {
-    const settingsForRemoval = {
-      ...settings,
-      slug: originalCourse.path.split("/").at(-1)!.slice(0, -3),
-      remove: true,
-    };
+  it("excludes a removed or revoked unselected course from the candidate listing", () => {
+    const settingsForRemoval = { ...settings, remove: true };
     const manifests = [
-      defaultCourseManifest(originalManifest, originalCourse.path, null),
+      defaultCourseManifest(simulatedPublicManifest, path, null),
       JSON.stringify({
-        sources: parseManifest(originalManifest).sources.map((entry) =>
-          entry.id === originalCourse.id
-            ? { ...entry, status: "revoked" }
-            : entry,
+        sources: parseManifest(simulatedPublicManifest).sources.map((entry) =>
+          entry.path === path ? { ...entry, status: "revoked" } : entry,
         ),
       }),
     ];
     for (const manifest of manifests) {
       const candidate = prepareCourseCandidate(
         settingsForRemoval,
-        { ...baseline, manifest, course: null },
+        {
+          ...baseline,
+          beforeManifest: simulatedPublicManifest,
+          beforeCourses: { ...baseline.beforeCourses, [path]: fixture },
+          manifest,
+          course: null,
+        },
         presentation,
       );
       expect(candidate.after).toBeUndefined();
       expect(candidate.courses.map(({ meta }) => meta.id)).not.toContain(
-        originalCourse.id,
+        "course-synthetic",
       );
       expect(candidate.corpusImpact).toContain("leave a future corpus");
     }

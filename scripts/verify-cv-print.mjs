@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import {
   formatPrintContactUrl,
+  printProjectUrl,
   cvPrintTemplateVersion,
 } from "../lib/cv/print-template.ts";
 
@@ -83,6 +84,10 @@ for (const locale of ["en-US", "it-IT", "pt-BR"]) {
   const allowed = [
     `mailto:${cv.meta.email}`,
     ...cv.meta.links.map((link) => link.url),
+    ...cv.projects
+      .map(({ id }) => printProjectUrl(cv.meta.siteUrl, locale, id))
+      .filter(Boolean),
+    ...(cv.meta.selectedCourses ?? []).map((c) => c.certificateUrl),
   ];
   const actual = [...main.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(actual, allowed);

@@ -8,7 +8,13 @@ import { profilePhotoPath } from "./profile-photo.ts";
 export const printTemplateVersion = 9;
 const projectPrintTemplateVersion = 10;
 
-export function cvPrintTemplateVersion(cv: { projects: readonly unknown[] }) {
+const coursePrintTemplateVersion = 11;
+
+export function cvPrintTemplateVersion(cv: {
+  projects: readonly unknown[];
+  meta?: { selectedCourses?: readonly unknown[] };
+}) {
+  if (cv.meta?.selectedCourses?.length) return coursePrintTemplateVersion;
   return cv.projects.length
     ? projectPrintTemplateVersion
     : printTemplateVersion;

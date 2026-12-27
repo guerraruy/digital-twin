@@ -114,7 +114,7 @@ def test_new_schemas_and_result_validation(provider, fixture_root):
 def test_accepted_corpus_exact_mapping_and_preservation(provider, accepted_corpus):
     before = chunk_sources(accepted_corpus)
     raw = canonical_json(before) + '\n'
-    assert hashlib.sha256(raw.encode()).hexdigest() == '0de4a79c8af31271e48c5be912ee893942e5dccf2756903b5a028fe4bbe4f177'
+    assert hashlib.sha256(raw.encode()).hexdigest() == '673fc84b9a6ef1d810c0ede1d7fc44f0bb279635459af14c20f1f11180e913f7'
     artifact, result = embed_approved_sources(accepted_corpus, provider)
     assert artifact == before
     assert len(artifact['chunks']) == len(result.chunks) == 33

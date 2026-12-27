@@ -50,6 +50,12 @@ export function translationReview(bundle: TranslationBundle): string {
   ];
   for (const section of cv.sections) {
     lines.push(`${"#".repeat(section.level + 1)} ${section.title}`, "");
+    if (section.id === "certifications")
+      for (const course of cv.meta.selectedCourses ?? [])
+        lines.push(
+          `- [${course.title}](${course.certificateUrl}) — ${course.provider} · ${course.completedAt.slice(0, 4)}`,
+          "",
+        );
     const employment = cv.experiences.find((item) => item.id === section.id);
     if (employment)
       lines.push(

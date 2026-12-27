@@ -27,15 +27,18 @@ export default function CvDocument({
 }: {
   cv: CvContent;
   locale: Locale;
-  labels: PageLabels;
+  labels: PageLabels & { certificate: string };
   variant?: "screen" | "print";
   download?: { url: string; filename: string };
 }) {
   const section = (id: string) => cv.sections.find((item) => item.id === id)!;
   const projectsTitle = cv.sections.find(({ id }) => id === "projects")?.title;
-  const groups = cvSectionOrder.flatMap((id) =>
-    id === "skills" && cv.projects.length ? [id, "projects"] : [id],
-  );
+  const courses = cv.meta.selectedCourses;
+  const groups = cvSectionOrder.flatMap((id) => {
+    if (id === "skills" && cv.projects.length) return [id, "projects"];
+    if (id === "education" && courses) return [id, "certifications"];
+    return [id];
+  });
   return (
     <main
       id="main"
@@ -43,7 +46,7 @@ export default function CvDocument({
       data-print-template-version={
         variant === "print" ? cvPrintTemplateVersion(cv) : undefined
       }
-      className={`site-container ${printStyles.document} ${variant === "print" ? printStyles.printView : "cv-screen"}`}
+      className={`site-container ${printStyles.document} ${variant === "print" ? printStyles.printView : "cv-screen"}${courses ? " " + printStyles.withCourses : ""}`}
     >
       <div className="cv-intro">
         {variant === "print" ? (
@@ -136,6 +139,29 @@ export default function CvDocument({
             <h2>{section("education").title}</h2>
             <Education cv={cv} />
           </section>
+          {courses && (
+            <section id="certifications" className="content-section">
+              <h2>{section("certifications").title}</h2>
+              <ul role="list" className={printStyles.courses}>
+                {courses.map(
+                  ({ id, title, provider, completedAt, certificateUrl }) => (
+                    <li key={id}>
+                      <h3>{title}</h3>
+                      <p>
+                        {provider} · <time>{completedAt.slice(0, 4)}</time> ·{" "}
+                        <a
+                          href={certificateUrl}
+                          aria-label={`${labels.certificate} — ${title}`}
+                        >
+                          {labels.certificate}
+                        </a>
+                      </p>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </section>
+          )}
           <section id="languages" className="content-section">
             <h2>{section("languages").title}</h2>
             <Markdown text={section("languages").markdown} />

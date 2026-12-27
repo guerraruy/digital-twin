@@ -2,9 +2,15 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "../../i18n/routing";
 import type { PageLabels } from "../../components/portfolio/Portfolio";
 
-export async function getPageLabels(locale: Locale): Promise<PageLabels> {
-  const t = await getTranslations({ locale, namespace: "Portfolio" });
+export async function getPageLabels(
+  locale: Locale,
+): Promise<PageLabels & { certificate: string }> {
+  const [t, courses] = await Promise.all([
+    getTranslations({ locale, namespace: "Portfolio" }),
+    getTranslations({ locale, namespace: "Courses" }),
+  ]);
   return {
+    certificate: courses("certificate"),
     home: t("home"),
     cv: t("cv"),
     viewCv: t("viewCv"),

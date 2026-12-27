@@ -22,6 +22,7 @@ export async function currentPdfInputs(root: string) {
           content,
           input.locale,
           messages.Portfolio?.present,
+          messages.Courses?.certificate,
         ),
       };
     }),
@@ -32,9 +33,20 @@ export function localizedPdfEvidence(
   content: CvContent,
   locale: PdfLocale,
   present: unknown,
+  certificate?: unknown,
 ) {
   if (typeof present !== "string") throw new Error("Invalid print date label");
   const evidence = pdfEvidence(content);
+  for (const course of content.meta.selectedCourses ?? []) {
+    if (typeof certificate !== "string" || !certificate.trim())
+      throw new Error("Missing certificate link label");
+    evidence.expectedText.push(
+      course.title,
+      `${course.provider} · ${course.completedAt.slice(0, 4)} · ${certificate}`,
+    );
+    evidence.allowedUris.push(course.certificateUrl);
+    evidence.requiredUris.push(course.certificateUrl);
+  }
   for (const { id } of content.projects) {
     const url = printProjectUrl(content.meta.siteUrl, locale, id);
     if (url) {

@@ -123,6 +123,38 @@ export function assertCvProjectSelection(
   }
 }
 
+/** Only the reviewed projection can appear. Unrelated syllabus edits do not invalidate it. */
+export function assertCvCourseSelection(
+  cv: CvDocument,
+  entries: SourceEntry[],
+  courses: CourseDocument[],
+) {
+  for (const pin of cv.meta.selectedCourses ?? []) {
+    const course = courses.find(({ meta }) => meta.id === pin.id)?.meta;
+    if (
+      !course ||
+      course.learningStatus !== "completed" ||
+      course.completionConfirmed !== true ||
+      !entries.some(
+        (entry) =>
+          entry.source_type === "course" &&
+          entry.id === pin.id &&
+          entry.path === `content/courses/${course.slug}.md` &&
+          isPublicApproved(entry),
+      ) ||
+      course.title !== pin.title ||
+      course.provider !== pin.provider ||
+      course.completedAt !== pin.completedAt ||
+      course.certificateUrl !== pin.certificateUrl
+    )
+      fail(
+        1,
+        "cv.selectedCourses",
+        "Review the CV selection and PDFs against the current approved, confirmed course records.",
+      );
+  }
+}
+
 /** No glob discovery or caller-supplied approval; validate the entire registry first. */
 export async function resolvePublicSources(
   root: string,
@@ -194,11 +226,15 @@ export async function resolvePublicSources(
     }
   }
   for (const { document } of eligible) {
-    if ("experiences" in document)
-      assertCvProjectSelection(
+    if ("experiences" in document) {
+      const entries = eligible.map(({ entry }) => entry);
+      assertCvProjectSelection(document, entries);
+      assertCvCourseSelection(
         document,
-        eligible.map(({ entry }) => entry),
+        entries,
+        eligible.flatMap((s) => ("modules" in s.document ? [s.document] : [])),
       );
+    }
   }
   return eligible;
 }

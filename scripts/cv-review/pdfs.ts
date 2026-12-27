@@ -184,6 +184,7 @@ export async function prepareReviewPdfs(
         bundle.content,
         locale,
         messages.Portfolio?.present,
+        messages.Courses?.certificate,
       ),
     };
   });
