@@ -161,9 +161,21 @@ export function parseCv(input: string): CvDocument {
     readYaml(lines.slice(1, close).join("\n"), 1, "meta"),
     "meta",
   );
-  const urls = [meta.siteUrl, ...meta.links.map((link) => link.url)].filter(
-    (value): value is string => value !== undefined,
-  );
+  const courses = meta.selectedCourses ?? [];
+  if (
+    new Set(courses.map((c) => c.id)).size !== courses.length ||
+    courses.some((c, i) => i > 0 && c.completedAt > courses[i - 1].completedAt)
+  )
+    fail(
+      2,
+      "meta.selectedCourses",
+      "Select unique courses in descending completion order",
+    );
+  const urls = [
+    meta.siteUrl,
+    ...meta.links.map((link) => link.url),
+    ...courses.map((c) => c.certificateUrl),
+  ].filter((value): value is string => value !== undefined);
   if (new Set(urls.map((url) => new URL(url).href)).size !== urls.length) {
     fail(2, "meta.links", "Public URLs must be unique (including siteUrl)");
   }
@@ -256,6 +268,20 @@ export function parseCv(input: string): CvDocument {
       order,
     };
   });
+
+  if (courses.length) {
+    const heading = sections.find((s) => s.id === "certifications");
+    if (
+      !heading ||
+      heading.markdown.trim() ||
+      sections.some((s) => s.id.startsWith("certifications-"))
+    )
+      fail(
+        2,
+        "meta.selectedCourses",
+        "Selected courses require a single empty certifications heading",
+      );
+  }
 
   const experiences: CvContent["experiences"] = [];
   for (let index = 0; index < headings.length; index++) {

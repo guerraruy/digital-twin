@@ -550,6 +550,16 @@ translation-only revision, supply the existing locale field-edit JSON without
 Use an optional `--manifest` copy of `content/sources.yaml` only for a proposed
 change to the existing CV registration.
 
+To curate completed courses, list only the requested records in CV frontmatter
+`selectedCourses`, newest completion first. Copy each approved course's exact
+`id`, `title`, `provider`, `completedAt` and `certificateUrl`. Include the empty
+`## Professional Development {#certifications}` heading and translate
+`certifications.title`. The selection requires confirmed completion and current
+public approval. Adding a course never selects it. For routine removal or changes
+to pinned details, remove the selection from the CV and replace its PDFs first.
+Omit both the list and the heading when no courses remain. Urgent revocations
+still require the withdrawal procedure for retained pages and files.
+
 ```sh
 npm run cv:review -- prepare \
   --cv /private/path/cv.md \

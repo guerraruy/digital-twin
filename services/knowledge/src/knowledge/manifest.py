@@ -55,11 +55,18 @@ def normalize_sources(root: Path):
                 fail("manifest.sources", "Course source ID, slug and path must match the manifest")
         if entry["visibility"] == "public" and entry["status"] == "approved":
             eligible.append(envelope(entry, document, raw))
+    courses = {item["source"]["id"]: item["document"]["meta"] for item in eligible
+               if item["source"]["source_type"] == "course"}
     projects = {item["document"]["meta"]["slug"] for item in eligible if item["source"]["source_type"] == "project"}
     for item in eligible:
         if item["source"]["source_type"] != "cv":
             continue
         cv = item["document"]
+        for selected in cv["meta"].get("selectedCourses", []):
+            course = courses.get(selected["id"])
+            if (not course or course["learningStatus"] != "completed" or course.get("completionConfirmed") is not True
+                    or any(course.get(k) != v for k, v in selected.items())):
+                fail("cv.selectedCourses", "CV courses must match approved, confirmed course records")
         root = next((section for section in cv["sections"] if section["id"] == "projects"), None)
         if root and (root["markdown"].strip() or not cv["projects"]):
             fail("cv.projects", "Select projects using individual project headings and reviewed summaries")

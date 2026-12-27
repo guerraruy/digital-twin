@@ -55,7 +55,16 @@ class Seo(StrictModel):
     description: Text
 
 
+class SelectedCourse(StrictModel):
+    id: StableId
+    title: Text
+    provider: Text
+    completedAt: Day
+    certificateUrl: PublicUrl
+
+
 class CvMeta(StrictModel):
+    selectedCourses: Annotated[list[SelectedCourse], Field(min_length=1)] = None
     schemaVersion: Version
     slug: StableId = None
     name: Text

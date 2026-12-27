@@ -5,6 +5,34 @@
     "meta": {
       "type": "object",
       "properties": {
+        "selectedCourses": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "title": { "type": "string", "minLength": 1 },
+              "provider": { "type": "string", "minLength": 1 },
+              "completedAt": {
+                "type": "string",
+                "pattern": "^(?!0000)\\d{4}-(0[1-9]|1[0-2])-\\d{2}$"
+              },
+              "certificateUrl": { "type": "string", "format": "uri" }
+            },
+            "required": [
+              "id",
+              "title",
+              "provider",
+              "completedAt",
+              "certificateUrl"
+            ],
+            "additionalProperties": false
+          }
+        },
         "schemaVersion": { "type": "number", "const": 1 },
         "slug": {
           "type": "string",

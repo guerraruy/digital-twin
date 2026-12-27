@@ -11,7 +11,6 @@ import {
   decisionsSchema,
   emptyDecisions,
   inputsSchema,
-  prepareCandidate,
   validateDecisions,
 } from "./cv-review/candidate.ts";
 import {
@@ -23,7 +22,6 @@ import {
   editorInput,
   makeWorkspace,
   presentationFiles,
-  presentationIdentity,
   readPrivateJson,
   readRegular,
   servePreview,
@@ -31,7 +29,12 @@ import {
   writePrivate,
 } from "./cv-review/workspace.ts";
 
-import { filesReceipt, loadReview, sourcePaths } from "./cv-review/snapshot.ts";
+import {
+  filesReceipt,
+  loadReview,
+  prepareSnapshot,
+  sourcePaths,
+} from "./cv-review/snapshot.ts";
 
 const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
 const indent = (value: string) =>
@@ -217,7 +220,7 @@ async function main() {
       printTemplateVersion: cvPrintTemplateVersion(parseCv(cv)),
     });
     const files = await presentationFiles(root);
-    const candidate = prepareCandidate(inputs, presentationIdentity(files));
+    const candidate = await prepareSnapshot(root, inputs, files);
     const previous = values.reuse
       ? await loadReview(root, values.reuse)
       : undefined;

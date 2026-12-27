@@ -9,6 +9,7 @@ import { reviewPrintTemplateVersion } from "../../lib/cv/print-template.ts";
 import { stableIdSchema } from "../../lib/cv/schema.ts";
 import { cvLocales } from "../../lib/cv/translation-schema.ts";
 import {
+  assertCvCourseSelection,
   isPublicApproved,
   parseManifest,
   parseRegisteredCourse,
@@ -173,6 +174,7 @@ export function prepareCourseCandidate(
     return approvedCourse ? [approvedCourse] : [];
   });
   const cvDocument = parseCv(cv);
+  assertCvCourseSelection(cvDocument, proposedSources, courses);
   const locales = cvLocales.map((locale) => {
     const bundle = validateBundle(cvDocument, bundles[locale]);
     if (bundle.locale !== locale)

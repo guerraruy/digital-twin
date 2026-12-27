@@ -12,6 +12,11 @@ def parse_cv(source: str):
     meta = validate(CvMeta, meta, "meta", 2)
     urls = [meta["siteUrl"]] if "siteUrl" in meta else []
     urls.extend(link["url"] for link in meta["links"])
+    courses = meta.get("selectedCourses", [])
+    if (len({c["id"] for c in courses}) != len(courses)
+            or any(a["completedAt"] < b["completedAt"] for a, b in zip(courses, courses[1:]))):
+        fail("meta.selectedCourses", "Select unique courses in descending completion order", 2)
+    urls.extend(c["certificateUrl"] for c in courses)
     if len({normalized_url(url) for url in urls}) != len(urls):
         fail("meta.links", "Public URLs must be unique", 2)
     tree = safe_markdown(markdown, offset)
@@ -40,6 +45,10 @@ def parse_cv(source: str):
     if not headings:
         fail("markdown", "At least one identified section is required", offset + 1)
     result_sections = sections(markdown, headings, False)
+    if courses:
+        root = next((s for s in result_sections if s["id"] == "certifications"), None)
+        if not root or js_trim(root["markdown"]) or any(i.startswith("certifications-") for i in ids):
+            fail("meta.selectedCourses", "Selected courses require a single empty certifications heading", 2)
     experiences = []
     for index, (node, identifier, _) in enumerate(headings):
         if not identifier.startswith("experience-") or node.level != 3:

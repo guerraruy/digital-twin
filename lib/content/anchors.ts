@@ -13,6 +13,7 @@ export const cvSectionOrder = [
 export function cvAnchorIds(cv: CvContent): string[] {
   const rendered = new Set<string>([
     ...cvSectionOrder,
+    ...(cv.meta.selectedCourses ? ["certifications"] : []),
     ...cv.experiences.map((item) => item.id),
     ...cv.skills.map((item) => item.id),
     ...cv.sections

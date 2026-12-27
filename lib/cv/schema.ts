@@ -49,7 +49,17 @@ const publicUrl = z
   .string()
   .url()
   .refine(isPublicUrl, "Expected a public HTTPS URL");
+// A reviewed projection of an explicitly selected, approved course.
+// Keep it inside the canonical CV hash, independent of later course edits.
+const selectedCourse = z.strictObject({
+  id: stableIdSchema,
+  title: text,
+  provider: text,
+  completedAt: calendarDate,
+  certificateUrl: publicUrl,
+});
 export const cvMetaSchema = z.strictObject({
+  selectedCourses: z.array(selectedCourse).min(1).optional(),
   schemaVersion: z.literal(1),
   slug: stableIdSchema.optional(),
   name: text,

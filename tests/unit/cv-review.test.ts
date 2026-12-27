@@ -4,11 +4,12 @@ import { parseCv } from "../../lib/cv/parse.ts";
 import { pdfInputHash } from "../../lib/cv/pdf.ts";
 import { getPublicCv } from "../../lib/cv/public";
 import * as files from "../../lib/cv/translation-files.ts";
-import { printTemplateVersion } from "../../lib/cv/print-template.ts";
+import { cvPrintTemplateVersion } from "../../lib/cv/print-template.ts";
+import { resolvePublicSources } from "../../lib/rag/manifest.ts";
 import {
   byteHash,
   inputsSchema,
-  prepareCandidate,
+  prepareCandidate as prepare,
   validateDecisions,
 } from "../../scripts/cv-review/candidate.ts";
 
@@ -19,6 +20,14 @@ const baseline = {
     (await files.readAllBundles()).map(({ locale, input }) => [locale, input]),
   ),
 };
+const printTemplateVersion = cvPrintTemplateVersion(parseCv(baseline.cv));
+const courses = (await resolvePublicSources(process.cwd())).flatMap((s) =>
+  "modules" in s.document ? [s.document] : [],
+);
+const prepareCandidate = (
+  input: Parameters<typeof prepare>[0],
+  presentation: Record<string, string>,
+) => prepare(input, presentation, courses);
 const fixtureSentence = "Temporary wording for a unit test.";
 const input = inputsSchema.parse({
   baseline,
@@ -133,6 +142,15 @@ describe("exact CV editorial review", () => {
     ).toThrow("editorial approval");
     const localized = structuredClone(completeInput);
     localized.edits[0].fields["summary.body"] += " Teste.";
+    const changedTemplate = {
+      ...completeInput,
+      printTemplateVersion: printTemplateVersion + 1,
+    };
+    const selected = parseCv(completeInput.cv).meta.selectedCourses;
+    if (selected)
+      expect(() => prepareCandidate(changedTemplate, presentation)).toThrow(
+        "current print template",
+      );
     for (const next of [
       prepareCandidate(
         { ...completeInput, cv: completeInput.cv + "\n" },
@@ -153,10 +171,7 @@ describe("exact CV editorial review", () => {
         ...presentation,
         "app/fonts/example.woff2": byteHash("asset fixture"),
       }),
-      prepareCandidate(
-        { ...completeInput, printTemplateVersion: printTemplateVersion + 1 },
-        presentation,
-      ),
+      ...(selected ? [] : [prepareCandidate(changedTemplate, presentation)]),
     ]) {
       expect(next.id).not.toBe(complete.id);
       expect(() => validateDecisions(next, testDecision(complete.id))).toThrow(
@@ -204,10 +219,10 @@ describe("exact CV editorial review", () => {
     expect(withDifferentEvidence.id).toBe(complete.id);
     expect(fingerprints(withDifferentEvidence)).toEqual(fingerprints(complete));
 
-    const courseManifest = completeInput.manifest.replace(
-      /(source_type: course[\s\S]+?)status: approved/,
-      "$1status: draft",
-    );
+    // Change only an unrelated registration, even when the real CV selects all current courses.
+    const courseManifest =
+      completeInput.manifest +
+      "\n  - id: course-extra\n    source_type: course\n    path: content/courses/extra.md\n    visibility: private\n    status: draft\n";
     expect(courseManifest).not.toBe(completeInput.manifest);
     const withCourseChange = prepareCandidate(
       {

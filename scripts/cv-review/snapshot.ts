@@ -1,6 +1,9 @@
 import { canonicalJson } from "../../lib/cv/normalize.ts";
+import { parseCv } from "../../lib/cv/parse.ts";
+import { resolvePublicSources } from "../../lib/rag/manifest.ts";
 import { type Candidate, inputsSchema, prepareCandidate } from "./candidate.ts";
 import {
+  type Presentation,
   openWorkspace,
   presentationFiles,
   presentationIdentity,
@@ -19,6 +22,21 @@ export const filesReceipt = ({ id, content, baselineSha256 }: Candidate) => ({
   content,
   baselineSha256,
 });
+
+export async function prepareSnapshot(
+  root: string,
+  inputs: Parameters<typeof prepareCandidate>[0],
+  files: Presentation,
+) {
+  const sources = parseCv(inputs.cv).meta.selectedCourses
+    ? await resolvePublicSources(root)
+    : [];
+  return prepareCandidate(
+    inputs,
+    presentationIdentity(files),
+    sources.flatMap((s) => ("modules" in s.document ? [s.document] : [])),
+  );
+}
 
 export async function loadReview(root: string, path: string) {
   const workspace = await openWorkspace(root, path);
@@ -47,7 +65,7 @@ export async function loadReview(root: string, path: string) {
     withPdfs,
     stored.pdfDownload === true,
   );
-  const candidate = prepareCandidate(inputs, presentationIdentity(files));
+  const candidate = await prepareSnapshot(root, inputs, files);
   const receipt = await readPrivateJson(workspace, "candidate.json");
   if (canonicalJson(receipt) !== canonicalJson(filesReceipt(candidate)))
     throw new Error(
