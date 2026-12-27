@@ -48,7 +48,6 @@ export default function ChatPanel({
 }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [state, setState] = useState<State>("idle");
-  const [pending, setPending] = useState("");
   const [citationError, setCitationError] = useState(false);
   const input = useRef<HTMLTextAreaElement>(null);
   const transcript = useRef<HTMLDivElement>(null);
@@ -56,7 +55,8 @@ export default function ChatPanel({
   const active = useRef<AbortController | null>(null);
   const navigation = useRef<AbortController | null>(null);
   const busy = state === "processing";
-  const hasHistory = turns.length > 0 || pending !== "";
+  const hasHistory = turns.length > 0;
+  const canSend = !busy && question.trim() !== "" && question.length <= 800;
   useEffect(() => {
     const history = transcript.current;
     const latest = history?.lastElementChild;
@@ -67,7 +67,7 @@ export default function ChatPanel({
       !history.contains(document.activeElement)
     )
       history.scrollTop = latest.offsetTop;
-  }, [turns, pending, visible]);
+  }, [turns, visible]);
   useEffect(() => {
     if (visible) input.current?.focus();
   }, [visible]);
@@ -83,7 +83,8 @@ export default function ChatPanel({
     event.preventDefault();
     if (active.current) return;
     const message = question.trim();
-    if (!message || question.length > 800) {
+    setCitationError(false);
+    if (!canSend) {
       setState("invalid");
       input.current?.focus();
       return;
@@ -91,7 +92,6 @@ export default function ChatPanel({
     const controller = new AbortController();
     active.current = controller; // Synchronous lock also prevents same-tick submissions.
     setState("processing");
-    setPending(message);
     input.current?.focus();
     // Drop whole exchanges to fit the request. The transcript stays in memory.
     const conversation = recentConversation(turns, message);
@@ -138,10 +138,7 @@ export default function ChatPanel({
         input.current?.focus();
       setState("error");
     } finally {
-      if (active.current === controller) {
-        active.current = null;
-        setPending("");
-      }
+      if (active.current === controller) active.current = null;
     }
   }
   function cancel() {
@@ -149,7 +146,6 @@ export default function ChatPanel({
     if (!controller) return;
     active.current = null;
     controller.abort();
-    setPending("");
     setState("cancelled");
     input.current?.focus();
   }
@@ -191,12 +187,12 @@ export default function ChatPanel({
       if (!controller.signal.aborted) setCitationError(true);
     }
   }
+  // A failed source link must not interrupt an in-flight question.
+  const showCitationError = citationError && !busy;
   const status =
-    state === "error" || state === "invalid"
-      ? labels[state]
-      : state === "idle"
-        ? ""
-        : labels[state];
+    state === "idle" || (state === "complete" && showCitationError)
+      ? ""
+      : labels[state];
   return (
     <div className="chat-panel">
       {!turns.length && !busy && !question && (
@@ -243,8 +239,15 @@ export default function ChatPanel({
                 {formatAnswerCitations(turn.response)}
               </p>
               {turn.response.citations.length ? (
-                <>
-                  <h4>{labels.sources}</h4>
+                <details className="chat-references">
+                  <summary>
+                    <Icon name="document" />
+                    {turn.response.citations.length}{" "}
+                    {turn.response.citations.length === 1
+                      ? labels.source
+                      : labels.sources}
+                    <Icon name="chevron" />
+                  </summary>
                   <ol className="chat-sources">
                     {turn.response.citations.map((citation, i) => {
                       const section = citationTitles?.[citation.href];
@@ -252,15 +255,15 @@ export default function ChatPanel({
                         <li key={i}>
                           <a href={citation.href} onClick={followCitation}>
                             <span className="chat-source-title">
-                              {citation.title}
+                              {citation.sourceType === "cv"
+                                ? labels.networkCv
+                                : citation.title}
                             </span>
                             {section && (
-                              <span
-                                className="chat-source-section"
-                                lang={section.lang}
-                              >
-                                {section.title}
-                              </span>
+                              <>
+                                {" — "}
+                                <span lang={section.lang}>{section.title}</span>
+                              </>
                             )}
                           </a>
                           <details className="chat-excerpt">
@@ -280,23 +283,12 @@ export default function ChatPanel({
                       );
                     })}
                   </ol>
-                </>
+                </details>
               ) : null}
             </div>
           </article>
         ))}
-        {pending ? (
-          <p className="chat-question-bubble chat-text">
-            <span className="sr-only">{labels.question}: </span>
-            {pending}
-          </p>
-        ) : null}
       </div>
-      {citationError ? (
-        <p role="status" className="chat-error">
-          {labels.citationUnavailable}
-        </p>
-      ) : null}
       <form
         onSubmit={submit}
         aria-label={labels.title}
@@ -317,7 +309,10 @@ export default function ChatPanel({
             readOnly={busy}
             aria-invalid={state === "invalid"}
             aria-describedby={`chat-notice chat-help${state === "invalid" ? " chat-status" : ""}`}
-            onChange={(event) => setQuestion(event.target.value)}
+            onChange={(event) => {
+              setQuestion(event.target.value);
+              if (!busy) setState("idle");
+            }}
             onKeyDown={(event) => {
               if (
                 event.key === "Enter" &&
@@ -333,50 +328,54 @@ export default function ChatPanel({
           <button
             type="submit"
             className="button-primary chat-send"
-            disabled={busy}
+            disabled={!canSend}
             aria-label={labels.send}
             title={labels.send}
           >
             <Icon name="send" />
           </button>
         </div>
-        <div className="chat-composer-meta">
-          <p id="chat-help" className="chat-help">
-            {labels.help}
-          </p>
-          <span aria-hidden="true" className="chat-counter">
-            {question.length} / 800
-          </span>
-        </div>
-        <p id="chat-notice" className="chat-notice">
-          {labels.notice} <a href="#chat-privacy">{labels.privacyLink}</a>
+      </form>
+      {/* Keep announcements and cancellation outside the busy form. */}
+      <div className="chat-composer-meta">
+        <p id="chat-help" className={busy ? "sr-only" : "chat-help"}>
+          {labels.help}
+        </p>
+        <span aria-hidden="true" className="chat-counter" hidden={busy}>
+          {question.length} / 800
+        </span>
+        <p
+          data-processing={busy ? "true" : undefined}
+          id="chat-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className={
+            state === "error" || state === "invalid" || showCitationError
+              ? "chat-error"
+              : state === "complete" || state === "idle"
+                ? "sr-only"
+                : "chat-guidance"
+          }
+        >
+          {status}
+          {showCitationError && (
+            <span className="block">{labels.citationUnavailable}</span>
+          )}
         </p>
         {busy ? (
           <button
             ref={cancelButton}
             type="button"
-            className="button-secondary chat-cancel"
+            className="chat-cancel"
             onClick={cancel}
           >
             {labels.cancel}
           </button>
         ) : null}
-      </form>
-      <p
-        data-processing={busy ? "true" : undefined}
-        id="chat-status"
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-        className={
-          state === "error" || state === "invalid"
-            ? "chat-error"
-            : state === "complete"
-              ? "sr-only"
-              : "chat-guidance"
-        }
-      >
-        {status}
+      </div>
+      <p id="chat-notice" className="chat-notice">
+        {labels.notice} <a href="#chat-privacy">{labels.privacyLink}</a>
       </p>
     </div>
   );

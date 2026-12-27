@@ -42,7 +42,7 @@ const paths = {
   code: <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" />,
   layers: <path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" />,
   cap: <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c3 3 9 3 12 0v-6m4-2v7" />,
-  send: <path d="m4 11 16-7-7 16-2.5-6.5L4 11Zm6.5 2.5L20 4" />,
+  send: <path d="M12 20V4m-7 7 7-7 7 7" />,
 };
 
 export default function Icon({ name }: { name: keyof typeof paths }) {

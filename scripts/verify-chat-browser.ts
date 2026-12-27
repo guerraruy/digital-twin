@@ -85,6 +85,16 @@ try {
         corpusReleaseId: "a".repeat(64),
         citations: [citation],
       };
+      if (mock.mode === "two-sources")
+        response.citations.push({
+          ...citation,
+          chunkVersionId: crypto.randomUUID(),
+          sourceType: "project",
+          sourceId: "synthetic-project",
+          title: "Synthetic project",
+          sectionId: "technical-frontend",
+          href: `/${locale}/projects/synthetic-project#technical-frontend`,
+        });
       if (mock.mode === "refusal") {
         response.answer = "Synthetic unsupported question refusal";
         response.citations = [];
@@ -168,6 +178,8 @@ try {
     const messages = JSON.parse(
       await readFile(resolve(`messages/${locale}.json`), "utf8"),
     );
+    // The trigger is present in the server HTML before it can handle clicks.
+    await page.locator("#theme-choice:enabled").waitFor({ state: "attached" });
     await page.locator(".chat-open").click();
     await page.locator("#chat-question").waitFor();
     assert.equal(
@@ -187,15 +199,32 @@ try {
       (text) => document.querySelector("#chat-status")?.textContent === text,
       text,
     );
+    if (await page.locator("form[aria-busy=false]").count()) {
+      assert.equal(
+        await page.locator("#chat-status[data-processing]").count(),
+        0,
+      );
+      assert.equal(await page.locator(".chat-cancel").count(), 0);
+    }
   }
+  const send = page.locator(".chat-send");
+  const input = page.locator("#chat-question");
   for (const locale of ["en-US", "it-IT", "pt-BR"]) {
     const labels = await open(locale);
     assert.equal(
       await page.locator("#chat label").textContent(),
       labels.question,
     );
+    assert.ok(await send.isDisabled());
     await ask(" ");
     await waitStatus(labels.invalid);
+    assert.ok(await send.isDisabled());
+    await input.fill("First line");
+    await input.dispatchEvent("keydown", {
+      key: "Enter",
+      isComposing: true,
+    });
+    await input.dispatchEvent("keydown", { key: "Enter", keyCode: 229 });
     assert.equal(
       await page.evaluate(
         () =>
@@ -204,17 +233,50 @@ try {
       ),
       0,
     );
-    await page.locator("#chat-question").fill("First line");
-    await page.locator("#chat-question").press("Shift+Enter");
+    await input.press("Shift+Enter");
     assert.equal(
       await page.locator("#chat-question").inputValue(),
       "First line\n",
     );
-    await ask();
+    await input.press("Tab");
+    assert.ok(
+      await send.evaluate((button) => {
+        const { width, height } = button.getBoundingClientRect();
+        const style = getComputedStyle(button);
+        return (
+          document.activeElement === button &&
+          Math.abs(width - height) < 0.1 &&
+          width >= 44 &&
+          style.borderRadius === "50%" &&
+          style.outlineWidth === "3px"
+        );
+      }),
+    );
+    await send.press("Enter");
     await waitStatus(labels.complete);
+    assert.equal(await input.inputValue(), "");
+    assert.ok(await send.isDisabled());
     assert.equal(await page.locator(".chat-turn").count(), 1);
     assert.equal(await page.locator(".chat-turn script").count(), 0);
-    assert.equal(await page.locator(".chat-turn a").count(), 1);
+    const toggle = page.locator(".chat-references > summary");
+    const link = page.locator(".chat-turn a");
+    assert.equal(await link.count(), 1);
+    assert.equal(await toggle.innerText(), `1 ${labels.source}`);
+    assert.equal(await link.isVisible(), false);
+    await toggle.press("Enter");
+    assert.ok(await link.isVisible());
+    assert.ok((await link.innerText()).startsWith(labels.networkCv));
+    const excerpt = page.locator(".chat-excerpt summary");
+    assert.equal(
+      await page.locator(".chat-excerpt blockquote").isVisible(),
+      false,
+    );
+    await excerpt.press("Space");
+    assert.ok(await page.locator(".chat-excerpt blockquote").isVisible());
+    await excerpt.press("Enter");
+    await toggle.press("Space");
+    assert.equal(await link.isVisible(), false);
+    await toggle.press("Enter");
     assert.ok((await page.locator(".chat-turn").innerText()).includes("[1]"));
     assert.ok(
       !/\b[0-9a-f]{8}-[0-9a-f-]{27}\b/i.test(
@@ -285,7 +347,7 @@ try {
         };
         return [
           ...root.querySelectorAll(
-            ".chat-guidance, .chat-text, .chat-sources a, textarea, button",
+            ".chat-guidance, .chat-text, .chat-references summary, .chat-sources a, textarea, button",
           ),
         ].map((el) => {
           const s = getComputedStyle(el),
@@ -307,7 +369,20 @@ try {
         .locator("#chat")
         .screenshot({ path: `${out}/${locale}-${theme}.png` });
     }
-    await page.locator(".chat-turn a").focus();
+    await mode("two-sources");
+    await ask("Synthetic follow-up");
+    const nextToggle = toggle.nth(1);
+    await nextToggle.waitFor();
+    assert.equal(await nextToggle.innerText(), `2 ${labels.sources}`);
+    assert.ok(await link.first().isVisible());
+    assert.equal(await link.last().isVisible(), false);
+    await nextToggle.click();
+    assert.ok(await link.last().isVisible());
+    await toggle.first().click();
+    assert.equal(await link.first().isVisible(), false);
+    assert.ok(await link.last().isVisible());
+    await toggle.first().click();
+    await link.first().focus();
     await page.keyboard.press("Enter");
     await page.waitForURL(`**/${locale}/cv#experience`);
     assert.equal(await page.locator("#experience").count(), 1);
@@ -356,6 +431,7 @@ try {
   await mode("course");
   await ask();
   await waitStatus(labels.complete);
+  await page.locator(".chat-references > summary").click();
   await page.locator(".chat-turn a").click();
   await page.waitForURL(
     "**/courses/ai-engineer-core-track-llm-engineering#week-5-retrieval-rag",
@@ -367,6 +443,7 @@ try {
   await ask("Synthetic unsupported question");
   await waitStatus(labels.complete);
   assert.equal(await page.locator(".chat-turn a").count(), 0);
+  assert.equal(await page.locator(".chat-references").count(), 0);
   assert.equal(
     await page.locator(".chat-answer-bubble .chat-text").innerText(),
     "Synthetic unsupported question refusal",
@@ -416,8 +493,38 @@ try {
   );
   labels = await open();
   await mode("pending");
-  await ask();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await input.fill("Synthetic professional question");
+  const composer = page.locator(".chat-composer");
+  const top = () => composer.evaluate((el) => (el as HTMLElement).offsetTop);
+  const before = await top();
+  await send.click();
   await waitStatus(labels.processing);
+  assert.equal(await top(), before);
+  const status = page.locator("#chat-status");
+  assert.equal(await page.locator('.chat-panel [role="status"]').count(), 1);
+  assert.ok(
+    await status.evaluate((el) => {
+      const ring = getComputedStyle(el, "::before");
+      const rect = el.getBoundingClientRect();
+      return (
+        !el.closest('[aria-busy="true"]') &&
+        rect.top >= 0 &&
+        rect.bottom <= innerHeight &&
+        parseFloat(ring.width) >= 16 &&
+        ring.animationName !== "none"
+      );
+    }),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(
+    await status.evaluate(
+      (el) => getComputedStyle(el, "::before").animationName,
+    ),
+    "none",
+  );
+  assert.ok(await status.isVisible());
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.locator("#chat-question").press("Enter");
   await page.locator("#chat form").evaluate((form) => {
     (form as HTMLFormElement).requestSubmit();
@@ -525,6 +632,7 @@ try {
   await mode("missing");
   await ask();
   await waitStatus(labels.complete);
+  await page.locator(".chat-references > summary").click();
   await page.locator(".chat-turn a").click();
   await page.getByText(labels.citationUnavailable, { exact: true }).waitFor();
   assert.equal(new URL(page.url()).pathname, "/en-US");

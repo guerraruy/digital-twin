@@ -64,8 +64,7 @@
     padding-bottom: 1.5rem;
     margin-bottom: 1.5rem;
   }
-  .chat-turn h3,
-  .chat-turn h4 {
+  .chat-turn h3 {
     margin-block: 1rem 0.5rem;
   }
   .chat-text,
