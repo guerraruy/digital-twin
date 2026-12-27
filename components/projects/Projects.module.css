@@ -382,6 +382,41 @@
   gap: 0.65rem;
   margin-top: 1rem;
 }
+.videoDialog {
+  width: min(72rem, 94vw, max(18rem, (100dvh - 5rem) * 16 / 9));
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.videoDialog::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+.videoDialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem 0.25rem 1rem;
+}
+.videoDialog button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.videoDialog button:hover {
+  background: var(--surface-tint);
+}
+.videoDialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
 .technical {
   border-bottom: 1px solid var(--border);
   padding-block: 0.5rem;
