@@ -349,16 +349,21 @@ export async function runChatDemo() {
         await demo.page.goto(
           `${demoOrigin(process.env.CHAT_TEST_ORIGIN ?? "http://127.0.0.1:3000")}/${locale}#chat`,
         );
+        await demo.page.locator("#chat-demo-notice").waitFor();
         await demo.page.locator(".chat-open").click();
         await demo.page
           .locator("#chat-question")
           .fill("Synthetic demo question");
         await demo.page.locator("#chat-question").press("Enter");
         await demo.page.locator(".chat-turn").waitFor();
-        assert.ok(
-          (await demo.page.locator(".chat-turn").innerText()).includes(
-            demoFixtures(locale).title,
-          ),
+        const source = demo.page.locator(".chat-turn a");
+        assert.equal(await source.isVisible(), false);
+        await demo.page.locator(".chat-references > summary").press("Enter");
+        assert.ok(await source.isVisible());
+        await demo.page.locator(".chat-excerpt summary").press("Space");
+        assert.equal(
+          await demo.page.locator(".chat-excerpt blockquote").innerText(),
+          demoFixtures(locale).excerpt,
         );
         assert.equal(
           await demo.page.locator(".chat-turn a").getAttribute("href"),
@@ -412,7 +417,7 @@ export async function runChatDemo() {
       }
       await demo.page.locator("#chat-question").fill("/demo pending");
       await demo.page.locator("#chat-question").press("Enter");
-      await demo.page.locator('#chat form button[type="button"]').click();
+      await demo.page.locator(".chat-cancel").click();
       await demo.page.locator("form[aria-busy=false]").waitFor();
       await demo.page.locator("#chat-question").fill("/demo success");
       await demo.page.locator("#chat-question").press("Enter");
