@@ -1,4 +1,5 @@
 import { validateBundle } from "../lib/cv/localize.ts";
+import { projectVideo } from "../lib/projects/video.ts";
 import { parseCv } from "../lib/cv/parse.ts";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { dirname, resolve } from "node:path";
@@ -258,6 +259,10 @@ async function previewHomepage(
       projects.splice(index < 0 ? projects.length : index, 0, review.project);
   }
   for (const project of projects) {
+    if (project.meta.id === projectVideo.projectId) {
+      const path = `public${projectVideo.src}`;
+      renderFiles.set(path, await readRegular(root, path));
+    }
     for (const image of project.meta.screenshots) {
       const file = mediaPath(project.meta.slug, image.file);
       const bytes =

@@ -2,9 +2,11 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "../../i18n/routing";
 import { arrangeProjectCards } from "../../lib/projects/featured";
 import { projectLabels } from "../../lib/projects/labels";
+import { projectVideo } from "../../lib/projects/video";
 import type { LocalizedProject } from "../../lib/projects/parse";
 import Icon from "../Icon";
 import Markdown from "../cv/Markdown";
+import ProjectVideo from "./ProjectVideo";
 import RevealTechnicalSection from "./RevealTechnicalSection";
 import Screenshot from "./Screenshot";
 import styles from "./Projects.module.css";
@@ -220,6 +222,7 @@ export async function ProjectDetail({
   const text = projectLabels(locale);
   const portfolio = await getTranslations({ locale, namespace: "Portfolio" });
   const { meta, sections } = project;
+  const hasVideo = meta.id === projectVideo.projectId;
   const digitalTwin = isDigitalTwin(meta.slug);
   const [overview, problem, functionality, decision, challenge, ...technical] =
     sections;
@@ -258,7 +261,7 @@ export async function ProjectDetail({
         <h1>{meta.title}</h1>
         <Markdown text={overview.markdown} />
         <Stack items={meta.stack} label={text.stack} />
-        {(digitalTwin || meta.demoUrl || meta.sourceCodeUrl) && (
+        {(digitalTwin || meta.demoUrl || meta.sourceCodeUrl || hasVideo) && (
           <div className={styles.actions}>
             {digitalTwin ? (
               <a className="button-primary" href={`/${locale}#chat`}>
@@ -275,6 +278,17 @@ export async function ProjectDetail({
                   newTab={portfolio("newTab")}
                 />
               )
+            )}
+            {hasVideo && (
+              <ProjectVideo
+                title={meta.title}
+                text={projectVideo[locale]}
+                src={projectVideo.src}
+                poster={
+                  meta.screenshots[0] &&
+                  mediaHref(meta.slug, meta.screenshots[0].file)
+                }
+              />
             )}
             {meta.sourceCodeUrl && (
               <ExternalProjectLink
