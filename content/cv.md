@@ -15,6 +15,17 @@ links:
 seo:
   title: Ruy Guerra — Senior Software Engineer
   description: Senior Software Engineer with 10+ years of experience building web applications, specializing in React, TypeScript, Next.js, and frontend architecture.
+selectedCourses:
+  - id: course-ai-engineer-core-track-llm-engineering
+    title: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents"
+    provider: Udemy
+    completedAt: 2026-10-08
+    certificateUrl: https://ude.my/UC-3b26ab8f-1803-4449-bbc1-29ee10531775
+  - id: course-ai-coder-from-vibe-coder-to-agentic-engineer
+    title: "AI Coder: Complete Claude Code & Coding Agents Course"
+    provider: Udemy
+    completedAt: 2026-09-27
+    certificateUrl: https://www.udemy.com/certificate/UC-9bcaa492-4a41-4694-a2d5-33ff7ec2ad1d/
 ---
 
 # Professional Summary {#summary}
@@ -63,7 +74,7 @@ Git, GitHub, VS Code, Cursor, Claude Code.
 
 ### Digital Twin {#projects-digital-twin}
 
-Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.
+Multilingual portfolio with a CV, A4 PDFs and a RAG assistant that cites its sources. Built with Next.js, TypeScript, Python, Supabase/pgvector and Voyage. Migrated answer generation from Gemini to OpenAI GPT-6.1 Terra.
 
 ### MuseumLens AI {#projects-museumlens-ai}
 
@@ -190,3 +201,5 @@ UNICAMP — Universidade Estadual de Campinas.
 ### Bachelor of Science in Physics {#education-bachelor-physics}
 
 UNICAMP — Universidade Estadual de Campinas.
+
+## Professional Development {#certifications}

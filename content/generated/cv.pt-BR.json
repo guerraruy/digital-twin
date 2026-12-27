@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "pt-BR",
-  "sourceHash": "284a92c949ebf3713ebd5aeea0aa200999dfc9a59068436c73a544deedc1f034",
-  "translationHash": "40e650041190a789b40a281a3e351b46393ad95dae2cc61c1b1ca60fa8801333",
+  "sourceHash": "d7a7b4c4bdaa0d558593e64218129774c983248959612c49a703281d33b1fcc8",
+  "translationHash": "d485733a1e3ecaf2916b328749ec4eb9e5c45289856312ea12fae7f26ebd7700",
   "translator": {
     "method": "assistant-draft",
     "version": "m0-06-stage-a-v1",
@@ -232,13 +232,13 @@
       }
     },
     "projects-digital-twin.body": {
-      "sourceTextHash": "0e44e59abc6a3632d4e62a110c476b0000a42101e82b4b59bfa5b3fa47569e74",
-      "text": "Portfólio multilíngue com currículo, PDFs em A4 e assistente de IA com geração aumentada por recuperação e citações das fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
+      "sourceTextHash": "302b723e112f0a8be721ad03d35d662d314e5cb2f93eced5a1c1e68268f8f88b",
+      "text": "Portfólio multilíngue com currículo, PDFs em A4 e assistente RAG que cita as fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector e Voyage. A geração de respostas migrou do Gemini para o GPT-6.1 Terra da OpenAI.",
       "status": "reviewed",
       "review": {
-        "sourceTextHash": "0e44e59abc6a3632d4e62a110c476b0000a42101e82b4b59bfa5b3fa47569e74",
-        "textHash": "dac90993129200d42354e54c8f4b66f70468fab13ebbe2887de5a2106ef46728",
-        "evidence": "Owner editorial approval for candidate e01cf2d8985398a1040a09d278282d5025fd62e299e776ca2a67bea4de37145e"
+        "sourceTextHash": "302b723e112f0a8be721ad03d35d662d314e5cb2f93eced5a1c1e68268f8f88b",
+        "textHash": "87cdeb4d3daf79ee45b59d817acee2d941018ee6b0caddde78ca934340adfd5d",
+        "evidence": "Owner editorial approval for candidate 533672e6acd22dfd838157fe3683c7ddc82fd9cc43273e42d499fddada550bbf"
       }
     },
     "projects-museumlens-ai.title": {
@@ -441,6 +441,16 @@
         "evidence": "docs/verification/M0-06.md#owner-editorial-approval"
       }
     },
+    "certifications.title": {
+      "sourceTextHash": "f791f16645f8504c9f91c9449c3a1609651ea83103842102a5578203a559855d",
+      "text": "Formação complementar",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "f791f16645f8504c9f91c9449c3a1609651ea83103842102a5578203a559855d",
+        "textHash": "5062e039e7ac93cbdcd2be16971bbd5b895fd6b4d79dd6e53c9bc0e3368633b2",
+        "evidence": "Owner editorial approval for candidate 533672e6acd22dfd838157fe3683c7ddc82fd9cc43273e42d499fddada550bbf"
+      }
+    },
     "experience-chegg.role": {
       "sourceTextHash": "68042680afc648bffb72f09c054c2cec05c795fd1d594411ad7c82f18260cd37",
       "text": "Engenheiro de Software Sênior (React)",
@@ -484,6 +494,22 @@
   },
   "content": {
     "meta": {
+      "selectedCourses": [
+        {
+          "id": "course-ai-engineer-core-track-llm-engineering",
+          "title": "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",
+          "provider": "Udemy",
+          "completedAt": "2026-10-08",
+          "certificateUrl": "https://ude.my/UC-3b26ab8f-1803-4449-bbc1-29ee10531775"
+        },
+        {
+          "id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+          "title": "AI Coder: Complete Claude Code & Coding Agents Course",
+          "provider": "Udemy",
+          "completedAt": "2026-09-27",
+          "certificateUrl": "https://www.udemy.com/certificate/UC-9bcaa492-4a41-4694-a2d5-33ff7ec2ad1d/"
+        }
+      ],
       "schemaVersion": 1,
       "slug": "ruy-guerra",
       "name": "Ruy Guerra",
@@ -584,8 +610,8 @@
         "id": "projects-digital-twin",
         "title": "Digital Twin",
         "level": 3,
-        "markdown": "Portfólio multilíngue com currículo, PDFs em A4 e assistente de IA com geração aumentada por recuperação e citações das fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
-        "plainText": "Portfólio multilíngue com currículo, PDFs em A4 e assistente de IA com geração aumentada por recuperação e citações das fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
+        "markdown": "Portfólio multilíngue com currículo, PDFs em A4 e assistente RAG que cita as fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector e Voyage. A geração de respostas migrou do Gemini para o GPT-6.1 Terra da OpenAI.",
+        "plainText": "Portfólio multilíngue com currículo, PDFs em A4 e assistente RAG que cita as fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector e Voyage. A geração de respostas migrou do Gemini para o GPT-6.1 Terra da OpenAI.",
         "order": 9
       },
       {
@@ -675,6 +701,14 @@
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
         "order": 20
+      },
+      {
+        "id": "certifications",
+        "title": "Formação complementar",
+        "level": 2,
+        "markdown": "",
+        "plainText": "",
+        "order": 21
       }
     ],
     "experiences": [
@@ -761,8 +795,8 @@
       {
         "id": "projects-digital-twin",
         "title": "Digital Twin",
-        "markdown": "Portfólio multilíngue com currículo, PDFs em A4 e assistente de IA com geração aumentada por recuperação e citações das fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini.",
-        "plainText": "Portfólio multilíngue com currículo, PDFs em A4 e assistente de IA com geração aumentada por recuperação e citações das fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector, Voyage e Gemini."
+        "markdown": "Portfólio multilíngue com currículo, PDFs em A4 e assistente RAG que cita as fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector e Voyage. A geração de respostas migrou do Gemini para o GPT-6.1 Terra da OpenAI.",
+        "plainText": "Portfólio multilíngue com currículo, PDFs em A4 e assistente RAG que cita as fontes. Desenvolvido com Next.js, TypeScript, Python, Supabase/pgvector e Voyage. A geração de respostas migrou do Gemini para o GPT-6.1 Terra da OpenAI."
       },
       {
         "id": "projects-museumlens-ai",
@@ -780,8 +814,8 @@
   },
   "approval": {
     "reviewer": "owner",
-    "sourceHash": "284a92c949ebf3713ebd5aeea0aa200999dfc9a59068436c73a544deedc1f034",
-    "translationHash": "40e650041190a789b40a281a3e351b46393ad95dae2cc61c1b1ca60fa8801333",
-    "evidence": "Owner editorial approval for candidate bf64529751caa93f70006815230b378f33d69457710cc282624cfd536ab04cd3"
+    "sourceHash": "d7a7b4c4bdaa0d558593e64218129774c983248959612c49a703281d33b1fcc8",
+    "translationHash": "d485733a1e3ecaf2916b328749ec4eb9e5c45289856312ea12fae7f26ebd7700",
+    "evidence": "Owner editorial approval for candidate 533672e6acd22dfd838157fe3683c7ddc82fd9cc43273e42d499fddada550bbf"
   }
 }

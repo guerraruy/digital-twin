@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "en-US",
-  "sourceHash": "284a92c949ebf3713ebd5aeea0aa200999dfc9a59068436c73a544deedc1f034",
-  "translationHash": "1dd70210d5a031364fd4cf7f6bb4d8962c9ffc2ea7165685d17dd6961a070d8c",
+  "sourceHash": "d7a7b4c4bdaa0d558593e64218129774c983248959612c49a703281d33b1fcc8",
+  "translationHash": "983eefa5373db3f8c3ae86d64cac776211367e72575fe2c95582bfd6404764fa",
   "translator": {
     "method": "canonical-copy",
     "version": "1"
@@ -143,8 +143,8 @@
       "review": null
     },
     "projects-digital-twin.body": {
-      "sourceTextHash": "0e44e59abc6a3632d4e62a110c476b0000a42101e82b4b59bfa5b3fa47569e74",
-      "text": "Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.",
+      "sourceTextHash": "302b723e112f0a8be721ad03d35d662d314e5cb2f93eced5a1c1e68268f8f88b",
+      "text": "Multilingual portfolio with a CV, A4 PDFs and a RAG assistant that cites its sources. Built with Next.js, TypeScript, Python, Supabase/pgvector and Voyage. Migrated answer generation from Gemini to OpenAI GPT-6.1 Terra.",
       "status": "reviewed",
       "review": null
     },
@@ -268,6 +268,12 @@
       "status": "reviewed",
       "review": null
     },
+    "certifications.title": {
+      "sourceTextHash": "f791f16645f8504c9f91c9449c3a1609651ea83103842102a5578203a559855d",
+      "text": "Professional Development",
+      "status": "reviewed",
+      "review": null
+    },
     "experience-chegg.role": {
       "sourceTextHash": "68042680afc648bffb72f09c054c2cec05c795fd1d594411ad7c82f18260cd37",
       "text": "Senior Software Engineer (React)",
@@ -295,6 +301,22 @@
   },
   "content": {
     "meta": {
+      "selectedCourses": [
+        {
+          "id": "course-ai-engineer-core-track-llm-engineering",
+          "title": "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents",
+          "provider": "Udemy",
+          "completedAt": "2026-10-08",
+          "certificateUrl": "https://ude.my/UC-3b26ab8f-1803-4449-bbc1-29ee10531775"
+        },
+        {
+          "id": "course-ai-coder-from-vibe-coder-to-agentic-engineer",
+          "title": "AI Coder: Complete Claude Code & Coding Agents Course",
+          "provider": "Udemy",
+          "completedAt": "2026-09-27",
+          "certificateUrl": "https://www.udemy.com/certificate/UC-9bcaa492-4a41-4694-a2d5-33ff7ec2ad1d/"
+        }
+      ],
       "schemaVersion": 1,
       "slug": "ruy-guerra",
       "name": "Ruy Guerra",
@@ -395,8 +417,8 @@
         "id": "projects-digital-twin",
         "title": "Digital Twin",
         "level": 3,
-        "markdown": "Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.",
-        "plainText": "Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.",
+        "markdown": "Multilingual portfolio with a CV, A4 PDFs and a RAG assistant that cites its sources. Built with Next.js, TypeScript, Python, Supabase/pgvector and Voyage. Migrated answer generation from Gemini to OpenAI GPT-6.1 Terra.",
+        "plainText": "Multilingual portfolio with a CV, A4 PDFs and a RAG assistant that cites its sources. Built with Next.js, TypeScript, Python, Supabase/pgvector and Voyage. Migrated answer generation from Gemini to OpenAI GPT-6.1 Terra.",
         "order": 9
       },
       {
@@ -486,6 +508,14 @@
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
         "order": 20
+      },
+      {
+        "id": "certifications",
+        "title": "Professional Development",
+        "level": 2,
+        "markdown": "",
+        "plainText": "",
+        "order": 21
       }
     ],
     "experiences": [
@@ -572,8 +602,8 @@
       {
         "id": "projects-digital-twin",
         "title": "Digital Twin",
-        "markdown": "Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini.",
-        "plainText": "Multilingual portfolio with a CV, A4 PDFs and a retrieval-augmented AI assistant with source citations. Built with Next.js, TypeScript, Python, Supabase/pgvector, Voyage and Gemini."
+        "markdown": "Multilingual portfolio with a CV, A4 PDFs and a RAG assistant that cites its sources. Built with Next.js, TypeScript, Python, Supabase/pgvector and Voyage. Migrated answer generation from Gemini to OpenAI GPT-6.1 Terra.",
+        "plainText": "Multilingual portfolio with a CV, A4 PDFs and a RAG assistant that cites its sources. Built with Next.js, TypeScript, Python, Supabase/pgvector and Voyage. Migrated answer generation from Gemini to OpenAI GPT-6.1 Terra."
       },
       {
         "id": "projects-museumlens-ai",
