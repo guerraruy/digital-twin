@@ -1,6 +1,6 @@
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.1rem, 2vw, 1.65rem);
 }
 .card {
@@ -26,7 +26,7 @@
 }
 .cardBody h3 {
   line-height: 1.18;
-  font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+  font-size: clamp(1.25rem, 2.6vw, 1.875rem);
 }
 .cardBody p,
 .detailIntro p,
@@ -54,38 +54,20 @@
 .card:focus-within {
   border-color: var(--primary);
 }
-@media (width < 45rem) {
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.card[data-featured] {
-  grid-column: 1 / -1;
-}
 @media (min-width: 54rem) {
-  .card[data-featured]:has(> .thumbnail, > .twinIllustration) {
+  .card:has(> .thumbnail, > .twinIllustration) {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: 46% minmax(0, 1fr);
     align-items: center;
-    background: var(--surface);
   }
-  .card[data-featured] > :is(.thumbnail, .twinIllustration) {
+  .card > :is(.thumbnail, .twinIllustration) {
     height: 100%;
     min-height: 0;
     border-bottom: none;
     border-right: 1px solid var(--border);
-    object-fit: contain;
   }
-  .card[data-featured] .cardBody {
-    gap: clamp(0.85rem, 1.4vw, 1.3rem);
-    padding: clamp(1.3rem, 3vw, 2.75rem);
-  }
-  .card[data-featured] h3 {
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-  }
-  .card[data-featured] p {
-    font-size: clamp(1rem, 1.4vw, 1.15rem);
+  .cardBody {
+    padding: clamp(1.25rem, 2.5vw, 2rem);
   }
 }
 
