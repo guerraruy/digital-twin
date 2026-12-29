@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "en-US",
-  "sourceHash": "d7a7b4c4bdaa0d558593e64218129774c983248959612c49a703281d33b1fcc8",
-  "translationHash": "983eefa5373db3f8c3ae86d64cac776211367e72575fe2c95582bfd6404764fa",
+  "sourceHash": "9e44c2f5ba3201b2155019fc2e01c1d4291e854fef9b02b37d24dcc82ccb7687",
+  "translationHash": "b5cf3723ca3d26e689d556b52faa844f9e98ff14278b4d0ecfd81bfe8e7a5372",
   "translator": {
     "method": "canonical-copy",
     "version": "1"
@@ -172,6 +172,18 @@
       "status": "reviewed",
       "review": null
     },
+    "projects-italiano-in-pratica.title": {
+      "sourceTextHash": "d513993989b339157dcfb14f08ef92897d4d66b12318259b1cb8bdcd5ae8392f",
+      "text": "Italiano in Pratica",
+      "status": "reviewed",
+      "review": null
+    },
+    "projects-italiano-in-pratica.body": {
+      "sourceTextHash": "55bd48636be968be56877aeeb17c67c2a0fc6511a629a9644b7928163c9dc704",
+      "text": "Web app for learning Italian with grammar lessons, interactive exercises, verb conjugation practice and progress tracking. Built with Next.js, TypeScript, Supabase and PostgreSQL.",
+      "status": "reviewed",
+      "review": null
+    },
     "experience.title": {
       "sourceTextHash": "6161228c0db314d7808cb3fd718d08b0cf965cb13b9cbba770f77e6744c29a6b",
       "text": "Professional Experience",
@@ -323,6 +335,7 @@
       "headline": "Senior Software Engineer",
       "location": "Turin, Italy",
       "email": "ruyguerra.dev@gmail.com",
+      "siteUrl": "https://ruyguerra.dev/en-US",
       "sourceLocale": "en-US",
       "updatedAt": "2026-10-19",
       "links": [
@@ -438,12 +451,20 @@
         "order": 11
       },
       {
+        "id": "projects-italiano-in-pratica",
+        "title": "Italiano in Pratica",
+        "level": 3,
+        "markdown": "Web app for learning Italian with grammar lessons, interactive exercises, verb conjugation practice and progress tracking. Built with Next.js, TypeScript, Supabase and PostgreSQL.",
+        "plainText": "Web app for learning Italian with grammar lessons, interactive exercises, verb conjugation practice and progress tracking. Built with Next.js, TypeScript, Supabase and PostgreSQL.",
+        "order": 12
+      },
+      {
         "id": "experience",
         "title": "Professional Experience",
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 12
+        "order": 13
       },
       {
         "id": "experience-chegg",
@@ -451,7 +472,7 @@
         "level": 3,
         "markdown": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\n\n#### Responsibilities & Contributions\n\n- Developed and maintained interfaces for AI-powered assessment workflows, with\n  a focus on usability and adaptable learning experiences.\n- Participated in code reviews, refactoring initiatives, and architectural\n  improvements to strengthen code quality and maintainability.\n- Modernized legacy frontend components using contemporary React patterns and\n  development practices.\n- Collaborated with product managers, designers, and backend engineers to\n  deliver scalable, user-facing features.\n- Contributed to the adoption and improvement of frontend engineering standards\n  and best practices across the team.\n\n**Tech:** React, TypeScript, Redux, Next.js, Testing Library.",
         "plainText": "Contributed to frontend development for a large-scale education platform serving\nstudents worldwide.\nResponsibilities & Contributions\nDeveloped and maintained interfaces for AI-powered assessment workflows, with\na focus on usability and adaptable learning experiences.\nParticipated in code reviews, refactoring initiatives, and architectural\nimprovements to strengthen code quality and maintainability.\nModernized legacy frontend components using contemporary React patterns and\ndevelopment practices.\nCollaborated with product managers, designers, and backend engineers to\ndeliver scalable, user-facing features.\nContributed to the adoption and improvement of frontend engineering standards\nand best practices across the team.\nTech: React, TypeScript, Redux, Next.js, Testing Library.",
-        "order": 13
+        "order": 14
       },
       {
         "id": "experience-help-lightning",
@@ -459,7 +480,7 @@
         "level": 3,
         "markdown": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\n\n#### Responsibilities & Contributions\n\n- Implemented frontend features supporting remote assistance workflows and\n  enterprise application usability.\n- Refactored and optimized existing components, focusing on application\n  performance, maintainability, and code quality.\n- Mentored junior developers, providing technical guidance and supporting their\n  professional development.\n- Conducted code reviews to promote consistent coding standards and\n  maintainable frontend architecture.\n- Collaborated with designers, backend engineers, and product managers in an\n  Agile Scrum environment.\n\n**Tech:** React, Redux, TypeScript, REST APIs, SCSS.",
         "plainText": "Developed frontend solutions for an enterprise augmented-reality platform\nenabling real-time remote assistance and technical support.\nResponsibilities & Contributions\nImplemented frontend features supporting remote assistance workflows and\nenterprise application usability.\nRefactored and optimized existing components, focusing on application\nperformance, maintainability, and code quality.\nMentored junior developers, providing technical guidance and supporting their\nprofessional development.\nConducted code reviews to promote consistent coding standards and\nmaintainable frontend architecture.\nCollaborated with designers, backend engineers, and product managers in an\nAgile Scrum environment.\nTech: React, Redux, TypeScript, REST APIs, SCSS.",
-        "order": 14
+        "order": 15
       },
       {
         "id": "experience-avatria",
@@ -467,7 +488,7 @@
         "level": 3,
         "markdown": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\n\n#### Responsibilities & Contributions\n\n- Developed customer-facing e-commerce features, including Accessories and\n  Staggered Wheels functionality.\n- Contributed to improvements in product presentation and the online shopping\n  experience.\n- Worked on frontend performance, reliability, and maintainability in a\n  high-traffic e-commerce environment.\n\n**Tech:** React, Redux, JavaScript, REST APIs.",
         "plainText": "Worked on e-commerce frontend development for Discount Tire, a major US tire\nretailer.\nResponsibilities & Contributions\nDeveloped customer-facing e-commerce features, including Accessories and\nStaggered Wheels functionality.\nContributed to improvements in product presentation and the online shopping\nexperience.\nWorked on frontend performance, reliability, and maintainability in a\nhigh-traffic e-commerce environment.\nTech: React, Redux, JavaScript, REST APIs.",
-        "order": 15
+        "order": 16
       },
       {
         "id": "experience-rsp-technology-do-brasil",
@@ -475,7 +496,7 @@
         "level": 3,
         "markdown": "#### S2 System — Lead Architect & Developer\n\n- Designed and developed an enterprise platform for monitoring and diagnosing\n  fuel station equipment.\n- Led system architecture, technology selection, and service design.\n- Developed responsive frontend interfaces using React, Redux, and Material UI.\n- Built backend services using Node.js, Express, Socket.io, and MongoDB.\n- Designed SQL Server stored procedures and implemented complex business logic.\n- Delivered enterprise systems adopted by corporate clients.",
         "plainText": "S2 System — Lead Architect & Developer\nDesigned and developed an enterprise platform for monitoring and diagnosing\nfuel station equipment.\nLed system architecture, technology selection, and service design.\nDeveloped responsive frontend interfaces using React, Redux, and Material UI.\nBuilt backend services using Node.js, Express, Socket.io, and MongoDB.\nDesigned SQL Server stored procedures and implemented complex business logic.\nDelivered enterprise systems adopted by corporate clients.",
-        "order": 16
+        "order": 17
       },
       {
         "id": "languages",
@@ -483,7 +504,7 @@
         "level": 2,
         "markdown": "- Portuguese: Native proficiency.\n- English: Professional proficiency.\n- Italian: Intermediate proficiency.",
         "plainText": "Portuguese: Native proficiency.\nEnglish: Professional proficiency.\nItalian: Intermediate proficiency.",
-        "order": 17
+        "order": 18
       },
       {
         "id": "education",
@@ -491,7 +512,7 @@
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 18
+        "order": 19
       },
       {
         "id": "education-master-physics",
@@ -499,7 +520,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 19
+        "order": 20
       },
       {
         "id": "education-bachelor-physics",
@@ -507,7 +528,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 20
+        "order": 21
       },
       {
         "id": "certifications",
@@ -515,7 +536,7 @@
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 21
+        "order": 22
       }
     ],
     "experiences": [
@@ -616,6 +637,12 @@
         "title": "AeroTest Lab",
         "markdown": "Real-time flight simulator in C# and .NET with UDP telemetry, mobile control and sensor fault injection.",
         "plainText": "Real-time flight simulator in C# and .NET with UDP telemetry, mobile control and sensor fault injection."
+      },
+      {
+        "id": "projects-italiano-in-pratica",
+        "title": "Italiano in Pratica",
+        "markdown": "Web app for learning Italian with grammar lessons, interactive exercises, verb conjugation practice and progress tracking. Built with Next.js, TypeScript, Supabase and PostgreSQL.",
+        "plainText": "Web app for learning Italian with grammar lessons, interactive exercises, verb conjugation practice and progress tracking. Built with Next.js, TypeScript, Supabase and PostgreSQL."
       }
     ]
   },

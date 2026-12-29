@@ -3,8 +3,8 @@
   "generatorVersion": "cv-localize-v1",
   "sourceLocale": "en-US",
   "locale": "it-IT",
-  "sourceHash": "d7a7b4c4bdaa0d558593e64218129774c983248959612c49a703281d33b1fcc8",
-  "translationHash": "60ca4cde493883e69df49f3857f1a579b211b40aaa19c73c8d8bfc2bde6c3dc2",
+  "sourceHash": "9e44c2f5ba3201b2155019fc2e01c1d4291e854fef9b02b37d24dcc82ccb7687",
+  "translationHash": "b4dba0bbd9d120391c7734fd61e071a4acf287ab0f32984b0b8e9b8feb860c6f",
   "translator": {
     "method": "assistant-draft",
     "version": "m0-06-stage-a-v1",
@@ -281,6 +281,26 @@
         "evidence": "Owner editorial approval for candidate bf64529751caa93f70006815230b378f33d69457710cc282624cfd536ab04cd3"
       }
     },
+    "projects-italiano-in-pratica.title": {
+      "sourceTextHash": "d513993989b339157dcfb14f08ef92897d4d66b12318259b1cb8bdcd5ae8392f",
+      "text": "Italiano in Pratica",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "d513993989b339157dcfb14f08ef92897d4d66b12318259b1cb8bdcd5ae8392f",
+        "textHash": "d513993989b339157dcfb14f08ef92897d4d66b12318259b1cb8bdcd5ae8392f",
+        "evidence": "Owner editorial approval for candidate 30fda6cd4b8275f8d9b5fafd3b7ba7fb128a429842bcdaf83865d216cc358ab8"
+      }
+    },
+    "projects-italiano-in-pratica.body": {
+      "sourceTextHash": "55bd48636be968be56877aeeb17c67c2a0fc6511a629a9644b7928163c9dc704",
+      "text": "Applicazione web per lo studio dell'italiano con lezioni di grammatica, esercizi interattivi, coniugazione dei verbi e monitoraggio dei progressi. Sviluppata con Next.js, TypeScript, Supabase e PostgreSQL.",
+      "status": "reviewed",
+      "review": {
+        "sourceTextHash": "55bd48636be968be56877aeeb17c67c2a0fc6511a629a9644b7928163c9dc704",
+        "textHash": "7d2eff35dbbd874fa52c7e792bae47693c625929f974bb76eb4914d96861349a",
+        "evidence": "Owner editorial approval for candidate 30fda6cd4b8275f8d9b5fafd3b7ba7fb128a429842bcdaf83865d216cc358ab8"
+      }
+    },
     "experience.title": {
       "sourceTextHash": "6161228c0db314d7808cb3fd718d08b0cf965cb13b9cbba770f77e6744c29a6b",
       "text": "Esperienza professionale",
@@ -516,6 +536,7 @@
       "headline": "Ingegnere del software senior",
       "location": "Turin, Italy",
       "email": "ruyguerra.dev@gmail.com",
+      "siteUrl": "https://ruyguerra.dev/en-US",
       "sourceLocale": "en-US",
       "updatedAt": "2026-10-19",
       "links": [
@@ -631,12 +652,20 @@
         "order": 11
       },
       {
+        "id": "projects-italiano-in-pratica",
+        "title": "Italiano in Pratica",
+        "level": 3,
+        "markdown": "Applicazione web per lo studio dell'italiano con lezioni di grammatica, esercizi interattivi, coniugazione dei verbi e monitoraggio dei progressi. Sviluppata con Next.js, TypeScript, Supabase e PostgreSQL.",
+        "plainText": "Applicazione web per lo studio dell'italiano con lezioni di grammatica, esercizi interattivi, coniugazione dei verbi e monitoraggio dei progressi. Sviluppata con Next.js, TypeScript, Supabase e PostgreSQL.",
+        "order": 12
+      },
+      {
         "id": "experience",
         "title": "Esperienza professionale",
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 12
+        "order": 13
       },
       {
         "id": "experience-chegg",
@@ -644,7 +673,7 @@
         "level": 3,
         "markdown": "Ho contribuito allo sviluppo frontend di una piattaforma educativa su larga scala al servizio di studenti in tutto il mondo.\n\n#### Responsabilità e contributi\n\n- Ho sviluppato e mantenuto interfacce per flussi di valutazione basati sull'IA, con attenzione all'usabilità e a esperienze di apprendimento adattabili.\n- Ho partecipato a revisioni del codice, iniziative di refactoring e miglioramenti architetturali per rafforzare la qualità del codice e la manutenibilità.\n- Ho modernizzato componenti frontend legacy utilizzando pattern e pratiche di sviluppo React attuali.\n- Ho collaborato con product manager, designer e ingegneri backend per realizzare funzionalità scalabili rivolte agli utenti.\n- Ho contribuito all'adozione e al miglioramento degli standard e delle buone pratiche di ingegneria frontend all'interno del team.\n\n**Tecnologie:** React, TypeScript, Redux, Next.js, Testing Library.",
         "plainText": "Ho contribuito allo sviluppo frontend di una piattaforma educativa su larga scala al servizio di studenti in tutto il mondo.\nResponsabilità e contributi\nHo sviluppato e mantenuto interfacce per flussi di valutazione basati sull'IA, con attenzione all'usabilità e a esperienze di apprendimento adattabili.\nHo partecipato a revisioni del codice, iniziative di refactoring e miglioramenti architetturali per rafforzare la qualità del codice e la manutenibilità.\nHo modernizzato componenti frontend legacy utilizzando pattern e pratiche di sviluppo React attuali.\nHo collaborato con product manager, designer e ingegneri backend per realizzare funzionalità scalabili rivolte agli utenti.\nHo contribuito all'adozione e al miglioramento degli standard e delle buone pratiche di ingegneria frontend all'interno del team.\nTecnologie: React, TypeScript, Redux, Next.js, Testing Library.",
-        "order": 13
+        "order": 14
       },
       {
         "id": "experience-help-lightning",
@@ -652,7 +681,7 @@
         "level": 3,
         "markdown": "Ho sviluppato soluzioni frontend per una piattaforma aziendale di realtà aumentata che consente assistenza remota e supporto tecnico in tempo reale.\n\n#### Responsabilità e contributi\n\n- Ho implementato funzionalità frontend a supporto dei flussi di assistenza remota e dell'usabilità dell'applicazione aziendale.\n- Ho effettuato il refactoring e l'ottimizzazione di componenti esistenti, concentrandomi su prestazioni, manutenibilità e qualità del codice.\n- Ho affiancato sviluppatori junior, fornendo indicazioni tecniche e sostenendo la loro crescita professionale.\n- Ho svolto revisioni del codice per promuovere standard di programmazione coerenti e un'architettura frontend manutenibile.\n- Ho collaborato con designer, ingegneri backend e product manager in un contesto Agile Scrum.\n\n**Tecnologie:** React, Redux, TypeScript, API REST, SCSS.",
         "plainText": "Ho sviluppato soluzioni frontend per una piattaforma aziendale di realtà aumentata che consente assistenza remota e supporto tecnico in tempo reale.\nResponsabilità e contributi\nHo implementato funzionalità frontend a supporto dei flussi di assistenza remota e dell'usabilità dell'applicazione aziendale.\nHo effettuato il refactoring e l'ottimizzazione di componenti esistenti, concentrandomi su prestazioni, manutenibilità e qualità del codice.\nHo affiancato sviluppatori junior, fornendo indicazioni tecniche e sostenendo la loro crescita professionale.\nHo svolto revisioni del codice per promuovere standard di programmazione coerenti e un'architettura frontend manutenibile.\nHo collaborato con designer, ingegneri backend e product manager in un contesto Agile Scrum.\nTecnologie: React, Redux, TypeScript, API REST, SCSS.",
-        "order": 14
+        "order": 15
       },
       {
         "id": "experience-avatria",
@@ -660,7 +689,7 @@
         "level": 3,
         "markdown": "Ho lavorato allo sviluppo frontend dell'e-commerce di Discount Tire, un importante rivenditore di pneumatici negli Stati Uniti.\n\n#### Responsabilità e contributi\n\n- Ho sviluppato funzionalità e-commerce rivolte ai clienti, tra cui Accessories e Staggered Wheels.\n- Ho contribuito a migliorare la presentazione dei prodotti e l'esperienza di acquisto online.\n- Ho lavorato su prestazioni, affidabilità e manutenibilità del frontend in un contesto e-commerce ad alto traffico.\n\n**Tecnologie:** React, Redux, JavaScript, API REST.",
         "plainText": "Ho lavorato allo sviluppo frontend dell'e-commerce di Discount Tire, un importante rivenditore di pneumatici negli Stati Uniti.\nResponsabilità e contributi\nHo sviluppato funzionalità e-commerce rivolte ai clienti, tra cui Accessories e Staggered Wheels.\nHo contribuito a migliorare la presentazione dei prodotti e l'esperienza di acquisto online.\nHo lavorato su prestazioni, affidabilità e manutenibilità del frontend in un contesto e-commerce ad alto traffico.\nTecnologie: React, Redux, JavaScript, API REST.",
-        "order": 15
+        "order": 16
       },
       {
         "id": "experience-rsp-technology-do-brasil",
@@ -668,7 +697,7 @@
         "level": 3,
         "markdown": "#### S2 System — Architetto e sviluppatore responsabile\n\n- Ho progettato e sviluppato una piattaforma aziendale per il monitoraggio e la diagnostica delle apparecchiature delle stazioni di servizio.\n- Ho guidato l'architettura del sistema, la selezione delle tecnologie e la progettazione dei servizi.\n- Ho sviluppato interfacce frontend responsive utilizzando React, Redux e Material UI.\n- Ho realizzato servizi backend utilizzando Node.js, Express, Socket.io e MongoDB.\n- Ho progettato stored procedure SQL Server e implementato logiche di business complesse.\n- Ho realizzato e consegnato sistemi software adottati da clienti aziendali.",
         "plainText": "S2 System — Architetto e sviluppatore responsabile\nHo progettato e sviluppato una piattaforma aziendale per il monitoraggio e la diagnostica delle apparecchiature delle stazioni di servizio.\nHo guidato l'architettura del sistema, la selezione delle tecnologie e la progettazione dei servizi.\nHo sviluppato interfacce frontend responsive utilizzando React, Redux e Material UI.\nHo realizzato servizi backend utilizzando Node.js, Express, Socket.io e MongoDB.\nHo progettato stored procedure SQL Server e implementato logiche di business complesse.\nHo realizzato e consegnato sistemi software adottati da clienti aziendali.",
-        "order": 16
+        "order": 17
       },
       {
         "id": "languages",
@@ -676,7 +705,7 @@
         "level": 2,
         "markdown": "- Portoghese: Madrelingua.\n- Inglese: Competenza professionale.\n- Italiano: Competenza intermedia.",
         "plainText": "Portoghese: Madrelingua.\nInglese: Competenza professionale.\nItaliano: Competenza intermedia.",
-        "order": 17
+        "order": 18
       },
       {
         "id": "education",
@@ -684,7 +713,7 @@
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 18
+        "order": 19
       },
       {
         "id": "education-master-physics",
@@ -692,7 +721,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 19
+        "order": 20
       },
       {
         "id": "education-bachelor-physics",
@@ -700,7 +729,7 @@
         "level": 3,
         "markdown": "UNICAMP — Universidade Estadual de Campinas.",
         "plainText": "UNICAMP — Universidade Estadual de Campinas.",
-        "order": 20
+        "order": 21
       },
       {
         "id": "certifications",
@@ -708,7 +737,7 @@
         "level": 2,
         "markdown": "",
         "plainText": "",
-        "order": 21
+        "order": 22
       }
     ],
     "experiences": [
@@ -809,13 +838,19 @@
         "title": "AeroTest Lab",
         "markdown": "Simulatore di volo in tempo reale in C# e .NET con telemetria UDP, controllo da smartphone e iniezione di guasti nei sensori.",
         "plainText": "Simulatore di volo in tempo reale in C# e .NET con telemetria UDP, controllo da smartphone e iniezione di guasti nei sensori."
+      },
+      {
+        "id": "projects-italiano-in-pratica",
+        "title": "Italiano in Pratica",
+        "markdown": "Applicazione web per lo studio dell'italiano con lezioni di grammatica, esercizi interattivi, coniugazione dei verbi e monitoraggio dei progressi. Sviluppata con Next.js, TypeScript, Supabase e PostgreSQL.",
+        "plainText": "Applicazione web per lo studio dell'italiano con lezioni di grammatica, esercizi interattivi, coniugazione dei verbi e monitoraggio dei progressi. Sviluppata con Next.js, TypeScript, Supabase e PostgreSQL."
       }
     ]
   },
   "approval": {
     "reviewer": "owner",
-    "sourceHash": "d7a7b4c4bdaa0d558593e64218129774c983248959612c49a703281d33b1fcc8",
-    "translationHash": "60ca4cde493883e69df49f3857f1a579b211b40aaa19c73c8d8bfc2bde6c3dc2",
-    "evidence": "Owner editorial approval for candidate 533672e6acd22dfd838157fe3683c7ddc82fd9cc43273e42d499fddada550bbf"
+    "sourceHash": "9e44c2f5ba3201b2155019fc2e01c1d4291e854fef9b02b37d24dcc82ccb7687",
+    "translationHash": "b4dba0bbd9d120391c7734fd61e071a4acf287ab0f32984b0b8e9b8feb860c6f",
+    "evidence": "Owner editorial approval for candidate 30fda6cd4b8275f8d9b5fafd3b7ba7fb128a429842bcdaf83865d216cc358ab8"
   }
 }

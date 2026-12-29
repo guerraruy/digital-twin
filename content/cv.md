@@ -4,6 +4,7 @@ slug: ruy-guerra
 name: Ruy Guerra
 headline: Senior Software Engineer
 sourceLocale: en-US
+siteUrl: https://ruyguerra.dev/en-US
 updatedAt: 2026-10-19
 location: Turin, Italy
 email: ruyguerra.dev@gmail.com
@@ -83,6 +84,10 @@ Trilingual digital museum with semantic search, source-cited answers and persona
 ### AeroTest Lab {#projects-aerotest-lab}
 
 Real-time flight simulator in C# and .NET with UDP telemetry, mobile control and sensor fault injection.
+
+### Italiano in Pratica {#projects-italiano-in-pratica}
+
+Web app for learning Italian with grammar lessons, interactive exercises, verb conjugation practice and progress tracking. Built with Next.js, TypeScript, Supabase and PostgreSQL.
 
 ## Professional Experience {#experience}
 
