@@ -287,11 +287,12 @@
 /* Use the existing type sizes and recover space between the shorter sections. */
 .printView.withCourses :global(#skills),
 .printView.withCourses :global(#skills ~ section) {
-  padding-block: 1.8mm;
+  padding-block: 1.05mm;
+  line-height: 1.32;
 }
 .printView.withCourses :global(#skills .skill-group),
 .printView.withCourses :global(.education-list > div) {
-  margin-top: 1.5mm;
+  margin-top: 1.1mm;
 }
 .printView.withCourses :global(#languages li + li) {
   margin-top: 0.5mm;
@@ -316,4 +317,12 @@
 .projects a {
   text-decoration: underline;
   text-underline-offset: 0.15em;
+}
+
+.printView.withCourses :global(#skills > h2),
+.printView.withCourses :global(#skills ~ section > h2) {
+  margin-bottom: 1.15mm;
+}
+.printView.withCourses .projects li + li {
+  margin-block-start: 0.45em;
 }
