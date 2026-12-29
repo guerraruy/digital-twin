@@ -2,10 +2,10 @@
   "manifest": {
     "canonical_json_version": 1,
     "counts": {
-      "chunks": 74,
-      "documents": 6,
-      "groups": 63,
-      "sources": 6
+      "chunks": 81,
+      "documents": 7,
+      "groups": 70,
+      "sources": 7
     },
     "documents": [
       {
@@ -18,13 +18,13 @@
             },
             "content_hash": "ecad4cda77066d9c1c7037e3780bee380501c9cf0539b2e6ab4b8530ce586a3d",
             "context_group_hash": "0e5dec695971a03054ab03f07c3c8edb428a10959399b2e88d7a7f058f7b9bd2",
-            "descriptor_hash": "819dc61a04993bf28fba89224273936435dcf5a51b52060effb05a4cde3fd567",
+            "descriptor_hash": "4a75cc6b3a1efef9a352d6b57cee8ff81343ecac96987e0a67844b41f5a0c05e",
             "embedding_input_hash": "44ddb36f43e6904745ca54d9743aa7ed356a151f08720336fe86c7b0f687f29c",
             "group_key": "canonical-cv/cv-section/education-bachelor-physics",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/20/markdown"
+                "/document/sections/21/markdown"
               ]
             },
             "token_count": 48
@@ -37,13 +37,13 @@
             },
             "content_hash": "2629d051671eca940c3516aa511bc9916445a8f30ebff40118fbe2a3c52abb43",
             "context_group_hash": "bc71d35a5d9b2fb997664ed998a69068f0952aec4dc4a48cad61f0ab426fc473",
-            "descriptor_hash": "5fc83e99e77520b7f54427371dccdde3af1e9335efe994a3d948b1a764ecc0fc",
+            "descriptor_hash": "dac2dfff849c33d512e383019c2b6cde6269557a0a81fc9c595d1432b342c141",
             "embedding_input_hash": "38318e64e5e039cec969b7b19fd4e6abcef0a76a74a12af079934deb4135a328",
             "group_key": "canonical-cv/cv-section/education-master-physics",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/19/markdown"
+                "/document/sections/20/markdown"
               ]
             },
             "token_count": 48
@@ -56,13 +56,13 @@
             },
             "content_hash": "16a251318a379ad8f2faa77f8db6293aedc75ceb1e32ba60e84d011385a50faa",
             "context_group_hash": "f0ef52ea5b669f7512629300912c97291f216f48b351112e6c7de286e833997d",
-            "descriptor_hash": "871d205e5146bc1b158443b8a980006868dce631ed5bbd1167db25b34bf7f7d5",
+            "descriptor_hash": "8b564f8f7a49fd5257ddafc52b600fa0106b9c98ed310b36c508b776c0201c4e",
             "embedding_input_hash": "b0e6334d50ba9e72bd01a9aca1fa39a6d471dde88933087e6f5433c542c8e8c5",
             "group_key": "canonical-cv/cv-section/languages",
             "group_position": 0,
             "provenance": {
               "normalized_refs": [
-                "/document/sections/17/markdown"
+                "/document/sections/18/markdown"
               ]
             },
             "token_count": 49
@@ -75,7 +75,7 @@
             },
             "content_hash": "f5e47c8dc095e6802d642005f62202ca96643e82a8b0c8014fec43f44c0cec3d",
             "context_group_hash": "bfcd4035909d8373b461396087a284b870387b18ea50f7b20beca5bbb2abb902",
-            "descriptor_hash": "71e30c80c5427528e7779a40c62cf14c97b7bf96028e3b7622a0197c3e29d60c",
+            "descriptor_hash": "3494ba4d5c79d4e684aa4e3df67ab72cbf8db3e8e522a5ebeb5e8b8e22ae5b69",
             "embedding_input_hash": "2bbe4a9472e2ecadad882d3e4da4cca6ae27c27fb70d6776b9a9aa4925a169f5",
             "group_key": "canonical-cv/cv-section/skills-apis-data",
             "group_position": 0,
@@ -94,7 +94,7 @@
             },
             "content_hash": "141f2b859d2891499fc9733b0e5b57626a2a93833c331b5a7d6ca8553fa4fb35",
             "context_group_hash": "59ace5c2232cefe149ee237cda40956e21d65b10a7fdc8ad8bcf486b127b0997",
-            "descriptor_hash": "6adf2a847f3413bcb155bd3889664f27e5fae22b38cec2c3d7a043beb5c8a46d",
+            "descriptor_hash": "811f42b9a180e020b15e5b0c9e0c4cea53c64b2a0009c80f39c2d9484c31ef37",
             "embedding_input_hash": "5773b995a8e6c00029d80362609eb698df524c9d876cee91f9949f831ea9cedc",
             "group_key": "canonical-cv/cv-section/skills-frontend",
             "group_position": 0,
@@ -113,7 +113,7 @@
             },
             "content_hash": "4c1b31684e2ac4c67405ed29334c534b42a9ed888dd0396ee45edf139caf6907",
             "context_group_hash": "524fe447d6f0f99b41f3522663e8a35152971eb075bcd44df2b10cd53f0f0f22",
-            "descriptor_hash": "548c9b3d88134605c7ebe7ab850d6bc782b3a39597e57a14e9f0707970a25c82",
+            "descriptor_hash": "6e8aae483d78961b7bd88ebcb3c1c30a192278b1f5ea03d2f08640b1cf03367f",
             "embedding_input_hash": "37b7e76d0953b5a7f44128d78b0b71e18e26450b48672047ad1619d39cd4476a",
             "group_key": "canonical-cv/cv-section/skills-languages",
             "group_position": 0,
@@ -132,7 +132,7 @@
             },
             "content_hash": "1cf2e47e1e47db2a40f041b73b854d3b9013b7836dfaeb4bc042dcb5cf00b4c3",
             "context_group_hash": "4bc637016426352fe61b3a359124e17a402c3275098c0d2034463e3532b03940",
-            "descriptor_hash": "3b1e15879f1e2f0d88fcff0ffbd72f54e0e49a3f6bc618f99119a1b17723b055",
+            "descriptor_hash": "958515adf0d0250419b6c90a55b5794202c861d7d9ee983c80a0b9266de369e1",
             "embedding_input_hash": "51e39da6d2ccca06acff45168aec1b4161ca0f9f0943d5fcb2f2afc0b2756aa4",
             "group_key": "canonical-cv/cv-section/skills-testing-quality",
             "group_position": 0,
@@ -151,7 +151,7 @@
             },
             "content_hash": "3b76ea50c971dd1332899c73fd5124a29cf0b8e89e8f264a299c718c1b88bccf",
             "context_group_hash": "5e7468b5a2596db0364fc20a121f79425510277285934ed338d6818bc881466c",
-            "descriptor_hash": "70a44e0efb098705b885cedee6d1da82053a32bbaefc50816a73781fe8b382b3",
+            "descriptor_hash": "d3b76c7f1e4a35a35e514b13d6994701d97cd01eee3ea846df04fcadd4e28207",
             "embedding_input_hash": "c7a2f7e376aee26af0bda64d8ed32dabd1acd8127663acc498f48abc79b6c149",
             "group_key": "canonical-cv/cv-section/skills-tools",
             "group_position": 0,
@@ -170,7 +170,7 @@
             },
             "content_hash": "d4484109d02e92b99c2b5f80a76b98701f4d4d59c0fd305594176bdac6e25831",
             "context_group_hash": "fa597d9708e507557c205eb744f8628844add6497e8cc025c29dd76fd25df1f9",
-            "descriptor_hash": "90c01c39296cddc31bf235a93f8de888fca64c0c01b5e5750fa236fc6621fbeb",
+            "descriptor_hash": "bdee64a1a0bdd949fe2d9f3ae43ca2005330bfa83f3e7bfb818e9fdc0ebf860f",
             "embedding_input_hash": "a810e30b27d4ca3bead972ff6fe153751b6ec06102887657ad76366ba2843525",
             "group_key": "canonical-cv/cv-section/skills-ui-styling",
             "group_position": 0,
@@ -189,7 +189,7 @@
             },
             "content_hash": "f65abb827510e8c71518e6da8fa43333d03ed3e42c8b9d86698740803a7c697c",
             "context_group_hash": "3e5109f4a3d8026bf15151932c12b814e30b5a2aebd6b0f219e96d015e43c94d",
-            "descriptor_hash": "49e1abfdc085e8ac03ff592cfa954ef2d7a9a3aff94613c5324b4e57a85ca06f",
+            "descriptor_hash": "2fb1691ea0f35420d5e57d6201794cdfa9f1281c78ae2bccdee45ad758c8d347",
             "embedding_input_hash": "56bb567b5a58983e5e4e0dc5db20c30ef9bc7d4c6b453f1931596aecfad9f6ef",
             "group_key": "canonical-cv/cv-section/summary",
             "group_position": 0,
@@ -208,7 +208,7 @@
             },
             "content_hash": "23c56a0d688b9e61b5f9921995f6b218127a9fbb511fb4284718d833ed14f9ab",
             "context_group_hash": "ed81c5394baca1cd9dcbb97d56801fc19d53c9cc4c800f5e0593a7be91cb2606",
-            "descriptor_hash": "b0db279109f73dce347efb414d347f2225197463365c6a0028b79ddbefd1abbd",
+            "descriptor_hash": "3cb23b1b208719dbbc5efb57db03b234761f3a89042e8d09d275dc3df8e526ee",
             "embedding_input_hash": "f2b4822404a4956f67b4a2cebfcf2e0e66d74e25a3c00a31798c93fb17db2ccf",
             "group_key": "canonical-cv/employment/experience-avatria",
             "group_position": 0,
@@ -227,7 +227,7 @@
             },
             "content_hash": "b21b4dda3c310a973476be1cd33d21af29deacb9d1313fd885b01e36b2f5c4fe",
             "context_group_hash": "7feacca7a6178ad8e4d7b4be803901baf2a8c7bef4a21d2ee1af91548c1b6f1a",
-            "descriptor_hash": "bb09352e1acca0b263dd0e039c686533e167e18dc7ceb4b830fef173251ce7d6",
+            "descriptor_hash": "bf4b02156ecb87bdb9e7db19dd8b8ab746c245495431d5de9c9712df71e72667",
             "embedding_input_hash": "0694f5f87e42340cdabc96a5880d02ea37a3ab58b4b211a11d1644e58a8f301a",
             "group_key": "canonical-cv/employment/experience-chegg",
             "group_position": 0,
@@ -246,7 +246,7 @@
             },
             "content_hash": "a797ecf62a9e339278df5afb237953423ef4c8c2efa4f66da2324838aa474720",
             "context_group_hash": "211eebdd8d2e0944e44a04513abc026ee5a78337de32e26ae8122ef608e36ea3",
-            "descriptor_hash": "056ebbd4a8fc08da92ae01ff9a24ba0bd763cadd087b538cc97c96ec23ee5332",
+            "descriptor_hash": "ff35fbd634a13a5b5a8a076e9fdc61e2614baef379727a0e3aca8d27879f9219",
             "embedding_input_hash": "22c87fadbd66cac82a1c934fabb0259c3b04afc50e3fa9c17e63872fb1636b0d",
             "group_key": "canonical-cv/employment/experience-help-lightning",
             "group_position": 0,
@@ -265,7 +265,7 @@
             },
             "content_hash": "408c2bff2e89db7e173bc3ff3f9ae3cfde108590842f36ed6f34cb7e9fe0d2bc",
             "context_group_hash": "ad690bae7c1c51f8b651ee3d02353eb5c926a777fc50c8e203318e2597fab5dd",
-            "descriptor_hash": "09ca1b116f08e0327a8b9cc5ff818658dd8503bcf9596521a1f7c71f9ea7c1b4",
+            "descriptor_hash": "647bdf8ff91d882bfc6533d1f9238391f7a906632196870d79b90f60a3ba5109",
             "embedding_input_hash": "11c662630748935318dae12e8a2d53d79eee2a74fabca60c0cb830a258ccb456",
             "group_key": "canonical-cv/employment/experience-rsp-technology-do-brasil",
             "group_position": 0,
@@ -462,10 +462,10 @@
           }
         ],
         "revision": {
-          "document_content_hash": "d7a7b4c4bdaa0d558593e64218129774c983248959612c49a703281d33b1fcc8",
-          "document_revision": "9def5afd84e9701a25478dce7854f250ca7583a0f8fcc77674246678935d5fbd",
+          "document_content_hash": "9e44c2f5ba3201b2155019fc2e01c1d4291e854fef9b02b37d24dcc82ccb7687",
+          "document_revision": "19ca306277980e499d8e04fc3197c474ca4c6d365378c279239e3885953605d7",
           "parser_fingerprint": "82c47031fa876217a250b9de95c8728b144ad0f595c1eaa477fbafe95d3dbefa",
-          "raw_source_hash": "ed1fef4735084be9d74aa0b2cb2cea71cb7d0c7b9e47b67ce4d273c2521c4036",
+          "raw_source_hash": "b9f8d8564d6049696a8f7c9c89f3f2c4dc81426f3f46705fc32342ebbb8ca5d0",
           "source_id": "canonical-cv",
           "source_locale": "en-US",
           "source_path": "content/cv.md",
@@ -2092,6 +2092,260 @@
       {
         "chunks": [
           {
+            "chunk_key": "project-italiano-in-pratica/project-technical/technical-conjugations/part/0",
+            "citation": {
+              "anchor": "technical-conjugations",
+              "kind": "project",
+              "project_slug": "italiano-in-pratica"
+            },
+            "content_hash": "0ff8e1dde2c3483d7e337f000bfc76cee52f1f9d4b6332a0fa4f1121723c28f9",
+            "context_group_hash": "38cfdf4cd83282a1817ea4632c7db2c8b7f81f94749e2a97497d471f0af6d330",
+            "descriptor_hash": "7d184f34d5b431097228ebb87fc7aa862f1d428ba6afc56acf678afad3dd7a55",
+            "embedding_input_hash": "a2ee73d72ceee6c235d1595350351539beab5ffb7e9ab192d7f35746e06a9db9",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-conjugations",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/8/markdown"
+              ]
+            },
+            "token_count": 162
+          },
+          {
+            "chunk_key": "project-italiano-in-pratica/project-technical/technical-grading/part/0",
+            "citation": {
+              "anchor": "technical-grading",
+              "kind": "project",
+              "project_slug": "italiano-in-pratica"
+            },
+            "content_hash": "1d475eacf00de7c811ac15823cc3b961470424cbdb825c71d0dee7a1dd47f116",
+            "context_group_hash": "d1438966ae3ae649a65fd8bd627df4dbd828f893f524872b972ea117f606bbc9",
+            "descriptor_hash": "bda084c3f055b79a5407f1af5dd1c90f89614aa8b042d1b8e11cadad47baa461",
+            "embedding_input_hash": "d3595f67f50e2d857817e18e3fc461515e941b53f79874f44776948e346874f0",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-grading",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/7/markdown"
+              ]
+            },
+            "token_count": 166
+          },
+          {
+            "chunk_key": "project-italiano-in-pratica/project-technical/technical-lessons/part/0",
+            "citation": {
+              "anchor": "technical-lessons",
+              "kind": "project",
+              "project_slug": "italiano-in-pratica"
+            },
+            "content_hash": "66172d149b641a47f49627bb08e4500d869fb0c5e2fb030344e54cdb84eb0151",
+            "context_group_hash": "2a8d28f5c887fd5976ba59c33c5c02cd6dbba1e0e4e71fca1b4d30f262aa8243",
+            "descriptor_hash": "96240e6be16f2d90b198530a44f5da4632ab12c944cc8155eb548fa0dbb1a89f",
+            "embedding_input_hash": "c0ec286414c89c74a99307c5b708ab9d2c6ffce91ff77417a6aac41c153b0d82",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-lessons",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/5/markdown"
+              ]
+            },
+            "token_count": 193
+          },
+          {
+            "chunk_key": "project-italiano-in-pratica/project-technical/technical-progress/part/0",
+            "citation": {
+              "anchor": "technical-progress",
+              "kind": "project",
+              "project_slug": "italiano-in-pratica"
+            },
+            "content_hash": "fc980340e38bdb8a26aefb5d944e5e01451fcded340c53796818624aed2d56f0",
+            "context_group_hash": "e2006329c9c2ef7814eace5dd3f917455869d124bd6d233bd43808b5db3848a3",
+            "descriptor_hash": "d92ebf71e62ace57159a4e70db95a7a33d73df434079f1fed6451df7b4e9d05c",
+            "embedding_input_hash": "d5c38be4da1712f2bfd0e1aa5d6441f76a1e37bad9bdd9e849181e4bfd480668",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-progress",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/9/markdown"
+              ]
+            },
+            "token_count": 159
+          },
+          {
+            "chunk_key": "project-italiano-in-pratica/project-technical/technical-recovery/part/0",
+            "citation": {
+              "anchor": "technical-recovery",
+              "kind": "project",
+              "project_slug": "italiano-in-pratica"
+            },
+            "content_hash": "4d9d9ebd04911c401eaeaf72e41ec76b6cefd539dc44940174ab3cf9aeb52172",
+            "context_group_hash": "9644246f76af139854b6475a962e7fd786e3f5990711321054f043c03a109aaa",
+            "descriptor_hash": "e4ed3e1460b7b37bd29ad77b88f988ce88510ddd5745f72db232422343e94b84",
+            "embedding_input_hash": "1f194c098be9004e2a491b8af806cde8f03dc610f5f5662c6b6c648757909ab9",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-recovery",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/11/markdown"
+              ]
+            },
+            "token_count": 143
+          },
+          {
+            "chunk_key": "project-italiano-in-pratica/project-technical/technical-sync/part/0",
+            "citation": {
+              "anchor": "technical-sync",
+              "kind": "project",
+              "project_slug": "italiano-in-pratica"
+            },
+            "content_hash": "d31b3170ea0258e24de79f83be27f1f9876ac7df4b23966bb5acea1168661611",
+            "context_group_hash": "9b7285a08303c8eaa12aed0be31532822aa6f3826ec254c9242ae180933202d5",
+            "descriptor_hash": "84e3046db4579a1046e735e32380abbe87de211d580f9eecac75720c03c47bf2",
+            "embedding_input_hash": "08ca8048c57e95ee89567cd0928e24479a525458aeb2cee791d44e28c76bdd2d",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-sync",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/10/markdown"
+              ]
+            },
+            "token_count": 154
+          },
+          {
+            "chunk_key": "project-italiano-in-pratica/project-technical/technical-versions/part/0",
+            "citation": {
+              "anchor": "technical-versions",
+              "kind": "project",
+              "project_slug": "italiano-in-pratica"
+            },
+            "content_hash": "bc58c278fe01f4db744b2339f4575e038ccdbcf694abe56d0407f653f2b2e98c",
+            "context_group_hash": "9492d5bf061553366dd8165d21b438816653fbfe263c28079a09398cb2bb8a58",
+            "descriptor_hash": "eebf36b72abf16b15fea774b717f52922dff710df658e7ea4c430adeb634f179",
+            "embedding_input_hash": "f84e557576864f23069a178695d918ff394f55cd0cd410e18d3ab1b7e367efe6",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-versions",
+            "group_position": 0,
+            "provenance": {
+              "normalized_refs": [
+                "/document/sections/6/markdown"
+              ]
+            },
+            "token_count": 152
+          }
+        ],
+        "groups": [
+          {
+            "context_group_hash": "38cfdf4cd83282a1817ea4632c7db2c8b7f81f94749e2a97497d471f0af6d330",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-conjugations",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-italiano-in-pratica/project-technical/technical-conjugations/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-italiano-in-pratica",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-italiano-in-pratica/project-technical/technical-conjugations"
+          },
+          {
+            "context_group_hash": "d1438966ae3ae649a65fd8bd627df4dbd828f893f524872b972ea117f606bbc9",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-grading",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-italiano-in-pratica/project-technical/technical-grading/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-italiano-in-pratica",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-italiano-in-pratica/project-technical/technical-grading"
+          },
+          {
+            "context_group_hash": "2a8d28f5c887fd5976ba59c33c5c02cd6dbba1e0e4e71fca1b4d30f262aa8243",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-lessons",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-italiano-in-pratica/project-technical/technical-lessons/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-italiano-in-pratica",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-italiano-in-pratica/project-technical/technical-lessons"
+          },
+          {
+            "context_group_hash": "e2006329c9c2ef7814eace5dd3f917455869d124bd6d233bd43808b5db3848a3",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-progress",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-italiano-in-pratica/project-technical/technical-progress/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-italiano-in-pratica",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-italiano-in-pratica/project-technical/technical-progress"
+          },
+          {
+            "context_group_hash": "9644246f76af139854b6475a962e7fd786e3f5990711321054f043c03a109aaa",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-recovery",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-italiano-in-pratica/project-technical/technical-recovery/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-italiano-in-pratica",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-italiano-in-pratica/project-technical/technical-recovery"
+          },
+          {
+            "context_group_hash": "9b7285a08303c8eaa12aed0be31532822aa6f3826ec254c9242ae180933202d5",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-sync",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-italiano-in-pratica/project-technical/technical-sync/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-italiano-in-pratica",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-italiano-in-pratica/project-technical/technical-sync"
+          },
+          {
+            "context_group_hash": "9492d5bf061553366dd8165d21b438816653fbfe263c28079a09398cb2bb8a58",
+            "group_key": "project-italiano-in-pratica/project-technical/technical-versions",
+            "grouping_policy_version": "semantic-unit-v1",
+            "ordered_chunk_keys": [
+              "project-italiano-in-pratica/project-technical/technical-versions/part/0"
+            ],
+            "preprocessing_fingerprint": "ccfe95b3f9bf45c4c8a0491931b3575abc0bfebbfe1a39fa71e6055bab32ddee",
+            "schema_version": 1,
+            "source_id": "project-italiano-in-pratica",
+            "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4",
+            "unit_key": "project-italiano-in-pratica/project-technical/technical-versions"
+          }
+        ],
+        "revision": {
+          "document_content_hash": "64fc7bddec7662a9d868ca7ac54f081e7c19b1dbfa7d12d7f08dddca987bc844",
+          "document_revision": "34411ceae70995f88f07a779632f6aafdedfd0cd7b4b6df7684bae4f4e556806",
+          "parser_fingerprint": "82c47031fa876217a250b9de95c8728b144ad0f595c1eaa477fbafe95d3dbefa",
+          "raw_source_hash": "215f0e7bacb0c5710e66635bb1c81b06e9a2512cbb8728e302f31d6ac5ce991b",
+          "source_id": "project-italiano-in-pratica",
+          "source_locale": "en-US",
+          "source_path": "content/projects/italiano-in-pratica.md",
+          "source_type": "project"
+        },
+        "source": {
+          "id": "project-italiano-in-pratica",
+          "path": "content/projects/italiano-in-pratica.md",
+          "source_type": "project",
+          "status": "approved",
+          "visibility": "public"
+        }
+      },
+      {
+        "chunks": [
+          {
             "chunk_key": "project-museumlens-ai/project-technical/technical-architecture/part/0",
             "citation": {
               "anchor": "technical-architecture",
@@ -2449,5 +2703,5 @@
     "schema_version": 1,
     "tokenizer_fingerprint": "b8a89683d62621400af8d409958425399728eb3515d31cbfbae734d6cc73a4b4"
   },
-  "release_id": "c645462413db59b4e4f28cbd50b373151ec3bd45f8bed3af207fa4bdaaf80de2"
+  "release_id": "7a18b93de0ae90b1e0d9421c8dd3c4851e220676eea4bdcafbf059183c65ab98"
 }

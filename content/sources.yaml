@@ -29,3 +29,8 @@ sources:
     path: content/projects/aerotest-lab.md
     visibility: public
     status: approved
+  - id: project-italiano-in-pratica
+    source_type: project
+    path: content/projects/italiano-in-pratica.md
+    visibility: public
+    status: approved
