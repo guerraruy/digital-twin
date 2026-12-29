@@ -123,7 +123,7 @@ it("binds changed links to new PDF inputs without changing unselected CVs", () =
       printTemplateVersion: cvPrintTemplateVersion(cv),
     });
   expect(cvPrintTemplateVersion(parseCv(raw))).toBe(9);
-  expect(cvPrintTemplateVersion(selected())).toBe(11);
+  expect(cvPrintTemplateVersion(selected())).toBe(12);
   expect(fingerprint(selected())).not.toBe(
     fingerprint(
       selected([
